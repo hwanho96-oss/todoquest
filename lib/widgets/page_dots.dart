@@ -61,30 +61,33 @@ class _PageDotsState extends State<PageDots> {
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedOpacity(
-      opacity: _opacity,
-      duration: AppSpacing.pageDotsFadeDuration,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              for (var i = 0; i < widget.count; i++) ...[
-                if (i > 0) const SizedBox(width: AppSpacing.pageDotGap),
-                _Dot(active: i == widget.index),
+    return IgnorePointer(
+      ignoring: _opacity == 0,
+      child: AnimatedOpacity(
+        opacity: _opacity,
+        duration: AppSpacing.pageDotsFadeDuration,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                for (var i = 0; i < widget.count; i++) ...[
+                  if (i > 0) const SizedBox(width: AppSpacing.pageDotGap),
+                  _Dot(active: i == widget.index),
+                ],
               ],
-            ],
-          ),
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            widget.label,
-            textAlign: TextAlign.center,
-            style: AppTextStyles.sectionLabel.copyWith(
-              color: AppColors.section,
             ),
-          ),
-        ],
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              widget.label,
+              textAlign: TextAlign.center,
+              style: AppTextStyles.sectionLabel.copyWith(
+                color: AppColors.section,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

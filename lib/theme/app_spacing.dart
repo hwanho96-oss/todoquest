@@ -98,14 +98,11 @@ abstract final class AppSpacing {
   /// Expanded sheet cards vertical gap (16 / 874).
   static const double cardGapExpandedFactor = 16 / designHeight;
 
-  /// Page dots size (8 / 402).
-  static const double pageDotSizeFactor = 8 / designWidth;
-
-  /// Page dots gap (8 / 402).
-  static const double pageDotGapFactor = 8 / designWidth;
-
   /// Quest check size (20 / 402).
   static const double checkSizeFactor = 20 / designWidth;
+
+  /// Reserved block under collapsed cards: dots (8) + gap (4) + page name (~16).
+  static const double pageDotsBlockHeight = pageDotSize + xs + 16;
 
   // --- Home element layout factors (left, top, width, height) ---
 
@@ -174,21 +171,30 @@ abstract final class AppSpacing {
   /// Max content width inside [MobileFrame] on wide screens.
   static const double mobileFrameMaxWidth = 430;
 
-  /// Collapsed home task band height as a fraction of the task-area max height.
-  ///
-  /// Spec: handle (~108) through ~2 cards + gap + dots (~285) on a 874 frame,
-  /// leaving the island (~377) mostly uncovered. Tuned for SafeArea + header.
-  static const double taskAreaCollapsedHeightFactor = 0.26;
-
   /// How long page dots stay visible after the last horizontal swipe.
   static const Duration pageDotsHideDelay = Duration(seconds: 5);
 
   /// Fade duration when page dots appear or disappear.
   static const Duration pageDotsFadeDuration = Duration(milliseconds: 280);
 
+  /// Gap below SafeArea before the header (12 / 874 → header at design y≈66).
+  static const double headerTopInsetFactor = 12 / designHeight;
+
   /// Gap between header bottom and collapsed handle (16 / 874).
   static const double handleCollapsedTopGapFactor =
       (108 - 66 - 26) / designHeight;
+
+  /// Collapsed task-band height: handle + 2×68 cards + 6 gap + dots/label.
+  ///
+  /// Measured against screen height (tab bar already excluded by the shell).
+  static double collapsedTaskAreaHeight(double screenHeight) {
+    final handleTopGap = screenHeight * handleCollapsedTopGapFactor;
+    final handleBlock =
+        handleTopGap + handleHitPadding * 2 + handleHeight;
+    final cards = 2 * (screenHeight * cardHeightFactor) +
+        screenHeight * cardGapCollapsedFactor;
+    return handleBlock + cards + pageDotsBlockHeight;
+  }
 
   /// Island width as a fraction of available scene width.
   static const double islandWidthFactor = 0.88;

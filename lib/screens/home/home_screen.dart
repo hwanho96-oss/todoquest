@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../state/app_state.dart';
+import '../../theme/app_spacing.dart';
 import '../../theme/art_assets.dart';
 import '../../widgets/home_header.dart';
 import '../../widgets/home_scene.dart';
@@ -35,6 +36,10 @@ class HomeScreen extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                SizedBox(
+                  height: MediaQuery.sizeOf(context).height *
+                      AppSpacing.headerTopInsetFactor,
+                ),
                 HomeHeader(palette: palette),
                 const Expanded(
                   child: HomeTaskArea(),

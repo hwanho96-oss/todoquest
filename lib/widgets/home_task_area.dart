@@ -28,6 +28,13 @@ class _HomeTaskAreaState extends State<HomeTaskArea>
   int _dotsActivityTick = 0;
   double _dragStartValue = 0;
 
+  /// Settled handle placement. Updated only after expand/collapse finishes so a
+  /// mid-drag rebuild does not unmount the active [GestureDetector].
+  bool _handleAtBottom = false;
+
+  /// True from drag start until the snap animation completes.
+  bool _deferHandlePlacement = false;
+
   bool get _expanded => _expandController.value > 0.5;
 
   @override
@@ -36,15 +43,32 @@ class _HomeTaskAreaState extends State<HomeTaskArea>
     _expandController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 320),
-    );
+    )..addStatusListener(_onExpandStatus);
     _pageController = PageController(initialPage: _initialPage);
   }
 
   @override
   void dispose() {
+    _expandController.removeStatusListener(_onExpandStatus);
     _expandController.dispose();
     _pageController.dispose();
     super.dispose();
+  }
+
+  void _onExpandStatus(AnimationStatus status) {
+    if (_deferHandlePlacement) return;
+    if (status == AnimationStatus.completed) {
+      if (!_handleAtBottom) setState(() => _handleAtBottom = true);
+    } else if (status == AnimationStatus.dismissed) {
+      if (_handleAtBottom) setState(() => _handleAtBottom = false);
+    }
+  }
+
+  void _syncHandlePlacement() {
+    final atBottom = _expandController.isCompleted;
+    if (_handleAtBottom != atBottom) {
+      setState(() => _handleAtBottom = atBottom);
+    }
   }
 
   void _toggleExpanded() {
@@ -56,6 +80,7 @@ class _HomeTaskAreaState extends State<HomeTaskArea>
   }
 
   void _onHandleDragStart(DragStartDetails details) {
+    _deferHandlePlacement = true;
     _dragStartValue = _expandController.value;
   }
 
@@ -69,15 +94,22 @@ class _HomeTaskAreaState extends State<HomeTaskArea>
 
   void _onHandleDragEnd(DragEndDetails details) {
     final velocity = details.primaryVelocity ?? 0;
+    final TickerFuture tick;
     if (velocity > 400) {
-      _expandController.forward();
+      tick = _expandController.forward();
     } else if (velocity < -400) {
-      _expandController.reverse();
+      tick = _expandController.reverse();
     } else if (_expandController.value >= 0.5) {
-      _expandController.forward();
+      tick = _expandController.forward();
     } else {
-      _expandController.reverse();
+      tick = _expandController.reverse();
     }
+
+    tick.whenComplete(() {
+      if (!mounted) return;
+      _deferHandlePlacement = false;
+      _syncHandlePlacement();
+    });
   }
 
   void _bumpDotsActivity() {
@@ -104,8 +136,9 @@ class _HomeTaskAreaState extends State<HomeTaskArea>
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final collapsedHeight =
-            constraints.maxHeight * AppSpacing.taskAreaCollapsedHeightFactor;
+        final collapsedHeight = AppSpacing.collapsedTaskAreaHeight(
+          screenHeight,
+        ).clamp(0.0, constraints.maxHeight);
         final expandedHeight = constraints.maxHeight;
         final expandExtent = expandedHeight - collapsedHeight;
 
@@ -117,7 +150,7 @@ class _HomeTaskAreaState extends State<HomeTaskArea>
             final showExpanded = t > 0.15;
 
             final handle = PanelHandle(
-              widthFactor: showExpanded
+              widthFactor: _handleAtBottom
                   ? AppSpacing.handleExpandedWidthFactor
                   : AppSpacing.handleCollapsedWidthFactor,
               onTap: _toggleExpanded,
@@ -135,7 +168,7 @@ class _HomeTaskAreaState extends State<HomeTaskArea>
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    if (!showExpanded) ...[
+                    if (!_handleAtBottom) ...[
                       SizedBox(height: handleTopGap),
                       handle,
                     ],
@@ -154,7 +187,7 @@ class _HomeTaskAreaState extends State<HomeTaskArea>
                               onSwipeActivity: _bumpDotsActivity,
                             ),
                     ),
-                    if (showExpanded) handle,
+                    if (_handleAtBottom) handle,
                   ],
                 ),
               ),

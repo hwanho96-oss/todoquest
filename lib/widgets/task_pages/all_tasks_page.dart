@@ -20,7 +20,8 @@ class AllTasksPage extends StatelessWidget {
       padding: EdgeInsets.zero,
       itemCount: tasks.length,
       itemBuilder: (context, index) {
-        return TaskCard(task: tasks[index]);
+        final task = tasks[index];
+        return TaskCard(key: ValueKey(task.id), task: task);
       },
     );
   }

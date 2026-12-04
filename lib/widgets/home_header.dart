@@ -27,7 +27,6 @@ class HomeHeader extends StatelessWidget {
     final horizontalPad = width * AppSpacing.headerLeftFactor;
     final rowHeight = height * AppSpacing.headerHeightFactor;
     final wordmarkWidth = width * AppSpacing.wordmarkWidthFactor;
-    final wordmarkHeight = height * AppSpacing.wordmarkHeightFactor;
     final iconW = width * AppSpacing.headerStatIconWidthFactor;
     final iconH = height * AppSpacing.headerStatIconHeightFactor;
     final groupGap = width * AppSpacing.headerStatGroupGapFactor;
@@ -51,8 +50,8 @@ class HomeHeader extends StatelessWidget {
                         assetPath: ArtAssets.logoTodoquestWordmark,
                         label: 'wordmark',
                         width: wordmarkWidth,
-                        height: wordmarkHeight,
-                        fit: BoxFit.contain,
+                        fit: BoxFit.fitWidth,
+                        alignment: Alignment.centerLeft,
                       ),
                     )
                   : Text(

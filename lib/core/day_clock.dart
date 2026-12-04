@@ -23,8 +23,21 @@ class DayClock {
     return DateTime(shifted.year, shifted.month, shifted.day);
   }
 
+  /// Current wall-clock time (overridable in tests via a custom [DayClock]).
+  DateTime now() => DateTime.now();
+
   /// Quest-day for the current wall-clock time.
-  DateTime today({DateTime? now}) => dayOf(now ?? DateTime.now());
+  DateTime today({DateTime? now}) => dayOf(now ?? this.now());
+
+  /// Minutes since local midnight for time-of-day comparisons.
+  int minuteOfDay(DateTime dateTime) => dateTime.hour * 60 + dateTime.minute;
+
+  /// Shortest clock distance in minutes, wrapping at midnight (e.g. 23:50↔00:10 → 20).
+  int circularMinuteDistance(DateTime a, DateTime b) {
+    const dayMinutes = 24 * 60;
+    final diff = (minuteOfDay(a) - minuteOfDay(b)).abs() % dayMinutes;
+    return diff > dayMinutes ~/ 2 ? dayMinutes - diff : diff;
+  }
 
   /// Whether [a] and [b] fall on the same quest-day.
   bool isSameDay(DateTime a, DateTime b) {
@@ -35,7 +48,7 @@ class DayClock {
 
   /// Whether [dateTime] is on today's quest-day.
   bool isToday(DateTime dateTime, {DateTime? now}) =>
-      isSameDay(dateTime, now ?? DateTime.now());
+      isSameDay(dateTime, now ?? this.now());
 
   /// Whole quest-days from [from] to [to] (can be negative).
   int daysBetween(DateTime from, DateTime to) {
@@ -46,7 +59,7 @@ class DayClock {
 
   /// Adventure day number (1-based) since [firstLaunch].
   int adventureDayNumber(DateTime firstLaunch, {DateTime? now}) {
-    final days = daysBetween(firstLaunch, now ?? DateTime.now());
+    final days = daysBetween(firstLaunch, now ?? this.now());
     return days < 0 ? 1 : days + 1;
   }
 }

@@ -68,13 +68,15 @@ class AppState extends ChangeNotifier {
     return dayClock.adventureDayNumber(first);
   }
 
-  /// Incomplete tasks sorted by nearest scheduled time to [now].
+  /// Incomplete tasks sorted by nearest scheduled time-of-day to [now].
+  ///
+  /// Uses [DayClock] for "now" and midnight-wrapping distance (23:50 ↔ 00:10).
   List<TaskItem> routineTasksNearestFirst({DateTime? now}) {
-    final reference = now ?? DateTime.now();
+    final reference = now ?? dayClock.now();
     final pending = incompleteTasks.toList()
       ..sort((a, b) {
-        final da = (a.scheduledTime.difference(reference)).abs();
-        final db = (b.scheduledTime.difference(reference)).abs();
+        final da = dayClock.circularMinuteDistance(a.scheduledTime, reference);
+        final db = dayClock.circularMinuteDistance(b.scheduledTime, reference);
         return da.compareTo(db);
       });
     return pending;
