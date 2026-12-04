@@ -230,7 +230,12 @@ class _HomeTaskAreaState extends State<HomeTaskArea>
         final collapsedHeight = AppSpacing.collapsedTaskAreaHeight(
           screenHeight,
         ).clamp(0.0, constraints.maxHeight);
-        final expandedHeight = constraints.maxHeight;
+        // Cyan: sheet bottom y=776, tab bar top y=805 → 29px gap above tab bar.
+        final sheetBottomInset = screenHeight *
+            (AppSpacing.expandedSheetBottomGap / AppSpacing.designHeight);
+        final expandedHeight =
+            (constraints.maxHeight - sheetBottomInset)
+                .clamp(0.0, constraints.maxHeight);
         final expandExtent = expandedHeight - collapsedHeight;
 
         return AnimatedBuilder(

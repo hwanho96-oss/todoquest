@@ -195,14 +195,25 @@ abstract final class AppSpacing {
   static const double islandGroupHeightSafeFactor =
       310 / safeCanvasDesignHeight;
 
-  static const double partyLeftFactor = 77.64 / designWidth;
-  static const double partyTopFactor = 401.78 / designHeight;
+  /// Party sprite (`characters_party_group.png` 1535×1024).
+  ///
+  /// Alpha bbox (250, 237)–(1299, 833); scale = min(122/1050, 134/597)
+  /// so the visible trio matches cyan ~122×134, center x=193, feet y=584.
+  static const double _partyFitScale = 122 / 1050;
+  static const double _partyBoxLeft =
+      193 - ((250 + 1299) / 2) * _partyFitScale;
+  static const double _partyBoxTop = 584 - 833 * _partyFitScale;
+  static const double _partyBoxWidth = 1535 * _partyFitScale;
+  static const double _partyBoxHeight = 1024 * _partyFitScale;
+
+  static const double partyLeftFactor = _partyBoxLeft / designWidth;
+  static const double partyTopFactor = _partyBoxTop / designHeight;
   static const double partyTopSafeFactor =
-      (401.78 - statusBarDesignHeight) / safeCanvasDesignHeight;
-  static const double partyWidthFactor = 245.09 / designWidth;
-  static const double partyHeightFactor = 247.18 / designHeight;
+      (_partyBoxTop - statusBarDesignHeight) / safeCanvasDesignHeight;
+  static const double partyWidthFactor = _partyBoxWidth / designWidth;
+  static const double partyHeightFactor = _partyBoxHeight / designHeight;
   static const double partyHeightSafeFactor =
-      247.18 / safeCanvasDesignHeight;
+      _partyBoxHeight / safeCanvasDesignHeight;
 
   // Name tags / speech bubbles (cyan frame → SafeArea).
   static const double nameTagHwanoLeftFactor = 190 / designWidth;
@@ -366,6 +377,9 @@ abstract final class AppSpacing {
   /// Gap between header bottom and collapsed handle (16 / 874).
   static const double handleCollapsedTopGapFactor =
       (108 - 66 - 26) / designHeight;
+
+  /// Design-px gap between expanded sheet bottom and tab-bar top (805 − 776).
+  static const double expandedSheetBottomGap = 29;
 
   /// Gap between header bottom and collapsed task cards (33 / 874).
   ///

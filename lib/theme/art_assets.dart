@@ -13,7 +13,7 @@ abstract final class ArtAssets {
   static const String forestIslandPath = 'assets/islands/island_forest.png';
   static const String snowIslandPath = 'assets/islands/island_snow.png';
   static const String partyCharacterPath =
-      'assets/characters/characters_party.png';
+      'assets/characters/characters_party_group.png';
   static const String seonghiCharacterPath =
       'assets/characters/char_seonghi.png';
   static const String hwanoCharacterPath = 'assets/characters/char_hwano.png';

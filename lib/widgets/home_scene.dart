@@ -86,6 +86,7 @@ class HomeScene extends StatelessWidget {
                     assetPath: ArtAssets.partyCharacterPath,
                     label: ArtAssets.defaultCharacterId,
                     fit: BoxFit.contain,
+                    alignment: Alignment.bottomCenter,
                     width: lw(AppSpacing.partyWidthFactor),
                     height: lh(AppSpacing.partyHeightSafeFactor),
                   ),
