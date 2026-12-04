@@ -215,42 +215,43 @@ abstract final class AppSpacing {
   static const double partyHeightSafeFactor =
       _partyBoxHeight / safeCanvasDesignHeight;
 
-  // Name tags / speech bubbles (cyan frame → SafeArea).
-  static const double nameTagHwanoLeftFactor = 190 / designWidth;
-  static const double nameTagHwanoTopSafeFactor =
-      (432 - statusBarDesignHeight) / safeCanvasDesignHeight;
-  static const double nameTagHwanoWidthFactor = 72 / designWidth;
-  static const double nameTagHwanoHeightSafeFactor =
-      14 / safeCanvasDesignHeight;
+  // Party overlay anchors (0–1 within the party box / image).
+  // 1 = Seonghi (left), 2 = Beobaek (cat), 3 = Hwano (right).
+  // Measured from characters_party_group.png alpha components.
 
-  static const double nameTagSeonghiLeftFactor = 131 / designWidth;
-  static const double nameTagSeonghiTopSafeFactor =
-      (461 - statusBarDesignHeight) / safeCanvasDesignHeight;
-  static const double nameTagSeonghiWidthFactor = 66 / designWidth;
-  static const double nameTagSeonghiHeightSafeFactor =
-      14 / safeCanvasDesignHeight;
+  /// Beobaek head (bubble tip / bottom-center of bubble).
+  static const double partyBubble2X = 837.1 / 1535;
+  static const double partyBubble2Y = 630 / 1024;
 
-  static const double nameTagBeobaekLeftFactor = 169 / designWidth;
-  static const double nameTagBeobaekTopSafeFactor =
-      (579 - statusBarDesignHeight) / safeCanvasDesignHeight;
-  static const double nameTagBeobaekWidthFactor = 64 / designWidth;
-  static const double nameTagBeobaekHeightSafeFactor =
-      14 / safeCanvasDesignHeight;
+  /// Hwano head (bubble tip / bottom-center of bubble).
+  static const double partyBubble3X = 1115.7 / 1535;
+  static const double partyBubble3Y = 237 / 1024;
 
-  static const double speechHwanoLeftFactor = 246 / designWidth;
-  static const double speechHwanoTopSafeFactor =
-      (400 - statusBarDesignHeight) / safeCanvasDesignHeight;
-  static const double speechHwanoWidthFactor = 90 / designWidth;
+  /// Seonghi feet (name-tag top-center).
+  static const double partyNameTag1X = 491.6 / 1535;
+  static const double partyNameTag1Y = 830 / 1024;
+
+  /// Beobaek feet (name-tag top-center).
+  static const double partyNameTag2X = 808.8 / 1535;
+  static const double partyNameTag2Y = 833 / 1024;
+
+  /// Hwano feet (name-tag top-center).
+  static const double partyNameTag3X = 1115.8 / 1535;
+  static const double partyNameTag3Y = 833 / 1024;
+
+  /// Overlay sizes as fractions of the party box (keeps design px).
+  static const double partyNameTag1WidthFactor = 66 / _partyBoxWidth;
+  static const double partyNameTag1HeightFactor = 14 / _partyBoxHeight;
+  static const double partyNameTag2WidthFactor = 64 / _partyBoxWidth;
+  static const double partyNameTag2HeightFactor = 14 / _partyBoxHeight;
+  static const double partyNameTag3WidthFactor = 72 / _partyBoxWidth;
+  static const double partyNameTag3HeightFactor = 14 / _partyBoxHeight;
+
+  static const double partyBubble2WidthFactor = 36 / _partyBoxWidth;
   /// 26px box + ~4px tail tip.
-  static const double speechHwanoHeightSafeFactor =
-      30 / safeCanvasDesignHeight;
-
-  static const double speechBeobaekLeftFactor = 216 / designWidth;
-  static const double speechBeobaekTopSafeFactor =
-      (517 - statusBarDesignHeight) / safeCanvasDesignHeight;
-  static const double speechBeobaekWidthFactor = 36 / designWidth;
-  static const double speechBeobaekHeightSafeFactor =
-      30 / safeCanvasDesignHeight;
+  static const double partyBubble2HeightFactor = 30 / _partyBoxHeight;
+  static const double partyBubble3WidthFactor = 90 / _partyBoxWidth;
+  static const double partyBubble3HeightFactor = 30 / _partyBoxHeight;
 
   /// Name-tag padding [top, right, bottom, left].
   static const double nameTagPaddingTop = 1;
