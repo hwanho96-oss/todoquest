@@ -30,5 +30,6 @@ flutter:
 
   assets:
     - assets/backgrounds/
+    - assets/islands/
     - assets/characters/
     - assets/icons/

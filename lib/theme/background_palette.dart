@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
+import 'art_assets.dart';
 
 /// Visual tokens for a background choice.
 ///
@@ -81,7 +82,7 @@ abstract final class BackgroundPalettes {
 
   static const BackgroundPalette sky = BackgroundPalette(
     id: defaultId,
-    imageAsset: null,
+    imageAsset: ArtAssets.skyBackgroundPath,
     screenBg: AppColors.skyTeal,
     fieldBg: AppColors.white12,
     fieldBorder: AppColors.white24,

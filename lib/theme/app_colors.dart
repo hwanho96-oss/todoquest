@@ -29,4 +29,10 @@ abstract final class AppColors {
 
   /// Soft dark border for light fields.
   static const Color black24 = Color(0x3D000000);
+
+  /// Fill for missing art placeholders.
+  static const Color placeholderFill = Color(0xFFBDBDBD);
+
+  /// Border for missing art placeholders.
+  static const Color placeholderBorder = Color(0xFF757575);
 }
