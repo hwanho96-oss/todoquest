@@ -480,7 +480,7 @@ Noto Sans KR는 3-1에서 `google_fonts` 패키지로 넣습니다. Pretendard�
 ### 3-9 섬 장면, 챕터, 이름표, 말풍선
 
 ```
-실전 3-9단계: 홈 가운데 섬 장면을 시안 비율에 맞추고, 챕터 필·이름표·말풍선을 시각만 추가한다. 모션(섬이 둥둥, 캐릭터 애니메이션)은 넣지 말 것. 할 일 패널, 헤더, 탭 바는 건드리지 말 것.
+실전 3-9단계: 홈 가운데 섬 장면을 시안 비율에 맞추고, 챕터 필·이름표·말풍선을 시각만 추가한다. 모션(섬이 둥둥, 캐릭터 애니메이션)은 넣지 말 것. 할 일 패널, 헤더, 탭 바는 건드리지 말 것. HomeScreen의 headerTopInsetFactor 여백, 워드마크 fitWidth, collapsedTaskAreaHeight, HomeTaskArea의 _deferHandlePlacement를 지우거나 되돌리지 말 것. 헤더의 섬 이름은 이름표와 별개라 헤더를 다시 쓰지 말 것.
 
 읽을 것
 - docs/design/home_visual_spec.md 섹션 3.8, 3.9, 섹션 6.11
@@ -491,6 +491,7 @@ Noto Sans KR는 3-1에서 `google_fonts` 패키지로 넣습니다. Pretendard�
 
 할 일
 1) 섬+일행 배치를 스펙 비율로 맞춘다. 그룹 (13, 377) 376×310, 일행 이미지 (77.64, 401.78) 245.09×247.18 — 모두 402×874 대비 비율 토큰 사용.
+   - 시안 y는 상태바 54px를 포함한 프레임 좌표다. HomeScene은 SafeArea 안에 있으므로 섬·챕터·이름표·말풍선 y는 (시안 y − 54)를 SafeArea 캔버스 기준 비율로 두거나 헤더 기준 상대 위치로 맞춰라.
    - ArtAssets.partyCharacterPath (characters_party.png)를 유지. 개별 char_*.png로 바꾸지 말 것 (크롭이 시안과 다름).
    - 하단 정렬+0.88 폭 같은 기존 상수는 스펙 비율로 교체.
    - IslandLayer / CharacterLayer는 호스트로 유지(나중에 모션을 넣을 자리). 이번엔 움직임 없음.
@@ -537,9 +538,9 @@ Noto Sans KR는 3-1에서 `google_fonts` 패키지로 넣습니다. Pretendard�
 1) lib/widgets/memory_card.dart
    - 픽셀 프레임을 코드로 (스펙 3.10 로컬 좌표): 외곽 ink, 속 memoryFill #FFF9EC, 상단 1px 흰 하이라이트.
    - 스파클 아이콘, 제목/보조 문구는 l10n en/ja/ko/zh (ko: 「기억 조각 1개를 찾았어요!」, 「기억 도감에 추가됐어요 · 보러 가기 ›」).
-   - 위치 비율 (23, 692) 268×64. 도감 화면/네비게이션을 새로 만들지 말 것. 탭해도 동작은 비우거나 추후용 no-op. 시각만.
+   - 위치 비율 (23, 692) 268×64. 시안 y는 상태바 54px를 포함한 프레임 좌표이므로 같은 상태바 보정을 하거나 하단 기준으로 배치. 도감 화면/네비게이션을 새로 만들지 말 것. 탭해도 동작은 비우거나 추후용 no-op. 시각만.
 2) 나무 플러스
-   - 시안: (314, 687) 60×60, ArtAssets.iconPlusWood, 그림자는 코드로 (검정 25%, offset 0,4, blur 4). 이미지에 그림자를 굽지 말 것.
+   - 시안: (314, 687) 60×60, ArtAssets.iconPlusWood, 그림자는 코드로 (검정 25%, offset 0,4, blur 4). 이미지에 그림자를 굽지 말 것. 좌표도 같은 상태바 보정을 하거나 하단 기준으로 배치.
    - Material FloatingActionButton의 원형 반투명 배경을 홈에서는 쓰지 말 것. 이미지만 보이게.
    - onPressed는 기존처럼 /create 로 push. tooltip/semantics는 l10n.createQuest.
 3) 배치: 기억 카드와 플러스는 홈 화면 위에, 탭 바 바로 위 줄에 나란히 (스펙 비율). main_shell의 FAB가 홈에서 중복되지 않게 한다.
@@ -550,7 +551,7 @@ Noto Sans KR는 3-1에서 `google_fonts` 패키지로 넣습니다. Pretendard�
 하지 말 것
 - 도감 기능, 기억 조각 상태, 알림 로직
 - 탭 바 시각 (3-11), 시트 (3-12)
-- 골드/day_clock 변경
+- 골드 회수, day_clock의 now()/circularMinuteDistance와 가까운 순 정렬을 되돌리거나 바꾸지 말 것
 
 확인
 - 홈 하단, 섬 아래/겹침 즈음에 픽셀 테두리 기억 카드와 나무 +가 나란히 보인다. + 뒤에 회색 원 FAB 배경이 없다.
@@ -576,7 +577,7 @@ Noto Sans KR는 3-1에서 `google_fonts` 패키지로 넣습니다. Pretendard�
 
 할 일
 1) Material NavigationBar를 커스텀 하단 바로 교체한다. lib/widgets/home_tab_bar.dart (이름은 셸 공용이면 app_tab_bar.dart도 가능).
-   - 위치/크기 비율: (29, 805) 345×48, 화면 하단 SafeArea를 존중하되 시안처럼 떠 있는 알약(좌우 여백 29/402, 높이 48/874, 폭 345/402).
+   - 위치/크기 비율: (29, 805) 345×48. 탭 바 (29, 805)는 top 비율이 아니라 하단 기준(아래 여백 21, 높이 48, 하단 SafeArea 존중)으로 배치. 화면 하단 SafeArea를 존중하되 시안처럼 떠 있는 알약(좌우 여백 29/402, 높이 48/874, 폭 345/402).
    - GlassCard 재사용: 배경 흰 20%, radius 20, 가벼운 블러.
    - 아이콘 4개, 각 40×40 (비율), 갭 35, 패딩 [4, 22, 4, 22], 가운데 정렬.
    - 에셋: tabHome, tabCharacter, tabAnalysis, tabSettings. 경로는 ArtAssets만.
@@ -584,6 +585,7 @@ Noto Sans KR는 3-1에서 `google_fonts` 패키지로 넣습니다. Pretendard�
    - 선택/비선택 시각 차이를 넣지 말 것. 크기·색·배경·opacity를 네 개 동일하게. selectedIndex 동작과 goBranch는 유지.
 2) 바가 본문을 가리지 않게 셸 패딩/높이를 조정한다. 홈의 기억 카드·플러스·섬이 바 아래로 파고들지 않게, 기존 홈 비율이 크게 무너지면 최소 패딩만 보정. 홈 위젯을 다시 만들지 말 것.
 3) 배경을 화면 전체 청록 솔리드로 채우지 말 것. 하늘/장면이 바 좌우와 아래로 비쳐야 한다.
+4) 접힌 패널 높이는 AppSpacing.collapsedTaskAreaHeight로 계산한다. 탭 바를 플로팅으로 바꿔도 이 함수와 HomeTaskArea 높이 로직을 깨지 말 것.
 
 하지 말 것
 - 새 탭, 라우트 변경, 아이콘 파일 교체
@@ -602,14 +604,14 @@ Noto Sans KR는 3-1에서 `google_fonts` 패키지로 넣습니다. Pretendard�
 ### 3-12 전체화면 시트 시각
 
 ```
-실전 3-12단계: 펼친 할 일 영역의 시각을 시안 「투두 전체 (스크롤)」에 맞춘다. 이미 있는 펼침 제스처, TaskCard, 손잡이, 토글/골드/가까운 순을 재사용한다. 새 동작을 넣지 말 것.
+실전 3-12단계: 펼친 할 일 영역의 시각을 시안 「투두 전체 (스크롤)」에 맞춘다. 이미 있는 TaskCard, 손잡이, 토글/골드/가까운 순을 재사용한다. 펼침 방식은 아래 「펼침 방식 변경」을 따른다.
 
 읽을 것
 - docs/design/home_visual_spec.md 섹션 4 전체
 - lib/widgets/home_task_area.dart, home_header.dart
 - lib/screens/home/home_screen.dart
 - lib/widgets/main_shell.dart (펼침 중 + 버튼 숨김)
-- 이미 만든 GlassCard, TaskCard, RewardPill, QuestCheck, PanelHandle
+- 이미 만든 GlassCard, TaskCard, RewardPill, QuestCheck, PanelHandle, ExpandedTasksBody, TaskProgressBar(task_pages/task_progress_bar.dart), PageDots
 - l10n: todayProgress, goldProgress, completedSection — 필요하면 「완료 · {n}」 형태 키를 en/ja/ko/zh에 추가
 
 할 일
@@ -617,35 +619,43 @@ Noto Sans KR는 3-1에서 `google_fonts` 패키지로 넣습니다. Pretendard�
    - 홈 헤더를 숨긴다 (접으면 다시 보임).
    - 시트가 화면 상단부터 탭 바 위까지 풀블리드. 한 덩어리 작은 둥근 상자가 아니다.
    - 채움 sheetFill 흰 10.2%, 테두리 1px sheetStroke 흰 34.9%, 코너 상단 0 하단 radius 32, BackdropFilter blur sigma 24부터 시작 후 눈으로 조절(12가 더 나을 수 있음, 스펙 1).
-   - 하단 손잡이: 폭 비율 177/402, 높이 5, 검정 50%, radius 3, 시트 하단 중앙. 탭/드래그로 접기 유지. 끌어 올리는 기존 로직이 방향이 맞는지 확인하고, 제스처만 유지/보정 (새 제스처 추가 금지).
+   - 하단 손잡이: 폭 비율 177/402, 높이 5, 검정 50%, radius 3, 시트 하단 중앙. 전체 화면에서 접는 방법은 기존대로 유지(아래 손잡이/닫기).
 2) 시트 상단 진행 헤더
    - 왼쪽 todayProgress (Noto Bold 14, 흰).
    - 오른쪽 골드 필: 배경 pillWhite 54%, radius 14, 스파클 + goldProgress(current/goal), Noto Bold 9, textPurple. 기존 gold / goldGoal 사용. 새 경제 로직 없음.
-   - 그 아래 트랙 흰 30.2% height 6 radius 3, 채움 gold #F2C14E, 길이는 completed/total. 기존 _ProgressBar를 토큰 색에 맞추거나 작은 위젯으로 분리.
+   - 그 아래 트랙 흰 30.2% height 6 radius 3, 채움 gold #F2C14E, 길이는 completed/total. 이미 있는 TaskProgressBar를 재사용하고 토큰 색·시안 스타일만 맞출 것. 새 진행 바를 만들지 말 것.
 3) 리스트
    - 미완료 TaskCard들, 갭 16 (접힌 홈의 6px과 다름 — 펼침 전용 갭 토큰).
    - 구분: l10n 「완료 · {n}」 + 가로 선 sectionLine. 기존 completedSection만 있으면 새 키로 점을 포함한 형태를 네 언어에 추가.
    - 그 아래 완료 TaskCard들. 스크롤 가능.
 4) 펼친 동안 홈의 나무 플러스/기억 카드는 시안처럼 보이지 않게 한다. 접으면 다시 보임. 셸 FAB도 홈 펼침 중에는 숨김.
    - 펼침 상태를 HomeTaskArea 안에만 가두면 헤더/FAB를 못 숨긴다. 콜백, ValueNotifier, 또는 기존 AppState에 UI 플래그만 최소로 올려서 HomeScreen/MainShell이 보게 한다. 영구 저장하지 말 것. 패널 코드를 다른 파일에 복제하지 말 것.
-5) 분석 페이지 스와이프는 접힌 상태에서만 의미가 있다. 펼친 화면은 시안대로 단일 리스트. 기존 동작(접혀 있을 때 PageView)을 유지.
+5) 분석 페이지 스와이프는 접힌 상태에서만 의미가 있다. 펼친 화면은 시안대로 단일 리스트. 기존 동작(접혀 있을 때 3페이지 PageView 전체/할 일/분석, 처음은 할 일, 닷은 스와이프 후에만 보이고 5초 뒤 숨김+IgnorePointer)을 유지.
 6) 텍스트/색/반경은 모두 토큰. hex, 고정 폭, 한국어 리터럴 금지.
 
+펼침 방식 변경
+- 손잡이를 끌어서 펼치는 드래그 제스처는 없앤다. 손잡이는 모양만 남긴다(장식).
+- 대신 접힌 패널 목록이 맨 위에 있을 때 아래로 더 당기면(오버스크롤) 목록 위에 iOS식 로딩 스피너(CupertinoActivityIndicator)가 나타난다. 당긴 거리에 따라 스피너 살이 하나씩 차오른다.
+- 정해진 거리(약 80px, AppSpacing 상수로) 넘게 당긴 뒤 손을 떼면 스피너가 잠깐(약 0.4초) 돌고 할 일 전체 화면으로 펼친다. 덜 당기면 원래대로 돌아간다.
+- 세로 당김은 3페이지 가로 스와이프(PageView)와 겹치지 않게 처리할 것.
+- 전체 화면에서 접는 방법은 기존대로 유지(아래 손잡이/닫기).
+
 하지 말 것
-- 새 필터, 새 제스처, 할 일 데이터 모델 개편
-- 골드 회수, day_clock 변경
+- 새 필터, 할 일 데이터 모델 개편
+- 골드 회수, day_clock의 now()/circularMinuteDistance와 가까운 순 정렬을 되돌리거나 바꾸지 말 것
 - TaskCard/탭 바를 처음부터 다시 작성
 - 접힌 홈 레이아웃을 되돌리기
 
 확인
-- 손잡이를 내리면 헤더가 사라지고, 흐린 풀폭 시트가 탭 바 위까지 덮는다. 「오늘 n/m 완료」, 오른쪽 골드 필, 노란 진행 바, 유리 카드, 「완료 · n」 구분선, 하단 손잡이가 보인다.
+- 접힌 패널 목록을 맨 위에서 아래로 당기면 스피너가 나타나고, 임계 거리 이상 당긴 뒤 손을 떼면 잠깐 돈 뒤 헤더가 사라지고 흐린 풀폭 시트가 탭 바 위까지 덮는다. 「오늘 n/m 완료」, 오른쪽 골드 필, 노란 진행 바, 유리 카드, 「완료 · n」 구분선, 하단 손잡이가 보인다.
 - 섬/워드마크/기억 카드/+는 펼친 동안 가려지거나 사라진다.
-- 할 일 토글, 골드 지급(한 번만), 다시 접기가 된다.
+- 할 일 토글, 골드 지급(한 번만), 다시 접기(아래 손잡이/닫기)가 된다.
 - 접으면 3-8~3-11의 홈 시안 레이아웃으로 돌아온다.
 - flutter analyze 통과.
 
 커밋 메시지: 실전 3-12단계: 전체화면 할 일 시트 시각
 ```
+
 
 ---
 
