@@ -31,6 +31,18 @@ abstract final class AppSpacing {
   /// Sheet gold progress pill (`30/200`).
   static const double radiusGoldPill = 14;
 
+  /// Reward pill padding (top / right / bottom / left from spec).
+  static const double rewardPillPaddingTop = 2;
+  static const double rewardPillPaddingRight = 8;
+  static const double rewardPillPaddingBottom = 2;
+  static const double rewardPillPaddingLeft = 6;
+
+  /// Gap between sparkle icon and `+N` in the reward pill.
+  static const double rewardPillGap = 3;
+
+  /// Sparkle icon size inside the reward pill.
+  static const double rewardPillIconSize = 16;
+
   static const double navIconSize = 24;
   static const double navIconSizeSelected = 28;
   static const double headerIconSize = 20;

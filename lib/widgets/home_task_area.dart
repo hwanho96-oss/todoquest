@@ -9,6 +9,7 @@ import '../theme/app_text_styles.dart';
 import '../theme/art_assets.dart';
 import '../theme/background_palette.dart';
 import 'glass_card.dart';
+import 'reward_pill.dart';
 import 'safe_asset_image.dart';
 
 /// Top home band for tasks: collapsed PageView or expanded full list.
@@ -466,6 +467,11 @@ class _TaskRow extends StatelessWidget {
               style: AppTextStyles.caption.copyWith(
                 color: palette.textSecondary,
               ),
+            ),
+            const SizedBox(width: AppSpacing.xs),
+            RewardPill(
+              amount: task.goldReward,
+              isCompleted: task.isCompleted,
             ),
           ],
         ),
