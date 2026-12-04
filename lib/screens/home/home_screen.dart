@@ -36,8 +36,8 @@ class HomeScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 HomeHeader(palette: palette),
-                Expanded(
-                  child: HomeTaskArea(palette: palette),
+                const Expanded(
+                  child: HomeTaskArea(),
                 ),
               ],
             ),

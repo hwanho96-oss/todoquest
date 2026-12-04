@@ -138,11 +138,17 @@ abstract class AppLocalizations {
   /// **'Adventure day {day}'**
   String adventureDay(int day);
 
-  /// Home task panel page title for routines
+  /// Home task panel page title for all today's tasks
   ///
   /// In en, this message translates to:
-  /// **'Routine'**
-  String get pageRoutine;
+  /// **'All'**
+  String get pageAll;
+
+  /// Home task panel page title for incomplete tasks
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get pageTasks;
 
   /// Home task panel page title for analysis
   ///

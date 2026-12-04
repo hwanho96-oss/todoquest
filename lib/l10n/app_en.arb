@@ -30,9 +30,13 @@
       }
     }
   },
-  "pageRoutine": "Routine",
-  "@pageRoutine": {
-    "description": "Home task panel page title for routines"
+  "pageAll": "All",
+  "@pageAll": {
+    "description": "Home task panel page title for all today's tasks"
+  },
+  "pageTasks": "Tasks",
+  "@pageTasks": {
+    "description": "Home task panel page title for incomplete tasks"
   },
   "pageAnalysis": "Analysis",
   "@pageAnalysis": {

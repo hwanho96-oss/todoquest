@@ -30,7 +30,10 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get pageRoutine => 'ルーチン';
+  String get pageAll => 'すべて';
+
+  @override
+  String get pageTasks => 'タスク';
 
   @override
   String get pageAnalysis => '分析';

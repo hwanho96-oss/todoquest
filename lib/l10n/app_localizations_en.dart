@@ -30,7 +30,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get pageRoutine => 'Routine';
+  String get pageAll => 'All';
+
+  @override
+  String get pageTasks => 'Tasks';
 
   @override
   String get pageAnalysis => 'Analysis';

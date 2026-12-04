@@ -1,21 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
 import '../l10n/app_localizations.dart';
-import '../state/app_state.dart';
 import '../theme/app_spacing.dart';
-import '../theme/app_text_styles.dart';
-import '../theme/art_assets.dart';
-import '../theme/background_palette.dart';
-import 'glass_card.dart';
-import 'safe_asset_image.dart';
-import 'task_card.dart';
+import 'page_dots.dart';
+import 'panel_handle.dart';
+import 'task_pages/all_tasks_page.dart';
+import 'task_pages/analysis_page.dart';
+import 'task_pages/expanded_tasks_body.dart';
+import 'task_pages/tasks_page.dart';
 
 /// Top home band for tasks: collapsed PageView or expanded full list.
 class HomeTaskArea extends StatefulWidget {
-  const HomeTaskArea({super.key, required this.palette});
-
-  final BackgroundPalette palette;
+  const HomeTaskArea({super.key});
 
   @override
   State<HomeTaskArea> createState() => _HomeTaskAreaState();
@@ -23,12 +19,14 @@ class HomeTaskArea extends StatefulWidget {
 
 class _HomeTaskAreaState extends State<HomeTaskArea>
     with SingleTickerProviderStateMixin {
+  static const int _pageCount = 3;
+  static const int _initialPage = 1;
+
   late final AnimationController _expandController;
   late final PageController _pageController;
-  int _pageIndex = 0;
+  int _pageIndex = _initialPage;
+  int _dotsActivityTick = 0;
   double _dragStartValue = 0;
-
-  BackgroundPalette get palette => widget.palette;
 
   bool get _expanded => _expandController.value > 0.5;
 
@@ -39,7 +37,7 @@ class _HomeTaskAreaState extends State<HomeTaskArea>
       vsync: this,
       duration: const Duration(milliseconds: 320),
     );
-    _pageController = PageController();
+    _pageController = PageController(initialPage: _initialPage);
   }
 
   @override
@@ -82,65 +80,82 @@ class _HomeTaskAreaState extends State<HomeTaskArea>
     }
   }
 
+  void _bumpDotsActivity() {
+    setState(() => _dotsActivityTick++);
+  }
+
+  String _pageLabel(AppLocalizations l10n, int index) {
+    switch (index) {
+      case 0:
+        return l10n.pageAll;
+      case 1:
+        return l10n.pageTasks;
+      default:
+        return l10n.pageAnalysis;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final screenHeight = MediaQuery.sizeOf(context).height;
+    final handleTopGap =
+        screenHeight * AppSpacing.handleCollapsedTopGapFactor;
+
     return LayoutBuilder(
       builder: (context, constraints) {
         final collapsedHeight =
             constraints.maxHeight * AppSpacing.taskAreaCollapsedHeightFactor;
         final expandedHeight = constraints.maxHeight;
+        final expandExtent = expandedHeight - collapsedHeight;
 
         return AnimatedBuilder(
           animation: _expandController,
           builder: (context, _) {
-            final height = collapsedHeight +
-                (expandedHeight - collapsedHeight) * _expandController.value;
+            final t = _expandController.value;
+            final heightValue = collapsedHeight + expandExtent * t;
+            final showExpanded = t > 0.15;
+
+            final handle = PanelHandle(
+              widthFactor: showExpanded
+                  ? AppSpacing.handleExpandedWidthFactor
+                  : AppSpacing.handleCollapsedWidthFactor,
+              onTap: _toggleExpanded,
+              onDragStart: _onHandleDragStart,
+              onDragUpdate: (details) =>
+                  _onHandleDragUpdate(details, expandExtent),
+              onDragEnd: _onHandleDragEnd,
+            );
 
             return Align(
               alignment: Alignment.topCenter,
               child: SizedBox(
-                height: height,
+                height: heightValue,
                 width: double.infinity,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    AppSpacing.md,
-                    AppSpacing.xs,
-                    AppSpacing.md,
-                    AppSpacing.sm,
-                  ),
-                  child: GlassCard(
-                    color: palette.fieldBg,
-                    border: Border.all(color: palette.fieldBorder),
-                    borderRadius:
-                        BorderRadius.circular(AppSpacing.radiusMd),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Expanded(
-                          child: _expandController.value > 0.15
-                              ? _ExpandedBody(palette: palette)
-                              : _CollapsedBody(
-                                  palette: palette,
-                                  pageController: _pageController,
-                                  pageIndex: _pageIndex,
-                                  onPageChanged: (index) {
-                                    setState(() => _pageIndex = index);
-                                  },
-                                ),
-                        ),
-                        _PanelHandle(
-                          palette: palette,
-                          onTap: _toggleExpanded,
-                          onDragStart: _onHandleDragStart,
-                          onDragUpdate: (details) => _onHandleDragUpdate(
-                            details,
-                            expandedHeight - collapsedHeight,
-                          ),
-                          onDragEnd: _onHandleDragEnd,
-                        ),
-                      ],
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (!showExpanded) ...[
+                      SizedBox(height: handleTopGap),
+                      handle,
+                    ],
+                    Expanded(
+                      child: showExpanded
+                          ? const ExpandedTasksBody()
+                          : _CollapsedBody(
+                              pageController: _pageController,
+                              pageIndex: _pageIndex,
+                              pageCount: _pageCount,
+                              pageLabel: _pageLabel(l10n, _pageIndex),
+                              dotsActivityTick: _dotsActivityTick,
+                              onPageChanged: (index) {
+                                setState(() => _pageIndex = index);
+                              },
+                              onSwipeActivity: _bumpDotsActivity,
+                            ),
                     ),
-                  ),
+                    if (showExpanded) handle,
+                  ],
                 ),
               ),
             );
@@ -151,268 +166,61 @@ class _HomeTaskAreaState extends State<HomeTaskArea>
   }
 }
 
-class _PanelHandle extends StatelessWidget {
-  const _PanelHandle({
-    required this.palette,
-    required this.onTap,
-    required this.onDragStart,
-    required this.onDragUpdate,
-    required this.onDragEnd,
-  });
-
-  final BackgroundPalette palette;
-  final VoidCallback onTap;
-  final GestureDragStartCallback onDragStart;
-  final GestureDragUpdateCallback onDragUpdate;
-  final GestureDragEndCallback onDragEnd;
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onTap,
-      onVerticalDragStart: onDragStart,
-      onVerticalDragUpdate: onDragUpdate,
-      onVerticalDragEnd: onDragEnd,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-        child: Center(
-          child: FractionallySizedBox(
-            widthFactor: AppSpacing.handleWidthFactor,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: palette.textSecondary,
-                borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
-              ),
-              child: const SizedBox(height: AppSpacing.handleHeight),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 class _CollapsedBody extends StatelessWidget {
   const _CollapsedBody({
-    required this.palette,
     required this.pageController,
     required this.pageIndex,
+    required this.pageCount,
+    required this.pageLabel,
+    required this.dotsActivityTick,
     required this.onPageChanged,
+    required this.onSwipeActivity,
   });
 
-  final BackgroundPalette palette;
   final PageController pageController;
   final int pageIndex;
+  final int pageCount;
+  final String pageLabel;
+  final int dotsActivityTick;
   final ValueChanged<int> onPageChanged;
+  final VoidCallback onSwipeActivity;
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Expanded(
-          child: PageView(
-            controller: pageController,
-            onPageChanged: onPageChanged,
-            children: [
-              _RoutinePage(palette: palette),
-              _AnalysisPage(palette: palette),
-            ],
-          ),
-        ),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            _PageDot(active: pageIndex == 0, palette: palette),
-            const SizedBox(width: AppSpacing.xs),
-            _PageDot(active: pageIndex == 1, palette: palette),
-          ],
-        ),
-        Padding(
-          padding: const EdgeInsets.only(top: AppSpacing.xs),
-          child: Text(
-            pageIndex == 0 ? l10n.pageRoutine : l10n.pageAnalysis,
-            textAlign: TextAlign.center,
-            style: AppTextStyles.label.copyWith(color: palette.textSecondary),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _PageDot extends StatelessWidget {
-  const _PageDot({required this.active, required this.palette});
-
-  final bool active;
-  final BackgroundPalette palette;
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 180),
-      width: AppSpacing.pageDotSize,
-      height: AppSpacing.pageDotSize,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: active ? palette.textPrimary : palette.textSecondary,
-      ),
-    );
-  }
-}
-
-class _ExpandedBody extends StatelessWidget {
-  const _ExpandedBody({required this.palette});
-
-  final BackgroundPalette palette;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final state = context.watch<AppState>();
-    final pending = state.routineTasksNearestFirst();
-    final done = state.completedTasks;
-
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.md,
-        AppSpacing.md,
-        AppSpacing.md,
-        AppSpacing.xs,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            l10n.todayProgress(state.completedCount, state.totalCount),
-            style: AppTextStyles.body.copyWith(color: palette.textPrimary),
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          _ProgressBar(
-            palette: palette,
-            value: state.totalCount == 0
-                ? 0
-                : state.completedCount / state.totalCount,
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          Row(
-            children: [
-              SafeAssetImage(
-                assetPath: ArtAssets.iconSparkleGold,
-                label: 'gold',
-                width: AppSpacing.headerIconSize,
-                height: AppSpacing.headerIconSize,
-              ),
-              const SizedBox(width: AppSpacing.xs),
-              Text(
-                l10n.goldProgress(state.gold, state.goldGoal),
-                style: AppTextStyles.caption.copyWith(
-                  color: palette.textPrimary,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.md),
-          Expanded(
-            child: ListView(
-              children: [
-                ...pending.map((task) => TaskCard(task: task)),
-                if (done.isNotEmpty) ...[
-                  const SizedBox(height: AppSpacing.md),
-                  Text(
-                    l10n.completedSection,
-                    style: AppTextStyles.label.copyWith(
-                      color: palette.textSecondary,
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.sm),
-                  ...done.map((task) => TaskCard(task: task)),
-                ],
+          child: NotificationListener<ScrollNotification>(
+            onNotification: (notification) {
+              if (notification.depth != 0) return false;
+              if (notification.metrics.axis != Axis.horizontal) {
+                return false;
+              }
+              if (notification is ScrollStartNotification ||
+                  notification is ScrollEndNotification) {
+                onSwipeActivity();
+              }
+              return false;
+            },
+            child: PageView(
+              controller: pageController,
+              onPageChanged: onPageChanged,
+              children: const [
+                AllTasksPage(),
+                TasksPage(),
+                AnalysisPage(),
               ],
             ),
           ),
-        ],
-      ),
-    );
-  }
-}
-
-class _RoutinePage extends StatelessWidget {
-  const _RoutinePage({required this.palette});
-
-  final BackgroundPalette palette;
-
-  @override
-  Widget build(BuildContext context) {
-    final state = context.watch<AppState>();
-    final tasks = state.routineTasksNearestFirst();
-
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.md,
-        AppSpacing.md,
-        AppSpacing.md,
-        AppSpacing.xs,
-      ),
-      child: ListView.builder(
-        itemCount: tasks.length,
-        itemBuilder: (context, index) {
-          return TaskCard(task: tasks[index]);
-        },
-      ),
-    );
-  }
-}
-
-class _AnalysisPage extends StatelessWidget {
-  const _AnalysisPage({required this.palette});
-
-  final BackgroundPalette palette;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final state = context.watch<AppState>();
-    final progress = state.totalCount == 0
-        ? 0.0
-        : state.completedCount / state.totalCount;
-
-    return Padding(
-      padding: const EdgeInsets.all(AppSpacing.md),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            l10n.todayProgress(state.completedCount, state.totalCount),
-            style: AppTextStyles.body.copyWith(color: palette.textPrimary),
-          ),
-          const SizedBox(height: AppSpacing.md),
-          _ProgressBar(palette: palette, value: progress),
-        ],
-      ),
-    );
-  }
-}
-
-class _ProgressBar extends StatelessWidget {
-  const _ProgressBar({required this.palette, required this.value});
-
-  final BackgroundPalette palette;
-  final double value;
-
-  @override
-  Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
-      child: LinearProgressIndicator(
-        value: value.clamp(0.0, 1.0),
-        minHeight: AppSpacing.sm,
-        backgroundColor: palette.fieldBorder,
-        color: palette.textPrimary,
-      ),
+        ),
+        PageDots(
+          count: pageCount,
+          index: pageIndex,
+          label: pageLabel,
+          activityTick: dotsActivityTick,
+        ),
+      ],
     );
   }
 }

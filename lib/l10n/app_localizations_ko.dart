@@ -30,7 +30,10 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get pageRoutine => '루틴';
+  String get pageAll => '전체';
+
+  @override
+  String get pageTasks => '할 일';
 
   @override
   String get pageAnalysis => '분석';

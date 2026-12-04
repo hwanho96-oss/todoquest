@@ -49,9 +49,21 @@ abstract final class AppSpacing {
   static const double headerLogoHeight = 28;
   static const double checkIconSize = 22;
   static const double fabSize = 56;
-  static const double pageDotSize = 6;
-  static const double handleWidthFactor = 0.22;
+
+  /// Page indicator diameter in logical px (spec 8).
+  static const double pageDotSize = 8;
+
+  /// Inactive page-dot stroke width (INSIDE align).
+  static const double pageDotStrokeWidth = 1.2;
+
+  /// Gap between page dots in logical px (spec 8).
+  static const double pageDotGap = 8;
+
+  /// Panel handle bar height in logical px (spec 5).
   static const double handleHeight = 5;
+
+  /// Extra hit padding around the handle bar (vertical).
+  static const double handleHitPadding = 8;
 
   /// Collapsed handle width / design width (134 / 402).
   static const double handleCollapsedWidthFactor = 134 / designWidth;
@@ -162,9 +174,21 @@ abstract final class AppSpacing {
   /// Max content width inside [MobileFrame] on wide screens.
   static const double mobileFrameMaxWidth = 430;
 
-  /// Collapsed home task panel height as a fraction of screen height.
-  /// Kept at 0.34 until layout step 3-8 adjusts it with the panel.
-  static const double taskAreaCollapsedHeightFactor = 0.34;
+  /// Collapsed home task band height as a fraction of the task-area max height.
+  ///
+  /// Spec: handle (~108) through ~2 cards + gap + dots (~285) on a 874 frame,
+  /// leaving the island (~377) mostly uncovered. Tuned for SafeArea + header.
+  static const double taskAreaCollapsedHeightFactor = 0.26;
+
+  /// How long page dots stay visible after the last horizontal swipe.
+  static const Duration pageDotsHideDelay = Duration(seconds: 5);
+
+  /// Fade duration when page dots appear or disappear.
+  static const Duration pageDotsFadeDuration = Duration(milliseconds: 280);
+
+  /// Gap between header bottom and collapsed handle (16 / 874).
+  static const double handleCollapsedTopGapFactor =
+      (108 - 66 - 26) / designHeight;
 
   /// Island width as a fraction of available scene width.
   static const double islandWidthFactor = 0.88;

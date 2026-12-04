@@ -30,7 +30,10 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get pageRoutine => '例行';
+  String get pageAll => '全部';
+
+  @override
+  String get pageTasks => '待办';
 
   @override
   String get pageAnalysis => '分析';
