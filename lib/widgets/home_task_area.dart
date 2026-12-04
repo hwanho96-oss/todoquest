@@ -9,6 +9,7 @@ import '../theme/app_text_styles.dart';
 import '../theme/art_assets.dart';
 import '../theme/background_palette.dart';
 import 'glass_card.dart';
+import 'quest_check.dart';
 import 'reward_pill.dart';
 import 'safe_asset_image.dart';
 
@@ -444,13 +445,7 @@ class _TaskRow extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
         child: Row(
           children: [
-            SafeAssetImage(
-              assetPath:
-                  task.isCompleted ? ArtAssets.iconCheckOn : ArtAssets.iconCheckOff,
-              label: task.isCompleted ? 'check_on' : 'check_off',
-              width: AppSpacing.checkIconSize,
-              height: AppSpacing.checkIconSize,
-            ),
+            QuestCheck(isCompleted: task.isCompleted),
             const SizedBox(width: AppSpacing.sm),
             Expanded(
               child: Text(
