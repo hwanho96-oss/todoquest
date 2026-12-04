@@ -12,6 +12,7 @@ import 'screens/stats/stats_screen.dart';
 import 'state/app_state.dart';
 import 'theme/app_colors.dart';
 import 'widgets/main_shell.dart';
+import 'widgets/mobile_frame.dart';
 
 GoRouter createRouter() {
   return GoRouter(
@@ -126,6 +127,9 @@ class _TodoquestAppState extends State<TodoquestApp> {
               GlobalWidgetsLocalizations.delegate,
               GlobalCupertinoLocalizations.delegate,
             ],
+            builder: (context, child) {
+              return MobileFrame(child: child ?? const SizedBox.shrink());
+            },
             routerConfig: _router,
           );
         },

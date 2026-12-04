@@ -19,5 +19,55 @@
   "tabSettings": "Settings",
   "@tabSettings": {
     "description": "Bottom navigation label for Settings"
+  },
+  "adventureDay": "Adventure day {day}",
+  "@adventureDay": {
+    "description": "Header label for days since first launch",
+    "placeholders": {
+      "day": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "pageRoutine": "Routine",
+  "@pageRoutine": {
+    "description": "Home task panel page title for routines"
+  },
+  "pageAnalysis": "Analysis",
+  "@pageAnalysis": {
+    "description": "Home task panel page title for analysis"
+  },
+  "todayProgress": "Today {completed}/{total} done",
+  "@todayProgress": {
+    "description": "Today's completion summary",
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "goldProgress": "{current}/{goal}",
+  "@goldProgress": {
+    "description": "Current gold versus goal",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "completedSection": "Completed",
+  "@completedSection": {
+    "description": "Section header for finished tasks"
+  },
+  "createQuest": "Create quest",
+  "@createQuest": {
+    "description": "Semantics label for the floating create button"
   }
 }

@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../theme/app_spacing.dart';
 import '../theme/art_assets.dart';
 import '../theme/background_palette.dart';
+import 'character_layer.dart';
+import 'island_layer.dart';
 import 'safe_asset_image.dart';
 
 /// Middle home scene: background + island + character (art still swappable).
@@ -22,7 +24,8 @@ class HomeScene extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final backgroundPath = ArtAssets.background(backgroundId);
+    final backgroundPath =
+        palette.imageAsset ?? ArtAssets.background(backgroundId);
     final islandPath = ArtAssets.island(islandId);
     final characterPath = ArtAssets.character(characterId);
     final anchor = ArtAssets.characterAnchor(characterId);
@@ -81,15 +84,15 @@ class _IslandWithCharacter extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final islandWidth = constraints.maxWidth.clamp(0.0, 420.0);
+        final islandWidth =
+            constraints.maxWidth * AppSpacing.islandWidthFactor;
         final islandHeight = islandWidth * 0.55;
-        final characterWidth = islandWidth * 0.28;
-        final characterHeight = characterWidth * 1.2;
+        final characterWidth =
+            islandWidth * AppSpacing.characterWidthFactor;
+        final characterHeight = characterWidth * 1.05;
 
-        final characterLeft =
-            islandWidth * anchor.x - characterWidth / 2;
-        final characterTop =
-            islandHeight * anchor.y - characterHeight;
+        final characterLeft = islandWidth * anchor.x - characterWidth / 2;
+        final characterTop = islandHeight * anchor.y - characterHeight;
 
         return SizedBox(
           width: islandWidth,
@@ -102,12 +105,14 @@ class _IslandWithCharacter extends StatelessWidget {
                 right: 0,
                 bottom: 0,
                 height: islandHeight,
-                child: SafeAssetImage(
-                  assetPath: islandPath,
-                  label: islandLabel,
-                  width: islandWidth,
-                  height: islandHeight,
-                  fit: BoxFit.contain,
+                child: IslandLayer(
+                  child: SafeAssetImage(
+                    assetPath: islandPath,
+                    label: islandLabel,
+                    width: islandWidth,
+                    height: islandHeight,
+                    fit: BoxFit.contain,
+                  ),
                 ),
               ),
               Positioned(
@@ -118,12 +123,14 @@ class _IslandWithCharacter extends StatelessWidget {
                 ),
                 width: characterWidth,
                 height: characterHeight,
-                child: SafeAssetImage(
-                  assetPath: characterPath,
-                  label: characterLabel,
-                  width: characterWidth,
-                  height: characterHeight,
-                  fit: BoxFit.contain,
+                child: CharacterLayer(
+                  child: SafeAssetImage(
+                    assetPath: characterPath,
+                    label: characterLabel,
+                    width: characterWidth,
+                    height: characterHeight,
+                    fit: BoxFit.contain,
+                  ),
                 ),
               ),
             ],

@@ -131,6 +131,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settings'**
   String get tabSettings;
+
+  /// Header label for days since first launch
+  ///
+  /// In en, this message translates to:
+  /// **'Adventure day {day}'**
+  String adventureDay(int day);
+
+  /// Home task panel page title for routines
+  ///
+  /// In en, this message translates to:
+  /// **'Routine'**
+  String get pageRoutine;
+
+  /// Home task panel page title for analysis
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis'**
+  String get pageAnalysis;
+
+  /// Today's completion summary
+  ///
+  /// In en, this message translates to:
+  /// **'Today {completed}/{total} done'**
+  String todayProgress(int completed, int total);
+
+  /// Current gold versus goal
+  ///
+  /// In en, this message translates to:
+  /// **'{current}/{goal}'**
+  String goldProgress(int current, int goal);
+
+  /// Section header for finished tasks
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get completedSection;
+
+  /// Semantics label for the floating create button
+  ///
+  /// In en, this message translates to:
+  /// **'Create quest'**
+  String get createQuest;
 }
 
 class _AppLocalizationsDelegate

@@ -23,4 +23,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tabSettings => 'Settings';
+
+  @override
+  String adventureDay(int day) {
+    return 'Adventure day $day';
+  }
+
+  @override
+  String get pageRoutine => 'Routine';
+
+  @override
+  String get pageAnalysis => 'Analysis';
+
+  @override
+  String todayProgress(int completed, int total) {
+    return 'Today $completed/$total done';
+  }
+
+  @override
+  String goldProgress(int current, int goal) {
+    return '$current/$goal';
+  }
+
+  @override
+  String get completedSection => 'Completed';
+
+  @override
+  String get createQuest => 'Create quest';
 }

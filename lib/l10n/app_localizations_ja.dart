@@ -23,4 +23,31 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get tabSettings => '設定';
+
+  @override
+  String adventureDay(int day) {
+    return '冒険$day日目';
+  }
+
+  @override
+  String get pageRoutine => 'ルーチン';
+
+  @override
+  String get pageAnalysis => '分析';
+
+  @override
+  String todayProgress(int completed, int total) {
+    return '今日 $completed/$total 完了';
+  }
+
+  @override
+  String goldProgress(int current, int goal) {
+    return '$current/$goal';
+  }
+
+  @override
+  String get completedSection => '完了';
+
+  @override
+  String get createQuest => 'クエスト作成';
 }

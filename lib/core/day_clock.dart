@@ -36,4 +36,17 @@ class DayClock {
   /// Whether [dateTime] is on today's quest-day.
   bool isToday(DateTime dateTime, {DateTime? now}) =>
       isSameDay(dateTime, now ?? DateTime.now());
+
+  /// Whole quest-days from [from] to [to] (can be negative).
+  int daysBetween(DateTime from, DateTime to) {
+    final a = dayOf(from);
+    final b = dayOf(to);
+    return b.difference(a).inDays;
+  }
+
+  /// Adventure day number (1-based) since [firstLaunch].
+  int adventureDayNumber(DateTime firstLaunch, {DateTime? now}) {
+    final days = daysBetween(firstLaunch, now ?? DateTime.now());
+    return days < 0 ? 1 : days + 1;
+  }
 }

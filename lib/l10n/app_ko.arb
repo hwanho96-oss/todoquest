@@ -4,5 +4,12 @@
   "tabHome": "홈",
   "tabCharacter": "캐릭터",
   "tabStats": "통계",
-  "tabSettings": "설정"
+  "tabSettings": "설정",
+  "adventureDay": "모험 {day}일째",
+  "pageRoutine": "루틴",
+  "pageAnalysis": "분석",
+  "todayProgress": "오늘 {completed}/{total} 완료",
+  "goldProgress": "{current}/{goal}",
+  "completedSection": "완료",
+  "createQuest": "퀘스트 만들기"
 }

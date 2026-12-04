@@ -23,4 +23,31 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get tabSettings => '설정';
+
+  @override
+  String adventureDay(int day) {
+    return '모험 $day일째';
+  }
+
+  @override
+  String get pageRoutine => '루틴';
+
+  @override
+  String get pageAnalysis => '분석';
+
+  @override
+  String todayProgress(int completed, int total) {
+    return '오늘 $completed/$total 완료';
+  }
+
+  @override
+  String goldProgress(int current, int goal) {
+    return '$current/$goal';
+  }
+
+  @override
+  String get completedSection => '완료';
+
+  @override
+  String get createQuest => '퀘스트 만들기';
 }

@@ -2,9 +2,15 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/day_clock.dart';
+import '../theme/art_assets.dart';
 import '../theme/background_palette.dart';
+import 'task_item.dart';
 
 const _prefBackgroundId = 'background_id';
+const _prefIslandId = 'island_id';
+const _prefGold = 'gold';
+const _prefFirstLaunchDay = 'first_launch_day';
+const _prefGoldGoal = 'gold_goal';
 
 /// Root app state. Screens read the current [BackgroundPalette] from here.
 class AppState extends ChangeNotifier {
@@ -17,16 +23,73 @@ class AppState extends ChangeNotifier {
   final DayClock dayClock;
 
   String _backgroundId = BackgroundPalettes.defaultId;
+  String _islandId = ArtAssets.defaultIslandId;
+  final String _characterId = ArtAssets.defaultCharacterId;
+  int _gold = 0;
+  int _goldGoal = 200;
+  DateTime? _firstLaunchDay;
+  final List<TaskItem> _tasks = _buildSampleTasks();
 
   String get backgroundId => _backgroundId;
+  String get islandId => _islandId;
+  String get characterId => _characterId;
+  int get gold => _gold;
+  int get goldGoal => _goldGoal;
 
   BackgroundPalette get palette => BackgroundPalettes.resolve(_backgroundId);
+
+  List<TaskItem> get tasks => List.unmodifiable(_tasks);
+
+  List<TaskItem> get incompleteTasks =>
+      _tasks.where((task) => !task.isCompleted).toList();
+
+  List<TaskItem> get completedTasks =>
+      _tasks.where((task) => task.isCompleted).toList();
+
+  int get completedCount => completedTasks.length;
+
+  int get totalCount => _tasks.length;
+
+  /// Adventure day number since first launch (1-based).
+  int get adventureDay {
+    final first = _firstLaunchDay ?? dayClock.today();
+    return dayClock.adventureDayNumber(first);
+  }
+
+  /// Incomplete tasks sorted by nearest scheduled time to [now].
+  List<TaskItem> routineTasksNearestFirst({DateTime? now}) {
+    final reference = now ?? DateTime.now();
+    final pending = incompleteTasks.toList()
+      ..sort((a, b) {
+        final da = (a.scheduledTime.difference(reference)).abs();
+        final db = (b.scheduledTime.difference(reference)).abs();
+        return da.compareTo(db);
+      });
+    return pending;
+  }
 
   /// Loads persisted preferences. Call once before [runApp] or right after.
   Future<void> init() async {
     _prefs ??= await SharedPreferences.getInstance();
     _backgroundId =
         _prefs!.getString(_prefBackgroundId) ?? BackgroundPalettes.defaultId;
+    _islandId =
+        _prefs!.getString(_prefIslandId) ?? ArtAssets.defaultIslandId;
+    _gold = _prefs!.getInt(_prefGold) ?? 0;
+    _goldGoal = _prefs!.getInt(_prefGoldGoal) ?? 200;
+
+    final stored = _prefs!.getString(_prefFirstLaunchDay);
+    if (stored != null) {
+      _firstLaunchDay = DateTime.tryParse(stored);
+    }
+    if (_firstLaunchDay == null) {
+      _firstLaunchDay = dayClock.today();
+      await _prefs!.setString(
+        _prefFirstLaunchDay,
+        _firstLaunchDay!.toIso8601String(),
+      );
+    }
+
     notifyListeners();
   }
 
@@ -36,5 +99,66 @@ class AppState extends ChangeNotifier {
     notifyListeners();
     _prefs ??= await SharedPreferences.getInstance();
     await _prefs!.setString(_prefBackgroundId, id);
+  }
+
+  Future<void> setIslandId(String id) async {
+    if (_islandId == id) return;
+    _islandId = id;
+    notifyListeners();
+    _prefs ??= await SharedPreferences.getInstance();
+    await _prefs!.setString(_prefIslandId, id);
+  }
+
+  Future<void> toggleTaskCompleted(String taskId) async {
+    final index = _tasks.indexWhere((task) => task.id == taskId);
+    if (index < 0) return;
+
+    final task = _tasks[index];
+    if (task.isCompleted) {
+      task.isCompleted = false;
+      notifyListeners();
+      return;
+    }
+
+    task.isCompleted = true;
+    if (!task.goldAwarded) {
+      task.goldAwarded = true;
+      _gold += task.goldReward;
+      _prefs ??= await SharedPreferences.getInstance();
+      await _prefs!.setInt(_prefGold, _gold);
+    }
+    notifyListeners();
+  }
+
+  /// Dev-only dummy todos (not l10n). Replace when real task storage lands.
+  static List<TaskItem> _buildSampleTasks() {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    return [
+      TaskItem(
+        id: 'sample_1',
+        title: 'Morning stretch', // DEV dummy — not localized
+        scheduledTime: today.add(const Duration(hours: 7, minutes: 30)),
+        goldReward: 10,
+      ),
+      TaskItem(
+        id: 'sample_2',
+        title: 'Read 10 pages', // DEV dummy — not localized
+        scheduledTime: today.add(const Duration(hours: 12, minutes: 0)),
+        goldReward: 15,
+      ),
+      TaskItem(
+        id: 'sample_3',
+        title: 'Walk outside', // DEV dummy — not localized
+        scheduledTime: today.add(const Duration(hours: 18, minutes: 0)),
+        goldReward: 10,
+      ),
+      TaskItem(
+        id: 'sample_4',
+        title: 'Plan tomorrow', // DEV dummy — not localized
+        scheduledTime: today.add(const Duration(hours: 21, minutes: 30)),
+        goldReward: 5,
+      ),
+    ];
   }
 }

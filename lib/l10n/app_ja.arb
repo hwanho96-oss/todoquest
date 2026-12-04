@@ -4,5 +4,12 @@
   "tabHome": "ホーム",
   "tabCharacter": "キャラクター",
   "tabStats": "統計",
-  "tabSettings": "設定"
+  "tabSettings": "設定",
+  "adventureDay": "冒険{day}日目",
+  "pageRoutine": "ルーチン",
+  "pageAnalysis": "分析",
+  "todayProgress": "今日 {completed}/{total} 完了",
+  "goldProgress": "{current}/{goal}",
+  "completedSection": "完了",
+  "createQuest": "クエスト作成"
 }

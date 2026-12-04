@@ -3,37 +3,75 @@
 /// Widgets must never hard-code `assets/...` strings — always go through here.
 abstract final class ArtAssets {
   static const String defaultBackgroundId = 'sky';
-  static const String defaultIslandId = 'island';
-  static const String defaultCharacterId = 'hero';
+  static const String defaultIslandId = 'desert';
+  static const String defaultCharacterId = 'party';
 
   // Const path tokens (safe to reference from other const constructors).
-  static const String skyBackgroundPath = 'assets/backgrounds/sky.png';
-  static const String defaultIslandPath = 'assets/islands/island.png';
-  static const String defaultCharacterPath = 'assets/characters/hero.png';
+  static const String skyBackgroundPath = 'assets/backgrounds/bg_sky.png';
+  static const String desertIslandPath = 'assets/islands/island_desert.png';
+  static const String jungleIslandPath = 'assets/islands/island_jungle.png';
+  static const String forestIslandPath = 'assets/islands/island_forest.png';
+  static const String snowIslandPath = 'assets/islands/island_snow.png';
+  static const String partyCharacterPath =
+      'assets/characters/characters_party.png';
+  static const String seonghiCharacterPath =
+      'assets/characters/char_seonghi.png';
+  static const String hwanoCharacterPath = 'assets/characters/char_hwano.png';
+  static const String catBeobaekCharacterPath =
+      'assets/characters/char_cat_beobaek.png';
+
+  // Icons
+  static const String iconPlusWood = 'assets/icons/icon_plus_wood.png';
+  static const String tabHome = 'assets/icons/tab_home.png';
+  static const String tabCharacter = 'assets/icons/tab_character.png';
+  static const String tabAnalysis = 'assets/icons/tab_analysis.png';
+  static const String tabSettings = 'assets/icons/tab_settings.png';
+  static const String iconCheckOff = 'assets/icons/icon_check_off.png';
+  static const String iconCheckOn = 'assets/icons/icon_check_on.png';
+  static const String iconBook = 'assets/icons/icon_book.png';
+  static const String iconSparkleGold = 'assets/icons/icon_sparkle_gold.png';
+  static const String logoTodoquest = 'assets/icons/logo_todoquest.png';
+
+  static const Map<String, String> _backgrounds = {
+    'sky': skyBackgroundPath,
+  };
+
+  static const Map<String, String> _islands = {
+    'desert': desertIslandPath,
+    'jungle': jungleIslandPath,
+    'forest': forestIslandPath,
+    'snow': snowIslandPath,
+  };
+
+  /// Registered character sprites. Only [defaultCharacterId] is used for now;
+  /// the others are reserved for later.
+  static const Map<String, String> _characters = {
+    'party': partyCharacterPath,
+    'seonghi': seonghiCharacterPath,
+    'hwano': hwanoCharacterPath,
+    'cat_beobaek': catBeobaekCharacterPath,
+  };
 
   /// Full-bleed home / shell background image for [id].
   static String background(String id) {
-    if (id == defaultBackgroundId) return skyBackgroundPath;
-    return 'assets/backgrounds/$id.png';
+    return _backgrounds[id] ?? 'assets/backgrounds/$id.png';
   }
 
   /// Island / stage sprite for [id].
   static String island(String id) {
-    if (id == defaultIslandId) return defaultIslandPath;
-    return 'assets/islands/$id.png';
+    return _islands[id] ?? 'assets/islands/island_$id.png';
   }
 
   /// Character sprite for [id].
   static String character(String id) {
-    if (id == defaultCharacterId) return defaultCharacterPath;
-    return 'assets/characters/$id.png';
+    return _characters[id] ?? 'assets/characters/$id.png';
   }
 
   /// Character foot / anchor on the island, as fractions of island size (0–1).
   ///
   /// `(0, 0)` is the island's top-left; `(1, 1)` is bottom-right.
   static const Map<String, ArtAnchor> characterAnchorOnIsland = {
-    defaultCharacterId: ArtAnchor(x: 0.50, y: 0.32),
+    defaultCharacterId: ArtAnchor(x: 0.50, y: 0.38),
   };
 
   static ArtAnchor characterAnchor(String characterId) {
