@@ -1,0 +1,8 @@
+{
+  "@@locale": "ko",
+  "appName": "Todoquest",
+  "tabHome": "홈",
+  "tabCharacter": "캐릭터",
+  "tabStats": "통계",
+  "tabSettings": "설정"
+}

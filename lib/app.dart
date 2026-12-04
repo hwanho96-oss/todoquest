@@ -1,0 +1,135 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
+
+import 'l10n/app_localizations.dart';
+import 'screens/character/character_screen.dart';
+import 'screens/create/create_screen.dart';
+import 'screens/home/home_screen.dart';
+import 'screens/settings/settings_screen.dart';
+import 'screens/stats/stats_screen.dart';
+import 'state/app_state.dart';
+import 'theme/app_colors.dart';
+import 'widgets/main_shell.dart';
+
+GoRouter createRouter() {
+  return GoRouter(
+    initialLocation: '/home',
+    routes: [
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, navigationShell) {
+          return MainShell(navigationShell: navigationShell);
+        },
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/home',
+                builder: (context, state) => const HomeScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/character',
+                builder: (context, state) => const CharacterScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/stats',
+                builder: (context, state) => const StatsScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/settings',
+                builder: (context, state) => const SettingsScreen(),
+              ),
+            ],
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/create',
+        builder: (context, state) => const CreateScreen(),
+      ),
+    ],
+  );
+}
+
+class TodoquestApp extends StatefulWidget {
+  const TodoquestApp({super.key, required this.appState});
+
+  final AppState appState;
+
+  @override
+  State<TodoquestApp> createState() => _TodoquestAppState();
+}
+
+class _TodoquestAppState extends State<TodoquestApp> {
+  late final GoRouter _router = createRouter();
+
+  @override
+  Widget build(BuildContext context) {
+    return ChangeNotifierProvider<AppState>.value(
+      value: widget.appState,
+      child: Consumer<AppState>(
+        builder: (context, state, _) {
+          final palette = state.palette;
+
+          return MaterialApp.router(
+            onGenerateTitle: (context) => AppLocalizations.of(context).appName,
+            theme: ThemeData(
+              useMaterial3: true,
+              brightness:
+                  palette.isLight ? Brightness.light : Brightness.dark,
+              scaffoldBackgroundColor: palette.screenBg,
+              colorScheme: ColorScheme(
+                brightness:
+                    palette.isLight ? Brightness.light : Brightness.dark,
+                primary: palette.buttonBg,
+                onPrimary: palette.buttonText,
+                secondary: palette.fieldBg,
+                onSecondary: palette.textPrimary,
+                surface: palette.screenBg,
+                onSurface: palette.textPrimary,
+                error: AppColors.ink,
+                onError: AppColors.white,
+              ),
+              navigationBarTheme: NavigationBarThemeData(
+                backgroundColor: palette.screenBg,
+                indicatorColor: palette.fieldBg,
+                labelTextStyle: WidgetStateProperty.resolveWith((states) {
+                  final selected = states.contains(WidgetState.selected);
+                  return TextStyle(
+                    color: selected
+                        ? palette.textPrimary
+                        : palette.textSecondary,
+                    fontSize: 12,
+                    fontWeight:
+                        selected ? FontWeight.w600 : FontWeight.w400,
+                  );
+                }),
+              ),
+            ),
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            routerConfig: _router,
+          );
+        },
+      ),
+    );
+  }
+}
