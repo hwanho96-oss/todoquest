@@ -135,6 +135,18 @@ abstract final class AppSpacing {
   static const double headerStatIconWidthFactor = 21 / designWidth;
   static const double headerStatIconHeightFactor = 22 / designHeight;
 
+  /// Gap between adventure-day and gold groups (7 / 402).
+  static const double headerStatGroupGapFactor = 7 / designWidth;
+
+  /// Gap between book icon and adventure-day label (7 / 402).
+  static const double headerStatLabelGapFactor = 7 / designWidth;
+
+  /// Gap between sparkle icon and gold number (~6.3 / 402).
+  static const double headerStatGoldGapFactor = 6.3 / designWidth;
+
+  /// Horizontal padding inside the gold cluster (~7 / 402).
+  static const double headerStatGoldPaddingFactor = 7 / designWidth;
+
   /// Above this width, wrap the app in a centered phone frame.
   static const double mobileFrameBreakpoint = 600;
 
