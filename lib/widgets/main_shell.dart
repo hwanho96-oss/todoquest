@@ -6,6 +6,7 @@ import '../l10n/app_localizations.dart';
 import '../state/app_state.dart';
 import '../theme/app_spacing.dart';
 import '../theme/art_assets.dart';
+import 'app_tab_bar.dart';
 import 'safe_asset_image.dart';
 
 /// Bottom-tab shell: Home, Character, Stats, Settings.
@@ -26,117 +27,82 @@ class MainShell extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final palette = context.watch<AppState>().palette;
     final selected = navigationShell.currentIndex;
+    final size = MediaQuery.sizeOf(context);
+    final bottomSafe = MediaQuery.paddingOf(context).bottom;
+
+    final tabBottomGap = size.height * AppSpacing.tabBarBottomGapFactor;
+    final tabHeight = size.height * AppSpacing.tabBarHeightFactor;
+    final tabLeft = size.width * AppSpacing.tabBarLeftFactor;
+    final tabWidth = size.width * AppSpacing.tabBarWidthFactor;
+    final tabOccupied = AppSpacing.floatingTabBarOccupiedHeight(
+      screenHeight: size.height,
+      bottomSafeInset: bottomSafe,
+    );
 
     // Home hosts its own wood-plus at the cyan position; keep FAB on other tabs.
     final showShellFab = selected != 0;
+    final isHome = selected == 0;
+
+    final media = MediaQuery.of(context);
+    final branchMedia = media.copyWith(
+      padding: media.padding.copyWith(bottom: tabOccupied),
+    );
+
+    Widget branch = MediaQuery(
+      data: branchMedia,
+      child: navigationShell,
+    );
+
+    // Non-home branches don't draw a full-bleed scene; keep content above the pill.
+    if (!isHome) {
+      branch = Padding(
+        padding: EdgeInsets.only(bottom: tabOccupied),
+        child: branch,
+      );
+    }
 
     return Scaffold(
-      body: navigationShell,
+      backgroundColor: palette.screenBg,
+      extendBody: true,
       floatingActionButton: showShellFab
-          ? FloatingActionButton(
-              onPressed: () => context.push('/create'),
-              backgroundColor: palette.fieldBg,
-              elevation: 2,
-              tooltip: l10n.createQuest,
-              child: SafeAssetImage(
-                assetPath: ArtAssets.iconPlusWood,
-                label: l10n.createQuest,
-                width: AppSpacing.navIconSizeSelected,
-                height: AppSpacing.navIconSizeSelected,
-                fit: BoxFit.contain,
+          ? Padding(
+              padding: EdgeInsets.only(bottom: tabOccupied),
+              child: FloatingActionButton(
+                onPressed: () => context.push('/create'),
+                backgroundColor: palette.fieldBg,
+                elevation: 2,
+                tooltip: l10n.createQuest,
+                child: SafeAssetImage(
+                  assetPath: ArtAssets.iconPlusWood,
+                  label: l10n.createQuest,
+                  width: AppSpacing.navIconSizeSelected,
+                  height: AppSpacing.navIconSizeSelected,
+                  fit: BoxFit.contain,
+                ),
               ),
             )
           : null,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: selected,
-        onDestinationSelected: _onTap,
-        backgroundColor: palette.screenBg,
-        indicatorColor: palette.fieldBg,
-        labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-        destinations: [
-          NavigationDestination(
-            icon: _TabIcon(
-              assetPath: ArtAssets.tabHome,
-              label: l10n.tabHome,
-              selected: false,
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          branch,
+          Positioned(
+            left: tabLeft,
+            width: tabWidth,
+            bottom: bottomSafe + tabBottomGap,
+            height: tabHeight,
+            child: AppTabBar(
+              selectedIndex: selected,
+              onDestinationSelected: _onTap,
+              labels: [
+                l10n.tabHome,
+                l10n.tabCharacter,
+                l10n.tabStats,
+                l10n.tabSettings,
+              ],
             ),
-            selectedIcon: _TabIcon(
-              assetPath: ArtAssets.tabHome,
-              label: l10n.tabHome,
-              selected: true,
-            ),
-            label: l10n.tabHome,
-          ),
-          NavigationDestination(
-            icon: _TabIcon(
-              assetPath: ArtAssets.tabCharacter,
-              label: l10n.tabCharacter,
-              selected: false,
-            ),
-            selectedIcon: _TabIcon(
-              assetPath: ArtAssets.tabCharacter,
-              label: l10n.tabCharacter,
-              selected: true,
-            ),
-            label: l10n.tabCharacter,
-          ),
-          NavigationDestination(
-            icon: _TabIcon(
-              assetPath: ArtAssets.tabAnalysis,
-              label: l10n.tabStats,
-              selected: false,
-            ),
-            selectedIcon: _TabIcon(
-              assetPath: ArtAssets.tabAnalysis,
-              label: l10n.tabStats,
-              selected: true,
-            ),
-            label: l10n.tabStats,
-          ),
-          NavigationDestination(
-            icon: _TabIcon(
-              assetPath: ArtAssets.tabSettings,
-              label: l10n.tabSettings,
-              selected: false,
-            ),
-            selectedIcon: _TabIcon(
-              assetPath: ArtAssets.tabSettings,
-              label: l10n.tabSettings,
-              selected: true,
-            ),
-            label: l10n.tabSettings,
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _TabIcon extends StatelessWidget {
-  const _TabIcon({
-    required this.assetPath,
-    required this.label,
-    required this.selected,
-  });
-
-  final String assetPath;
-  final String label;
-  final bool selected;
-
-  @override
-  Widget build(BuildContext context) {
-    final size = selected
-        ? AppSpacing.navIconSizeSelected
-        : AppSpacing.navIconSize;
-
-    return Opacity(
-      opacity: selected ? 1 : 0.7,
-      child: SafeAssetImage(
-        assetPath: assetPath,
-        label: label,
-        width: size,
-        height: size,
-        fit: BoxFit.contain,
       ),
     );
   }

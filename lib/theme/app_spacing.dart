@@ -260,6 +260,34 @@ abstract final class AppSpacing {
   static const double tabBarWidthFactor = 345 / designWidth;
   static const double tabBarHeightFactor = 48 / designHeight;
 
+  /// Gap below the floating tab bar to the frame bottom (874 − 853 = 21).
+  static const double tabBarBottomGapFactor = 21 / designHeight;
+
+  /// Tab icon size (40 / 402).
+  static const double tabBarIconSizeFactor = 40 / designWidth;
+
+  /// Gap between tab icons (35 design px).
+  static const double tabBarIconGapFactor = 35 / designWidth;
+
+  /// Tab bar padding [top, right, bottom, left].
+  static const double tabBarPaddingTop = 4;
+  static const double tabBarPaddingRight = 22;
+  static const double tabBarPaddingBottom = 4;
+  static const double tabBarPaddingLeft = 22;
+
+  /// Light glass blur for the floating tab pill.
+  static const double tabBarBlurSigma = 8;
+
+  /// Bottom inset occupied by the floating tab bar (safe + gap + height).
+  static double floatingTabBarOccupiedHeight({
+    required double screenHeight,
+    required double bottomSafeInset,
+  }) {
+    return bottomSafeInset +
+        screenHeight * tabBarBottomGapFactor +
+        screenHeight * tabBarHeightFactor;
+  }
+
   static const double wordmarkLeftFactor = 19 / designWidth;
   static const double wordmarkTopFactor = 71 / designHeight;
   static const double wordmarkWidthFactor = 89 / designWidth;

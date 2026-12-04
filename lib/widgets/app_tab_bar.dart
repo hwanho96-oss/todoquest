@@ -1,0 +1,107 @@
+import 'package:flutter/material.dart';
+
+import '../theme/app_colors.dart';
+import '../theme/app_spacing.dart';
+import '../theme/art_assets.dart';
+import 'glass_card.dart';
+import 'safe_asset_image.dart';
+
+/// Floating glass tab pill shared by the main shell.
+///
+/// Visual only: no selected indicator, no labels (semantics keep a11y names).
+class AppTabBar extends StatelessWidget {
+  const AppTabBar({
+    super.key,
+    required this.selectedIndex,
+    required this.onDestinationSelected,
+    required this.labels,
+  });
+
+  final int selectedIndex;
+  final ValueChanged<int> onDestinationSelected;
+
+  /// Localized tab names for semantics / tooltips (not painted).
+  final List<String> labels;
+
+  static const List<String> _assets = [
+    ArtAssets.tabHome,
+    ArtAssets.tabCharacter,
+    ArtAssets.tabAnalysis,
+    ArtAssets.tabSettings,
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    assert(labels.length == _assets.length);
+
+    final width = MediaQuery.sizeOf(context).width;
+    final iconSize = width * AppSpacing.tabBarIconSizeFactor;
+    final gap = width * AppSpacing.tabBarIconGapFactor;
+
+    return GlassCard(
+      color: AppColors.tabBar,
+      borderRadius: BorderRadius.circular(AppSpacing.radiusCard),
+      blurSigma: AppSpacing.tabBarBlurSigma,
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.tabBarPaddingLeft,
+        AppSpacing.tabBarPaddingTop,
+        AppSpacing.tabBarPaddingRight,
+        AppSpacing.tabBarPaddingBottom,
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          for (var i = 0; i < _assets.length; i++) ...[
+            if (i > 0) SizedBox(width: gap),
+            _TabBarIcon(
+              assetPath: _assets[i],
+              label: labels[i],
+              size: iconSize,
+              selected: i == selectedIndex,
+              onTap: () => onDestinationSelected(i),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _TabBarIcon extends StatelessWidget {
+  const _TabBarIcon({
+    required this.assetPath,
+    required this.label,
+    required this.size,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String assetPath;
+  final String label;
+  final double size;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: label,
+      child: Tooltip(
+        message: label,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: SafeAssetImage(
+            assetPath: assetPath,
+            label: label,
+            width: size,
+            height: size,
+            fit: BoxFit.contain,
+          ),
+        ),
+      ),
+    );
+  }
+}

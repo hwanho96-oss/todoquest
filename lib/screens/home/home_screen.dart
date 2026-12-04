@@ -25,6 +25,9 @@ class HomeScreen extends StatelessWidget {
         ? ArtAssets.defaultBackgroundId
         : palette.id;
 
+    // Injected by MainShell: floating tab bar + bottom gap (+ device safe).
+    final tabOccupied = MediaQuery.paddingOf(context).bottom;
+
     return ColoredBox(
       color: palette.screenBg,
       child: SafeArea(
@@ -33,34 +36,43 @@ class HomeScreen extends StatelessWidget {
           builder: (context, constraints) {
             final w = constraints.maxWidth;
             final h = constraints.maxHeight;
+            final bodyHeight = (h - tabOccupied).clamp(0.0, h);
 
             return Stack(
               fit: StackFit.expand,
               children: [
+                // Full-bleed scene so sky shows beside / under the floating pill.
                 HomeScene(
                   palette: palette,
                   backgroundId: backgroundId,
                   islandId: state.islandId,
                   characterId: state.characterId,
                 ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    SizedBox(
-                      height: MediaQuery.sizeOf(context).height *
-                          AppSpacing.headerTopInsetFactor,
-                    ),
-                    HomeHeader(palette: palette),
-                    const Expanded(
-                      child: HomeTaskArea(),
-                    ),
-                  ],
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  top: 0,
+                  bottom: tabOccupied,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      SizedBox(
+                        height: MediaQuery.sizeOf(context).height *
+                            AppSpacing.headerTopInsetFactor,
+                      ),
+                      HomeHeader(palette: palette),
+                      const Expanded(
+                        child: HomeTaskArea(),
+                      ),
+                    ],
+                  ),
                 ),
                 Positioned(
                   left: w * AppSpacing.memoryLeftFactor,
-                  bottom: h * AppSpacing.memoryBottomFromTabFactor,
+                  bottom: tabOccupied +
+                      bodyHeight * AppSpacing.memoryBottomFromTabFactor,
                   width: w * AppSpacing.memoryWidthFactor,
-                  height: h * AppSpacing.memoryHeightInHomeFactor,
+                  height: bodyHeight * AppSpacing.memoryHeightInHomeFactor,
                   child: MemoryCard(
                     title: l10n.memoryCardTitle,
                     subtitle: l10n.memoryCardSubtitle,
@@ -68,9 +80,10 @@ class HomeScreen extends StatelessWidget {
                 ),
                 Positioned(
                   left: w * AppSpacing.plusLeftFactor,
-                  bottom: h * AppSpacing.plusBottomFromTabFactor,
+                  bottom: tabOccupied +
+                      bodyHeight * AppSpacing.plusBottomFromTabFactor,
                   width: w * AppSpacing.plusWidthFactor,
-                  height: h * AppSpacing.plusHeightInHomeFactor,
+                  height: bodyHeight * AppSpacing.plusHeightInHomeFactor,
                   child: WoodPlusButton(
                     tooltip: l10n.createQuest,
                     onPressed: () => context.push('/create'),
