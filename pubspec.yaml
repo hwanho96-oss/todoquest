@@ -18,6 +18,7 @@ dependencies:
   go_router: ^18.1.5
   shared_preferences: ^2.5.6
   intl: ^0.20.3
+  google_fonts: ^6.2.1
 
 dev_dependencies:
   flutter_test:
@@ -33,3 +34,9 @@ flutter:
     - assets/islands/
     - assets/characters/
     - assets/icons/
+
+  fonts:
+    - family: Pretendard
+      fonts:
+        - asset: assets/fonts/Pretendard-SemiBold.otf
+          weight: 600

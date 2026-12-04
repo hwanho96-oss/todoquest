@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
 import 'l10n/app_localizations.dart';
@@ -85,16 +86,23 @@ class _TodoquestAppState extends State<TodoquestApp> {
         builder: (context, state, _) {
           final palette = state.palette;
 
+          final brightness =
+              palette.isLight ? Brightness.light : Brightness.dark;
+          final baseTextTheme = ThemeData(
+            brightness: brightness,
+            useMaterial3: true,
+          ).textTheme;
+
           return MaterialApp.router(
             onGenerateTitle: (context) => AppLocalizations.of(context).appName,
             theme: ThemeData(
               useMaterial3: true,
-              brightness:
-                  palette.isLight ? Brightness.light : Brightness.dark,
+              brightness: brightness,
               scaffoldBackgroundColor: palette.screenBg,
+              textTheme: GoogleFonts.notoSansKrTextTheme(baseTextTheme),
+              fontFamily: GoogleFonts.notoSansKr().fontFamily,
               colorScheme: ColorScheme(
-                brightness:
-                    palette.isLight ? Brightness.light : Brightness.dark,
+                brightness: brightness,
                 primary: palette.buttonBg,
                 onPrimary: palette.buttonText,
                 secondary: palette.fieldBg,
@@ -109,7 +117,7 @@ class _TodoquestAppState extends State<TodoquestApp> {
                 indicatorColor: palette.fieldBg,
                 labelTextStyle: WidgetStateProperty.resolveWith((states) {
                   final selected = states.contains(WidgetState.selected);
-                  return TextStyle(
+                  return GoogleFonts.notoSansKr(
                     color: selected
                         ? palette.textPrimary
                         : palette.textSecondary,

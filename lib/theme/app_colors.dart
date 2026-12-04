@@ -6,8 +6,12 @@ abstract final class AppColors {
   static const Color black = Color(0xFF000000);
   static const Color white = Color(0xFFFFFFFF);
 
-  /// Default sky / teal screen background (#2F86A6).
-  static const Color skyTeal = Color(0xFF2F86A6);
+  /// Home sky fallback / frame background (#50C9F4). Matches [skyFallback].
+  /// Previously #2F86A6; aligned to Figma home visual spec.
+  static const Color skyTeal = skyFallback;
+
+  /// Frame / status-bar sky behind the background image (#50C9F4).
+  static const Color skyFallback = Color(0xFF50C9F4);
 
   /// White at ~12% opacity for translucent input fields on dark backgrounds.
   static const Color white12 = Color(0x1FFFFFFF);
@@ -18,11 +22,104 @@ abstract final class AppColors {
   /// Slightly dimmed white for secondary / hint text.
   static const Color white70 = Color(0xB3FFFFFF);
 
-  /// Dark text for light backgrounds.
+  /// White at 74% — completed card time/memo.
+  static const Color white74 = Color(0xBDFFFFFF);
+
+  /// White at 85% — chapter pill subtitle.
+  static const Color white85 = Color(0xD9FFFFFF);
+
+  /// White at 25% — inactive page dots fill.
+  static const Color white25 = Color(0x40FFFFFF);
+
+  /// White at 90% — inactive page dots stroke.
+  static const Color white90 = Color(0xE6FFFFFF);
+
+  /// Dark text for light backgrounds (#1A1A1A). Prefer [inkPixel] for home cyan UI.
   static const Color ink = Color(0xFF1A1A1A);
+
+  /// Figma home ink (#141210) — check outline, speech bubble, memory title.
+  static const Color inkPixel = Color(0xFF141210);
 
   /// Secondary dark text for light backgrounds.
   static const Color inkSecondary = Color(0xFF5C5C5C);
+
+  /// Name-tag text (#1F2A2E).
+  static const Color textDark = Color(0xFF1F2A2E);
+
+  /// Header stats / gold pill text (#4E4A71).
+  static const Color textPurple = Color(0xFF4E4A71);
+
+  /// Incomplete reward pill text (#6E6A75).
+  static const Color textOnLight = Color(0xFF6E6A75);
+
+  /// Completed reward pill text (#6A4A00).
+  static const Color textOnGold = Color(0xFF6A4A00);
+
+  /// Memory card secondary text (#6E6A64).
+  static const Color textMuted = Color(0xFF6E6A64);
+
+  /// Incomplete card time/memo (#F7F7F7).
+  static const Color subtitle = Color(0xFFF7F7F7);
+
+  /// Task card glass teal base (#25363C). Use [cardTeal20] / [cardTeal70] for fills.
+  static const Color cardTeal = Color(0xFF25363C);
+
+  /// Incomplete task card glass fill (#25363C at 20%).
+  static const Color cardTeal20 = Color(0x3325363C);
+
+  /// Completed task card glass fill (#25363C at 70%).
+  static const Color cardTeal70 = Color(0xB325363C);
+
+  /// Progress bar / completed check fill (#F2C14E).
+  static const Color gold = Color(0xFFF2C14E);
+
+  /// Check highlight / chapter label (#FFE08A).
+  static const Color goldHi = Color(0xFFFFE08A);
+
+  /// Completed reward pill background (#FFE7A0).
+  static const Color rewardGold = Color(0xFFFFE7A0);
+
+  /// Unchecked quest check fill (#656565 at 54%).
+  static const Color checkUncheckedFill = Color(0x8A656565);
+
+  /// Unchecked quest check top highlight (#DCDCDC).
+  static const Color checkUncheckedHi = Color(0xFFDCDCDC);
+
+  /// Fullscreen sheet fill (white 10.2%).
+  static const Color sheetFill = Color(0x1AFFFFFF);
+
+  /// Sheet 1px stroke (white 34.9%).
+  static const Color sheetStroke = Color(0x59FFFFFF);
+
+  /// Progress track (white 30.2%).
+  static const Color track = Color(0x4DFFFFFF);
+
+  /// Section label (white 74.1%).
+  static const Color section = Color(0xBDFFFFFF);
+
+  /// Section divider line (white 25.1%).
+  static const Color sectionLine = Color(0x40FFFFFF);
+
+  /// Gold progress pill fill (white 54%).
+  static const Color pillWhite = Color(0x8AFFFFFF);
+
+  /// Floating tab bar glass (white 20%).
+  static const Color tabBar = Color(0x33FFFFFF);
+
+  /// Name-tag background (white 82%).
+  static const Color nameTag = Color(0xD1FFFFFF);
+
+  /// Chapter pill background (#1F2A2E at 92%).
+  static const Color toastBg = Color(0xEB1F2A2E);
+
+  /// Memory card inner fill (#FFF9EC).
+  static const Color memoryFill = Color(0xFFFFF9EC);
+
+  /// Panel handle bar (black 50%).
+  static const Color handle = Color(0x80000000);
+
+  /// Plus-button drop shadow (black 25%).
+  static const Color plusShadow = Color(0x40000000);
 
   /// Light field fill for bright backgrounds (~12% black).
   static const Color black12 = Color(0x1F000000);

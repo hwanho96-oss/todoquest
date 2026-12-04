@@ -1,5 +1,14 @@
 /// Spacing and sizing tokens used across the app shell.
+///
+/// Home layout factors are relative to the Figma frame (402 × 874).
+/// Prefer these ratios over raw pixel widths in widgets.
 abstract final class AppSpacing {
+  /// Design frame width used for home layout ratios.
+  static const double designWidth = 402;
+
+  /// Design frame height used for home layout ratios.
+  static const double designHeight = 874;
+
   static const double xs = 4;
   static const double sm = 8;
   static const double md = 16;
@@ -9,6 +18,18 @@ abstract final class AppSpacing {
   static const double radiusSm = 8;
   static const double radiusMd = 12;
   static const double radiusLg = 16;
+
+  /// Task cards, tab bar, reward pill, name tag, chapter pill.
+  static const double radiusCard = 20;
+
+  /// Fullscreen sheet bottom corners (top remains 0).
+  static const double radiusSheetBottom = 32;
+
+  /// Handle bar and progress bar track.
+  static const double radiusHandle = 3;
+
+  /// Sheet gold progress pill (`30/200`).
+  static const double radiusGoldPill = 14;
 
   static const double navIconSize = 24;
   static const double navIconSizeSelected = 28;
@@ -20,6 +41,88 @@ abstract final class AppSpacing {
   static const double handleWidthFactor = 0.22;
   static const double handleHeight = 5;
 
+  /// Collapsed handle width / design width (134 / 402).
+  static const double handleCollapsedWidthFactor = 134 / designWidth;
+
+  /// Expanded handle width / design width (177 / 402).
+  static const double handleExpandedWidthFactor = 177 / designWidth;
+
+  /// Incomplete task card width / design width (345 / 402).
+  static const double cardWidthFactor = 345 / designWidth;
+
+  /// Incomplete task card height / design height (68 / 874).
+  static const double cardHeightFactor = 68 / designHeight;
+
+  /// Completed task card width / design width (350 / 402).
+  static const double cardCompletedWidthFactor = 350 / designWidth;
+
+  /// Completed task card height / design height (70 / 874).
+  static const double cardCompletedHeightFactor = 70 / designHeight;
+
+  /// Collapsed home cards vertical gap in design px (kept as ratio of height).
+  static const double cardGapCollapsedFactor = 6 / designHeight;
+
+  /// Expanded sheet cards vertical gap (16 / 874).
+  static const double cardGapExpandedFactor = 16 / designHeight;
+
+  /// Page dots size (8 / 402).
+  static const double pageDotSizeFactor = 8 / designWidth;
+
+  /// Page dots gap (8 / 402).
+  static const double pageDotGapFactor = 8 / designWidth;
+
+  /// Quest check size (20 / 402).
+  static const double checkSizeFactor = 20 / designWidth;
+
+  // --- Home element layout factors (left, top, width, height) ---
+
+  static const double headerLeftFactor = 19 / designWidth;
+  static const double headerTopFactor = 66 / designHeight;
+  static const double headerWidthFactor = 364.3 / designWidth;
+  static const double headerHeightFactor = 26 / designHeight;
+
+  static const double handleCollapsedLeftFactor = 131 / designWidth;
+  static const double handleCollapsedTopFactor = 108 / designHeight;
+  static const double handleCollapsedHeightFactor = 5 / designHeight;
+
+  static const double chapterLeftFactor = 124 / designWidth;
+  static const double chapterTopFactor = 346 / designHeight;
+  static const double chapterWidthFactor = 154 / designWidth;
+  static const double chapterHeightFactor = 30.75 / designHeight;
+
+  static const double islandGroupLeftFactor = 13 / designWidth;
+  static const double islandGroupTopFactor = 377 / designHeight;
+  static const double islandGroupWidthFactor = 376 / designWidth;
+  static const double islandGroupHeightFactor = 310 / designHeight;
+
+  static const double partyLeftFactor = 77.64 / designWidth;
+  static const double partyTopFactor = 401.78 / designHeight;
+  static const double partyWidthFactor = 245.09 / designWidth;
+  static const double partyHeightFactor = 247.18 / designHeight;
+
+  static const double plusLeftFactor = 314 / designWidth;
+  static const double plusTopFactor = 687 / designHeight;
+  static const double plusWidthFactor = 60 / designWidth;
+  static const double plusHeightFactor = 60 / designHeight;
+
+  static const double memoryLeftFactor = 23 / designWidth;
+  static const double memoryTopFactor = 692 / designHeight;
+  static const double memoryWidthFactor = 268 / designWidth;
+  static const double memoryHeightFactor = 64 / designHeight;
+
+  static const double tabBarLeftFactor = 29 / designWidth;
+  static const double tabBarTopFactor = 805 / designHeight;
+  static const double tabBarWidthFactor = 345 / designWidth;
+  static const double tabBarHeightFactor = 48 / designHeight;
+
+  static const double wordmarkLeftFactor = 19 / designWidth;
+  static const double wordmarkTopFactor = 71 / designHeight;
+  static const double wordmarkWidthFactor = 89 / designWidth;
+  static const double wordmarkHeightFactor = 16 / designHeight;
+
+  static const double headerStatIconWidthFactor = 21 / designWidth;
+  static const double headerStatIconHeightFactor = 22 / designHeight;
+
   /// Above this width, wrap the app in a centered phone frame.
   static const double mobileFrameBreakpoint = 600;
 
@@ -27,6 +130,7 @@ abstract final class AppSpacing {
   static const double mobileFrameMaxWidth = 430;
 
   /// Collapsed home task panel height as a fraction of screen height.
+  /// Kept at 0.34 until layout step 3-8 adjusts it with the panel.
   static const double taskAreaCollapsedHeightFactor = 0.34;
 
   /// Island width as a fraction of available scene width.

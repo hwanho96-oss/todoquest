@@ -1,28 +1,121 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
-/// Text style tokens. Colors come from [BackgroundPalette], not from here.
+/// Text style tokens. Prefer [AppColors] via [TextStyle.copyWith] for color.
+///
+/// Body styles use Noto Sans KR (Google Fonts). Header stats use bundled
+/// Pretendard SemiBold.
 abstract final class AppTextStyles {
-  static const TextStyle title = TextStyle(
-    fontSize: 20,
-    fontWeight: FontWeight.w600,
-    height: 1.3,
-  );
+  static const String pretendardFamily = 'Pretendard';
 
-  static const TextStyle body = TextStyle(
-    fontSize: 16,
-    fontWeight: FontWeight.w400,
-    height: 1.4,
-  );
+  static TextStyle get title => GoogleFonts.notoSansKr(
+        fontSize: 20,
+        fontWeight: FontWeight.w600,
+        height: 1.3,
+      );
 
-  static const TextStyle caption = TextStyle(
-    fontSize: 13,
-    fontWeight: FontWeight.w400,
-    height: 1.3,
-  );
+  static TextStyle get body => GoogleFonts.notoSansKr(
+        fontSize: 16,
+        fontWeight: FontWeight.w400,
+        height: 1.4,
+      );
 
-  static const TextStyle label = TextStyle(
-    fontSize: 12,
-    fontWeight: FontWeight.w500,
-    height: 1.2,
-  );
+  static TextStyle get caption => GoogleFonts.notoSansKr(
+        fontSize: 13,
+        fontWeight: FontWeight.w400,
+        height: 1.3,
+      );
+
+  static TextStyle get label => GoogleFonts.notoSansKr(
+        fontSize: 12,
+        fontWeight: FontWeight.w500,
+        height: 1.2,
+      );
+
+  /// Incomplete / completed task card title.
+  static TextStyle get cardTitle => GoogleFonts.notoSansKr(
+        fontSize: 16,
+        fontWeight: FontWeight.w700,
+      );
+
+  /// Task card time line.
+  static TextStyle get cardTime => GoogleFonts.notoSansKr(
+        fontSize: 14,
+        fontWeight: FontWeight.w500,
+      );
+
+  /// Task card memo line.
+  static TextStyle get cardMemo => GoogleFonts.notoSansKr(
+        fontSize: 12,
+        fontWeight: FontWeight.w500,
+      );
+
+  /// Reward pill `+N` text.
+  static TextStyle get reward => GoogleFonts.notoSansKr(
+        fontSize: 12,
+        fontWeight: FontWeight.w700,
+      );
+
+  /// Home header adventure-day / gold numbers (Pretendard SemiBold 10).
+  /// Line height 22px for adventure day; gold may [copyWith] height 15.43/10.
+  static TextStyle get headerStat => const TextStyle(
+        fontFamily: pretendardFamily,
+        fontSize: 10,
+        fontWeight: FontWeight.w600,
+        height: 22 / 10,
+      );
+
+  /// Chapter pill title (e.g. chapter name).
+  static TextStyle get chapterTitle => GoogleFonts.notoSansKr(
+        fontSize: 13,
+        fontWeight: FontWeight.w700,
+      );
+
+  /// Chapter pill subtitle (e.g. episode progress).
+  static TextStyle get chapterSub => GoogleFonts.notoSansKr(
+        fontSize: 12,
+        fontWeight: FontWeight.w500,
+      );
+
+  /// Character name tag.
+  static TextStyle get nameTag => GoogleFonts.notoSansKr(
+        fontSize: 10,
+        fontWeight: FontWeight.w700,
+      );
+
+  /// Speech bubble text.
+  static TextStyle get speech => GoogleFonts.notoSansKr(
+        fontSize: 12,
+        fontWeight: FontWeight.w700,
+      );
+
+  /// Memory card title.
+  static TextStyle get memoryTitle => GoogleFonts.notoSansKr(
+        fontSize: 13,
+        fontWeight: FontWeight.w700,
+      );
+
+  /// Memory card secondary line.
+  static TextStyle get memorySub => GoogleFonts.notoSansKr(
+        fontSize: 11,
+        fontWeight: FontWeight.w500,
+      );
+
+  /// Expanded sheet "today n/m completed".
+  static TextStyle get todayProgress => GoogleFonts.notoSansKr(
+        fontSize: 14,
+        fontWeight: FontWeight.w700,
+      );
+
+  /// Expanded sheet gold pill (`30/200`).
+  static TextStyle get goldPill => GoogleFonts.notoSansKr(
+        fontSize: 9,
+        fontWeight: FontWeight.w700,
+      );
+
+  /// Expanded sheet section label (`완료 · N`).
+  static TextStyle get sectionLabel => GoogleFonts.notoSansKr(
+        fontSize: 12,
+        fontWeight: FontWeight.w700,
+      );
 }

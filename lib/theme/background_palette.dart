@@ -51,14 +51,14 @@ class BackgroundPalette {
 
   /// Builds a safe palette when no registered entry exists for [id].
   ///
-  /// Uses [fallbackBg] (or [AppColors.skyTeal]) and derives text / field
+  /// Uses [fallbackBg] (or [AppColors.skyFallback]) and derives text / field
   /// colors from background brightness.
   static BackgroundPalette fallback({
     required String id,
     Color? fallbackBg,
     String? imageAsset,
   }) {
-    final bg = fallbackBg ?? AppColors.skyTeal;
+    final bg = fallbackBg ?? AppColors.skyFallback;
     final light = isLightColor(bg);
 
     return BackgroundPalette(
@@ -83,7 +83,7 @@ abstract final class BackgroundPalettes {
   static const BackgroundPalette sky = BackgroundPalette(
     id: defaultId,
     imageAsset: ArtAssets.skyBackgroundPath,
-    screenBg: AppColors.skyTeal,
+    screenBg: AppColors.skyFallback,
     fieldBg: AppColors.white12,
     fieldBorder: AppColors.white24,
     textPrimary: AppColors.white,
