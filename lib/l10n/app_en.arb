@@ -77,5 +77,49 @@
   "defaultIslandName": "Todoquest",
   "@defaultIslandName": {
     "description": "Default island name shown in the home header before onboarding"
+  },
+  "chapterTitle": "Chapter {number}",
+  "@chapterTitle": {
+    "description": "Chapter pill title on the home island scene",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "chapterEpisodeSub": "{current}/{total} episodes",
+  "@chapterEpisodeSub": {
+    "description": "Chapter pill episode progress subtitle",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "example": "1"
+      },
+      "total": {
+        "type": "int",
+        "example": "6"
+      }
+    }
+  },
+  "characterTagHwano": "Hwano Lv.1000",
+  "@characterTagHwano": {
+    "description": "Display-only name tag for Hwano on the home scene"
+  },
+  "characterTagSeonghi": "Seonghi Lv.100",
+  "@characterTagSeonghi": {
+    "description": "Display-only name tag for Seonghi on the home scene"
+  },
+  "characterTagBeobaek": "Beobaek Lv.1",
+  "@characterTagBeobaek": {
+    "description": "Display-only name tag for Beobaek on the home scene"
+  },
+  "speechHwanoEncourage": "Nice, one more!",
+  "@speechHwanoEncourage": {
+    "description": "Hwano speech bubble on the home scene"
+  },
+  "speechBeobaekMeow": "Nya!",
+  "@speechBeobaekMeow": {
+    "description": "Beobaek speech bubble on the home scene"
   }
 }

@@ -1,13 +1,20 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/app_localizations.dart';
 import '../theme/app_spacing.dart';
 import '../theme/art_assets.dart';
 import '../theme/background_palette.dart';
+import 'chapter_pill.dart';
 import 'character_layer.dart';
 import 'island_layer.dart';
+import 'name_tag.dart';
 import 'safe_asset_image.dart';
+import 'speech_bubble.dart';
 
-/// Middle home scene: background + island + character (art still swappable).
+/// Middle home scene: sky + island + party + chapter / name tags / bubbles.
+///
+/// Cyan frame Y includes a 54px status bar; this widget lives inside
+/// [SafeArea], so vertical placement uses (cyanY − 54) / 820 factors.
 class HomeScene extends StatelessWidget {
   const HomeScene({
     super.key,
@@ -20,123 +27,127 @@ class HomeScene extends StatelessWidget {
   final BackgroundPalette palette;
   final String backgroundId;
   final String islandId;
+
+  /// Kept for API compatibility; home scene always draws the party sprite.
   final String characterId;
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final backgroundPath =
         palette.imageAsset ?? ArtAssets.background(backgroundId);
     final islandPath = ArtAssets.island(islandId);
-    final characterPath = ArtAssets.character(characterId);
-    final anchor = ArtAssets.characterAnchor(characterId);
 
     return ColoredBox(
       color: palette.screenBg,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          SafeAssetImage(
-            assetPath: backgroundPath,
-            label: backgroundId,
-            fit: BoxFit.cover,
-            width: double.infinity,
-            height: double.infinity,
-          ),
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: Padding(
-              padding: const EdgeInsets.only(
-                left: AppSpacing.lg,
-                right: AppSpacing.lg,
-                bottom: AppSpacing.md,
-              ),
-              child: _IslandWithCharacter(
-                islandPath: islandPath,
-                islandLabel: islandId,
-                characterPath: characterPath,
-                characterLabel: characterId,
-                anchor: anchor,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final w = constraints.maxWidth;
+          final h = constraints.maxHeight;
 
-class _IslandWithCharacter extends StatelessWidget {
-  const _IslandWithCharacter({
-    required this.islandPath,
-    required this.islandLabel,
-    required this.characterPath,
-    required this.characterLabel,
-    required this.anchor,
-  });
+          double lx(double factor) => w * factor;
+          double ly(double safeTopFactor) => h * safeTopFactor;
+          double lw(double factor) => w * factor;
+          double lh(double safeHeightFactor) => h * safeHeightFactor;
 
-  final String islandPath;
-  final String islandLabel;
-  final String characterPath;
-  final String characterLabel;
-  final ArtAnchor anchor;
-
-  @override
-  Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final islandWidth =
-            constraints.maxWidth * AppSpacing.islandWidthFactor;
-        final islandHeight = islandWidth * 0.55;
-        final characterWidth =
-            islandWidth * AppSpacing.characterWidthFactor;
-        final characterHeight = characterWidth * 1.05;
-
-        final characterLeft = islandWidth * anchor.x - characterWidth / 2;
-        final characterTop = islandHeight * anchor.y - characterHeight;
-
-        return SizedBox(
-          width: islandWidth,
-          height: islandHeight + characterHeight * 0.35,
-          child: Stack(
+          return Stack(
+            fit: StackFit.expand,
             clipBehavior: Clip.none,
             children: [
+              SafeAssetImage(
+                assetPath: backgroundPath,
+                label: backgroundId,
+                fit: BoxFit.cover,
+                width: double.infinity,
+                height: double.infinity,
+              ),
               Positioned(
-                left: 0,
-                right: 0,
-                bottom: 0,
-                height: islandHeight,
+                left: lx(AppSpacing.islandGroupLeftFactor),
+                top: ly(AppSpacing.islandGroupTopSafeFactor),
+                width: lw(AppSpacing.islandGroupWidthFactor),
+                height: lh(AppSpacing.islandGroupHeightSafeFactor),
                 child: IslandLayer(
                   child: SafeAssetImage(
                     assetPath: islandPath,
-                    label: islandLabel,
-                    width: islandWidth,
-                    height: islandHeight,
+                    label: islandId,
                     fit: BoxFit.contain,
+                    width: lw(AppSpacing.islandGroupWidthFactor),
+                    height: lh(AppSpacing.islandGroupHeightSafeFactor),
                   ),
                 ),
               ),
               Positioned(
-                left: characterLeft.clamp(0.0, islandWidth - characterWidth),
-                top: characterTop.clamp(
-                  -characterHeight * 0.2,
-                  islandHeight,
-                ),
-                width: characterWidth,
-                height: characterHeight,
+                left: lx(AppSpacing.partyLeftFactor),
+                top: ly(AppSpacing.partyTopSafeFactor),
+                width: lw(AppSpacing.partyWidthFactor),
+                height: lh(AppSpacing.partyHeightSafeFactor),
                 child: CharacterLayer(
                   child: SafeAssetImage(
-                    assetPath: characterPath,
-                    label: characterLabel,
-                    width: characterWidth,
-                    height: characterHeight,
+                    assetPath: ArtAssets.partyCharacterPath,
+                    label: ArtAssets.defaultCharacterId,
                     fit: BoxFit.contain,
+                    width: lw(AppSpacing.partyWidthFactor),
+                    height: lh(AppSpacing.partyHeightSafeFactor),
                   ),
                 ),
               ),
+              Positioned(
+                left: lx(AppSpacing.chapterLeftFactor),
+                top: ly(AppSpacing.chapterTopSafeFactor),
+                width: lw(AppSpacing.chapterWidthFactor),
+                height: lh(AppSpacing.chapterHeightSafeFactor),
+                child: ChapterPill(
+                  title: l10n.chapterTitle(1),
+                  subtitle: l10n.chapterEpisodeSub(1, 6),
+                ),
+              ),
+              Positioned(
+                left: lx(AppSpacing.nameTagHwanoLeftFactor),
+                top: ly(AppSpacing.nameTagHwanoTopSafeFactor),
+                width: lw(AppSpacing.nameTagHwanoWidthFactor),
+                height: lh(AppSpacing.nameTagHwanoHeightSafeFactor),
+                child: NameTag(label: l10n.characterTagHwano),
+              ),
+              Positioned(
+                left: lx(AppSpacing.nameTagSeonghiLeftFactor),
+                top: ly(AppSpacing.nameTagSeonghiTopSafeFactor),
+                width: lw(AppSpacing.nameTagSeonghiWidthFactor),
+                height: lh(AppSpacing.nameTagSeonghiHeightSafeFactor),
+                child: NameTag(label: l10n.characterTagSeonghi),
+              ),
+              Positioned(
+                left: lx(AppSpacing.nameTagBeobaekLeftFactor),
+                top: ly(AppSpacing.nameTagBeobaekTopSafeFactor),
+                width: lw(AppSpacing.nameTagBeobaekWidthFactor),
+                height: lh(AppSpacing.nameTagBeobaekHeightSafeFactor),
+                child: NameTag(label: l10n.characterTagBeobaek),
+              ),
+              Positioned(
+                left: lx(AppSpacing.speechHwanoLeftFactor),
+                top: ly(AppSpacing.speechHwanoTopSafeFactor),
+                width: lw(AppSpacing.speechHwanoWidthFactor),
+                height: lh(AppSpacing.speechHwanoHeightSafeFactor),
+                child: SpeechBubble(
+                  text: l10n.speechHwanoEncourage,
+                  width: lw(AppSpacing.speechHwanoWidthFactor),
+                  height: lh(AppSpacing.speechHwanoHeightSafeFactor),
+                ),
+              ),
+              Positioned(
+                left: lx(AppSpacing.speechBeobaekLeftFactor),
+                top: ly(AppSpacing.speechBeobaekTopSafeFactor),
+                width: lw(AppSpacing.speechBeobaekWidthFactor),
+                height: lh(AppSpacing.speechBeobaekHeightSafeFactor),
+                child: SpeechBubble(
+                  text: l10n.speechBeobaekMeow,
+                  width: lw(AppSpacing.speechBeobaekWidthFactor),
+                  height: lh(AppSpacing.speechBeobaekHeightSafeFactor),
+                ),
+              ),
             ],
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 }

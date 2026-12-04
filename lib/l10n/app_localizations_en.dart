@@ -56,4 +56,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get defaultIslandName => 'Todoquest';
+
+  @override
+  String chapterTitle(int number) {
+    return 'Chapter $number';
+  }
+
+  @override
+  String chapterEpisodeSub(int current, int total) {
+    return '$current/$total episodes';
+  }
+
+  @override
+  String get characterTagHwano => 'Hwano Lv.1000';
+
+  @override
+  String get characterTagSeonghi => 'Seonghi Lv.100';
+
+  @override
+  String get characterTagBeobaek => 'Beobaek Lv.1';
+
+  @override
+  String get speechHwanoEncourage => 'Nice, one more!';
+
+  @override
+  String get speechBeobaekMeow => 'Nya!';
 }

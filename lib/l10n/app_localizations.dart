@@ -185,6 +185,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Todoquest'**
   String get defaultIslandName;
+
+  /// Chapter pill title on the home island scene
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter {number}'**
+  String chapterTitle(int number);
+
+  /// Chapter pill episode progress subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'{current}/{total} episodes'**
+  String chapterEpisodeSub(int current, int total);
+
+  /// Display-only name tag for Hwano on the home scene
+  ///
+  /// In en, this message translates to:
+  /// **'Hwano Lv.1000'**
+  String get characterTagHwano;
+
+  /// Display-only name tag for Seonghi on the home scene
+  ///
+  /// In en, this message translates to:
+  /// **'Seonghi Lv.100'**
+  String get characterTagSeonghi;
+
+  /// Display-only name tag for Beobaek on the home scene
+  ///
+  /// In en, this message translates to:
+  /// **'Beobaek Lv.1'**
+  String get characterTagBeobaek;
+
+  /// Hwano speech bubble on the home scene
+  ///
+  /// In en, this message translates to:
+  /// **'Nice, one more!'**
+  String get speechHwanoEncourage;
+
+  /// Beobaek speech bubble on the home scene
+  ///
+  /// In en, this message translates to:
+  /// **'Nya!'**
+  String get speechBeobaekMeow;
 }
 
 class _AppLocalizationsDelegate

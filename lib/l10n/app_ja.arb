@@ -13,5 +13,12 @@
   "goldProgress": "{current}/{goal}",
   "completedSection": "完了",
   "createQuest": "クエスト作成",
-  "defaultIslandName": "Todoquest"
+  "defaultIslandName": "Todoquest",
+  "chapterTitle": "チャプター{number}",
+  "chapterEpisodeSub": "{current}/{total} エピソード",
+  "characterTagHwano": "ファノ Lv.1000",
+  "characterTagSeonghi": "ソンヒ Lv.100",
+  "characterTagBeobaek": "ボベキ Lv.1",
+  "speechHwanoEncourage": "よし、もう一つ！",
+  "speechBeobaekMeow": "にゃ！"
 }

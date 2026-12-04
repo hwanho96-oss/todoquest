@@ -13,5 +13,12 @@
   "goldProgress": "{current}/{goal}",
   "completedSection": "완료",
   "createQuest": "퀘스트 만들기",
-  "defaultIslandName": "Todoquest"
+  "defaultIslandName": "Todoquest",
+  "chapterTitle": "챕터{number}",
+  "chapterEpisodeSub": "{current}/{total} 에피소드",
+  "characterTagHwano": "화노 Lv.1000",
+  "characterTagSeonghi": "성희 Lv.100",
+  "characterTagBeobaek": "버백이 Lv.1",
+  "speechHwanoEncourage": "좋아, 하나 더!",
+  "speechBeobaekMeow": "냐!"
 }

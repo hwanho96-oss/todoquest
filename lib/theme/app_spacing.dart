@@ -115,20 +115,99 @@ abstract final class AppSpacing {
   static const double handleCollapsedTopFactor = 108 / designHeight;
   static const double handleCollapsedHeightFactor = 5 / designHeight;
 
+  /// Figma status-bar height included in cyan frame Y coordinates.
+  static const double statusBarDesignHeight = 54;
+
+  /// HomeScene sits below SafeArea, so content maps to design y 54…874.
+  static const double safeCanvasDesignHeight =
+      designHeight - statusBarDesignHeight;
+
+  /// Convert a cyan-frame Y (includes status bar) to a SafeArea-canvas factor.
+  static double safeTopFactor(double cyanY) =>
+      (cyanY - statusBarDesignHeight) / safeCanvasDesignHeight;
+
+  /// Height factor relative to the SafeArea canvas (not full 874 frame).
+  static double safeHeightFactor(double cyanH) =>
+      cyanH / safeCanvasDesignHeight;
+
   static const double chapterLeftFactor = 124 / designWidth;
   static const double chapterTopFactor = 346 / designHeight;
+  static const double chapterTopSafeFactor =
+      (346 - statusBarDesignHeight) / safeCanvasDesignHeight;
   static const double chapterWidthFactor = 154 / designWidth;
   static const double chapterHeightFactor = 30.75 / designHeight;
+  static const double chapterHeightSafeFactor =
+      30.75 / safeCanvasDesignHeight;
+
+  /// Chapter pill padding [top, right, bottom, left].
+  static const double chapterPaddingTop = 6;
+  static const double chapterPaddingRight = 14;
+  static const double chapterPaddingBottom = 6;
+  static const double chapterPaddingLeft = 12;
+  static const double chapterGap = 6;
+  static const double chapterIconWidthFactor = 18 / designWidth;
+  static const double chapterIconHeightFactor = 18.75 / designHeight;
 
   static const double islandGroupLeftFactor = 13 / designWidth;
   static const double islandGroupTopFactor = 377 / designHeight;
+  static const double islandGroupTopSafeFactor =
+      (377 - statusBarDesignHeight) / safeCanvasDesignHeight;
   static const double islandGroupWidthFactor = 376 / designWidth;
   static const double islandGroupHeightFactor = 310 / designHeight;
+  static const double islandGroupHeightSafeFactor =
+      310 / safeCanvasDesignHeight;
 
   static const double partyLeftFactor = 77.64 / designWidth;
   static const double partyTopFactor = 401.78 / designHeight;
+  static const double partyTopSafeFactor =
+      (401.78 - statusBarDesignHeight) / safeCanvasDesignHeight;
   static const double partyWidthFactor = 245.09 / designWidth;
   static const double partyHeightFactor = 247.18 / designHeight;
+  static const double partyHeightSafeFactor =
+      247.18 / safeCanvasDesignHeight;
+
+  // Name tags / speech bubbles (cyan frame → SafeArea).
+  static const double nameTagHwanoLeftFactor = 190 / designWidth;
+  static const double nameTagHwanoTopSafeFactor =
+      (432 - statusBarDesignHeight) / safeCanvasDesignHeight;
+  static const double nameTagHwanoWidthFactor = 72 / designWidth;
+  static const double nameTagHwanoHeightSafeFactor =
+      14 / safeCanvasDesignHeight;
+
+  static const double nameTagSeonghiLeftFactor = 131 / designWidth;
+  static const double nameTagSeonghiTopSafeFactor =
+      (461 - statusBarDesignHeight) / safeCanvasDesignHeight;
+  static const double nameTagSeonghiWidthFactor = 66 / designWidth;
+  static const double nameTagSeonghiHeightSafeFactor =
+      14 / safeCanvasDesignHeight;
+
+  static const double nameTagBeobaekLeftFactor = 169 / designWidth;
+  static const double nameTagBeobaekTopSafeFactor =
+      (579 - statusBarDesignHeight) / safeCanvasDesignHeight;
+  static const double nameTagBeobaekWidthFactor = 64 / designWidth;
+  static const double nameTagBeobaekHeightSafeFactor =
+      14 / safeCanvasDesignHeight;
+
+  static const double speechHwanoLeftFactor = 246 / designWidth;
+  static const double speechHwanoTopSafeFactor =
+      (400 - statusBarDesignHeight) / safeCanvasDesignHeight;
+  static const double speechHwanoWidthFactor = 90 / designWidth;
+  /// 26px box + ~4px tail tip.
+  static const double speechHwanoHeightSafeFactor =
+      30 / safeCanvasDesignHeight;
+
+  static const double speechBeobaekLeftFactor = 216 / designWidth;
+  static const double speechBeobaekTopSafeFactor =
+      (517 - statusBarDesignHeight) / safeCanvasDesignHeight;
+  static const double speechBeobaekWidthFactor = 36 / designWidth;
+  static const double speechBeobaekHeightSafeFactor =
+      30 / safeCanvasDesignHeight;
+
+  /// Name-tag padding [top, right, bottom, left].
+  static const double nameTagPaddingTop = 1;
+  static const double nameTagPaddingRight = 7;
+  static const double nameTagPaddingBottom = 1;
+  static const double nameTagPaddingLeft = 7;
 
   static const double plusLeftFactor = 314 / designWidth;
   static const double plusTopFactor = 687 / designHeight;

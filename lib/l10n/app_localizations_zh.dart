@@ -56,4 +56,29 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get defaultIslandName => 'Todoquest';
+
+  @override
+  String chapterTitle(int number) {
+    return '章节$number';
+  }
+
+  @override
+  String chapterEpisodeSub(int current, int total) {
+    return '$current/$total 集';
+  }
+
+  @override
+  String get characterTagHwano => '华诺 Lv.1000';
+
+  @override
+  String get characterTagSeonghi => '成熙 Lv.100';
+
+  @override
+  String get characterTagBeobaek => '白白 Lv.1';
+
+  @override
+  String get speechHwanoEncourage => '好，再来一个！';
+
+  @override
+  String get speechBeobaekMeow => '喵！';
 }
