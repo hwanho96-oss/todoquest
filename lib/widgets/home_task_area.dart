@@ -8,6 +8,7 @@ import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
 import '../theme/art_assets.dart';
 import '../theme/background_palette.dart';
+import 'glass_card.dart';
 import 'safe_asset_image.dart';
 
 /// Top home band for tasks: collapsed PageView or expanded full list.
@@ -107,13 +108,11 @@ class _HomeTaskAreaState extends State<HomeTaskArea>
                     AppSpacing.md,
                     AppSpacing.sm,
                   ),
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: palette.fieldBg,
-                      border: Border.all(color: palette.fieldBorder),
-                      borderRadius:
-                          BorderRadius.circular(AppSpacing.radiusMd),
-                    ),
+                  child: GlassCard(
+                    color: palette.fieldBg,
+                    border: Border.all(color: palette.fieldBorder),
+                    borderRadius:
+                        BorderRadius.circular(AppSpacing.radiusMd),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
