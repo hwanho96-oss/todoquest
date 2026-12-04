@@ -26,11 +26,22 @@ abstract final class ArtAssets {
   static const String tabCharacter = 'assets/icons/tab_character.png';
   static const String tabAnalysis = 'assets/icons/tab_analysis.png';
   static const String tabSettings = 'assets/icons/tab_settings.png';
+  /// Official Off check (white tile). Not the home incomplete check — see
+  /// [iconCheckUnchecked] (used from step 3-5).
   static const String iconCheckOff = 'assets/icons/icon_check_off.png';
   static const String iconCheckOn = 'assets/icons/icon_check_on.png';
+
+  /// Home incomplete quest check (gray tile from the Figma cyan). Prefer this
+  /// over [iconCheckOff] on home task cards.
+  static const String iconCheckUnchecked =
+      'assets/icons/icon_check_unchecked.png';
   static const String iconBook = 'assets/icons/icon_book.png';
   static const String iconSparkleGold = 'assets/icons/icon_sparkle_gold.png';
   static const String logoTodoquest = 'assets/icons/logo_todoquest.png';
+
+  /// Header wordmark only (no check mark). Prefer over [logoTodoquest] on home.
+  static const String logoTodoquestWordmark =
+      'assets/icons/logo_todoquest_wordmark.png';
 
   static const Map<String, String> _backgrounds = {
     'sky': skyBackgroundPath,
