@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_colors.dart';
-import '../theme/app_spacing.dart';
 import '../theme/art_assets.dart';
 import 'safe_asset_image.dart';
 
@@ -26,22 +24,11 @@ class WoodPlusButton extends StatelessWidget {
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: onPressed,
-          child: DecoratedBox(
-            decoration: const BoxDecoration(
-              boxShadow: [
-                BoxShadow(
-                  color: AppColors.plusShadow,
-                  offset: Offset(0, AppSpacing.plusShadowOffsetY),
-                  blurRadius: AppSpacing.plusShadowBlur,
-                ),
-              ],
-            ),
-            child: SizedBox.expand(
-              child: SafeAssetImage(
-                assetPath: ArtAssets.iconPlusWood,
-                label: tooltip,
-                fit: BoxFit.contain,
-              ),
+          child: SizedBox.expand(
+            child: SafeAssetImage(
+              assetPath: ArtAssets.iconPlusWood,
+              label: tooltip,
+              fit: BoxFit.contain,
             ),
           ),
         ),

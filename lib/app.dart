@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
+import 'core/app_scroll_behavior.dart';
 import 'l10n/app_localizations.dart';
 import 'screens/character/character_screen.dart';
 import 'screens/create/create_screen.dart';
@@ -95,6 +96,7 @@ class _TodoquestAppState extends State<TodoquestApp> {
 
           return MaterialApp.router(
             onGenerateTitle: (context) => AppLocalizations.of(context).appName,
+            scrollBehavior: const AppScrollBehavior(),
             theme: ThemeData(
               useMaterial3: true,
               brightness: brightness,

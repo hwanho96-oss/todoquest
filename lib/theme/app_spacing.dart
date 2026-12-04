@@ -105,7 +105,10 @@ abstract final class AppSpacing {
   static const double sheetBlurSigma = 12;
 
   /// Pull-down distance (logical px) required to expand the task sheet.
-  static const double pullToExpandThreshold = 80;
+  ///
+  /// Lower than the raw finger travel under [BouncingScrollPhysics] resistance
+  /// (≈48 overscroll ≈ 140px of finger drag).
+  static const double pullToExpandThreshold = 48;
 
   /// How long the pull spinner keeps spinning before the sheet expands.
   static const Duration pullToExpandSpinDuration = Duration(milliseconds: 400);
@@ -305,10 +308,12 @@ abstract final class AppSpacing {
   static const double tabBarIconGapFactor = 35 / designWidth;
 
   /// Tab bar padding [top, right, bottom, left].
-  static const double tabBarPaddingTop = 4;
-  static const double tabBarPaddingRight = 22;
-  static const double tabBarPaddingBottom = 4;
-  static const double tabBarPaddingLeft = 22;
+  /// Reduced by 1px vs cyan so a 1px [AppColors.tabBarStroke] border keeps
+  /// the outer pill at 48× design height / 345 width.
+  static const double tabBarPaddingTop = 3;
+  static const double tabBarPaddingRight = 21;
+  static const double tabBarPaddingBottom = 3;
+  static const double tabBarPaddingLeft = 21;
 
   /// Light glass blur for the floating tab pill.
   static const double tabBarBlurSigma = 8;
@@ -361,6 +366,13 @@ abstract final class AppSpacing {
   /// Gap between header bottom and collapsed handle (16 / 874).
   static const double handleCollapsedTopGapFactor =
       (108 - 66 - 26) / designHeight;
+
+  /// Gap between header bottom and collapsed task cards (33 / 874).
+  ///
+  /// Places the first card at cyan y=125 (SafeArea-relative ≈71):
+  /// 66 (header top) + 26 (header) + 33 = 125.
+  static const double collapsedTaskPanelTopGapFactor =
+      (125 - 66 - 26) / designHeight;
 
   /// Collapsed task-band height: 2×68 cards + 6 gap + dots/label.
   ///

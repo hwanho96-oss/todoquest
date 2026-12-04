@@ -43,6 +43,12 @@ class _HomeTaskAreaState extends State<HomeTaskArea>
   /// Current pull-down distance while overscrolling the collapsed list.
   double _pullDistance = 0;
 
+  /// Farthest pull reached during the active gesture (release threshold).
+  double _peakPull = 0;
+
+  /// True after the current gesture's release has been judged once.
+  bool _pullResolved = false;
+
   /// True while the post-threshold spinner runs before expanding.
   bool _pullSpinning = false;
 
@@ -99,8 +105,29 @@ class _HomeTaskAreaState extends State<HomeTaskArea>
     setState(() {
       _pullSpinning = false;
       _pullDistance = 0;
+      _peakPull = 0;
+      _pullResolved = false;
     });
     _syncHandlePlacement();
+  }
+
+  void _trackPullDistance(double next) {
+    if (next > _peakPull) _peakPull = next;
+    if ((next - _pullDistance).abs() > 0.5) {
+      setState(() => _pullDistance = next);
+    }
+  }
+
+  void _resolvePullRelease() {
+    if (_pullResolved || _pullSpinning || _expanded) return;
+    _pullResolved = true;
+    final peak = _peakPull;
+    _peakPull = 0;
+    if (peak >= AppSpacing.pullToExpandThreshold) {
+      _expandFromPull();
+    } else if (_pullDistance > 0) {
+      setState(() => _pullDistance = 0);
+    }
   }
 
   Future<void> _collapse() async {
@@ -154,34 +181,29 @@ class _HomeTaskAreaState extends State<HomeTaskArea>
     if (_expanded || _pullSpinning) return false;
     if (notification.metrics.axis != Axis.vertical) return false;
 
-    if (notification is ScrollUpdateNotification ||
-        notification is OverscrollNotification) {
+    if (notification is ScrollUpdateNotification) {
       final pixels = notification.metrics.pixels;
-      final overscroll = notification is OverscrollNotification
-          ? notification.overscroll
-          : 0.0;
-
-      double next = _pullDistance;
-      if (pixels < 0) {
-        next = -pixels;
-      } else if (overscroll < 0) {
-        next = _pullDistance - overscroll;
-      } else if (pixels >= 0 && overscroll >= 0) {
-        next = 0;
+      if (notification.dragDetails != null) {
+        // Finger still down — track distance; do not judge yet.
+        _pullResolved = false;
+        if (pixels < 0) {
+          _trackPullDistance(-pixels);
+        }
+      } else {
+        // First update after release (dragDetails == null): judge peak pull.
+        if (pixels < 0) {
+          _trackPullDistance(-pixels);
+        }
+        _resolvePullRelease();
       }
-
-      if ((next - _pullDistance).abs() > 0.5) {
-        setState(() => _pullDistance = next);
+    } else if (notification is OverscrollNotification) {
+      if (notification.overscroll < 0) {
+        _pullResolved = false;
+        _trackPullDistance(_pullDistance - notification.overscroll);
       }
-    }
-
-    if (notification is ScrollEndNotification) {
-      final distance = _pullDistance;
-      if (distance >= AppSpacing.pullToExpandThreshold) {
-        _expandFromPull();
-      } else if (distance > 0) {
-        setState(() => _pullDistance = 0);
-      }
+    } else if (notification is ScrollEndNotification) {
+      // Safety net if no null-dragDetails update arrived.
+      _resolvePullRelease();
     }
 
     return false;
@@ -348,7 +370,11 @@ class _CollapsedBody extends StatelessWidget {
                     right: 0,
                     child: IgnorePointer(
                       child: SizedBox(
-                        height: threshold * pullProgress.clamp(0.35, 1.0),
+                        // Keep full threshold height while spinning so the
+                        // spring-back does not collapse the indicator.
+                        height: pullSpinning
+                            ? threshold
+                            : threshold * pullProgress.clamp(0.35, 1.0),
                         child: Center(
                           child: pullSpinning
                               ? const CupertinoActivityIndicator()

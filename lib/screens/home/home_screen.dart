@@ -63,6 +63,10 @@ class HomeScreen extends StatelessWidget {
                               AppSpacing.headerTopInsetFactor,
                         ),
                         HomeHeader(palette: palette),
+                        SizedBox(
+                          height: MediaQuery.sizeOf(context).height *
+                              AppSpacing.collapsedTaskPanelTopGapFactor,
+                        ),
                       ],
                       const Expanded(
                         child: HomeTaskArea(),

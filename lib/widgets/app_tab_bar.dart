@@ -42,6 +42,7 @@ class AppTabBar extends StatelessWidget {
       color: AppColors.tabBar,
       borderRadius: BorderRadius.circular(AppSpacing.radiusCard),
       blurSigma: AppSpacing.tabBarBlurSigma,
+      border: Border.all(color: AppColors.tabBarStroke, width: 1),
       padding: const EdgeInsets.fromLTRB(
         AppSpacing.tabBarPaddingLeft,
         AppSpacing.tabBarPaddingTop,

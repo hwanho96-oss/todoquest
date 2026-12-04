@@ -106,6 +106,9 @@ abstract final class AppColors {
   /// Floating tab bar glass (white 20%).
   static const Color tabBar = Color(0x33FFFFFF);
 
+  /// Floating tab bar 1px light edge (white ≈65%).
+  static const Color tabBarStroke = Color(0xA6FFFFFF);
+
   /// Name-tag background (white 82%).
   static const Color nameTag = Color(0xD1FFFFFF);
 
