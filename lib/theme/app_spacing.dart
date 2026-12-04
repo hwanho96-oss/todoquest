@@ -98,6 +98,41 @@ abstract final class AppSpacing {
   /// Expanded sheet cards vertical gap (16 / 874).
   static const double cardGapExpandedFactor = 16 / designHeight;
 
+  /// Progress track height in logical px (spec 6).
+  static const double progressBarHeight = 6;
+
+  /// Fullscreen sheet backdrop blur sigma (spec 24; tuned by eye toward 12).
+  static const double sheetBlurSigma = 12;
+
+  /// Pull-down distance (logical px) required to expand the task sheet.
+  static const double pullToExpandThreshold = 80;
+
+  /// How long the pull spinner keeps spinning before the sheet expands.
+  static const Duration pullToExpandSpinDuration = Duration(milliseconds: 400);
+
+  /// Sheet content left inset (29 / 402).
+  static const double sheetContentLeftFactor = 29 / designWidth;
+
+  /// Gap below SafeArea before the sheet progress header (74 − 54).
+  static const double sheetProgressTopSafeFactor =
+      (74 - statusBarDesignHeight) / safeCanvasDesignHeight;
+
+  /// Gap between progress header row and the track (~12 design px).
+  static const double sheetProgressBarGap = 12;
+
+  /// Sheet gold-pill sparkle size (13 × 14).
+  static const double sheetGoldPillIconWidthFactor = 13 / designWidth;
+  static const double sheetGoldPillIconHeightFactor = 14 / designHeight;
+
+  /// Horizontal padding inside the sheet gold pill (~7).
+  static const double sheetGoldPillPaddingH = 7;
+
+  /// Gap between sparkle and gold text in the sheet pill (~6.3).
+  static const double sheetGoldPillGap = 6.3;
+
+  /// Gap between completed-section label and the divider line.
+  static const double sheetSectionGap = 12;
+
   /// Quest check size (20 / 402).
   static const double checkSizeFactor = 20 / designWidth;
 
@@ -327,16 +362,15 @@ abstract final class AppSpacing {
   static const double handleCollapsedTopGapFactor =
       (108 - 66 - 26) / designHeight;
 
-  /// Collapsed task-band height: handle + 2×68 cards + 6 gap + dots/label.
+  /// Collapsed task-band height: 2×68 cards + 6 gap + dots/label.
   ///
-  /// Measured against screen height (tab bar already excluded by the shell).
+  /// The collapsed black handle was removed (pull-to-expand replaces it);
+  /// content is lifted so that gap is not left empty. Measured against
+  /// screen height (tab bar already excluded by the shell).
   static double collapsedTaskAreaHeight(double screenHeight) {
-    final handleTopGap = screenHeight * handleCollapsedTopGapFactor;
-    final handleBlock =
-        handleTopGap + handleHitPadding * 2 + handleHeight;
     final cards = 2 * (screenHeight * cardHeightFactor) +
         screenHeight * cardGapCollapsedFactor;
-    return handleBlock + cards + pageDotsBlockHeight;
+    return cards + pageDotsBlockHeight;
   }
 
   /// Island width as a fraction of available scene width.

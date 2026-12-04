@@ -52,6 +52,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get completedSection => 'Completed';
 
   @override
+  String completedSectionCount(int count) {
+    return 'Completed · $count';
+  }
+
+  @override
   String get createQuest => 'Create quest';
 
   @override

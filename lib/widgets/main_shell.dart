@@ -25,7 +25,8 @@ class MainShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final palette = context.watch<AppState>().palette;
+    final state = context.watch<AppState>();
+    final palette = state.palette;
     final selected = navigationShell.currentIndex;
     final size = MediaQuery.sizeOf(context);
     final bottomSafe = MediaQuery.paddingOf(context).bottom;
@@ -39,8 +40,8 @@ class MainShell extends StatelessWidget {
       bottomSafeInset: bottomSafe,
     );
 
-    // Home hosts its own wood-plus at the cyan position; keep FAB on other tabs.
-    final showShellFab = selected != 0;
+    // Home hosts its own wood-plus; hide shell FAB on home and while expanded.
+    final showShellFab = selected != 0 && !state.homeTasksExpanded;
     final isHome = selected == 0;
 
     final media = MediaQuery.of(context);

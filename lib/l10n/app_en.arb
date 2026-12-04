@@ -70,6 +70,16 @@
   "@completedSection": {
     "description": "Section header for finished tasks"
   },
+  "completedSectionCount": "Completed · {count}",
+  "@completedSectionCount": {
+    "description": "Expanded sheet divider label with completed count",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
   "createQuest": "Create quest",
   "@createQuest": {
     "description": "Semantics label for the floating create button"

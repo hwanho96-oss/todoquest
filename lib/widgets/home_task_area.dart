@@ -1,7 +1,12 @@
+import 'package:flutter/cupertino.dart' show CupertinoActivityIndicator;
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../l10n/app_localizations.dart';
+import '../state/app_state.dart';
+import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
+import 'glass_card.dart';
 import 'page_dots.dart';
 import 'panel_handle.dart';
 import 'task_pages/all_tasks_page.dart';
@@ -34,6 +39,12 @@ class _HomeTaskAreaState extends State<HomeTaskArea>
 
   /// True from drag start until the snap animation completes.
   bool _deferHandlePlacement = false;
+
+  /// Current pull-down distance while overscrolling the collapsed list.
+  double _pullDistance = 0;
+
+  /// True while the post-threshold spinner runs before expanding.
+  bool _pullSpinning = false;
 
   bool get _expanded => _expandController.value > 0.5;
 
@@ -71,12 +82,34 @@ class _HomeTaskAreaState extends State<HomeTaskArea>
     }
   }
 
-  void _toggleExpanded() {
-    if (_expanded) {
-      _expandController.reverse();
-    } else {
-      _expandController.forward();
-    }
+  void _setExpandedFlag(bool value) {
+    context.read<AppState>().setHomeTasksExpanded(value);
+  }
+
+  Future<void> _expandFromPull() async {
+    if (_pullSpinning || _expanded) return;
+    setState(() => _pullSpinning = true);
+    await Future<void>.delayed(AppSpacing.pullToExpandSpinDuration);
+    if (!mounted) return;
+    _setExpandedFlag(true);
+    await WidgetsBinding.instance.endOfFrame;
+    if (!mounted) return;
+    await _expandController.forward();
+    if (!mounted) return;
+    setState(() {
+      _pullSpinning = false;
+      _pullDistance = 0;
+    });
+    _syncHandlePlacement();
+  }
+
+  Future<void> _collapse() async {
+    final tick = _expandController.reverse();
+    await tick;
+    if (!mounted) return;
+    _deferHandlePlacement = false;
+    _syncHandlePlacement();
+    _setExpandedFlag(false);
   }
 
   void _onHandleDragStart(DragStartDetails details) {
@@ -109,11 +142,49 @@ class _HomeTaskAreaState extends State<HomeTaskArea>
       if (!mounted) return;
       _deferHandlePlacement = false;
       _syncHandlePlacement();
+      _setExpandedFlag(_expandController.isCompleted);
     });
   }
 
   void _bumpDotsActivity() {
     setState(() => _dotsActivityTick++);
+  }
+
+  bool _onCollapsedScrollNotification(ScrollNotification notification) {
+    if (_expanded || _pullSpinning) return false;
+    if (notification.metrics.axis != Axis.vertical) return false;
+
+    if (notification is ScrollUpdateNotification ||
+        notification is OverscrollNotification) {
+      final pixels = notification.metrics.pixels;
+      final overscroll = notification is OverscrollNotification
+          ? notification.overscroll
+          : 0.0;
+
+      double next = _pullDistance;
+      if (pixels < 0) {
+        next = -pixels;
+      } else if (overscroll < 0) {
+        next = _pullDistance - overscroll;
+      } else if (pixels >= 0 && overscroll >= 0) {
+        next = 0;
+      }
+
+      if ((next - _pullDistance).abs() > 0.5) {
+        setState(() => _pullDistance = next);
+      }
+    }
+
+    if (notification is ScrollEndNotification) {
+      final distance = _pullDistance;
+      if (distance >= AppSpacing.pullToExpandThreshold) {
+        _expandFromPull();
+      } else if (distance > 0) {
+        setState(() => _pullDistance = 0);
+      }
+    }
+
+    return false;
   }
 
   String _pageLabel(AppLocalizations l10n, int index) {
@@ -131,8 +202,6 @@ class _HomeTaskAreaState extends State<HomeTaskArea>
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final screenHeight = MediaQuery.sizeOf(context).height;
-    final handleTopGap =
-        screenHeight * AppSpacing.handleCollapsedTopGapFactor;
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -150,14 +219,37 @@ class _HomeTaskAreaState extends State<HomeTaskArea>
             final showExpanded = t > 0.15;
 
             final handle = PanelHandle(
-              widthFactor: _handleAtBottom
-                  ? AppSpacing.handleExpandedWidthFactor
-                  : AppSpacing.handleCollapsedWidthFactor,
-              onTap: _toggleExpanded,
+              widthFactor: AppSpacing.handleExpandedWidthFactor,
+              onTap: _collapse,
               onDragStart: _onHandleDragStart,
               onDragUpdate: (details) =>
                   _onHandleDragUpdate(details, expandExtent),
               onDragEnd: _onHandleDragEnd,
+            );
+
+            final body = showExpanded
+                ? const ExpandedTasksBody()
+                : _CollapsedBody(
+                    pageController: _pageController,
+                    pageIndex: _pageIndex,
+                    pageCount: _pageCount,
+                    pageLabel: _pageLabel(l10n, _pageIndex),
+                    dotsActivityTick: _dotsActivityTick,
+                    pullDistance: _pullDistance,
+                    pullSpinning: _pullSpinning,
+                    onPageChanged: (index) {
+                      setState(() => _pageIndex = index);
+                    },
+                    onSwipeActivity: _bumpDotsActivity,
+                    onScrollNotification: _onCollapsedScrollNotification,
+                  );
+
+            final column = Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(child: body),
+                if (_handleAtBottom || showExpanded) handle,
+              ],
             );
 
             return Align(
@@ -165,31 +257,22 @@ class _HomeTaskAreaState extends State<HomeTaskArea>
               child: SizedBox(
                 height: heightValue,
                 width: double.infinity,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (!_handleAtBottom) ...[
-                      SizedBox(height: handleTopGap),
-                      handle,
-                    ],
-                    Expanded(
-                      child: showExpanded
-                          ? const ExpandedTasksBody()
-                          : _CollapsedBody(
-                              pageController: _pageController,
-                              pageIndex: _pageIndex,
-                              pageCount: _pageCount,
-                              pageLabel: _pageLabel(l10n, _pageIndex),
-                              dotsActivityTick: _dotsActivityTick,
-                              onPageChanged: (index) {
-                                setState(() => _pageIndex = index);
-                              },
-                              onSwipeActivity: _bumpDotsActivity,
-                            ),
-                    ),
-                    if (_handleAtBottom) handle,
-                  ],
-                ),
+                child: showExpanded
+                    ? GlassCard(
+                        color: AppColors.sheetFill,
+                        blurSigma: AppSpacing.sheetBlurSigma,
+                        borderRadius: const BorderRadius.vertical(
+                          bottom: Radius.circular(
+                            AppSpacing.radiusSheetBottom,
+                          ),
+                        ),
+                        border: Border.all(
+                          color: AppColors.sheetStroke,
+                          width: 1,
+                        ),
+                        child: column,
+                      )
+                    : column,
               ),
             );
           },
@@ -206,8 +289,11 @@ class _CollapsedBody extends StatelessWidget {
     required this.pageCount,
     required this.pageLabel,
     required this.dotsActivityTick,
+    required this.pullDistance,
+    required this.pullSpinning,
     required this.onPageChanged,
     required this.onSwipeActivity,
+    required this.onScrollNotification,
   });
 
   final PageController pageController;
@@ -215,34 +301,64 @@ class _CollapsedBody extends StatelessWidget {
   final int pageCount;
   final String pageLabel;
   final int dotsActivityTick;
+  final double pullDistance;
+  final bool pullSpinning;
   final ValueChanged<int> onPageChanged;
   final VoidCallback onSwipeActivity;
+  final NotificationListenerCallback<ScrollNotification> onScrollNotification;
 
   @override
   Widget build(BuildContext context) {
+    final threshold = AppSpacing.pullToExpandThreshold;
+    final pullProgress =
+        (pullDistance / threshold).clamp(0.0, 1.0);
+    final showSpinner = pullSpinning || pullDistance > 0.5;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Expanded(
           child: NotificationListener<ScrollNotification>(
             onNotification: (notification) {
-              if (notification.depth != 0) return false;
-              if (notification.metrics.axis != Axis.horizontal) {
+              if (notification.depth == 0 &&
+                  notification.metrics.axis == Axis.horizontal) {
+                if (notification is ScrollStartNotification ||
+                    notification is ScrollEndNotification) {
+                  onSwipeActivity();
+                }
                 return false;
               }
-              if (notification is ScrollStartNotification ||
-                  notification is ScrollEndNotification) {
-                onSwipeActivity();
-              }
-              return false;
+              return onScrollNotification(notification);
             },
-            child: PageView(
-              controller: pageController,
-              onPageChanged: onPageChanged,
-              children: const [
-                AllTasksPage(),
-                TasksPage(),
-                AnalysisPage(),
+            child: Stack(
+              children: [
+                PageView(
+                  controller: pageController,
+                  onPageChanged: onPageChanged,
+                  children: const [
+                    AllTasksPage(),
+                    TasksPage(),
+                    AnalysisPage(),
+                  ],
+                ),
+                if (showSpinner)
+                  Positioned(
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    child: IgnorePointer(
+                      child: SizedBox(
+                        height: threshold * pullProgress.clamp(0.35, 1.0),
+                        child: Center(
+                          child: pullSpinning
+                              ? const CupertinoActivityIndicator()
+                              : CupertinoActivityIndicator.partiallyRevealed(
+                                  progress: pullProgress,
+                                ),
+                        ),
+                      ),
+                    ),
+                  ),
               ],
             ),
           ),

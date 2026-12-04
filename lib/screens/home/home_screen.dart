@@ -24,6 +24,7 @@ class HomeScreen extends StatelessWidget {
     final backgroundId = palette.id.isEmpty
         ? ArtAssets.defaultBackgroundId
         : palette.id;
+    final tasksExpanded = state.homeTasksExpanded;
 
     // Injected by MainShell: floating tab bar + bottom gap (+ device safe).
     final tabOccupied = MediaQuery.paddingOf(context).bottom;
@@ -56,39 +57,43 @@ class HomeScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      SizedBox(
-                        height: MediaQuery.sizeOf(context).height *
-                            AppSpacing.headerTopInsetFactor,
-                      ),
-                      HomeHeader(palette: palette),
+                      if (!tasksExpanded) ...[
+                        SizedBox(
+                          height: MediaQuery.sizeOf(context).height *
+                              AppSpacing.headerTopInsetFactor,
+                        ),
+                        HomeHeader(palette: palette),
+                      ],
                       const Expanded(
                         child: HomeTaskArea(),
                       ),
                     ],
                   ),
                 ),
-                Positioned(
-                  left: w * AppSpacing.memoryLeftFactor,
-                  bottom: tabOccupied +
-                      bodyHeight * AppSpacing.memoryBottomFromTabFactor,
-                  width: w * AppSpacing.memoryWidthFactor,
-                  height: bodyHeight * AppSpacing.memoryHeightInHomeFactor,
-                  child: MemoryCard(
-                    title: l10n.memoryCardTitle,
-                    subtitle: l10n.memoryCardSubtitle,
+                if (!tasksExpanded)
+                  Positioned(
+                    left: w * AppSpacing.memoryLeftFactor,
+                    bottom: tabOccupied +
+                        bodyHeight * AppSpacing.memoryBottomFromTabFactor,
+                    width: w * AppSpacing.memoryWidthFactor,
+                    height: bodyHeight * AppSpacing.memoryHeightInHomeFactor,
+                    child: MemoryCard(
+                      title: l10n.memoryCardTitle,
+                      subtitle: l10n.memoryCardSubtitle,
+                    ),
                   ),
-                ),
-                Positioned(
-                  left: w * AppSpacing.plusLeftFactor,
-                  bottom: tabOccupied +
-                      bodyHeight * AppSpacing.plusBottomFromTabFactor,
-                  width: w * AppSpacing.plusWidthFactor,
-                  height: bodyHeight * AppSpacing.plusHeightInHomeFactor,
-                  child: WoodPlusButton(
-                    tooltip: l10n.createQuest,
-                    onPressed: () => context.push('/create'),
+                if (!tasksExpanded)
+                  Positioned(
+                    left: w * AppSpacing.plusLeftFactor,
+                    bottom: tabOccupied +
+                        bodyHeight * AppSpacing.plusBottomFromTabFactor,
+                    width: w * AppSpacing.plusWidthFactor,
+                    height: bodyHeight * AppSpacing.plusHeightInHomeFactor,
+                    child: WoodPlusButton(
+                      tooltip: l10n.createQuest,
+                      onPressed: () => context.push('/create'),
+                    ),
                   ),
-                ),
               ],
             );
           },

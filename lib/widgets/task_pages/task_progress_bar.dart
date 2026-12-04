@@ -15,7 +15,7 @@ class TaskProgressBar extends StatelessWidget {
       borderRadius: BorderRadius.circular(AppSpacing.radiusHandle),
       child: LinearProgressIndicator(
         value: value.clamp(0.0, 1.0),
-        minHeight: AppSpacing.sm,
+        minHeight: AppSpacing.progressBarHeight,
         backgroundColor: AppColors.track,
         color: AppColors.gold,
       ),

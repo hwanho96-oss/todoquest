@@ -18,6 +18,9 @@ class AllTasksPage extends StatelessWidget {
 
     return ListView.builder(
       padding: EdgeInsets.zero,
+      physics: const AlwaysScrollableScrollPhysics(
+        parent: BouncingScrollPhysics(),
+      ),
       itemCount: tasks.length,
       itemBuilder: (context, index) {
         final task = tasks[index];

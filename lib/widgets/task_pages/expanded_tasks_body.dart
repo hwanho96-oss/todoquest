@@ -11,7 +11,7 @@ import '../safe_asset_image.dart';
 import '../task_card.dart';
 import 'task_progress_bar.dart';
 
-/// Expanded task list body. Visual polish is deferred to step 3-12.
+/// Fullscreen task sheet body: progress header + incomplete / completed lists.
 class ExpandedTasksBody extends StatelessWidget {
   const ExpandedTasksBody({super.key});
 
@@ -19,62 +19,116 @@ class ExpandedTasksBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final state = context.watch<AppState>();
+    final size = MediaQuery.sizeOf(context);
     final pending = state.routineTasksNearestFirst();
     final done = state.completedTasks;
 
+    final horizontalPad = size.width * AppSpacing.sheetContentLeftFactor;
+    final topPad = size.height * AppSpacing.sheetProgressTopSafeFactor;
+    final cardGap = size.height * AppSpacing.cardGapExpandedFactor;
+    final iconW = size.width * AppSpacing.sheetGoldPillIconWidthFactor;
+    final iconH = size.height * AppSpacing.sheetGoldPillIconHeightFactor;
+    final progress = state.totalCount == 0
+        ? 0.0
+        : state.completedCount / state.totalCount;
+
     return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.md,
-        AppSpacing.md,
-        AppSpacing.md,
+      padding: EdgeInsets.fromLTRB(
+        horizontalPad,
+        topPad,
+        horizontalPad,
         AppSpacing.xs,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            l10n.todayProgress(state.completedCount, state.totalCount),
-            style: AppTextStyles.body.copyWith(color: AppColors.white),
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          TaskProgressBar(
-            value: state.totalCount == 0
-                ? 0
-                : state.completedCount / state.totalCount,
-          ),
-          const SizedBox(height: AppSpacing.sm),
           Row(
             children: [
-              SafeAssetImage(
-                assetPath: ArtAssets.iconSparkleGold,
-                label: 'gold',
-                width: AppSpacing.headerIconSize,
-                height: AppSpacing.headerIconSize,
+              Expanded(
+                child: Text(
+                  l10n.todayProgress(state.completedCount, state.totalCount),
+                  style: AppTextStyles.todayProgress.copyWith(
+                    color: AppColors.white,
+                  ),
+                ),
               ),
-              const SizedBox(width: AppSpacing.xs),
-              Text(
-                l10n.goldProgress(state.gold, state.goldGoal),
-                style: AppTextStyles.caption.copyWith(
-                  color: AppColors.white,
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  color: AppColors.pillWhite,
+                  borderRadius:
+                      BorderRadius.circular(AppSpacing.radiusGoldPill),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.sheetGoldPillPaddingH,
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      SafeAssetImage(
+                        assetPath: ArtAssets.iconSparkleGold,
+                        label: 'gold',
+                        width: iconW,
+                        height: iconH,
+                        fit: BoxFit.contain,
+                      ),
+                      const SizedBox(width: AppSpacing.sheetGoldPillGap),
+                      Text(
+                        l10n.goldProgress(state.gold, state.goldGoal),
+                        style: AppTextStyles.goldPill.copyWith(
+                          color: AppColors.textPurple,
+                          height: 16 / 9,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: AppSpacing.sheetProgressBarGap),
+          TaskProgressBar(value: progress),
+          SizedBox(height: cardGap),
           Expanded(
             child: ListView(
+              padding: EdgeInsets.zero,
+              physics: const AlwaysScrollableScrollPhysics(
+                parent: BouncingScrollPhysics(),
+              ),
               children: [
-                ...pending.map((task) => TaskCard(task: task)),
+                ...pending.map(
+                  (task) => TaskCard(
+                    task: task,
+                    gapFactor: AppSpacing.cardGapExpandedFactor,
+                  ),
+                ),
                 if (done.isNotEmpty) ...[
-                  const SizedBox(height: AppSpacing.md),
-                  Text(
-                    l10n.completedSection,
-                    style: AppTextStyles.sectionLabel.copyWith(
-                      color: AppColors.section,
+                  Padding(
+                    padding: EdgeInsets.only(bottom: cardGap),
+                    child: Row(
+                      children: [
+                        Text(
+                          l10n.completedSectionCount(done.length),
+                          style: AppTextStyles.sectionLabel.copyWith(
+                            color: AppColors.section,
+                          ),
+                        ),
+                        const SizedBox(width: AppSpacing.sheetSectionGap),
+                        const Expanded(
+                          child: ColoredBox(
+                            color: AppColors.sectionLine,
+                            child: SizedBox(height: 1),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  const SizedBox(height: AppSpacing.sm),
-                  ...done.map((task) => TaskCard(task: task)),
+                  ...done.map(
+                    (task) => TaskCard(
+                      task: task,
+                      gapFactor: AppSpacing.cardGapExpandedFactor,
+                    ),
+                  ),
                 ],
               ],
             ),

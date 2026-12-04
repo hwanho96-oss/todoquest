@@ -20,19 +20,19 @@ class AnalysisPage extends StatelessWidget {
         ? 0.0
         : state.completedCount / state.totalCount;
 
-    return Padding(
+    return ListView(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            l10n.todayProgress(state.completedCount, state.totalCount),
-            style: AppTextStyles.body.copyWith(color: AppColors.white),
-          ),
-          const SizedBox(height: AppSpacing.md),
-          TaskProgressBar(value: progress),
-        ],
+      physics: const AlwaysScrollableScrollPhysics(
+        parent: BouncingScrollPhysics(),
       ),
+      children: [
+        Text(
+          l10n.todayProgress(state.completedCount, state.totalCount),
+          style: AppTextStyles.body.copyWith(color: AppColors.white),
+        ),
+        const SizedBox(height: AppSpacing.md),
+        TaskProgressBar(value: progress),
+      ],
     );
   }
 }

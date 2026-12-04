@@ -34,9 +34,15 @@ class AppState extends ChangeNotifier {
   DateTime? _firstLaunchDay;
   final List<TaskItem> _tasks = _buildSampleTasks();
 
+  /// Ephemeral UI flag: home task sheet is expanded. Not persisted.
+  bool _homeTasksExpanded = false;
+
   String get backgroundId => _backgroundId;
   String get islandId => _islandId;
   String get characterId => _characterId;
+
+  /// Whether the home fullscreen task sheet is open (session-only).
+  bool get homeTasksExpanded => _homeTasksExpanded;
 
   /// Persisted island name, or null when the localized default should be shown.
   String? get islandName {
@@ -107,6 +113,13 @@ class AppState extends ChangeNotifier {
       );
     }
 
+    notifyListeners();
+  }
+
+  /// Shows or hides the fullscreen home task sheet. Not written to prefs.
+  void setHomeTasksExpanded(bool value) {
+    if (_homeTasksExpanded == value) return;
+    _homeTasksExpanded = value;
     notifyListeners();
   }
 

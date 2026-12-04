@@ -15,9 +15,16 @@ import 'reward_pill.dart';
 /// Reuses [GlassCard], [QuestCheck], and [RewardPill]. No strikethrough on
 /// completed titles (matches Figma). Toggle calls [AppState.toggleTaskCompleted].
 class TaskCard extends StatelessWidget {
-  const TaskCard({super.key, required this.task});
+  const TaskCard({
+    super.key,
+    required this.task,
+    this.gapFactor = AppSpacing.cardGapCollapsedFactor,
+  });
 
   final TaskItem task;
+
+  /// Bottom gap as a fraction of screen height (collapsed 6px, expanded 16px).
+  final double gapFactor;
 
   String _formatTime(DateTime time) {
     final hour = time.hour.toString().padLeft(2, '0');
@@ -42,7 +49,7 @@ class TaskCard extends StatelessWidget {
     final checkLeft = size.width * AppSpacing.cardCheckLeftFactor;
     final titleGap = size.width * AppSpacing.cardCheckTitleGapFactor;
     final rewardRight = size.width * AppSpacing.cardRewardRightFactor;
-    final listGap = size.height * AppSpacing.cardGapCollapsedFactor;
+    final listGap = size.height * gapFactor;
 
     final subColor = completed ? AppColors.white74 : AppColors.subtitle;
 

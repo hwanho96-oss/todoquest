@@ -52,6 +52,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get completedSection => '완료';
 
   @override
+  String completedSectionCount(int count) {
+    return '완료 · $count';
+  }
+
+  @override
   String get createQuest => '퀘스트 만들기';
 
   @override

@@ -12,6 +12,7 @@
   "todayProgress": "今日 {completed}/{total} 完成",
   "goldProgress": "{current}/{goal}",
   "completedSection": "已完成",
+  "completedSectionCount": "已完成 · {count}",
   "createQuest": "创建任务",
   "defaultIslandName": "Todoquest",
   "chapterTitle": "章节{number}",

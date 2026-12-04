@@ -174,6 +174,12 @@ abstract class AppLocalizations {
   /// **'Completed'**
   String get completedSection;
 
+  /// Expanded sheet divider label with completed count
+  ///
+  /// In en, this message translates to:
+  /// **'Completed · {count}'**
+  String completedSectionCount(int count);
+
   /// Semantics label for the floating create button
   ///
   /// In en, this message translates to:

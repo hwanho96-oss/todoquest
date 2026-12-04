@@ -52,6 +52,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get completedSection => '已完成';
 
   @override
+  String completedSectionCount(int count) {
+    return '已完成 · $count';
+  }
+
+  @override
   String get createQuest => '创建任务';
 
   @override
