@@ -7,6 +7,7 @@ class TaskItem {
     this.isCompleted = false,
     this.goldAwarded = false,
     this.goldReward = 10,
+    this.memo,
   });
 
   final String id;
@@ -21,4 +22,7 @@ class TaskItem {
   bool goldAwarded;
 
   final int goldReward;
+
+  /// Display-only subtitle under the time. Not persisted; no editor yet.
+  final String? memo;
 }

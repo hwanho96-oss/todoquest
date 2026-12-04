@@ -65,6 +65,15 @@ abstract final class AppSpacing {
   /// Incomplete task card height / design height (68 / 874).
   static const double cardHeightFactor = 68 / designHeight;
 
+  /// Check inset from card left edge (18 / 402).
+  static const double cardCheckLeftFactor = 18 / designWidth;
+
+  /// Gap between check and title (12 / 402).
+  static const double cardCheckTitleGapFactor = 12 / designWidth;
+
+  /// Right inset for reward pill area (approx 18 / 402, mirrors left).
+  static const double cardRewardRightFactor = 18 / designWidth;
+
   /// Completed task card width / design width (350 / 402).
   static const double cardCompletedWidthFactor = 350 / designWidth;
 

@@ -3,15 +3,13 @@ import 'package:provider/provider.dart';
 
 import '../l10n/app_localizations.dart';
 import '../state/app_state.dart';
-import '../state/task_item.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
 import '../theme/art_assets.dart';
 import '../theme/background_palette.dart';
 import 'glass_card.dart';
-import 'quest_check.dart';
-import 'reward_pill.dart';
 import 'safe_asset_image.dart';
+import 'task_card.dart';
 
 /// Top home band for tasks: collapsed PageView or expanded full list.
 class HomeTaskArea extends StatefulWidget {
@@ -321,9 +319,7 @@ class _ExpandedBody extends StatelessWidget {
           Expanded(
             child: ListView(
               children: [
-                ...pending.map(
-                  (task) => _TaskRow(task: task, palette: palette),
-                ),
+                ...pending.map((task) => TaskCard(task: task)),
                 if (done.isNotEmpty) ...[
                   const SizedBox(height: AppSpacing.md),
                   Text(
@@ -333,9 +329,7 @@ class _ExpandedBody extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: AppSpacing.sm),
-                  ...done.map(
-                    (task) => _TaskRow(task: task, palette: palette),
-                  ),
+                  ...done.map((task) => TaskCard(task: task)),
                 ],
               ],
             ),
@@ -366,7 +360,7 @@ class _RoutinePage extends StatelessWidget {
       child: ListView.builder(
         itemCount: tasks.length,
         itemBuilder: (context, index) {
-          return _TaskRow(task: tasks[index], palette: palette);
+          return TaskCard(task: tasks[index]);
         },
       ),
     );
@@ -418,58 +412,6 @@ class _ProgressBar extends StatelessWidget {
         minHeight: AppSpacing.sm,
         backgroundColor: palette.fieldBorder,
         color: palette.textPrimary,
-      ),
-    );
-  }
-}
-
-class _TaskRow extends StatelessWidget {
-  const _TaskRow({required this.task, required this.palette});
-
-  final TaskItem task;
-  final BackgroundPalette palette;
-
-  String _formatTime(DateTime time) {
-    final hour = time.hour.toString().padLeft(2, '0');
-    final minute = time.minute.toString().padLeft(2, '0');
-    return '$hour:$minute';
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final state = context.read<AppState>();
-
-    return InkWell(
-      onTap: () => state.toggleTaskCompleted(task.id),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-        child: Row(
-          children: [
-            QuestCheck(isCompleted: task.isCompleted),
-            const SizedBox(width: AppSpacing.sm),
-            Expanded(
-              child: Text(
-                task.title,
-                style: AppTextStyles.body.copyWith(
-                  color: palette.textPrimary,
-                  decoration:
-                      task.isCompleted ? TextDecoration.lineThrough : null,
-                ),
-              ),
-            ),
-            Text(
-              _formatTime(task.scheduledTime),
-              style: AppTextStyles.caption.copyWith(
-                color: palette.textSecondary,
-              ),
-            ),
-            const SizedBox(width: AppSpacing.xs),
-            RewardPill(
-              amount: task.goldReward,
-              isCompleted: task.isCompleted,
-            ),
-          ],
-        ),
       ),
     );
   }
