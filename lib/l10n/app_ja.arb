@@ -20,5 +20,7 @@
   "characterTagSeonghi": "ソンヒ Lv.100",
   "characterTagBeobaek": "ボベキ Lv.1",
   "speechHwanoEncourage": "よし、もう一つ！",
-  "speechBeobaekMeow": "にゃ！"
+  "speechBeobaekMeow": "にゃ！",
+  "memoryCardTitle": "記憶のかけらを1つ見つけました！",
+  "memoryCardSubtitle": "記憶図鑑に追加されました · 見に行く ›"
 }

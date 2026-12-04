@@ -20,5 +20,7 @@
   "characterTagSeonghi": "성희 Lv.100",
   "characterTagBeobaek": "버백이 Lv.1",
   "speechHwanoEncourage": "좋아, 하나 더!",
-  "speechBeobaekMeow": "냐!"
+  "speechBeobaekMeow": "냐!",
+  "memoryCardTitle": "기억 조각 1개를 찾았어요!",
+  "memoryCardSubtitle": "기억 도감에 추가됐어요 · 보러 가기 ›"
 }

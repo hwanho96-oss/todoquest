@@ -211,13 +211,49 @@ abstract final class AppSpacing {
 
   static const double plusLeftFactor = 314 / designWidth;
   static const double plusTopFactor = 687 / designHeight;
+  static const double plusTopSafeFactor =
+      (687 - statusBarDesignHeight) / safeCanvasDesignHeight;
   static const double plusWidthFactor = 60 / designWidth;
   static const double plusHeightFactor = 60 / designHeight;
+  static const double plusHeightSafeFactor = 60 / safeCanvasDesignHeight;
+
+  /// Home body maps to cyan y 54…805 (above the tab bar).
+  static const double homeBodyDesignHeight = 805 - statusBarDesignHeight;
+
+  /// Gap from tab-bar top (HomeScreen bottom) up to the plus bottom (805−747).
+  static const double plusBottomFromTabFactor =
+      (805 - 687 - 60) / homeBodyDesignHeight;
+
+  /// Plus height as a fraction of the home body (above tab bar).
+  static const double plusHeightInHomeFactor = 60 / homeBodyDesignHeight;
+
+  /// Plus drop shadow (cyan: offset 0,4 blur 4).
+  static const double plusShadowOffsetY = 4;
+  static const double plusShadowBlur = 4;
 
   static const double memoryLeftFactor = 23 / designWidth;
   static const double memoryTopFactor = 692 / designHeight;
+  static const double memoryTopSafeFactor =
+      (692 - statusBarDesignHeight) / safeCanvasDesignHeight;
   static const double memoryWidthFactor = 268 / designWidth;
   static const double memoryHeightFactor = 64 / designHeight;
+  static const double memoryHeightSafeFactor = 64 / safeCanvasDesignHeight;
+
+  /// Gap from tab-bar top up to the memory-card bottom (805−756).
+  static const double memoryBottomFromTabFactor =
+      (805 - 692 - 64) / homeBodyDesignHeight;
+
+  /// Memory card height as a fraction of the home body (above tab bar).
+  static const double memoryHeightInHomeFactor = 64 / homeBodyDesignHeight;
+
+  /// Memory card inner layout (local design px → width/height factors).
+  static const double memoryIconLeftFactor = 14 / 268;
+  static const double memoryIconTopFactor = 17 / 64;
+  static const double memoryIconWidthFactor = 28 / 268;
+  static const double memoryIconHeightFactor = 29.17 / 64;
+  static const double memoryTitleLeftFactor = 52 / 268;
+  static const double memoryTitleTopFactor = 11 / 64;
+  static const double memorySubTopFactor = 34 / 64;
 
   static const double tabBarLeftFactor = 29 / designWidth;
   static const double tabBarTopFactor = 805 / designHeight;

@@ -81,4 +81,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get speechBeobaekMeow => 'Nya!';
+
+  @override
+  String get memoryCardTitle => 'You found 1 memory shard!';
+
+  @override
+  String get memoryCardSubtitle => 'Added to the memory codex · View ›';
 }

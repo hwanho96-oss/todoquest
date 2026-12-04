@@ -81,4 +81,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get speechBeobaekMeow => '喵！';
+
+  @override
+  String get memoryCardTitle => '找到了1个记忆碎片！';
+
+  @override
+  String get memoryCardSubtitle => '已加入记忆图鉴 · 去看看 ›';
 }

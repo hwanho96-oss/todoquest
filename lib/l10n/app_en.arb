@@ -121,5 +121,13 @@
   "speechBeobaekMeow": "Nya!",
   "@speechBeobaekMeow": {
     "description": "Beobaek speech bubble on the home scene"
+  },
+  "memoryCardTitle": "You found 1 memory shard!",
+  "@memoryCardTitle": {
+    "description": "Home memory card title (visual only)"
+  },
+  "memoryCardSubtitle": "Added to the memory codex · View ›",
+  "@memoryCardSubtitle": {
+    "description": "Home memory card subtitle (visual only, no navigation yet)"
   }
 }

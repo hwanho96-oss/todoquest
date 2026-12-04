@@ -81,4 +81,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get speechBeobaekMeow => '냐!';
+
+  @override
+  String get memoryCardTitle => '기억 조각 1개를 찾았어요!';
+
+  @override
+  String get memoryCardSubtitle => '기억 도감에 추가됐어요 · 보러 가기 ›';
 }

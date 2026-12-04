@@ -81,4 +81,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get speechBeobaekMeow => 'にゃ！';
+
+  @override
+  String get memoryCardTitle => '記憶のかけらを1つ見つけました！';
+
+  @override
+  String get memoryCardSubtitle => '記憶図鑑に追加されました · 見に行く ›';
 }

@@ -227,6 +227,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nya!'**
   String get speechBeobaekMeow;
+
+  /// Home memory card title (visual only)
+  ///
+  /// In en, this message translates to:
+  /// **'You found 1 memory shard!'**
+  String get memoryCardTitle;
+
+  /// Home memory card subtitle (visual only, no navigation yet)
+  ///
+  /// In en, this message translates to:
+  /// **'Added to the memory codex · View ›'**
+  String get memoryCardSubtitle;
 }
 
 class _AppLocalizationsDelegate

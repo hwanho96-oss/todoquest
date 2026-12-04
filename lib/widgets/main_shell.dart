@@ -27,21 +27,26 @@ class MainShell extends StatelessWidget {
     final palette = context.watch<AppState>().palette;
     final selected = navigationShell.currentIndex;
 
+    // Home hosts its own wood-plus at the cyan position; keep FAB on other tabs.
+    final showShellFab = selected != 0;
+
     return Scaffold(
       body: navigationShell,
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => context.push('/create'),
-        backgroundColor: palette.fieldBg,
-        elevation: 2,
-        tooltip: l10n.createQuest,
-        child: SafeAssetImage(
-          assetPath: ArtAssets.iconPlusWood,
-          label: l10n.createQuest,
-          width: AppSpacing.navIconSizeSelected,
-          height: AppSpacing.navIconSizeSelected,
-          fit: BoxFit.contain,
-        ),
-      ),
+      floatingActionButton: showShellFab
+          ? FloatingActionButton(
+              onPressed: () => context.push('/create'),
+              backgroundColor: palette.fieldBg,
+              elevation: 2,
+              tooltip: l10n.createQuest,
+              child: SafeAssetImage(
+                assetPath: ArtAssets.iconPlusWood,
+                label: l10n.createQuest,
+                width: AppSpacing.navIconSizeSelected,
+                height: AppSpacing.navIconSizeSelected,
+                fit: BoxFit.contain,
+              ),
+            )
+          : null,
       bottomNavigationBar: NavigationBar(
         selectedIndex: selected,
         onDestinationSelected: _onTap,
