@@ -9,7 +9,7 @@ import '../theme/art_assets.dart';
 import '../theme/background_palette.dart';
 import 'safe_asset_image.dart';
 
-/// Home top bar: logo on the left, adventure day + gold on the right.
+/// Home top bar: island name on the left, adventure day + gold on the right.
 class HomeHeader extends StatelessWidget {
   const HomeHeader({super.key, required this.palette});
 
@@ -19,6 +19,7 @@ class HomeHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final state = context.watch<AppState>();
+    final islandName = state.islandName ?? l10n.defaultIslandName;
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(
@@ -29,13 +30,15 @@ class HomeHeader extends StatelessWidget {
       ),
       child: Row(
         children: [
-          SafeAssetImage(
-            assetPath: ArtAssets.logoTodoquest,
-            label: l10n.appName,
-            height: AppSpacing.headerLogoHeight,
-            fit: BoxFit.contain,
+          Expanded(
+            child: Text(
+              islandName,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTextStyles.title.copyWith(color: palette.textPrimary),
+            ),
           ),
-          const Spacer(),
+          const SizedBox(width: AppSpacing.sm),
           _HeaderStat(
             iconPath: ArtAssets.iconBook,
             iconLabel: 'book',

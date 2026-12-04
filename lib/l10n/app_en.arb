@@ -69,5 +69,9 @@
   "createQuest": "Create quest",
   "@createQuest": {
     "description": "Semantics label for the floating create button"
+  },
+  "defaultIslandName": "Todoquest",
+  "@defaultIslandName": {
+    "description": "Default island name shown in the home header before onboarding"
   }
 }

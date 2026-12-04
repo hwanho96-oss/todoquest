@@ -173,6 +173,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Create quest'**
   String get createQuest;
+
+  /// Default island name shown in the home header before onboarding
+  ///
+  /// In en, this message translates to:
+  /// **'Todoquest'**
+  String get defaultIslandName;
 }
 
 class _AppLocalizationsDelegate

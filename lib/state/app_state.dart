@@ -8,6 +8,7 @@ import 'task_item.dart';
 
 const _prefBackgroundId = 'background_id';
 const _prefIslandId = 'island_id';
+const _prefIslandName = 'island_name';
 const _prefGold = 'gold';
 const _prefFirstLaunchDay = 'first_launch_day';
 const _prefGoldGoal = 'gold_goal';
@@ -25,6 +26,9 @@ class AppState extends ChangeNotifier {
   String _backgroundId = BackgroundPalettes.defaultId;
   String _islandId = ArtAssets.defaultIslandId;
   final String _characterId = ArtAssets.defaultCharacterId;
+
+  /// Custom island name from prefs; null/empty means use l10n [defaultIslandName].
+  String? _islandName;
   int _gold = 0;
   int _goldGoal = 200;
   DateTime? _firstLaunchDay;
@@ -33,6 +37,14 @@ class AppState extends ChangeNotifier {
   String get backgroundId => _backgroundId;
   String get islandId => _islandId;
   String get characterId => _characterId;
+
+  /// Persisted island name, or null when the localized default should be shown.
+  String? get islandName {
+    final name = _islandName;
+    if (name == null || name.isEmpty) return null;
+    return name;
+  }
+
   int get gold => _gold;
   int get goldGoal => _goldGoal;
 
@@ -75,6 +87,9 @@ class AppState extends ChangeNotifier {
         _prefs!.getString(_prefBackgroundId) ?? BackgroundPalettes.defaultId;
     _islandId =
         _prefs!.getString(_prefIslandId) ?? ArtAssets.defaultIslandId;
+    final storedName = _prefs!.getString(_prefIslandName);
+    _islandName =
+        (storedName == null || storedName.isEmpty) ? null : storedName;
     _gold = _prefs!.getInt(_prefGold) ?? 0;
     _goldGoal = _prefs!.getInt(_prefGoldGoal) ?? 200;
 
@@ -107,6 +122,21 @@ class AppState extends ChangeNotifier {
     notifyListeners();
     _prefs ??= await SharedPreferences.getInstance();
     await _prefs!.setString(_prefIslandId, id);
+  }
+
+  /// Saves a custom island name for later onboarding. Empty clears to default.
+  Future<void> setIslandName(String name) async {
+    final trimmed = name.trim();
+    final next = trimmed.isEmpty ? null : trimmed;
+    if (_islandName == next) return;
+    _islandName = next;
+    notifyListeners();
+    _prefs ??= await SharedPreferences.getInstance();
+    if (next == null) {
+      await _prefs!.remove(_prefIslandName);
+    } else {
+      await _prefs!.setString(_prefIslandName, next);
+    }
   }
 
   Future<void> toggleTaskCompleted(String taskId) async {

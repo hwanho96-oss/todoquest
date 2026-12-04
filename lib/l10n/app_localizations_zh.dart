@@ -50,4 +50,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get createQuest => '创建任务';
+
+  @override
+  String get defaultIslandName => 'Todoquest';
 }

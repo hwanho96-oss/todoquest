@@ -50,4 +50,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get createQuest => 'クエスト作成';
+
+  @override
+  String get defaultIslandName => 'Todoquest';
 }

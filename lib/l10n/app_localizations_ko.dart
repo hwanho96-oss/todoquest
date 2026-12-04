@@ -50,4 +50,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get createQuest => '퀘스트 만들기';
+
+  @override
+  String get defaultIslandName => 'Todoquest';
 }

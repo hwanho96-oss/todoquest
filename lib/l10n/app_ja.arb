@@ -11,5 +11,6 @@
   "todayProgress": "今日 {completed}/{total} 完了",
   "goldProgress": "{current}/{goal}",
   "completedSection": "完了",
-  "createQuest": "クエスト作成"
+  "createQuest": "クエスト作成",
+  "defaultIslandName": "Todoquest"
 }

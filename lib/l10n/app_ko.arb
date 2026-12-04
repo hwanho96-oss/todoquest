@@ -11,5 +11,6 @@
   "todayProgress": "오늘 {completed}/{total} 완료",
   "goldProgress": "{current}/{goal}",
   "completedSection": "완료",
-  "createQuest": "퀘스트 만들기"
+  "createQuest": "퀘스트 만들기",
+  "defaultIslandName": "Todoquest"
 }
