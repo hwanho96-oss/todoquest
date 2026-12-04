@@ -9,9 +9,9 @@ const _prefBackgroundId = 'background_id';
 /// Root app state. Screens read the current [BackgroundPalette] from here.
 class AppState extends ChangeNotifier {
   AppState({
-    SharedPreferences? prefs,
+    this._prefs,
     this.dayClock = const DayClock(),
-  }) : _prefs = prefs;
+  });
 
   SharedPreferences? _prefs;
   final DayClock dayClock;
