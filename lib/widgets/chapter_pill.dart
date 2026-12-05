@@ -21,6 +21,10 @@ class ChapterPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    final iconW = size.width * AppSpacing.chapterIconWidthFactor;
+    final iconH = size.height * AppSpacing.chapterIconHeightFactor;
+
     return DecoratedBox(
       decoration: BoxDecoration(
         color: AppColors.toastBg,
@@ -42,8 +46,8 @@ class ChapterPill extends StatelessWidget {
               SafeAssetImage(
                 assetPath: ArtAssets.chapterIcon(chapterNumber),
                 label: 'chapter_$chapterNumber',
-                width: AppSpacing.md + AppSpacing.xs / 2,
-                height: AppSpacing.md + AppSpacing.xs * 0.7,
+                width: iconW,
+                height: iconH,
               ),
               const SizedBox(width: AppSpacing.chapterGap),
               Text.rich(

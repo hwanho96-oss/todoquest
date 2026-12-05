@@ -67,4 +67,13 @@ abstract final class AppDurations {
 
   /// Done button hide (slide down + fade) duration.
   static const Duration islandDoneHideDuration = Duration(milliseconds: 200);
+
+  /// One full horizontal loop of the near cloud layer.
+  static const Duration cloudDriftDuration = Duration(seconds: 56);
+
+  /// Far cloud drift is this multiple of [cloudDriftDuration] (slower).
+  static const double cloudFarDurationFactor = 1.35;
+
+  /// Island + party vertical bob period.
+  static const Duration islandBobDuration = Duration(milliseconds: 3000);
 }

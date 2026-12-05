@@ -245,6 +245,19 @@ abstract final class AppSpacing {
   /// Vertical padding inside the island select Done button.
   static const double islandSelectDonePaddingV = 12;
 
+  /// Island + party bob amplitude in design px.
+  static const double islandBobAmplitude = 5;
+
+  /// Vertical band for drifting clouds (top of scene).
+  static const double cloudLayerTopFactor = 0;
+  static const double cloudLayerHeightFactor = 0.55;
+
+  /// Far cloud opacity (behind decoration slot).
+  static const double cloudFarOpacity = 0.75;
+
+  /// Near cloud opacity (in front of decoration slot).
+  static const double cloudNearOpacity = 0.95;
+
   /// Party sprite (`characters_party_group.png` 1535×1024).
   ///
   /// Alpha bbox (250, 237)–(1299, 833); scale = min(122/1050, 134/597)

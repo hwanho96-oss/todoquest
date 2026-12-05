@@ -11,11 +11,13 @@ import '../theme/app_spacing.dart';
 import '../theme/art_assets.dart';
 import '../theme/background_palette.dart';
 import 'chapter_pill.dart';
+import 'cloud_layer.dart';
+import 'home_decoration_layer.dart';
 import 'island_layer.dart';
 import 'party_character_group.dart';
 import 'safe_asset_image.dart';
 
-/// Middle home scene: sky + island + party + chapter pill.
+/// Middle home scene: sky + clouds + island stage + chapter pill.
 ///
 /// Cyan frame Y includes a 54px status bar; this widget lives inside
 /// [SafeArea], so vertical placement uses (cyanY − 54) / 820 factors.
@@ -119,6 +121,35 @@ class _HomeSceneState extends State<HomeScene> {
           final islandW = lw(AppSpacing.islandGroupWidthFactor);
           final islandH = lh(AppSpacing.islandGroupHeightSafeFactor);
           final chevronSize = lw(AppSpacing.islandChevronSizeFactor);
+          final islandLeft = lx(AppSpacing.islandGroupLeftFactor);
+          final islandTop = ly(AppSpacing.islandGroupTopSafeFactor);
+
+          Widget islandSprite() {
+            if (selecting) {
+              return PageView.builder(
+                controller: _pageController,
+                itemCount: ArtAssets.islandIds.length,
+                onPageChanged: (i) => _onPageChanged(state, i),
+                itemBuilder: (context, index) {
+                  final id = ArtAssets.islandIds[index];
+                  return SafeAssetImage(
+                    assetPath: ArtAssets.island(id),
+                    label: id,
+                    fit: BoxFit.contain,
+                    width: islandW,
+                    height: islandH,
+                  );
+                },
+              );
+            }
+            return SafeAssetImage(
+              assetPath: ArtAssets.island(displayIslandId),
+              label: displayIslandId,
+              fit: BoxFit.contain,
+              width: islandW,
+              height: islandH,
+            );
+          }
 
           return RawGestureDetector(
             behavior: HitTestBehavior.translucent,
@@ -140,6 +171,7 @@ class _HomeSceneState extends State<HomeScene> {
               fit: StackFit.expand,
               clipBehavior: Clip.none,
               children: [
+                // b. Sky
                 SafeAssetImage(
                   assetPath: backgroundPath,
                   label: widget.backgroundId,
@@ -147,46 +179,54 @@ class _HomeSceneState extends State<HomeScene> {
                   width: double.infinity,
                   height: double.infinity,
                 ),
-                Positioned(
-                  left: lx(AppSpacing.islandGroupLeftFactor),
-                  top: ly(AppSpacing.islandGroupTopSafeFactor),
-                  width: islandW,
-                  height: islandH,
-                  child: AnimatedScale(
-                    scale: selecting ? AppSpacing.islandSelectedScale : 1,
-                    duration: AppDurations.islandSelectScaleDuration,
-                    curve: Curves.easeOutCubic,
-                    child: IslandLayer(
-                      child: selecting
-                          ? PageView.builder(
-                              controller: _pageController,
-                              itemCount: ArtAssets.islandIds.length,
-                              onPageChanged: (i) => _onPageChanged(state, i),
-                              itemBuilder: (context, index) {
-                                final id = ArtAssets.islandIds[index];
-                                return SafeAssetImage(
-                                  assetPath: ArtAssets.island(id),
-                                  label: id,
-                                  fit: BoxFit.contain,
-                                  width: islandW,
-                                  height: islandH,
-                                );
-                              },
-                            )
-                          : SafeAssetImage(
-                              assetPath: ArtAssets.island(displayIslandId),
-                              label: displayIslandId,
-                              fit: BoxFit.contain,
-                              width: islandW,
-                              height: islandH,
-                            ),
-                    ),
+                // c. Far clouds
+                const CloudLayer(
+                  durationFactor: AppDurations.cloudFarDurationFactor,
+                  opacity: AppSpacing.cloudFarOpacity,
+                ),
+                // d. Decoration slot (empty)
+                const HomeDecorationLayer(),
+                // c. Near clouds
+                const CloudLayer(
+                  opacity: AppSpacing.cloudNearOpacity,
+                ),
+                // e. Island + party (bob together); scale for selection
+                IslandLayer(
+                  child: Stack(
+                    fit: StackFit.expand,
+                    clipBehavior: Clip.none,
+                    children: [
+                      Positioned(
+                        left: islandLeft,
+                        top: islandTop,
+                        width: islandW,
+                        height: islandH,
+                        child: AnimatedScale(
+                          scale:
+                              selecting ? AppSpacing.islandSelectedScale : 1,
+                          duration: AppDurations.islandSelectScaleDuration,
+                          curve: Curves.easeOutCubic,
+                          child: islandSprite(),
+                        ),
+                      ),
+                      PartyCharacterGroup(
+                        position: partyPosition,
+                        width: partyWidth,
+                        height: partyHeight,
+                        nameSeonghi: l10n.characterTagSeonghi,
+                        nameHwano: l10n.characterTagHwano,
+                        nameBeobaek: l10n.characterTagBeobaek,
+                        taskCompletedTick: taskCompletedTick,
+                        ignorePointers: selecting,
+                      ),
+                    ],
                   ),
                 ),
+                // Selection chevrons stay fixed (outside bob)
                 if (selecting) ...[
                   Positioned(
-                    left: lx(AppSpacing.islandGroupLeftFactor),
-                    top: ly(AppSpacing.islandGroupTopSafeFactor),
+                    left: islandLeft,
+                    top: islandTop,
                     width: chevronSize,
                     height: islandH,
                     child: _IslandChevron(
@@ -197,10 +237,8 @@ class _HomeSceneState extends State<HomeScene> {
                     ),
                   ),
                   Positioned(
-                    left: lx(AppSpacing.islandGroupLeftFactor) +
-                        islandW -
-                        chevronSize,
-                    top: ly(AppSpacing.islandGroupTopSafeFactor),
+                    left: islandLeft + islandW - chevronSize,
+                    top: islandTop,
                     width: chevronSize,
                     height: islandH,
                     child: _IslandChevron(
@@ -211,16 +249,7 @@ class _HomeSceneState extends State<HomeScene> {
                     ),
                   ),
                 ],
-                PartyCharacterGroup(
-                  position: partyPosition,
-                  width: partyWidth,
-                  height: partyHeight,
-                  nameSeonghi: l10n.characterTagSeonghi,
-                  nameHwano: l10n.characterTagHwano,
-                  nameBeobaek: l10n.characterTagBeobaek,
-                  taskCompletedTick: taskCompletedTick,
-                  ignorePointers: selecting,
-                ),
+                // f. Chapter pill (fixed)
                 Positioned(
                   left: lx(AppSpacing.chapterLeftFactor),
                   top: ly(AppSpacing.chapterTopSafeFactor),

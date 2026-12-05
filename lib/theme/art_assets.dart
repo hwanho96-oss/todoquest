@@ -7,7 +7,13 @@ abstract final class ArtAssets {
   static const String defaultCharacterId = 'party';
 
   // Const path tokens (safe to reference from other const constructors).
-  static const String skyBackgroundPath = 'assets/backgrounds/bg_sky.png';
+  /// Portrait home sky (768×1376). Legacy landscape stays at `bg_sky.png`.
+  static const String skyBackgroundPath = 'assets/backgrounds/bg_sky_portrait.png';
+  static const String cloudLayerPath = 'assets/backgrounds/cloud_layer.png';
+  static const String chapterIcon1Path = 'assets/icons/chapter_icon_1.png';
+  static const String chapterIcon2Path = 'assets/icons/chapter_icon_2.png';
+  static const String chapterIcon3Path = 'assets/icons/chapter_icon_3.png';
+  static const String chapterIcon4Path = 'assets/icons/chapter_icon_4.png';
   static const String desertIslandPath = 'assets/islands/island_desert.png';
   static const String jungleIslandPath = 'assets/islands/island_jungle.png';
   static const String forestIslandPath = 'assets/islands/island_forest.png';
@@ -87,8 +93,16 @@ abstract final class ArtAssets {
     return chapterNumber <= 1;
   }
 
-  /// Chapter pill icon slot. Placeholder: gold sparkle for every chapter.
-  static String chapterIcon(int chapterNumber) => iconSparkleGold;
+  static const Map<int, String> _chapterIcons = {
+    1: chapterIcon1Path, // desert
+    2: chapterIcon2Path, // jungle
+    3: chapterIcon3Path, // forest
+    4: chapterIcon4Path, // snow
+  };
+
+  /// Chapter pill icon for 1-based [chapterNumber]. Falls back to sparkle.
+  static String chapterIcon(int chapterNumber) =>
+      _chapterIcons[chapterNumber] ?? iconSparkleGold;
 
   /// Registered character sprites. Only [defaultCharacterId] is used for now;
   /// the others are reserved for later.

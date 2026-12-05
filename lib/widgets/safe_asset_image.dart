@@ -16,6 +16,7 @@ class SafeAssetImage extends StatelessWidget {
     this.height,
     this.fit = BoxFit.contain,
     this.alignment = Alignment.center,
+    this.filterQuality = FilterQuality.none,
   });
 
   final String assetPath;
@@ -24,6 +25,7 @@ class SafeAssetImage extends StatelessWidget {
   final double? height;
   final BoxFit fit;
   final Alignment alignment;
+  final FilterQuality filterQuality;
 
   @override
   Widget build(BuildContext context) {
@@ -33,6 +35,7 @@ class SafeAssetImage extends StatelessWidget {
       height: height,
       fit: fit,
       alignment: alignment,
+      filterQuality: filterQuality,
       errorBuilder: (context, error, stackTrace) {
         return _MissingArtPlaceholder(
           label: label,

@@ -86,7 +86,11 @@ class MainShell extends StatelessWidget {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          branch,
+          // Pause home sky/island animations while another tab is selected.
+          TickerMode(
+            enabled: isHome,
+            child: branch,
+          ),
           Positioned(
             left: tabLeft,
             width: tabWidth,
