@@ -1,0 +1,446 @@
+홈 다듬기 프롬프트 모음 (Cursor에 한 블록씩 붙여넣기)
+
+한 번에 하나만 붙여넣으세요. 1부터 6까지 순서대로 합니다.
+끝나면 커밋·푸시 후 다음 블록으로 넘어가세요.
+
+시작 전: 채팅에서 받은 dragon_silhouette.png를 여기에 저장하세요.
+C:\Users\hwanh\Downloads\todoquest_assets\decorations\dragon_silhouette.png
+(decorations 폴더가 없으면 만드세요. 이 파일은 6단계에서 씁니다.)
+
+검증은 4단계마다 합니다. 4단계가 끝나면 앱을 실행해 홈을 직접 확인한 다음 5·6단계로 가세요.
+그때 볼 것: 스크롤바가 끝까지 움직이는지, 전체화면이 부드럽게 열리는지, 닷과 글자가 시간차로 서서히 사라지는지, 리볼버 스크롤과 오버스크롤 펼침이 같이 되는지, 말풍선·이름표·통통 점프, 섬 3초 꾹 누르기·완료 버튼·챕터 연동.
+
+기준 코드: 지금 main (실전 3-12 보완 3 이후). 아래 블록을 차례로 적용합니다.
+
+한 줄 요약
+1 스크롤바 범위, 부드러운 전체화면 펼침, 닷·글자 시간차 페이드
+  커밋: 실전 홈 다듬기 1: 스크롤바 범위, 부드러운 펼침, 닷·글자 페이드
+2 할 일 패널 리볼버 스크롤 (오버스크롤 펼침은 깨지면 안 됨)
+  커밋: 실전 홈 다듬기 2: 할 일 리볼버 스크롤
+3 캐릭터 3장 분리, 인간 말풍선 합치기, 이름표 머리 위, 캐릭터별 통통 점프
+  커밋: 실전 홈 다듬기 3: 캐릭터 분리, 말풍선 합치기, 통통 점프
+4 섬 3초 꾹 선택 모드, 좌우 슬라이드, 완료 버튼, 섬↔챕터 연동
+  커밋: 실전 홈 다듬기 4: 섬 꾹 눌러 선택, 완료 버튼, 챕터 연동
+5 하늘·구름 레이어, 구름 흐름, 섬 둥둥, 챕터 아이콘(한 장에서 4개로 잘라 연결)
+  커밋: 실전 홈 다듬기 5: 하늘·구름 레이어, 섬 둥둥, 챕터 아이콘
+6 드래곤 비행과 나타나고 사라질 때 구름 퍼짐
+  커밋: 실전 홈 다듬기 6: 드래곤 비행과 구름 퍼짐
+
+이후(이번 파일에 없음): 5번째 섬이 오면 챕터 5 추가, 열기구 장식.
+
+===== 프롬프트 1 =====
+스크롤바 범위, 부드러운 펼침, 닷·글자 페이드
+
+실전 홈 다듬기 1단계: (1) 할 일 패널 옆 스크롤바가 끝까지 움직이게 고치고, (2) 오버스크롤로 전체화면 시트가 열리는 동작을 급하지 않고 부드럽게 바꾸고, (3) 좌우 스와이프 닷과 페이지 글자가 사라지는 방식을 시간차 페이드로 바꾼다. 코드 수정은 이 세 가지만 한다.
+
+공통 규칙 (이번 작업 전체에 적용)
+- 위젯 안에 hex 색, 에셋 경로, 고정 px 숫자를 직접 쓰지 말 것. AppColors / ArtAssets / AppSpacing 토큰만 쓴다.
+- 이번에 쓰는 모든 시간값(Duration)과 곡선(Curve)은 상수로 뺀다. lib/theme/app_durations.dart 가 없으면 만들어서 `abstract final class AppDurations` 로 두고, 거기에 모은다. 이미 AppSpacing 에 있는 pageDotsHideDelay, pageDotsFadeDuration, pullToExpandSpinDuration 도 AppDurations 로 옮기고 사용처를 모두 고친다. (AppSpacing 에는 남기지 말 것)
+- 글자는 l10n(en/ja/ko/zh)만 쓰고 폭을 고정하지 말 것.
+- 아래는 절대 지우거나 되돌리지 말 것: day_clock, 골드 회수 금지 로직, collapsedTaskAreaHeight, 3페이지 PageView(전체/할 일/분석), 오버스크롤로 펼치는 동작(_peakPull, pullToExpandThreshold, AppScrollBehavior), 전체화면의 아래 손잡이로 접기, 접힌 상태의 모습(시안 ref_home_ye1.png 와 같게).
+- 캐릭터 탭, 분석 탭, 설정 탭, 작성 화면은 건드리지 말 것.
+
+읽을 것
+- lib/widgets/home_task_area.dart, lib/widgets/page_dots.dart
+- lib/widgets/task_pages/expanded_tasks_body.dart, tasks_page.dart, all_tasks_page.dart
+- lib/screens/home/home_screen.dart, lib/widgets/main_shell.dart
+- lib/theme/app_spacing.dart, lib/core/app_scroll_behavior.dart
+
+(1) 스크롤바 범위 — 원인과 고치는 법
+- 원인: 코드에 Scrollbar 위젯은 없다. 웹/데스크톱에서는 MaterialScrollBehavior(AppScrollBehavior 가 상속)가 모든 스크롤 목록에 스크롤바를 자동으로 붙인다. 이 스크롤바는 MediaQuery.padding 을 위아래 여백으로 빼고 길이를 계산한다. 그런데 MainShell 이 홈에 `padding.bottom = tabOccupied`(떠 있는 탭 바가 차지하는 약 69px + 기기 하단 안전영역)를 넣어 두었고, 접힌 할 일 패널 높이는 약 170px 뿐이라 스크롤바가 움직일 수 있는 길이가 절반쯤 줄어든다. 그래서 엄지가 끝까지 못 간다.
+- 고치는 법: 접힌 패널의 PageView(_CollapsedBody 안)와 전체화면 본문(ExpandedTasksBody)을 `MediaQuery.removePadding(context: context, removeTop: true, removeBottom: true, child: ...)` 로 감싸서 목록 안에서는 padding 이 0 이 되게 한다. 탭 바 여백 자체(tabOccupied 계산, MainShell, HomeScreen 의 bottom 처리)는 바꾸지 말 것. 카드 위치나 높이가 1px 도 변하면 안 된다.
+- 확인: 접힌 패널에서 목록을 끝까지 스크롤하면 스크롤바 엄지가 트랙 맨 아래까지 간다. 전체화면에서도 같다.
+
+(2) 오버스크롤 → 전체화면 펼침을 부드럽게
+- 지금 급한 이유 (코드 기준):
+  a. _expandController.forward() 가 곡선 없이 선형이고 320ms 로 짧다.
+  b. _expandFromPull 이 애니메이션 시작 전에 setHomeTasksExpanded(true) 를 먼저 불러서, HomeScreen 이 헤더와 헤더 아래 간격을 한 프레임에 지워 패널이 위로 확 튄다. 기억 카드와 나무 플러스도 즉시 사라진다.
+  c. HomeTaskArea 가 t > 0.15 에서 본문(접힌 PageView ↔ ExpandedTasksBody)과 GlassCard 를 한 프레임에 통째로 교체한다.
+  d. 아래 손잡이도 t > 0.15 에서 갑자기 나타난다.
+- 고치는 법:
+  a. 펼침/접힘 시간과 곡선을 AppDurations 상수로 둔다: homeSheetExpandDuration(약 520ms), homeSheetCollapseDuration(약 420ms), homeSheetExpandCurve(Curves.easeOutCubic), homeSheetCollapseCurve(Curves.easeInOutCubic). 컨트롤러 값에 CurvedAnimation 을 입혀 높이·모든 페이드에 쓴다. 값은 나중에 눈으로 보고 조정하기 쉽게 상수만 바꾸면 되게 한다.
+  b. 헤더·헤더 아래 간격·기억 카드·나무 플러스를 HomeScreen 에서 `if (!tasksExpanded)` 로 지우지 말고, 펼침 진행도(0~1)에 따라 서서히 사라지게 한다. 헤더+간격 영역은 높이를 (1−진행도) 비율로 줄이면서 Opacity 도 (1−진행도), 기억 카드와 플러스는 Opacity (1−진행도) 이고 진행도 > 0 이면 IgnorePointer. 진행도는 HomeTaskArea 가 가진 컨트롤러 값을 ValueNotifier<double> 같은 가벼운 방법으로 HomeScreen 에 넘긴다. AppState 에 매 프레임 notifyListeners 하는 방식은 쓰지 말 것. 진행도가 0 일 때 레이아웃은 지금과 완전히 같아야 한다.
+  c. 본문 교체와 GlassCard, 아래 손잡이는 한 프레임에 바꾸지 말고 크로스페이드(AnimatedSwitcher 또는 진행도로 Opacity)로 바꾼다. 페이드 시간은 AppDurations.homeSheetBodyFadeDuration(약 220ms) 상수.
+  d. AppState.homeTasksExpanded 의미는 유지: 펼침이 끝났을 때 true, 접힘이 끝났을 때 false. (_expandFromPull 에서 시작 전에 true 로 올리지 말고 forward() 가 끝난 뒤 올리되, 그 사이에 HomeScreen 이 진행도로 그리므로 레이아웃이 어긋나지 않게 할 것.) 전체화면 열린 상태에서 아래 손잡이 탭으로 접는 동작도 같은 곡선으로 부드럽게 닫히게 한다.
+  e. 스피너 지연(pullToExpandSpinDuration, 지금 400ms)과 오버스크롤 판정 로직은 그대로 두고 AppDurations 로 옮기기만 한다.
+- 확인: 아래로 당겨 놓으면 스피너가 돈 뒤 헤더가 서서히 사라지고 시트가 늘어나며, 점프하는 프레임이 없다. 닫을 때도 같다.
+
+(3) 닷·글자 시간차 페이드 + 닷 아래로
+- 지금: PageDots 가 Timer 하나(5초)로 닷과 글자를 같은 AnimatedOpacity 로 같이 숨긴다.
+- 바꿀 것:
+  a. 글자(현재 페이지 이름)는 마지막 좌우 스와이프 2초 뒤, 닷은 5초 뒤에 사라진다. Timer 를 둘로 나눈다. AppDurations: pageLabelHideDelay = 2초, pageDotsHideDelay = 5초.
+  b. 사라질 때는 갑자기가 아니라 서서히 투명해진다. 글자 pageLabelFadeDuration(약 700ms), 닷 pageDotsFadeDuration(약 1000ms), 곡선 Curves.easeOut. 나타날 때는 빠르게 pageDotsAppearDuration(약 180ms). AnimatedOpacity 의 duration 을 목표 값(1 이면 appear, 0 이면 fade)에 따라 고른다.
+  c. 사라진 뒤에도 차지하는 공간은 그대로 둔다(레이아웃이 움직이면 안 됨). 사라진 상태에서는 IgnorePointer.
+  d. 스와이프 중(ScrollStart ~ ScrollEnd)에 계속 보였다가, 끝난 시점부터 2초/5초를 센다. 새 스와이프가 오면 두 타이머를 모두 다시 센다.
+  e. 닷을 할 일 패널에서 조금 아래로: 닷 위쪽에 AppSpacing.pageDotsTopGap(디자인 6px 기준)을 두고 pageDotsBlockHeight 에 이 값을 더한다. 카드 위치는 그대로, 패널 전체 높이가 6px 정도 늘어나는 것은 허용.
+- 확인: 좌우로 스와이프하면 닷과 글자가 나타나고, 2초 뒤 글자만 서서히 사라지고, 5초 뒤 닷이 서서히 사라진다. 닷이 카드와 붙어 보이지 않는다.
+
+하지 말 것
+- 리볼버 스크롤, 말풍선/이름표, 섬 선택 (다음 단계)
+- 전체화면 시트 투명도·길이 변경, 탭 바 변경
+- 새 상태 클래스를 크게 만들기 (ValueNotifier 정도만)
+
+마무리
+- flutter analyze 가 에러/경고 없이 통과해야 한다. 새 위젯에 hex/에셋 경로/한국어 리터럴이 없어야 한다.
+- 커밋하고 push: 커밋 메시지는 정확히 `실전 홈 다듬기 1: 스크롤바 범위, 부드러운 펼침, 닷·글자 페이드`
+
+끝나면 커밋·푸시 후 다음 블록
+
+===== 프롬프트 2 =====
+할 일 리볼버 스크롤
+
+실전 홈 다듬기 2단계: 접힌 할 일 패널의 위아래 스크롤을 "리볼버(회전 휠)" 느낌으로 바꾼다. 가운데는 크게 그대로, 위아래 가장자리로 갈수록 작아지고 휘어 보이며 흐려지는 효과다.
+
+공통 규칙 (이번 작업 전체에 적용)
+- 위젯 안에 hex 색, 에셋 경로, 고정 px 숫자를 직접 쓰지 말 것. AppColors / ArtAssets / AppSpacing 토큰만 쓴다.
+- 새 시간값/곡선은 상수로. lib/theme/app_durations.dart(AppDurations)가 있으면 거기에, 새 수치 토큰은 AppSpacing 에 둔다.
+- 글자는 l10n(en/ja/ko/zh)만 쓰고 폭을 고정하지 말 것.
+- 아래는 절대 지우거나 되돌리지 말 것: day_clock, 골드 회수 금지 로직, collapsedTaskAreaHeight, 3페이지 PageView(전체/할 일/분석), 오버스크롤로 전체화면이 열리는 동작(_peakPull, pullToExpandThreshold, 스피너), 접힌 상태의 카드 위치(시안 ref_home_ye1.png 와 같게).
+- 캐릭터 탭, 분석 탭, 설정 탭, 작성 화면, 전체화면 시트의 목록은 건드리지 말 것.
+
+읽을 것
+- lib/widgets/task_pages/tasks_page.dart, all_tasks_page.dart
+- lib/widgets/task_card.dart
+- lib/widgets/home_task_area.dart (오버스크롤 판정 _onCollapsedScrollNotification)
+- lib/theme/app_spacing.dart
+
+방식 (중요: ListWheelScrollView 를 쓰지 말 것)
+- 이유 1: ListWheelScrollView 는 선택된 항목을 뷰포트 "가운데"에 놓는다. 그러면 처음 상태에서 첫 카드 위에 빈 공간이 생겨 시안(첫 카드가 헤더 바로 아래)과 달라진다.
+- 이유 2: 휠은 오버스크롤 동작이 달라서 위로 당겨 전체화면을 여는 기능(OverscrollNotification, 스크롤 위치 음수 판정)이 깨질 수 있다.
+- 그래서 지금의 ListView.builder(BouncingScrollPhysics)를 그대로 두고, 각 카드를 스크롤 위치에 따라 Transform 으로 변형한다.
+
+할 일
+1) lib/widgets/revolver_list.dart 새 위젯 `RevolverList` (tasks: List<TaskItem> 와 key/gap 정도만 받는다. 카드는 기존 TaskCard 그대로 사용).
+   - ScrollController 를 하나 갖고, 각 항목을 AnimatedBuilder(animation: controller)로 감싸 매 프레임 변형을 계산한다. 항목 전체를 다시 만들지 말고 TaskCard 는 builder 의 child 로 한 번만 만들어 재사용한다.
+   - 항목 중심의 뷰포트 안 위치를 구한다: 항목 중심 y = index × 항목간격 + 카드높이/2 − controller.offset, 뷰포트 중심은 viewportHeight/2. 정규화 거리 d = (항목 중심 y − 뷰포트 중심) / (viewportHeight/2).
+   - "쉬는 상태(스크롤 0)에서 화면 안에 완전히 보이는 두 카드"에는 효과가 0 이어야 한다. 그러므로 데드존을 둔다: e = ((|d| − AppSpacing.revolverRestDistance) / (1 − AppSpacing.revolverRestDistance)).clamp(0, 1). revolverRestDistance 는 쉬는 상태의 두 카드가 가진 정규화 거리(카드 높이·간격·뷰포트 높이로 계산한 값)를 계산식으로 토큰에 둔다. 즉 처음 모습은 지금과 완전히 같고, 스크롤해서 카드가 위/아래 가장자리로 밀려날 때만 효과가 커진다.
+   - 효과(e 가 클수록): 세로 크기 scale = 1 − AppSpacing.revolverMaxScaleDrop × e, X축 회전 rotateX = −sign(d) × AppSpacing.revolverMaxTilt × e (라디안, 약 0.9), 원근 AppSpacing.revolverPerspective(약 0.002)를 Matrix4 setEntry(3, 2, …) 로, 불투명도 1 − AppSpacing.revolverMaxFade × e. Transform alignment 는 위로 밀려나는 카드는 Alignment.bottomCenter 쪽, 아래로 밀려나는 카드는 Alignment.topCenter 쪽(휠 축을 향하도록). 가로로 카드 폭이 달라 보이지 않게 가로 scale 은 세로보다 약하게.
+   - 목록이 비었거나 controller 에 clients 가 없을 때는 offset 0 으로 처리해 에러가 없게 한다.
+2) TasksPage 와 AllTasksPage 의 ListView.builder 를 RevolverList 로 바꾼다. 분석 페이지와 전체화면(ExpandedTasksBody)은 바꾸지 말 것.
+3) 스크롤 물리는 지금과 같은 AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()) 를 유지한다. NotificationListener 와 HomeTaskArea 의 오버스크롤 판정(_onCollapsedScrollNotification, _peakPull, OverscrollNotification, dragDetails == null, pullToExpandThreshold, 스피너)은 지우거나 바꾸지 말 것. RevolverList 의 Transform 이 스크롤 알림을 가로채면 안 된다(알림은 부모로 그대로 올라가야 한다).
+4) 카드 사이 간격, 카드 크기, 카드 탭(완료 토글)은 그대로. 변형 때문에 탭 판정이 어긋나지 않게 Transform 은 hitTest 가 따라가는 기본값(transformHitTests: true)으로 둔다.
+5) **필수: 오버스크롤로 전체화면이 열리는 동작은 절대 깨지면 안 된다.** 구현을 마치면 커밋하기 전에 웹에서 반드시 직접 확인한다.
+   - 접힌 패널 맨 위에서 아래로 당기면 스피너가 돌고 전체화면 시트가 열린다. 터치와 마우스 모두에서 될 것.
+   - 임계값보다 짧게 당기면 열리지 않고 목록이 제자리로 돌아온다.
+   - 목록을 아래로 스크롤했다가 다시 맨 위로 온 다음 당겨도 열린다.
+   - 하나라도 안 되면 커밋하지 말고 고친다. ListWheelScrollView 로 우회하지 말 것.
+
+하지 말 것
+- ListWheelScrollView 사용, 스크롤 물리 교체, 패널 높이/위치 변경
+- 오버스크롤 판정 로직(_onCollapsedScrollNotification, _peakPull, pullToExpandThreshold)을 지우거나 바꾸기
+- 전체화면 시트 목록 변경
+- 닷/글자/스크롤바 로직 변경 (1단계에서 끝남)
+
+확인 (웹에서 눈으로)
+- 처음 모습이 시안(ref_home_ye1.png)과 같다. 할 일을 4개 정도 두고 스크롤하면 위로 올라가는 카드는 위쪽에서 작아지고 휘고 옅어지고, 아래에서 올라오는 카드도 비슷하게 커지며 들어온다.
+- 맨 위에서 아래로 당기면 여전히 스피너 후 전체화면이 열린다(터치·마우스). 이 확인을 건너뛰면 안 된다.
+
+마무리
+- flutter analyze 통과. 위젯에 hex/고정 px 없음.
+- 커밋하고 push: 커밋 메시지는 정확히 `실전 홈 다듬기 2: 할 일 리볼버 스크롤`
+
+끝나면 커밋·푸시 후 다음 블록
+
+===== 프롬프트 3 =====
+캐릭터 분리, 말풍선 합치기, 통통 점프
+
+실전 홈 다듬기 3단계: (1) 일행 이미지를 캐릭터 3장으로 나누고, 말풍선·이름표가 각 캐릭터에 붙게 한다. (2) 말풍선은 항상 떠 있지 않고 피드백용으로만 잠깐 뜬다. 앱에 들어올 때 환영 인사, 할 일을 완료할 때. 7초 뒤 서서히 사라진다. 남자(화노)·여자(성희)가 말하는 모든 대사는 하나의 합쳐진 말풍선으로 띄운다(겹치지 않게). 고양이(버백이) 말풍선은 지금처럼 따로 둔다. (3) 이름표를 캐릭터 발밑에서 머리 위로 옮기고, 각 말풍선은 자기 이름표 오른쪽 끝 위에 붙인다. (4) 말풍선이 뜰 때 해당 캐릭터만 위로 살짝 통통 튄다. 합쳐진 말풍선이 뜨면 성희와 화노가 함께 뛴다.
+
+공통 규칙 (이번 작업 전체에 적용)
+- 위젯 안에 hex 색, 에셋 경로, 고정 px 숫자를 직접 쓰지 말 것. AppColors / ArtAssets / AppSpacing 토큰만 쓴다.
+- 시간값/곡선은 전부 상수. lib/theme/app_durations.dart(AppDurations)가 없으면 만들고(`abstract final class AppDurations`) 거기에 둔다.
+- 글자는 l10n(en/ja/ko/zh) 4개 arb 모두에 키를 추가하고 `flutter gen-l10n`(또는 빌드)으로 생성 파일을 갱신한다. 한국어 등을 위젯에 직접 쓰지 말 것. 폭을 고정하지 말 것.
+- 아래는 절대 지우거나 되돌리지 말 것: day_clock, 골드 회수 금지(완료를 취소해도 골드를 되돌려 받지 않음, toggleTaskCompleted 의 goldAwarded 로직), collapsedTaskAreaHeight, 3페이지 PageView, 오버스크롤 펼침 동작. 이름표·말풍선은 각 캐릭터에 붙어서 그 캐릭터가 움직이면 같이 움직여야 한다.
+- 캐릭터 탭, 분석 탭, 설정 탭, 작성 화면, 할 일 패널은 건드리지 말 것. 캐릭터 이미지 프레임 애니메이션은 넣지 말 것(위아래 이동만).
+
+읽을 것
+- lib/widgets/party_character_group.dart, home_scene.dart, name_tag.dart, speech_bubble.dart, character_layer.dart
+- lib/state/app_state.dart (toggleTaskCompleted)
+- lib/theme/app_spacing.dart (partyBubble*, partyNameTag*), art_assets.dart
+- lib/l10n/app_*.arb (speechHwanoEncourage, speechBeobaekMeow)
+- pubspec.yaml 의 assets/characters/
+
+0) 개별 캐릭터 이미지 준비
+- 사용자가 성희(성히), 화노(환호), 버백이 개별 이미지를 todoquest_assets/ 에 저장해 두었다. 정확한 파일명은 모른다. Cursor가 직접 찾는다.
+- 찾을 곳(위에서부터): 프로젝트 근처와 사용자 홈/다운로드의 `todoquest_assets/`, `todoquest_assets/characters/`, `C:\Users\hwanh\Downloads\todoquest_assets.zip` 및 그 zip을 푼 폴더.
+- 파일명에 다음이 들어 있는 파일을 검색한다: 성히, 성희, seonghi, 환호, 화노, hwano, 버백이, beobaek, cat. (앱 표기는 성희/화노/버백이, 사용자가 쓴 파일명은 성히/환호일 수 있다.)
+- 쓰는 파일은 투명 알파여야 한다(RGBA, 배경이 검거나 불투명한 사각형이 아님). 후보가 여러 개면 투명 배경인 것을 고른다.
+- 찾은 파일을 `assets/characters/` 로 복사하고 이름은 ASCII 만 쓴다: `char_seonghi.png`, `char_hwano.png`, `char_cat_beobaek.png`. 이미 같은 이름이 있고 새 파일이 더 맞으면 덮어쓴다.
+- ArtAssets 에는 이미 `seonghiCharacterPath`, `hwanoCharacterPath`, `catBeobaekCharacterPath` 와 `_characters` 맵이 이 경로로 등록되어 있다. 경로가 같으면 등록을 확인하고, `pubspec.yaml` 의 `assets/characters/` 폴더 등록이 이미 있으면 그대로 둔다. 위젯에는 경로를 쓰지 말 것.
+- todoquest_assets 에서 새 파일을 못 찾으면, 저장소에 이미 있는 위 세 PNG(투명 배경, ArtAssets 등록됨)를 쓴다. 새 그림을 만들어 달라는 뜻이 아니다.
+
+측정값 (characters_party_group.png 1535×1024 기준, 알파 분석. 개별 배치가 그룹 이미지와 같게 보이도록 이 좌표를 쓴다)
+- 가로 중심 x: 성희(왼쪽) 491.6, 버백이(가운데 고양이) 808.8, 화노(오른쪽) 1115.8.
+- 머리 꼭대기 y: 성희 271, 버백이 630, 화노 237.
+- 발 라인 y≈833 (세 캐릭터 공통).
+- 지금 이름표 앵커는 발밑(y≈833), 말풍선 앵커는 머리 위(버백이 630, 화노 237)다.
+
+할 일
+A. 일행을 캐릭터 3장으로 나누기
+1) PartyCharacterGroup 을 유지하되, 보이는 스프라이트를 `characters_party_group.png` 한 장이 아니라 세 장으로 바꾼다. HomeScene 의 그룹 위치·크기(partyLeft/Top/Width/Height 토큰)는 그대로 두어, 그룹 박스 좌표계가 지금과 같게 한다.
+   - 각 캐릭터는 자기 박스 안에 SafeAssetImage(ArtAssets.character('seonghi'|'hwano'|'cat_beobaek'), BoxFit.contain, Alignment.bottomCenter) + CharacterLayer.
+   - 박스 바닥은 그룹 발 라인(y≈833/1024)에 맞추고, 박스 가로 중심은 위 x 값을 쓴다. 박스 높이는 (발 y − 머리 y) / 1024 × 그룹 높이, 가로 폭은 그 이미지의 보이는 영역 비율로 계산해 토큰으로 둔다.
+   - 결과 모습이 지금 그룹 이미지와 최대한 같아야 한다(크기·좌우 위치·발 위치).
+   - 그룹 PNG 파일은 에셋에서 지울 필요는 없다. 홈 장면에서는 더 이상 그리지 말 것.
+2) 각 캐릭터는 자기 이름표를 가진다. 이름표·(자기) 말풍선은 그 캐릭터의 작은 Stack 안에 붙여서, 점프할 때 이미지와 함께 움직이게 한다.
+
+B. 말풍선을 피드백 전용으로, 인간 대사는 하나로 합치기
+3) AppState 에 저장하지 않는 가벼운 상태를 둔다: `int taskCompletedTick`(할 일이 "미완료 → 완료"가 될 때만 +1, 완료 취소에서는 올리지 않음)과 `bool consumeWelcomeBubble()`(앱 실행 후 처음 한 번만 true, 이후 false). 완료 처리·골드 로직은 그대로 두고 tick 한 줄만 추가.
+4) PartyCharacterGroup 을 StatefulWidget 으로 바꾼다. 평소(시작 시)에는 말풍선이 보이지 않는다.
+   - **합쳐진 말풍선(인간):** 지금부터 성희(여자)·화노(남자)가 말하는 모든 대사는 하나의 말풍선에 위아래 두 줄로 합쳐서 띄운다. 두 개의 인간 말풍선이 따로 뜨면 안 된다. 줄 순서는 성희, 그다음 화노. 한 줄만 있을 때도 같은 합쳐진 말풍선 위젯을 쓴다.
+   - **앵커:** 합쳐진 말풍선은 화노 이름표의 오른쪽 끝 위에 붙인다. 화노가 키가 더 커서 화면 위쪽에 공간이 있고, 가운데 고양이 말풍선과 덜 겹친다. 꼬리는 왼쪽 아래. 말풍선 박스의 왼쪽이 (이름표 오른쪽 끝 − 꼬리 x), 꼬리 끝이 이름표 위쪽 가장자리에서 partyBubbleNameGap(디자인 2px 정도) 위에 오게 한다. 화노가 점프해도 말풍선이 화노 이름표를 따라가게 하려면, 합쳐진 말풍선을 화노 Stack 안에 두되 성희 점프와는 별개로 “합쳐진 말풍선이 뜨는 동안 두 사람이 함께 점프”만 맞추면 된다. (말풍선이 두 사람 사이에 떠야 해서 그룹 Stack 에 두고 화노 이름표 위치로 계산해도 된다. 겹침만 없으면 된다.)
+   - **고양이 말풍선:** 버백이 전용, 지금처럼 따로. 버백이 이름표 오른쪽 끝 위에 붙인다.
+   - 환영(앱 첫 진입, consumeWelcomeBubble()이 true): 합쳐진 말풍선만 띄운다(고양이는 안 뜸). 새 l10n 키 `speechWelcomeSeonghi`: ko 「안녕!」, en 「Hi!」, ja 「こんにちは！」, zh 「你好！」 / `speechWelcomeHwano`: ko 「어서 와!」, en 「Welcome!」, ja 「おかえり！」, zh 「欢迎！」.
+   - 할 일 완료(taskCompletedTick 이 바뀌면): 합쳐진 말풍선 + 버백이 말풍선을 함께 띄운다. 성희 줄은 새 키 `speechSeonghiEncourage`: ko 「잘했어!」, en 「Nice work!」, ja 「よくやった！」, zh 「做得好！」. 화노 줄은 기존 `speechHwanoEncourage`(「좋아, 하나 더!」). 버백이는 기존 `speechBeobaekMeow`(「냐!」). 문구 랜덤은 넣지 말 것(나중 단계).
+   - 합쳐진 말풍선은 두 줄을 넣어야 하므로, SpeechBubble 을 한 줄·두 줄 모두 받게 확장한다(또는 한 위젯이 `List<String> lines` 를 받는다). 픽셀 말풍선 모양은 유지하고, 높이는 줄 수에 맞게 늘리며, 가로 폭은 가장 긴 줄 + 패딩으로 커지되 그룹 폭 대비 상한 토큰만 둔다. 글자 폭을 고정하지 말 것. 넘치면 말줄임(…).
+   - 뜬 뒤 AppDurations.speechBubbleVisibleDuration(7초) 뒤에 사라진다. 사라질 때는 갑자기가 아니라 AnimatedOpacity 로 서서히(AppDurations.speechBubbleFadeDuration 약 500ms), 나타날 때도 짧게 페이드(AppDurations.speechBubbleAppearDuration 약 150ms). 투명해진 말풍선은 IgnorePointer 로 터치를 막는다(SpeechBubble 의 CustomPaint 는 기본으로 터치를 먹는다).
+   - 이미 떠 있는 중 새 이벤트(또 완료)가 오면 타이머를 처음부터 다시 센다. dispose 에서 Timer 와 컨트롤러를 정리한다.
+   - HomeScene 은 state.taskCompletedTick 을 context.select 로 읽어 PartyCharacterGroup 에 넘긴다(다른 상태가 바뀔 때 말풍선이 다시 뜨면 안 됨).
+
+C. 이름표 머리 위, 말풍선은 이름표 오른쪽 끝 위
+5) 각 캐릭터 이름표 Y 앵커를 발밑이 아니라 그 캐릭터의 머리 꼭대기 y(위 측정값)로 바꾸고, 이름표 아래쪽 가장자리가 머리 꼭대기에서 partyNameTagHeadGap(디자인 2px 정도) 위에 오게 한다(FractionalTranslation y 는 −1, x 는 −0.5).
+6) 말풍선이 이름표를 가리거나 화면 밖으로 잘리면 안 된다. 겹침이 심하면 partyBubbleNameGap 만 조정한다.
+
+D. 말풍선이 뜰 때 캐릭터별 통통 점프
+7) 이미지 프레임 교체나 스프라이트 애니메이션은 넣지 말고, 위아래 이동(Transform.translate Y)만 한다. 각 캐릭터마다 AnimationController 를 둔다.
+   - 상수: AppDurations.partyJumpDuration(약 600ms, 두 번 합쳐), 점프 횟수 2, AppSpacing.partyJumpHeight(그 캐릭터 박스 높이 대비 비율, 디자인 6px 정도), 곡선은 올라갈 때 easeOut, 내려올 때 easeIn(TweenSequence 로 올라감/내려감 4구간).
+   - 점프는 그 캐릭터의 이미지 + 이름표 + (그 캐릭터에 붙은 말풍선)이 같이 움직이도록 그 캐릭터 Stack 을 Transform.translate 로 감싼다.
+   - 환영: 합쳐진 말풍선만 뜨므로 성희와 화노만 뛰고, 버백이는 가만히 있는다.
+   - 완료: 합쳐진 말풍선 + 버백이 말풍선이 뜨므로 세 명이 모두 뛴다(인간은 합쳐진 말풍선 때문에, 고양이는 자기 말풍선 때문에).
+   - 점프는 이벤트가 있을 때만 한 번 재생한다. 평소에는 가만히 있다. 점프 중 다시 이벤트가 오면 처음부터 다시 재생.
+   - HomeScene 이 비율로 준 그룹 위치에 더해지는 상대 이동이어야 한다.
+
+하지 말 것
+- 말풍선 문구 랜덤/응원 로직, 이름·레벨 시스템, 캐릭터 교체 UI
+- 프레임 애니메이션, 섬 둥둥, 구름
+- 할 일 패널, 헤더, 탭 바 변경
+- 홈 장면에서 그룹 PNG 를 다시 그리기
+
+확인 (웹에서)
+- 세 캐릭터가 예전 그룹 이미지와 비슷한 위치·크기로 보인다. 배경이 투명하다.
+- 처음 앱을 열면 합쳐진 말풍선에 성희 「안녕!」과 화노 「어서 와!」(한국어)가 함께 뜨고, 성희와 화노만 통통 튄 뒤 7초 후 서서히 사라진다. 버백이는 말풍선도 점프도 없다. 평소엔 말풍선이 없다.
+- 할 일을 완료하면 합쳐진 말풍선(잘했어! / 좋아, 하나 더!)과 버백이 「냐!」가 뜨고, 세 명이 통통 튀며 7초 뒤 사라진다. 완료 취소로는 안 뜬다. 인간 말풍선이 두 개로 나뉘어 겹치면 안 된다.
+- 이름표가 세 캐릭터 머리 위에 떠 있고, 합쳐진 말풍선은 화노 이름표 오른쪽 끝 위, 고양이 말풍선은 버백이 이름표 오른쪽 끝 위에 있다. 다른 로케일에서도 글자가 깨지지 않는다.
+
+마무리
+- 새 arb 키가 4개 언어에 모두 있다. flutter analyze 통과. 위젯에 hex/에셋 경로/한국어 리터럴 없음.
+- 커밋하고 push: 커밋 메시지는 정확히 `실전 홈 다듬기 3: 캐릭터 분리, 말풍선 합치기, 통통 점프`
+
+끝나면 커밋·푸시 후 다음 블록
+
+===== 프롬프트 4 =====
+섬 꾹 눌러 선택, 완료 버튼, 챕터 연동
+
+실전 홈 다듬기 4단계: 홈의 섬을 3초 꾹 누르면 "선택 모드"가 켜지고, 그때만 좌우 슬라이드로 다른 섬을 넘겨 볼 수 있으며, 양옆에 < > 표시가 나온다. 섬이 바뀌면 챕터도 같이 바뀐다(섬↔챕터 1:1). 선택 모드가 켜지면 화면 아래에서 완료 버튼이 바운스로 올라오고, 그 버튼을 눌러야 선택이 확정·저장된다. 최소 구현만 한다.
+
+공통 규칙 (이번 작업 전체에 적용)
+- 위젯 안에 hex 색, 에셋 경로, 고정 px 숫자를 직접 쓰지 말 것. AppColors / ArtAssets / AppSpacing 토큰만 쓴다. 섬 이미지 경로는 ArtAssets 에서만.
+- 시간값/곡선은 상수. lib/theme/app_durations.dart(AppDurations)가 있으면 거기에 둔다(없으면 만든다).
+- 글자가 필요하면 l10n(en/ja/ko/zh) 4개 arb 에 모두 추가. 폭 고정 금지.
+- 아래는 절대 지우거나 되돌리지 말 것: day_clock, 골드 회수 금지 로직, collapsedTaskAreaHeight, 3페이지 PageView, 오버스크롤 펼침 동작, PartyCharacterGroup(캐릭터·이름표·말풍선)의 구조와 위치, IslandLayer 호스트(나중에 둥둥 모션을 붙일 자리).
+- 캐릭터 탭, 분석 탭, 설정 탭, 작성 화면은 건드리지 말 것.
+
+읽을 것
+- lib/widgets/home_scene.dart, island_layer.dart, party_character_group.dart, chapter_pill.dart
+- lib/screens/home/home_screen.dart, lib/widgets/main_shell.dart (탭 바가 차지하는 하단 높이)
+- lib/state/app_state.dart (islandId, setIslandId)
+- lib/theme/art_assets.dart (_islands 맵, iconSparkleGold), app_spacing.dart, app_colors.dart
+- lib/l10n/app_*.arb (chapterTitle, chapterEpisodeSub)
+
+할 일
+0) 섬↔챕터 연동 (임시 데이터 + 잠금 플래그)
+   - 저장소에는 섬이 4개다: desert, jungle, forest, snow (`ArtAssets._islands`). 사용자는 챕터 5개 × 에피소드 5개(임시)를 말했지만, 5번째 섬 에셋은 아직 없다. 섬과 챕터는 1:1이므로 **지금은 챕터도 4개**로 둔다. 5번째 섬이 오면 목록에 한 줄만 더하면 되게 구조를 짠다. 없는 섬을 만들거나 한 섬을 두 챕터에 쓰지 말 것.
+   - ArtAssets 에 섬 id 순서 목록 `static const List<String> islandIds = ['desert', 'jungle', 'forest', 'snow'];` 를 추가(경로는 기존 island(id) 사용). 챕터 번호는 이 순서대로 1, 2, 3, 4.
+   - 상수: `episodesPerChapter = 5`. 지금은 진행 로직 없이 표시만 `1/5 에피소드`(기존 HomeScene 의 1/6 을 5로 바꾼다). l10n `chapterTitle` / `chapterEpisodeSub` 를 그대로 쓴다.
+   - 아이콘: 사용자가 챕터별 아이콘을 곧 준다. 지금은 `ArtAssets.chapterIcon(int chapterNumber)` 슬롯만 만든다. 구현은 모든 챕터에서 기존 `iconSparkleGold` 를 돌려준다. ChapterPill 은 위젯에 경로를 쓰지 말고 이 함수만 쓴다. 나중에 아이콘이 오면 이 함수만 바꾸면 된다.
+   - 잠금: 원래는 이전 챕터의 에피소드를 모두 끝내야 다음 챕터가 열린다. **지금은 전부 잠금 해제**다. `static const bool chapterLockingEnabled = false;` 같은 플래그 하나와 `bool isChapterUnlocked(int chapterNumber)` 헬퍼만 둔다. 플래그가 false 이면 항상 true. 잠금 UI, 잠긴 섬을 흐리게 하기, 진행도 저장은 만들지 말 것. 나중에 플래그만 true 로 바꾸고 조건을 붙일 수 있게 한다.
+   - 섬이 바뀌면(저장 후는 물론, 선택 모드에서 미리보기 중에도) 챕터 필의 제목·부제·아이콘 슬롯이 그 섬의 챕터로 바뀐다. HomeScene 이 지금처럼 챕터 1, 1/6 을 고정하지 말 것.
+
+1) (섬 id 목록은 0항에서 이미 추가했다.)
+2) 꾹 누르기: 섬 영역에 LongPressGestureRecognizer(duration: AppDurations.islandSelectHoldDuration = 3초)를 RawGestureDetector 로 붙인다(기본 GestureDetector.onLongPress 는 500ms 라 쓰지 말 것). 3초를 채우면 선택 모드 진입, 이때 HapticFeedback.mediumImpact(), 섬이 AppSpacing.islandSelectedScale(0.94 정도)로 AnimatedScale(AppDurations.islandSelectScaleDuration 약 250ms)된다. 누르고 있는 3초 동안 화면에 별도 표시는 넣지 않는다(최소 구현).
+   - 터치를 가로채지 않도록 PartyCharacterGroup 의 이미지·이름표·말풍선 위에서 눌러도 섬이 눌리게 하려면, 말풍선(SpeechBubble 의 CustomPaint)과 이름표를 IgnorePointer 로 감싸라(3단계에서 이미 했으면 확인만).
+3) 선택 모드 상태: AppState 에 저장하지 않는 `bool islandSelecting` + `setIslandSelecting(bool)` 를 둔다. HomeScene 이 StatefulWidget 이 되어 선택 중 미리보기 섬 index(`_previewIndex`)를 가진다. 진입 시 현재 state.islandId 의 index 로 시작.
+4) 선택 모드일 때만:
+   - 섬 영역이 PageView(controller 는 initialPage = 현재 섬 index)로 바뀌어 좌우 스와이프로 섬을 넘긴다. 선택 모드가 아니면 PageView 가 아니라 지금처럼 한 장 이미지이고 좌우 스와이프로 아무것도 일어나지 않는다. 페이지는 순환하지 않고 양 끝에서 멈춘다.
+   - 섬 양옆에 < > 표시: Icons.chevron_left / chevron_right 를 AppColors 색, AppSpacing 크기로 섬 영역 좌우 가장자리에 둔다. 탭하면 이전/다음 섬으로 넘어간다(animateToPage, AppDurations.islandSlideDuration 약 300ms). 첫 섬에서는 <, 마지막 섬에서는 >를 불투명도 AppSpacing.islandChevronDisabledOpacity(0.3)로 흐리게(숨기지 말 것).
+   - 홈 상단 할 일 패널(HomeTaskArea)은 IgnorePointer 로 감싸 스와이프·스크롤·오버스크롤이 선택 모드와 겹치지 않게 막는다(HomeScreen 에서 state.islandSelecting 으로).
+   - 캐릭터 그룹(PartyCharacterGroup)은 섬이 바뀌어도 그 자리에 그대로 둔다. 챕터 필만 미리보기 섬에 맞게 바꾼다.
+5) 선택 모드 끝내기(확정) — 완료 버튼만 사용한다. 섬이나 빈 장면을 탭해서 끝내는 동작은 넣지 말 것(이미 넣었다면 뺀다).
+   - 선택 모드에 들어가는 순간, 화면 아래(떠 있는 탭 바 바로 위, 탭 바와 겹치지 않게)에서 「완료」 버튼이 바운스 애니메이션으로 올라온다. 선택 모드가 아니면 이 버튼은 없다.
+   - 문구는 l10n 키 `islandSelectDone`: ko 「완료」, en 「Done」, ja 「完了」, zh 「完成」. 폭을 고정하지 말 것(FittedBox 또는 패딩만).
+   - 모양: 기존 홈 토큰만 쓴다(예: AppColors, radiusCard, 글자 스타일은 헤더/필과 비슷한 위계). 위젯에 hex 를 쓰지 말 것.
+   - 애니메이션 상수: AppDurations.islandDoneBounceDuration(약 500ms), AppDurations.islandDoneBounceCurve(바운스/오버슈트, 예: Curves.elasticOut 또는 같은 느낌의 커스텀). 아래(탭 바 쪽)에서 제자리로 튀어 오른다. 사라질 때는 AppDurations.islandDoneHideDuration(약 200ms)으로 아래로 내려가며 페이드.
+   - 완료를 누르면 선택 모드를 끝내고 미리보기 섬을 state.setIslandId(...) 로 저장한다(이미 있는 함수 재사용, 값이 같으면 저장 안 함). 섬 스케일은 원래로 돌아오고, 챕터 필은 저장된 섬의 챕터를 보여 준다.
+   - 선택 모드 중 홈 탭을 떠나거나 위젯이 사라질 때는 저장하지 않고 취소만 한다. dispose 에서 islandSelecting 을 false 로 되돌리고 미리보기를 버린다.
+6) IslandLayer 는 "섬 한 장이 놓이는 호스트"로 유지하고 선택 모드 관련 코드는 HomeScene(버튼은 HomeScreen 오버레이여도 됨) 쪽에 둔다. (나중에 섬이 둥둥 뜨는 모션을 IslandLayer 에 붙일 때 충돌하지 않게.)
+
+하지 말 것
+- 섬/빈 화면을 탭해서 선택 모드 끝내기, 섬 구매, 잠금 UI, 섬 이름 변경(온보딩)
+- 챕터 잠금을 실제로 켜기, 챕터별 아이콘 파일을 새로 만들기
+- 섬 둥둥 모션, 구름 분리, 장식 요소
+- 홈 알림 카드 블러 처리, 할 일 패널 변경
+
+확인 (웹에서)
+- 섬을 3초 누르고 있으면 섬이 살짝 작아지고 양옆에 < > 가 나타나며, 화면 아래에서 완료 버튼이 바운스로 올라온다. 3초 전에 손을 떼면 아무 일도 없다.
+- 선택 모드에서만 좌우 스와이프나 < > 탭으로 섬이 바뀌고, 섬이 바뀔 때마다 챕터 필 숫자/문구도 바뀐다(챕터1…4, 1/5 에피소드, 아이콘은 지금 스파클). 선택 모드가 아닐 때는 스와이프해도 섬이 안 바뀐다. 선택 모드 중 상단 할 일 패널은 만져도 반응이 없다.
+- 섬이나 빈 곳을 탭해도 선택 모드는 끝나지 않는다. 완료를 눌러야 끝나고, 고른 섬이 저장된다. 새로고침해도 그 섬과 챕터가 유지된다.
+- 캐릭터, 이름표, 말풍선 위치는 그대로다.
+
+마무리
+- 새 arb 키(`islandSelectDone`)가 4개 언어에 모두 있다. flutter analyze 통과. 위젯에 hex/에셋 경로/한국어 리터럴 없음.
+- 커밋하고 push: 커밋 메시지는 정확히 `실전 홈 다듬기 4: 섬 꾹 눌러 선택, 완료 버튼, 챕터 연동`
+
+끝나면 커밋·푸시 후 다음 블록
+이 단계까지 끝나면 앱을 실행해 홈을 확인하세요. 검증은 4단계마다 합니다. 확인한 뒤에 프롬프트 5로 가세요.
+
+===== 프롬프트 5 =====
+하늘·구름 레이어, 섬 둥둥, 챕터 아이콘
+
+실전 홈 다듬기 5단계: 홈 배경을 하늘+구름 레이어로 나누고, 구름이 천천히 가로로 흘러가게 하며, 섬이 살짝 둥둥 떠 있게 한다. 캐릭터·이름표·말풍선은 섬 위에 서 있으므로 섬과 함께 움직인다. 챕터 아이콘은 사용자가 넣은 그림으로 연결한다. 드래곤·열기구는 이미지가 없으므로 빈 장식 슬롯만 마련한다.
+
+이 단계는 홈 다듬기 1~4 다음에 한다. 아직 1~4가 커밋되어 있지 않으면 먼저 4까지 적용한 뒤 이 작업을 한다. 기준 상태: AppDurations, ArtAssets.chapterIcon, IslandLayer, 캐릭터 3장으로 나뉜 PartyCharacterGroup, 섬 선택 모드가 이미 있다.
+
+공통 규칙 (이번 작업 전체에 적용)
+- 위젯 안에 hex 색, 에셋 경로, 고정 px 숫자를 직접 쓰지 말 것. AppColors / ArtAssets / AppSpacing 토큰만 쓴다.
+- 시간값·속도·진폭·곡선은 전부 상수. AppDurations 가 있으면 거기에, 거리/진폭 토큰은 AppSpacing 에 둔다.
+- 글자가 필요하면 l10n(en/ja/ko/zh)만 쓰고 폭을 고정하지 말 것. 이번 단계에 새 문구가 필요하진 않다.
+- 아래는 절대 지우거나 되돌리지 말 것: day_clock, 골드 회수 금지 로직, collapsedTaskAreaHeight, 3페이지 PageView, 오버스크롤로 전체화면 펼침, 리볼버 스크롤, 섬 3초 꾹 선택 모드(< > · 완료 버튼 · 섬↔챕터 연동), 캐릭터별 통통 점프, 합쳐진 인간 말풍선, chapterLockingEnabled 플래그.
+- 캐릭터 탭, 분석 탭, 설정 탭, 작성 화면, 할 일 패널은 건드리지 말 것.
+
+읽을 것
+- lib/widgets/home_scene.dart, island_layer.dart, party_character_group.dart, chapter_pill.dart, safe_asset_image.dart
+- lib/screens/home/home_screen.dart
+- lib/theme/art_assets.dart, app_spacing.dart, app_durations.dart, background_palette.dart
+- pubspec.yaml 의 assets/backgrounds/, assets/icons/
+
+0) 에셋 찾기 (파일명은 모른다. 폴더를 나열하고 이름·내용으로 고른다)
+- 사용자가 PC에 새 그림을 넣어 두었다. 정확한 파일명은 모른다. Cursor가 폴더를 나열해 이름과 그림 내용으로 고르고, 무엇을 찾았는지(원래 경로, 새 이름, 용도)를 작업 끝에 짧게 보고한다.
+- 위치 (위에서부터 확인):
+  1. 이미 풀려 있는 폴더 `C:\Users\hwanh\Downloads\todoquest_assets\` (또는 프로젝트 근처의 `todoquest_assets\`)
+  2. 풀린 폴더가 없으면 `C:\Users\hwanh\Downloads\todoquest_assets.zip` 을 같은 Downloads 폴더에 푼 뒤 그 안을 쓴다. zip만 열고 임시 경로에서 복사해도 된다. 풀린 폴더가 있으면 zip을 다시 덮어 풀지 말 것.
+- 하늘·구름: `todoquest_assets\backgrounds\`. 하늘은 핸드폰 세로 비율(가로보다 김, 대략 9:19~9:21 또는 402×874 계열)인 배경 한 장. 파일명에 sky, bg, 하늘, background 가 들어 있을 수 있다. 구름은 하늘과 따로 된 이미지(한 장 또는 여러 장). 파일명에 cloud, clouds, 구름 이 들어 있을 수 있다. 구름은 투명 알파여야 한다(RGBA, 불투명 사각형 배경이 아님). 후보가 여러 개면 투명 배경인 것을 고른다.
+- 챕터 아이콘: `todoquest_assets\icons\`. 섬/챕터마다 하나씩. 파일명에 chapter, 챕터, island, 섬, desert, jungle, forest, snow, 사막, 정글, 숲, 눈 등이 들어 있을 수 있다. 기존 탭/체크/스파클/로고 아이콘은 덮어쓰지 말 것.
+- 저장소에 이미 있는 `assets/backgrounds/bg_sky.png`(1200×553 가로 그림)는 예전 파일이므로, 새 세로 하늘이 있으면 그걸 홈 하늘로 쓴다. 예전 가로 그림을 새 하늘이라고 착각하지 말 것.
+- 복사:
+  - 하늘 → `assets/backgrounds/` , ASCII 이름(예: `bg_sky.png` 로 홈 하늘을 교체하거나, 새 이름이면 ArtAssets.skyBackgroundPath 를 새 파일로 연결). 홈이 새 하늘을 쓰게만 하면 된다. 예전 가로 파일을 쓰던 경로를 바꾸면 그 파일을 지울 필요는 없다.
+  - 구름 → `assets/backgrounds/` , ASCII 이름(예: `cloud_1.png`, `cloud_far.png`).
+  - 아이콘 → `assets/icons/` , ASCII 이름(예: `icon_chapter_desert.png` 또는 `icon_chapter_1.png`).
+- ArtAssets 에 경로를 등록하고, 위젯에는 경로를 쓰지 말 것. `pubspec.yaml` 의 `assets/backgrounds/`, `assets/icons/` 폴더 등록이 이미 있으면 그대로 둔다.
+- 해당 종류의 파일을 못 찾으면 그 항목은 건너뛰고 보고만 한다. 그림을 새로 그리거나 생성하지 말 것. 하늘이 없으면 지금 하늘 유지, 구름이 없으면 구름 레이어는 빈 채로 구조만, 아이콘이 없으면 `chapterIcon` 은 지금처럼 스파클 유지.
+
+할 일
+1) 홈 장면을 레이어로 나눈다 (HomeScene Stack, 뒤에서 앞으로)
+   a. 팔레트 screenBg (지금처럼 밑색)
+   b. 하늘: 전체 화면, BoxFit.cover, 움직이지 않음. ArtAssets.background / sky 경로. (palette.imageAsset 가 하늘을 가리키면 그걸 쓰되, 홈 하늘은 이번에 등록한 새 세로 그림이어야 한다.)
+   c. 구름 레이어(들): 하늘 앞, 섬보다 뒤.
+   d. 장식 레이어(빈 슬롯): 구름과 섬 사이. 아래 5항.
+   e. 섬 + 캐릭터 그룹(둥둥): 아래 3항.
+   f. 챕터 필: 지금 위치 유지. 섬을 따라 둥둥 뜨지 않는다(UI 칩).
+   - 기억 카드, 나무 플러스, 헤더, 할 일 패널, 탭 바는 HomeScene 밖이므로 건드리지 말 것(따라 움직이지 않음).
+
+2) 구름이 천천히 가로로 흐른다
+   - 새 위젯(예: lib/widgets/cloud_layer.dart). 구름은 IgnorePointer 로 섬 꾹 누르기·스와이프를 가로채지 않게 한다. 레이어는 ClipRect 로 화면 안에만 보이게 한다.
+   - 끊기지 않게 루프: 같은 그림을 가로로 두 장 이어 붙이고, 이동량을 폭으로 나눈 나머지로 되돌린다(한 사이클이 끝나면 이음매 없이 반복).
+   - 속도는 느리게, 티가 나되 산만하지 않게. 상수: AppDurations.cloudDriftDuration(한 바퀴 약 48~70초). 구름 그림이 여러 장이면 레이어를 나누고 속도만 조금 다르게(예: 먼 레이어는 더 느리게, 배율 상수도 AppDurations/AppSpacing). 위치를 하드코딩 px 로 넣지 말고, 화면 폭·높이 비율 토큰으로 둔다. 구름이 하늘 상단/중상에 오고 섬을 크게 가리지 않게, 그림이 전체 화면 투명 레이어면 그대로 덮고 조금만 흐르게 한다.
+   - 애니메이션은 repeat. 곡선은 선형(일정한 흐름).
+
+3) 섬 둥둥 + 캐릭터가 같이 움직임
+   - 지금 IslandLayer 는 섬 이미지만 감싸고, PartyCharacterGroup 은 Stack 의 형제로 따로 있다. 그대로 두면 캐릭터는 자리에 남고 섬만 움직인다. 섬과 캐릭터(이름표·말풍선 포함)를 하나의 그룹으로 묶어, 그 그룹에만 세로 왕복 이동을 적용한다. 쉬는 위치(오프셋 0)의 레이아웃·크기는 지금과 완전히 같아야 한다.
+   - 구현 예: IslandLayer 를 "스테이지" 호스트로 넓혀 섬+파티를 자식으로 받거나, 둘을 감싸는 작은 위젯을 HomeScene 에 둔다. 선택 모드(< >, PageView, 3초 꾹, 스케일)는 깨지면 안 된다. 제스처는 이 그룹 위에서 그대로 동작해야 하고, Transform 은 transformHitTests 기본값으로 둔다. < > 와 완료 버튼은 둥둥 그룹 밖(화면 고정)에 둔다.
+   - 움직임: 위아래로 부드러운 사인파, 진폭은 아주 작게(디자인 기준 약 4~6px → AppSpacing.islandBobAmplitude). 주기 AppDurations.islandBobDuration(약 3초). 무한 반복. 가로로는 움직이지 않음.
+   - 캐릭터별 통통 점프(다듬기 3)와 겹치지 않게: 점프는 각 캐릭터 안의 로컬 Translate 로 남기고, 둥둥은 그 바깥 그룹에만 둔다. 두 값이 더해지면 된다. 점프 로직을 다시 쓰지 말 것. 둥둥이 점프를 상쇄하거나 컨트롤러를 공유하면 안 된다.
+   - 선택 모드 중에도 둥둥은 약하게 유지해도 된다. 선택 스케일과 싸우지 않게, 스케일은 기존대로 두고 둥둥은 그 안/밖의 Translate 만 담당한다.
+
+4) 챕터 아이콘 연결
+   - 다듬기 4의 `ArtAssets.chapterIcon(...)` 슬롯을 실제 아이콘으로 채운다. ChapterPill 은 위젯에 경로를 쓰지 말고 이 함수만 쓴다. 섬이 바뀌면(저장 후·선택 모드 미리보기 포함) 아이콘도 그 섬/챕터 것으로 바뀐다.
+   - 매핑: 섬 순서 desert, jungle, forest, snow → 챕터 1..4. 아이콘을 파일명·그림으로 각 섬에 짝 짓는다.
+   - 아이콘 개수가 섬 개수(4)와 다르면: 짝이 맞는 것만 연결하고, 없는 챕터는 기존 스파클을 유지하며, 남는 아이콘은 쓰지 않는다. 이 불일치를 작업 끝에 보고한다. 5번째 섬/아이콘이 있어도 5번째 섬 에셋이 없으면 이번엔 챕터 5를 추가하지 말 것.
+   - 아이콘 크기는 기존 챕터 필 아이콘 토큰(chapterIconWidthFactor / HeightFactor 또는 같은 자리)을 유지한다. 필 레이아웃이 크게 달라지면 안 된다.
+   - 챕터 아이콘은 icons 폴더의 한 파일에 4개가 같이 들어 있다. 투명 영역 기준으로 아이콘 4개의 경계를 찾아서 각각 따로 잘라 assets/icons/chapter_icon_1.png ~ chapter_icon_4.png 로 저장해라(픽셀이 뭉개지지 않게 원본 크기 그대로, 투명 배경 유지). 순서는 사막, 정글, 숲, 눈 섬 순서로 맞추되, 그림을 보고 어느 섬 아이콘인지 판단해서 매핑하고 그 결과를 보고해라. 판단이 애매하면 왼쪽 위부터 읽는 순서로 연결하고 그렇게 했다고 알려줘.
+
+5) 장식 레이어 빈 슬롯
+   - 구름과 섬 사이에 장식 레이어를 둔다(예: lib/widgets/home_decoration_layer.dart). 지금은 빈 목록(const [])만 두고 그리는 위젯이 없어도 된다. 나중에 드래곤·열기구 이미지를 이 목록에 넣으면 같은 자리에 뜨게 구조를 잡아 둔다. 장식 이미지·모션은 만들지 말 것. 빈 레이어는 IgnorePointer.
+
+6) 안 보일 때 애니메이션 일시정지
+   - 구름·섬 둥둥 컨트롤러는 홈이 안 보이면 멈춘다. 쉽게 가려면 홈 장면 애니메이션을 TickerMode 로 감싼다. 홈 탭이 아닐 때 enabled: false. go_router 셸이 탭을 살려 두면 TickerMode 를 홈 분기/HomeScreen 에 명시적으로 둔다. WidgetsBindingObserver 로 앱 생명주기를 복잡하게 새로 만들지 말 것(백그라운드는 Flutter 기본에 맡긴다).
+
+하지 말 것
+- 드래곤·열기구 그림을 만들거나 생성하기, 장식 모션 구현
+- 할 일 패널, 오버스크롤 펼침, 리볼버, 섬 선택 제스처/완료 버튼 로직 변경
+- 캐릭터 점프·말풍선 로직 재작성, 챕터 잠금 켜기
+- 헤더·기억 카드·플러스·탭 바를 섬에 묶어 움직이기
+- 분석/캐릭터/설정 탭, 작성 화면
+
+확인 (웹에서)
+- 홈 하늘이 새 세로 배경이고, 그 앞에 구름이 천천히 가로로 흘러 끊기지 않고 반복된다. 움직임은 은은하다.
+- 섬이 위아래로 아주 살짝 둥둥 뜨고, 세 캐릭터와 이름표·말풍선이 섬과 같이 움직인다. 챕터 필·헤더·할 일 패널·탭 바는 따라 움직이지 않는다.
+- 말풍선이 뜰 때 해당 캐릭터만(합쳐진 말풍선이면 성희·화노) 통통 점프하고, 점프 후에도 섬 둥둥이 자연스럽게 이어진다.
+- 섬을 바꾸면 챕터 필 아이콘이 그 섬 아이콘으로 바뀐다(없는 것은 스파클). 3초 꾹 선택 모드, 오버스크롤로 전체화면 열기, 리볼버 스크롤이 이전과 같이 동작한다.
+- 다른 탭으로 나가면 구름·둥둥이 멈춘다(다시 홈에 오면 이어진다).
+
+마무리
+- flutter analyze 통과. 위젯에 hex/에셋 경로/한국어 리터럴 없음.
+- 커밋하고 push: 커밋 메시지는 정확히 `실전 홈 다듬기 5: 하늘·구름 레이어, 섬 둥둥, 챕터 아이콘`
+- 커밋 전에, 찾은 파일(원래 이름 → 복사한 ASCII 이름, 하늘/구름/아이콘 매핑, 개수가 안 맞으면 그 내용)을 짧게 정리해 사용자에게 알린다.
+
+끝나면 커밋·푸시 후 다음 블록
+
+===== 프롬프트 6 =====
+드래곤 비행과 구름 퍼짐
+
+실전 홈 다듬기 6단계: 홈 하늘 구름 사이에서 작은 드래곤이 가끔 포물선으로 날아가고, 나타나고 사라질 때 구름이 살짝 퍼지는 효과를 넣는다. 이 단계는 홈 다듬기 5 다음에 한다. 5가 아직이면 먼저 적용한다.
+
+공통 규칙 (이번 작업 전체에 적용)
+- 위젯 안에 hex 색, 에셋 경로, 고정 px 숫자를 직접 쓰지 말 것. AppColors / ArtAssets / AppSpacing 토큰만 쓴다. (스프라이트 설명의 연회색은 이미지 정보일 뿐, 위젯에 그 값을 쓰지 말 것.)
+- 시간값·프레임 수·크기·스케일·간격·개수는 전부 상수. AppDurations 가 있으면 거기에, 크기·진폭은 AppSpacing 에 둔다.
+- 글자가 필요하면 l10n(en/ja/ko/zh)만 쓰고 폭을 고정하지 말 것. 이번 단계에 새 문구는 필요 없다.
+- 아래는 절대 지우거나 되돌리지 말 것: day_clock, 골드 회수 금지 로직, collapsedTaskAreaHeight, 3페이지 PageView, 오버스크롤로 전체화면 펼침, 리볼버 스크롤, 섬 3초 꾹 선택 모드, 캐릭터별 통통 점프, 하늘·구름 레이어, 섬 둥둥.
+- 캐릭터 탭, 분석 탭, 설정 탭, 작성 화면, 할 일 패널은 건드리지 말 것.
+
+읽을 것
+- lib/widgets/home_scene.dart, 다듬기 5에서 만든 구름 레이어·장식 슬롯
+- lib/theme/art_assets.dart, app_spacing.dart, app_durations.dart
+- pubspec.yaml 에셋 등록
+
+0) 에셋 복사와 등록
+- 사용자가 채팅에서 받은 파일을 이 경로에 저장해 두었다: C:\Users\hwanh\Downloads\todoquest_assets\decorations\dragon_silhouette.png
+- 파일을 확인한다: RGBA, 가로 스프라이트 스트립, 프레임 4장, 각 프레임 48×45, 전체 192×45, 투명 배경, 오른쪽을 보고 나는 실루엣, 날개짓 한 주기. 크기가 다르면 실제 크기를 재서 상수로 두고 보고한다. 파일이 없으면 그림을 만들지 말고 경로를 알려 작업을 멈춘다.
+- `assets/decorations/dragon_silhouette.png` 로 복사한다. ArtAssets 에 경로를 등록하고(예: dragonSilhouettePath), pubspec.yaml 에 `assets/decorations/` 를 추가한다. 위젯에는 경로 문자열을 쓰지 말 것.
+
+할 일
+1) 그리는 자리: 다듬기 5의 장식 슬롯을 쓴다. 드래곤은 구름 레이어들 사이에 있어야 한다. 구름 뒤에서 나타났다가 다른 구름 뒤로 사라지는 느낌이 나야 한다.
+   - 구름이 이미 뒤/앞 두 겹이면 그 사이에 장식 슬롯을 둔다. 구름이 한 겹이면 같은 그림을 뒤·앞 두 겹(위치나 속도를 조금 다르게)으로 나누고 그 사이에 슬롯을 둔다. 섬·캐릭터보다는 항상 뒤다.
+   - 장식 레이어 전체는 IgnorePointer 로 터치·꾹 누르기·스와이프를 가로채지 않는다.
+2) 스프라이트 애니메이션
+   - 가로 스트립을 프레임 단위로 잘라 그린다. 상수: AppSpacing.dragonFrameCount = 4, dragonFrameWidth = 48, dragonFrameHeight = 45, AppDurations.dragonFrameDuration(날개짓 한 장, 약 100~140ms).
+   - FilterQuality.none 으로 픽셀이 뭉개지지 않게 한다. 화면에서는 멀리 있는 작은 실루엣처럼 보이게 스케일 상수(AppSpacing.dragonScale, 1보다 작거나 같게)를 둔다. 섬이나 캐릭터보다 커 보이면 안 된다.
+3) 비행 경로
+   - 하늘 일부를 가로지르는 포물선(호)이다. 화면 전체를 가로지르지 않아도 된다. 상수로 시작·꼭대기·끝을 화면 비율로 둔다. 경로는 상단·중상 하늘에 두고 섬·캐릭터를 크게 가리지 않게 한다.
+   - 나타나는 지점은 뒤쪽 구름 근처, 사라지는 지점은 앞쪽(또는 다른) 구름 근처로 두어, 구름 뒤에서 나와 구름 뒤로 들어가게 한다.
+   - 진행 방향은 오른쪽(스프라이트가 오른쪽을 봄). 이미지 좌우 반전은 하지 말 것. 기체는 경로의 접선 각도를 아주 살짝만 따라 기울인다(기울기 상한 상수, 과하게 세우지 말 것).
+   - 한 번 등장해서 호를 끝까지 날아가는 시간: AppDurations.dragonFlightDuration(약 4~6초), 곡선은 부드러운 easeInOut.
+4) 등장 간격
+   - 항상 떠 있지 않다. 한 번 사라진 뒤 AppDurations.dragonAppearMinInterval~dragonAppearMaxInterval(예: 20초~40초) 사이 무작위 시간 뒤에 다시 나타난다. 앱/탭을 막 켰을 때는 바로 띄우지 말고 짧은 대기(같은 범위 또는 조금 더 짧은 상수) 후에 첫 등장을 한다.
+5) 나타나고 사라질 때 구름 퍼짐
+   - 등장 시각(경로 시작)과 퇴장 시각(경로 끝)에, 그 지점에서 작은 구름 조각이 바깥으로 퍼지며 커지고 투명해지며 사라진다.
+   - 조각 개수·퍼지는 거리·커지는 크기·지속 시간은 상수(예: 4~6개, AppDurations.dragonPuffDuration 약 400~700ms).
+   - 조각은 다듬기 5에서 넣은 구름 이미지를 아주 작게 쓰거나, 비슷한 느낌의 작은 픽셀 덩어리로 그린다. 위젯에 hex를 쓰지 말 것. 효과는 은은하게, 화면을 가리지 않게.
+6) 안 보일 때 일시정지
+   - 다듬기 5와 같이 TickerMode 를 쓴다. 홈 탭이 아니면 날개짓·비행·등장 타이머가 멈춘다. WidgetsBindingObserver 를 새로 만들지 말 것.
+
+하지 말 것
+- 드래곤 이미지를 다시 그리거나 생성하기, 열기구 추가, 터치로 드래곤을 조작하기
+- 할 일 패널, 오버스크롤 펼침, 리볼버, 섬 선택, 캐릭터 점프·말풍선 로직 변경
+- 분석/캐릭터/설정 탭, 작성 화면
+- 위젯에 hex 또는 assets/ 경로 문자열 쓰기
+
+확인 (웹에서)
+- 잠시 기다리면 작은 드래곤이 구름 뒤에서 나와 하늘 일부를 호를 그리며 날고, 다른 구름 뒤로 사라진다. 날개짓이 보이고 픽셀이 선명하다. 항상 떠 있지는 않고, 사라진 뒤 20~40초 안에 다시 나타난다.
+- 나타나고 사라질 때 그 자리에서 작은 구름이 살짝 퍼졌다가 사라진다.
+- 드래곤을 눌러도 아무 일도 없고, 섬 꾹 누르기·오버스크롤 펼침·리볼버는 그대로다. 다른 탭으로 나가면 애니메이션이 멈춘다.
+
+마무리
+- flutter analyze 통과. 위젯에 hex/에셋 경로/한국어 리터럴 없음.
+- 커밋하고 push: 커밋 메시지는 정확히 `실전 홈 다듬기 6: 드래곤 비행과 구름 퍼짐`
+
+끝나면 커밋·푸시. 여기까지가 이번 묶음입니다.

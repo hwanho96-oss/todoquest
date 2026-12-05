@@ -110,9 +110,6 @@ abstract final class AppSpacing {
   /// (≈48 overscroll ≈ 140px of finger drag).
   static const double pullToExpandThreshold = 48;
 
-  /// How long the pull spinner keeps spinning before the sheet expands.
-  static const Duration pullToExpandSpinDuration = Duration(milliseconds: 400);
-
   /// Sheet content left inset (29 / 402).
   static const double sheetContentLeftFactor = 29 / designWidth;
 
@@ -139,8 +136,12 @@ abstract final class AppSpacing {
   /// Quest check size (20 / 402).
   static const double checkSizeFactor = 20 / designWidth;
 
-  /// Reserved block under collapsed cards: dots (8) + gap (4) + page name (~16).
-  static const double pageDotsBlockHeight = pageDotSize + xs + 16;
+  /// Gap above page dots under collapsed cards (design 6px).
+  static const double pageDotsTopGap = 6;
+
+  /// Reserved block under collapsed cards: top gap + dots + gap + page name (~16).
+  static const double pageDotsBlockHeight =
+      pageDotsTopGap + pageDotSize + xs + 16;
 
   // --- Home element layout factors (left, top, width, height) ---
 
@@ -365,12 +366,6 @@ abstract final class AppSpacing {
 
   /// Max content width inside [MobileFrame] on wide screens.
   static const double mobileFrameMaxWidth = 430;
-
-  /// How long page dots stay visible after the last horizontal swipe.
-  static const Duration pageDotsHideDelay = Duration(seconds: 5);
-
-  /// Fade duration when page dots appear or disappear.
-  static const Duration pageDotsFadeDuration = Duration(milliseconds: 280);
 
   /// Gap below SafeArea before the header (12 / 874 → header at design y≈66).
   static const double headerTopInsetFactor = 12 / designHeight;

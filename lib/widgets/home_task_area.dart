@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../l10n/app_localizations.dart';
 import '../state/app_state.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_durations.dart';
 import '../theme/app_spacing.dart';
 import 'glass_card.dart';
 import 'page_dots.dart';
@@ -16,7 +17,13 @@ import 'task_pages/tasks_page.dart';
 
 /// Top home band for tasks: collapsed PageView or expanded full list.
 class HomeTaskArea extends StatefulWidget {
-  const HomeTaskArea({super.key});
+  const HomeTaskArea({
+    super.key,
+    required this.expandProgress,
+  });
+
+  /// 0 = collapsed, 1 = expanded. Updated every animation tick for HomeScreen.
+  final ValueNotifier<double> expandProgress;
 
   @override
   State<HomeTaskArea> createState() => _HomeTaskAreaState();
@@ -31,6 +38,7 @@ class _HomeTaskAreaState extends State<HomeTaskArea>
   late final PageController _pageController;
   int _pageIndex = _initialPage;
   int _dotsActivityTick = 0;
+  bool _pageSwiping = false;
   double _dragStartValue = 0;
 
   /// Settled handle placement. Updated only after expand/collapse finishes so a
@@ -59,17 +67,25 @@ class _HomeTaskAreaState extends State<HomeTaskArea>
     super.initState();
     _expandController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 320),
-    )..addStatusListener(_onExpandStatus);
+      duration: AppDurations.homeSheetExpandDuration,
+    )
+      ..addStatusListener(_onExpandStatus)
+      ..addListener(_onExpandTick);
     _pageController = PageController(initialPage: _initialPage);
+    widget.expandProgress.value = _expandController.value;
   }
 
   @override
   void dispose() {
     _expandController.removeStatusListener(_onExpandStatus);
+    _expandController.removeListener(_onExpandTick);
     _expandController.dispose();
     _pageController.dispose();
     super.dispose();
+  }
+
+  void _onExpandTick() {
+    widget.expandProgress.value = _expandController.value;
   }
 
   void _onExpandStatus(AnimationStatus status) {
@@ -92,16 +108,30 @@ class _HomeTaskAreaState extends State<HomeTaskArea>
     context.read<AppState>().setHomeTasksExpanded(value);
   }
 
+  TickerFuture _animateExpand() {
+    return _expandController.animateTo(
+      1,
+      duration: AppDurations.homeSheetExpandDuration,
+      curve: AppDurations.homeSheetExpandCurve,
+    );
+  }
+
+  TickerFuture _animateCollapse() {
+    return _expandController.animateBack(
+      0,
+      duration: AppDurations.homeSheetCollapseDuration,
+      curve: AppDurations.homeSheetCollapseCurve,
+    );
+  }
+
   Future<void> _expandFromPull() async {
     if (_pullSpinning || _expanded) return;
     setState(() => _pullSpinning = true);
-    await Future<void>.delayed(AppSpacing.pullToExpandSpinDuration);
+    await Future<void>.delayed(AppDurations.pullToExpandSpinDuration);
+    if (!mounted) return;
+    await _animateExpand();
     if (!mounted) return;
     _setExpandedFlag(true);
-    await WidgetsBinding.instance.endOfFrame;
-    if (!mounted) return;
-    await _expandController.forward();
-    if (!mounted) return;
     setState(() {
       _pullSpinning = false;
       _pullDistance = 0;
@@ -131,7 +161,7 @@ class _HomeTaskAreaState extends State<HomeTaskArea>
   }
 
   Future<void> _collapse() async {
-    final tick = _expandController.reverse();
+    final tick = _animateCollapse();
     await tick;
     if (!mounted) return;
     _deferHandlePlacement = false;
@@ -156,13 +186,13 @@ class _HomeTaskAreaState extends State<HomeTaskArea>
     final velocity = details.primaryVelocity ?? 0;
     final TickerFuture tick;
     if (velocity > 400) {
-      tick = _expandController.forward();
+      tick = _animateExpand();
     } else if (velocity < -400) {
-      tick = _expandController.reverse();
+      tick = _animateCollapse();
     } else if (_expandController.value >= 0.5) {
-      tick = _expandController.forward();
+      tick = _animateExpand();
     } else {
-      tick = _expandController.reverse();
+      tick = _animateCollapse();
     }
 
     tick.whenComplete(() {
@@ -173,8 +203,18 @@ class _HomeTaskAreaState extends State<HomeTaskArea>
     });
   }
 
-  void _bumpDotsActivity() {
-    setState(() => _dotsActivityTick++);
+  void _onPageSwipeStart() {
+    setState(() {
+      _pageSwiping = true;
+      _dotsActivityTick++;
+    });
+  }
+
+  void _onPageSwipeEnd() {
+    setState(() {
+      _pageSwiping = false;
+      _dotsActivityTick++;
+    });
   }
 
   bool _onCollapsedScrollNotification(ScrollNotification notification) {
@@ -233,9 +273,8 @@ class _HomeTaskAreaState extends State<HomeTaskArea>
         // Cyan: sheet bottom y=776, tab bar top y=805 → 29px gap above tab bar.
         final sheetBottomInset = screenHeight *
             (AppSpacing.expandedSheetBottomGap / AppSpacing.designHeight);
-        final expandedHeight =
-            (constraints.maxHeight - sheetBottomInset)
-                .clamp(0.0, constraints.maxHeight);
+        final expandedHeight = (constraints.maxHeight - sheetBottomInset)
+            .clamp(0.0, constraints.maxHeight);
         final expandExtent = expandedHeight - collapsedHeight;
 
         return AnimatedBuilder(
@@ -254,29 +293,63 @@ class _HomeTaskAreaState extends State<HomeTaskArea>
               onDragEnd: _onHandleDragEnd,
             );
 
-            final body = showExpanded
-                ? const ExpandedTasksBody()
-                : _CollapsedBody(
-                    pageController: _pageController,
-                    pageIndex: _pageIndex,
-                    pageCount: _pageCount,
-                    pageLabel: _pageLabel(l10n, _pageIndex),
-                    dotsActivityTick: _dotsActivityTick,
-                    pullDistance: _pullDistance,
-                    pullSpinning: _pullSpinning,
-                    onPageChanged: (index) {
-                      setState(() => _pageIndex = index);
-                    },
-                    onSwipeActivity: _bumpDotsActivity,
-                    onScrollNotification: _onCollapsedScrollNotification,
-                  );
+            final collapsedBody = _CollapsedBody(
+              pageController: _pageController,
+              pageIndex: _pageIndex,
+              pageCount: _pageCount,
+              pageLabel: _pageLabel(l10n, _pageIndex),
+              dotsActivityTick: _dotsActivityTick,
+              isPageSwiping: _pageSwiping,
+              pullDistance: _pullDistance,
+              pullSpinning: _pullSpinning,
+              onPageChanged: (index) {
+                setState(() => _pageIndex = index);
+              },
+              onPageSwipeStart: _onPageSwipeStart,
+              onPageSwipeEnd: _onPageSwipeEnd,
+              onScrollNotification: _onCollapsedScrollNotification,
+            );
+
+            final body = AnimatedSwitcher(
+              duration: AppDurations.homeSheetBodyFadeDuration,
+              switchInCurve: Curves.easeOut,
+              switchOutCurve: Curves.easeOut,
+              layoutBuilder: (currentChild, previousChildren) {
+                return Stack(
+                  fit: StackFit.expand,
+                  children: <Widget>[
+                    ...previousChildren,
+                    if (currentChild != null) currentChild,
+                  ],
+                );
+              },
+              child: showExpanded
+                  ? const ExpandedTasksBody(key: ValueKey<String>('expanded'))
+                  : KeyedSubtree(
+                      key: const ValueKey<String>('collapsed'),
+                      child: collapsedBody,
+                    ),
+            );
 
             final column = Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Expanded(child: body),
-                if (_handleAtBottom || showExpanded) handle,
+                if (t > 0 || _handleAtBottom)
+                  Opacity(
+                    opacity: t.clamp(0.0, 1.0),
+                    child: IgnorePointer(
+                      ignoring: t < 0.15 && !_handleAtBottom,
+                      child: handle,
+                    ),
+                  ),
               ],
+            );
+
+            final sheetRadius = BorderRadius.vertical(
+              bottom: Radius.circular(
+                AppSpacing.radiusSheetBottom * t.clamp(0.0, 1.0),
+              ),
             );
 
             return Align(
@@ -284,22 +357,38 @@ class _HomeTaskAreaState extends State<HomeTaskArea>
               child: SizedBox(
                 height: heightValue,
                 width: double.infinity,
-                child: showExpanded
-                    ? GlassCard(
-                        color: AppColors.sheetFill,
-                        blurSigma: AppSpacing.sheetBlurSigma,
-                        borderRadius: const BorderRadius.vertical(
-                          bottom: Radius.circular(
-                            AppSpacing.radiusSheetBottom,
+                child: ClipRRect(
+                  borderRadius: sheetRadius,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      Positioned.fill(
+                        child: IgnorePointer(
+                          child: AnimatedOpacity(
+                            opacity: showExpanded ? 1 : 0,
+                            duration: AppDurations.homeSheetBodyFadeDuration,
+                            curve: Curves.easeOut,
+                            child: GlassCard(
+                              color: AppColors.sheetFill,
+                              blurSigma: AppSpacing.sheetBlurSigma,
+                              borderRadius: const BorderRadius.vertical(
+                                bottom: Radius.circular(
+                                  AppSpacing.radiusSheetBottom,
+                                ),
+                              ),
+                              border: Border.all(
+                                color: AppColors.sheetStroke,
+                                width: 1,
+                              ),
+                              child: const SizedBox.expand(),
+                            ),
                           ),
                         ),
-                        border: Border.all(
-                          color: AppColors.sheetStroke,
-                          width: 1,
-                        ),
-                        child: column,
-                      )
-                    : column,
+                      ),
+                      column,
+                    ],
+                  ),
+                ),
               ),
             );
           },
@@ -316,10 +405,12 @@ class _CollapsedBody extends StatelessWidget {
     required this.pageCount,
     required this.pageLabel,
     required this.dotsActivityTick,
+    required this.isPageSwiping,
     required this.pullDistance,
     required this.pullSpinning,
     required this.onPageChanged,
-    required this.onSwipeActivity,
+    required this.onPageSwipeStart,
+    required this.onPageSwipeEnd,
     required this.onScrollNotification,
   });
 
@@ -328,17 +419,18 @@ class _CollapsedBody extends StatelessWidget {
   final int pageCount;
   final String pageLabel;
   final int dotsActivityTick;
+  final bool isPageSwiping;
   final double pullDistance;
   final bool pullSpinning;
   final ValueChanged<int> onPageChanged;
-  final VoidCallback onSwipeActivity;
+  final VoidCallback onPageSwipeStart;
+  final VoidCallback onPageSwipeEnd;
   final NotificationListenerCallback<ScrollNotification> onScrollNotification;
 
   @override
   Widget build(BuildContext context) {
     final threshold = AppSpacing.pullToExpandThreshold;
-    final pullProgress =
-        (pullDistance / threshold).clamp(0.0, 1.0);
+    final pullProgress = (pullDistance / threshold).clamp(0.0, 1.0);
     final showSpinner = pullSpinning || pullDistance > 0.5;
 
     return Column(
@@ -349,9 +441,10 @@ class _CollapsedBody extends StatelessWidget {
             onNotification: (notification) {
               if (notification.depth == 0 &&
                   notification.metrics.axis == Axis.horizontal) {
-                if (notification is ScrollStartNotification ||
-                    notification is ScrollEndNotification) {
-                  onSwipeActivity();
+                if (notification is ScrollStartNotification) {
+                  onPageSwipeStart();
+                } else if (notification is ScrollEndNotification) {
+                  onPageSwipeEnd();
                 }
                 return false;
               }
@@ -359,14 +452,19 @@ class _CollapsedBody extends StatelessWidget {
             },
             child: Stack(
               children: [
-                PageView(
-                  controller: pageController,
-                  onPageChanged: onPageChanged,
-                  children: const [
-                    AllTasksPage(),
-                    TasksPage(),
-                    AnalysisPage(),
-                  ],
+                MediaQuery.removePadding(
+                  context: context,
+                  removeTop: true,
+                  removeBottom: true,
+                  child: PageView(
+                    controller: pageController,
+                    onPageChanged: onPageChanged,
+                    children: const [
+                      AllTasksPage(),
+                      TasksPage(),
+                      AnalysisPage(),
+                    ],
+                  ),
                 ),
                 if (showSpinner)
                   Positioned(
@@ -399,6 +497,7 @@ class _CollapsedBody extends StatelessWidget {
           index: pageIndex,
           label: pageLabel,
           activityTick: dotsActivityTick,
+          isSwiping: isPageSwiping,
         ),
       ],
     );

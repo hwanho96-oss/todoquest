@@ -13,8 +13,21 @@ import '../../widgets/memory_card.dart';
 import '../../widgets/wood_plus_button.dart';
 
 /// Home layout: scene backdrop + header + expandable task band.
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  final ValueNotifier<double> _expandProgress = ValueNotifier<double>(0);
+
+  @override
+  void dispose() {
+    _expandProgress.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +37,6 @@ class HomeScreen extends StatelessWidget {
     final backgroundId = palette.id.isEmpty
         ? ArtAssets.defaultBackgroundId
         : palette.id;
-    final tasksExpanded = state.homeTasksExpanded;
 
     // Injected by MainShell: floating tab bar + bottom gap (+ device safe).
     final tabOccupied = MediaQuery.paddingOf(context).bottom;
@@ -38,6 +50,7 @@ class HomeScreen extends StatelessWidget {
             final w = constraints.maxWidth;
             final h = constraints.maxHeight;
             final bodyHeight = (h - tabOccupied).clamp(0.0, h);
+            final screenHeight = MediaQuery.sizeOf(context).height;
 
             return Stack(
               fit: StackFit.expand,
@@ -57,47 +70,92 @@ class HomeScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      if (!tasksExpanded) ...[
-                        SizedBox(
-                          height: MediaQuery.sizeOf(context).height *
-                              AppSpacing.headerTopInsetFactor,
+                      ValueListenableBuilder<double>(
+                        valueListenable: _expandProgress,
+                        builder: (context, t, _) {
+                          final visible = (1 - t).clamp(0.0, 1.0);
+                          return ClipRect(
+                            child: Align(
+                              alignment: Alignment.topCenter,
+                              heightFactor: visible,
+                              child: Opacity(
+                                opacity: visible,
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    SizedBox(
+                                      height: screenHeight *
+                                          AppSpacing.headerTopInsetFactor,
+                                    ),
+                                    HomeHeader(palette: palette),
+                                    SizedBox(
+                                      height: screenHeight *
+                                          AppSpacing
+                                              .collapsedTaskPanelTopGapFactor,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                      Expanded(
+                        child: HomeTaskArea(
+                          expandProgress: _expandProgress,
                         ),
-                        HomeHeader(palette: palette),
-                        SizedBox(
-                          height: MediaQuery.sizeOf(context).height *
-                              AppSpacing.collapsedTaskPanelTopGapFactor,
-                        ),
-                      ],
-                      const Expanded(
-                        child: HomeTaskArea(),
                       ),
                     ],
                   ),
                 ),
-                if (!tasksExpanded)
-                  Positioned(
-                    left: w * AppSpacing.memoryLeftFactor,
-                    bottom: tabOccupied +
-                        bodyHeight * AppSpacing.memoryBottomFromTabFactor,
-                    width: w * AppSpacing.memoryWidthFactor,
-                    height: bodyHeight * AppSpacing.memoryHeightInHomeFactor,
-                    child: MemoryCard(
-                      title: l10n.memoryCardTitle,
-                      subtitle: l10n.memoryCardSubtitle,
-                    ),
-                  ),
-                if (!tasksExpanded)
-                  Positioned(
-                    left: w * AppSpacing.plusLeftFactor,
-                    bottom: tabOccupied +
-                        bodyHeight * AppSpacing.plusBottomFromTabFactor,
-                    width: w * AppSpacing.plusWidthFactor,
-                    height: bodyHeight * AppSpacing.plusHeightInHomeFactor,
-                    child: WoodPlusButton(
-                      tooltip: l10n.createQuest,
-                      onPressed: () => context.push('/create'),
-                    ),
-                  ),
+                ValueListenableBuilder<double>(
+                  valueListenable: _expandProgress,
+                  builder: (context, t, _) {
+                    final visible = (1 - t).clamp(0.0, 1.0);
+                    return Positioned(
+                      left: w * AppSpacing.memoryLeftFactor,
+                      bottom: tabOccupied +
+                          bodyHeight * AppSpacing.memoryBottomFromTabFactor,
+                      width: w * AppSpacing.memoryWidthFactor,
+                      height: bodyHeight * AppSpacing.memoryHeightInHomeFactor,
+                      child: IgnorePointer(
+                        ignoring: t > 0,
+                        child: Opacity(
+                          opacity: visible,
+                          child: MemoryCard(
+                            title: l10n.memoryCardTitle,
+                            subtitle: l10n.memoryCardSubtitle,
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+                ValueListenableBuilder<double>(
+                  valueListenable: _expandProgress,
+                  builder: (context, t, _) {
+                    final visible = (1 - t).clamp(0.0, 1.0);
+                    return Positioned(
+                      left: w * AppSpacing.plusLeftFactor,
+                      bottom: tabOccupied +
+                          bodyHeight * AppSpacing.plusBottomFromTabFactor,
+                      width: w * AppSpacing.plusWidthFactor,
+                      height: bodyHeight * AppSpacing.plusHeightInHomeFactor,
+                      child: IgnorePointer(
+                        ignoring: t > 0,
+                        child: Opacity(
+                          opacity: visible,
+                          child: WoodPlusButton(
+                            tooltip: l10n.createQuest,
+                            onPressed: () => context.push('/create'),
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
               ],
             );
           },

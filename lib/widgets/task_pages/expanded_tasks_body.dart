@@ -90,47 +90,52 @@ class ExpandedTasksBody extends StatelessWidget {
           TaskProgressBar(value: progress),
           SizedBox(height: cardGap),
           Expanded(
-            child: ListView(
-              padding: EdgeInsets.zero,
-              physics: const AlwaysScrollableScrollPhysics(
-                parent: BouncingScrollPhysics(),
-              ),
-              children: [
-                ...pending.map(
-                  (task) => TaskCard(
-                    task: task,
-                    gapFactor: AppSpacing.cardGapExpandedFactor,
-                  ),
+            child: MediaQuery.removePadding(
+              context: context,
+              removeTop: true,
+              removeBottom: true,
+              child: ListView(
+                padding: EdgeInsets.zero,
+                physics: const AlwaysScrollableScrollPhysics(
+                  parent: BouncingScrollPhysics(),
                 ),
-                if (done.isNotEmpty) ...[
-                  Padding(
-                    padding: EdgeInsets.only(bottom: cardGap),
-                    child: Row(
-                      children: [
-                        Text(
-                          l10n.completedSectionCount(done.length),
-                          style: AppTextStyles.sectionLabel.copyWith(
-                            color: AppColors.section,
-                          ),
-                        ),
-                        const SizedBox(width: AppSpacing.sheetSectionGap),
-                        const Expanded(
-                          child: ColoredBox(
-                            color: AppColors.sectionLine,
-                            child: SizedBox(height: 1),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  ...done.map(
+                children: [
+                  ...pending.map(
                     (task) => TaskCard(
                       task: task,
                       gapFactor: AppSpacing.cardGapExpandedFactor,
                     ),
                   ),
+                  if (done.isNotEmpty) ...[
+                    Padding(
+                      padding: EdgeInsets.only(bottom: cardGap),
+                      child: Row(
+                        children: [
+                          Text(
+                            l10n.completedSectionCount(done.length),
+                            style: AppTextStyles.sectionLabel.copyWith(
+                              color: AppColors.section,
+                            ),
+                          ),
+                          const SizedBox(width: AppSpacing.sheetSectionGap),
+                          const Expanded(
+                            child: ColoredBox(
+                              color: AppColors.sectionLine,
+                              child: SizedBox(height: 1),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    ...done.map(
+                      (task) => TaskCard(
+                        task: task,
+                        gapFactor: AppSpacing.cardGapExpandedFactor,
+                      ),
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         ],
