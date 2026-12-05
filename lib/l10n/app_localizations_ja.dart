@@ -104,4 +104,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get islandSelectDone => '完了';
+
+  @override
+  String get allTasksDone => 'すべて完了！';
 }

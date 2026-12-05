@@ -269,6 +269,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done'**
   String get islandSelectDone;
+
+  /// Collapsed tasks page notice when no incomplete tasks remain
+  ///
+  /// In en, this message translates to:
+  /// **'All done!'**
+  String get allTasksDone;
 }
 
 class _AppLocalizationsDelegate

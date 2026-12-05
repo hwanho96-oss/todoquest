@@ -155,5 +155,9 @@
   "islandSelectDone": "Done",
   "@islandSelectDone": {
     "description": "Confirm button for home island selection mode"
+  },
+  "allTasksDone": "All done!",
+  "@allTasksDone": {
+    "description": "Collapsed tasks page notice when no incomplete tasks remain"
   }
 }

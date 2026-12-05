@@ -6,13 +6,13 @@ abstract final class AppDurations {
   static const Duration pullToExpandSpinDuration = Duration(milliseconds: 400);
 
   /// Home task sheet expand animation.
-  static const Duration homeSheetExpandDuration = Duration(milliseconds: 520);
+  static const Duration homeSheetExpandDuration = Duration(milliseconds: 1040);
 
   /// Home task sheet collapse animation.
   static const Duration homeSheetCollapseDuration = Duration(milliseconds: 420);
 
   /// Curve applied while the home task sheet expands.
-  static const Curve homeSheetExpandCurve = Curves.easeOutCubic;
+  static const Curve homeSheetExpandCurve = Curves.easeInOutCubic;
 
   /// Curve applied while the home task sheet collapses.
   static const Curve homeSheetCollapseCurve = Curves.easeInOutCubic;

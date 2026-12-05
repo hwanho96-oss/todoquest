@@ -104,4 +104,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get islandSelectDone => '完成';
+
+  @override
+  String get allTasksDone => '全部完成！';
 }

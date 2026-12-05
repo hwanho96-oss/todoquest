@@ -362,7 +362,7 @@ abstract final class AppSpacing {
   static const double partyBubbleNameGapFactor = 2 / _partyBoxHeight;
 
   /// Max width for the combined human speech bubble.
-  static const double partyCombinedBubbleMaxWidthFactor = 120 / _partyBoxWidth;
+  static const double partyCombinedBubbleMaxWidthFactor = 160 / _partyBoxWidth;
 
   /// Max width for the cat speech bubble.
   static const double partyCatBubbleMaxWidthFactor = 48 / _partyBoxWidth;

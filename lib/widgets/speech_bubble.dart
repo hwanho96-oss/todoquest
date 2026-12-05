@@ -10,8 +10,8 @@ import '../theme/app_text_styles.dart';
 /// [maxWidth]); height grows with line count. Geometry follows the Figma
 /// local-coordinate recipe.
 ///
-/// Width comes from [IntrinsicWidth] so Google Fonts can relayout when Noto
-/// Sans KR finishes loading (no pre-measured [TextPainter] width).
+/// The painted box hugs the text + padding via [IntrinsicWidth] so the frame
+/// and dialogue share one width.
 class SpeechBubble extends StatelessWidget {
   const SpeechBubble({
     super.key,
@@ -42,22 +42,22 @@ class SpeechBubble extends StatelessWidget {
           minWidth: 24 * scale,
           maxWidth: maxWidth,
         ),
-        child: CustomPaint(
-          painter: _SpeechBubbleFramePainter(
-            lineCount: lines.length,
-            outline: AppColors.inkPixel,
-            fill: AppColors.white,
-            scale: scale,
-          ),
-          child: SizedBox(
-            height: height,
-            child: Padding(
-              padding: EdgeInsets.only(
-                left: 10 * scale,
-                right: 10 * scale,
-                top: 4 * scale,
-              ),
-              child: IntrinsicWidth(
+        child: IntrinsicWidth(
+          child: CustomPaint(
+            painter: _SpeechBubbleFramePainter(
+              lineCount: lines.length,
+              outline: AppColors.inkPixel,
+              fill: AppColors.white,
+              scale: scale,
+            ),
+            child: SizedBox(
+              height: height,
+              child: Padding(
+                padding: EdgeInsets.only(
+                  left: 10 * scale,
+                  right: 10 * scale,
+                  top: 4 * scale,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [

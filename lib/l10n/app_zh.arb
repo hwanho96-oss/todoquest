@@ -27,5 +27,6 @@
   "speechBeobaekMeow": "喵！",
   "memoryCardTitle": "找到了1个记忆碎片！",
   "memoryCardSubtitle": "已加入记忆图鉴 · 去看看 ›",
-  "islandSelectDone": "完成"
+  "islandSelectDone": "完成",
+  "allTasksDone": "全部完成！"
 }

@@ -104,4 +104,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get islandSelectDone => '완료';
+
+  @override
+  String get allTasksDone => '모두 완료!';
 }
