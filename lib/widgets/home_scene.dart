@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../l10n/app_localizations.dart';
+import '../state/app_state.dart';
 import '../theme/app_spacing.dart';
 import '../theme/art_assets.dart';
 import '../theme/background_palette.dart';
@@ -26,7 +28,7 @@ class HomeScene extends StatelessWidget {
   final String backgroundId;
   final String islandId;
 
-  /// Kept for API compatibility; home scene always draws the party sprite.
+  /// Kept for API compatibility; home scene always draws the party sprites.
   final String characterId;
 
   @override
@@ -35,6 +37,9 @@ class HomeScene extends StatelessWidget {
     final backgroundPath =
         palette.imageAsset ?? ArtAssets.background(backgroundId);
     final islandPath = ArtAssets.island(islandId);
+    final taskCompletedTick = context.select<AppState, int>(
+      (state) => state.taskCompletedTick,
+    );
 
     return ColoredBox(
       color: palette.screenBg,
@@ -88,8 +93,7 @@ class HomeScene extends StatelessWidget {
                 nameSeonghi: l10n.characterTagSeonghi,
                 nameHwano: l10n.characterTagHwano,
                 nameBeobaek: l10n.characterTagBeobaek,
-                speechHwano: l10n.speechHwanoEncourage,
-                speechBeobaek: l10n.speechBeobaekMeow,
+                taskCompletedTick: taskCompletedTick,
               ),
               Positioned(
                 left: lx(AppSpacing.chapterLeftFactor),

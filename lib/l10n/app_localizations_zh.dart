@@ -85,6 +85,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get speechHwanoEncourage => '好，再来一个！';
 
   @override
+  String get speechSeonghiEncourage => '做得好！';
+
+  @override
+  String get speechWelcomeSeonghi => '你好！';
+
+  @override
+  String get speechWelcomeHwano => '欢迎！';
+
+  @override
   String get speechBeobaekMeow => '喵！';
 
   @override

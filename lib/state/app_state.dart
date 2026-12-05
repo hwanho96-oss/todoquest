@@ -37,12 +37,21 @@ class AppState extends ChangeNotifier {
   /// Ephemeral UI flag: home task sheet is expanded. Not persisted.
   bool _homeTasksExpanded = false;
 
+  /// Session-only counter: incomplete → complete transitions.
+  int _taskCompletedTick = 0;
+
+  /// Session-only: welcome speech bubble consumed after first home show.
+  bool _welcomeBubbleConsumed = false;
+
   String get backgroundId => _backgroundId;
   String get islandId => _islandId;
   String get characterId => _characterId;
 
   /// Whether the home fullscreen task sheet is open (session-only).
   bool get homeTasksExpanded => _homeTasksExpanded;
+
+  /// Bumped only when a task flips incomplete → complete (not on undo).
+  int get taskCompletedTick => _taskCompletedTick;
 
   /// Persisted island name, or null when the localized default should be shown.
   String? get islandName {
@@ -123,6 +132,13 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Returns true once per app session for the home welcome bubble.
+  bool consumeWelcomeBubble() {
+    if (_welcomeBubbleConsumed) return false;
+    _welcomeBubbleConsumed = true;
+    return true;
+  }
+
   Future<void> setBackgroundId(String id) async {
     if (_backgroundId == id) return;
     _backgroundId = id;
@@ -166,6 +182,7 @@ class AppState extends ChangeNotifier {
     }
 
     task.isCompleted = true;
+    _taskCompletedTick++;
     if (!task.goldAwarded) {
       task.goldAwarded = true;
       _gold += task.goldReward;

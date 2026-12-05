@@ -85,6 +85,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get speechHwanoEncourage => 'よし、もう一つ！';
 
   @override
+  String get speechSeonghiEncourage => 'よくやった！';
+
+  @override
+  String get speechWelcomeSeonghi => 'こんにちは！';
+
+  @override
+  String get speechWelcomeHwano => 'おかえり！';
+
+  @override
   String get speechBeobaekMeow => 'にゃ！';
 
   @override

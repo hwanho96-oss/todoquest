@@ -85,6 +85,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get speechHwanoEncourage => '좋아, 하나 더!';
 
   @override
+  String get speechSeonghiEncourage => '잘했어!';
+
+  @override
+  String get speechWelcomeSeonghi => '안녕!';
+
+  @override
+  String get speechWelcomeHwano => '어서 와!';
+
+  @override
   String get speechBeobaekMeow => '냐!';
 
   @override

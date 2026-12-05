@@ -1,5 +1,11 @@
-import 'package:flutter/material.dart';
+import 'dart:async';
 
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../l10n/app_localizations.dart';
+import '../state/app_state.dart';
+import '../theme/app_durations.dart';
 import '../theme/app_spacing.dart';
 import '../theme/art_assets.dart';
 import 'character_layer.dart';
@@ -7,11 +13,11 @@ import 'name_tag.dart';
 import 'safe_asset_image.dart';
 import 'speech_bubble.dart';
 
-/// Party sprite with speech bubbles and name tags locked to each character.
+/// Party of three characters with name tags and feedback speech bubbles.
 ///
-/// Anchors are fractions of the party box (image space). Move [position] to
-/// slide the whole group later; overlays stay attached.
-class PartyCharacterGroup extends StatelessWidget {
+/// Each character is its own sprite; name tag + bubble ride with that
+/// character's jump. Human lines share one combined bubble on Hwano.
+class PartyCharacterGroup extends StatefulWidget {
   const PartyCharacterGroup({
     super.key,
     required this.position,
@@ -20,8 +26,7 @@ class PartyCharacterGroup extends StatelessWidget {
     required this.nameSeonghi,
     required this.nameHwano,
     required this.nameBeobaek,
-    required this.speechHwano,
-    required this.speechBeobaek,
+    required this.taskCompletedTick,
   });
 
   /// Top-left of the party box in the parent [Stack].
@@ -33,96 +38,376 @@ class PartyCharacterGroup extends StatelessWidget {
   final String nameSeonghi;
   final String nameHwano;
   final String nameBeobaek;
-  final String speechHwano;
-  final String speechBeobaek;
+
+  /// Bumped by [AppState] only on incomplete → complete.
+  final int taskCompletedTick;
+
+  @override
+  State<PartyCharacterGroup> createState() => _PartyCharacterGroupState();
+}
+
+class _PartyCharacterGroupState extends State<PartyCharacterGroup>
+    with TickerProviderStateMixin {
+  late final AnimationController _jumpSeonghi;
+  late final AnimationController _jumpHwano;
+  late final AnimationController _jumpBeobaek;
+  late final Animation<double> _jumpSeonghiAnim;
+  late final Animation<double> _jumpHwanoAnim;
+  late final Animation<double> _jumpBeobaekAnim;
+
+  List<String> _humanLines = const [];
+  String _catLine = '';
+  bool _showHuman = false;
+  bool _showCat = false;
+  double _humanOpacity = 0;
+  double _catOpacity = 0;
+  Timer? _hideTimer;
+
+  @override
+  void initState() {
+    super.initState();
+    _jumpSeonghi = _createJumpController();
+    _jumpHwano = _createJumpController();
+    _jumpBeobaek = _createJumpController();
+    _jumpSeonghiAnim = _jumpTween().animate(_jumpSeonghi);
+    _jumpHwanoAnim = _jumpTween().animate(_jumpHwano);
+    _jumpBeobaekAnim = _jumpTween().animate(_jumpBeobaek);
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final welcome = context.read<AppState>().consumeWelcomeBubble();
+      if (welcome) {
+        final l10n = AppLocalizations.of(context);
+        _presentBubbles(
+          humanLines: [
+            l10n.speechWelcomeSeonghi,
+            l10n.speechWelcomeHwano,
+          ],
+          catLine: null,
+          jumpHumans: true,
+          jumpCat: false,
+        );
+      }
+    });
+  }
+
+  AnimationController _createJumpController() {
+    return AnimationController(
+      vsync: this,
+      duration: AppDurations.partyJumpDuration,
+    );
+  }
+
+  Animatable<double> _jumpTween() {
+    return TweenSequence<double>([
+      TweenSequenceItem(
+        tween: Tween<double>(begin: 0, end: -1).chain(
+          CurveTween(curve: Curves.easeOut),
+        ),
+        weight: 1,
+      ),
+      TweenSequenceItem(
+        tween: Tween<double>(begin: -1, end: 0).chain(
+          CurveTween(curve: Curves.easeIn),
+        ),
+        weight: 1,
+      ),
+      TweenSequenceItem(
+        tween: Tween<double>(begin: 0, end: -1).chain(
+          CurveTween(curve: Curves.easeOut),
+        ),
+        weight: 1,
+      ),
+      TweenSequenceItem(
+        tween: Tween<double>(begin: -1, end: 0).chain(
+          CurveTween(curve: Curves.easeIn),
+        ),
+        weight: 1,
+      ),
+    ]);
+  }
+
+  @override
+  void didUpdateWidget(PartyCharacterGroup oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.taskCompletedTick != oldWidget.taskCompletedTick &&
+        widget.taskCompletedTick > 0) {
+      final l10n = AppLocalizations.of(context);
+      _presentBubbles(
+        humanLines: [
+          l10n.speechSeonghiEncourage,
+          l10n.speechHwanoEncourage,
+        ],
+        catLine: l10n.speechBeobaekMeow,
+        jumpHumans: true,
+        jumpCat: true,
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    _hideTimer?.cancel();
+    _jumpSeonghi.dispose();
+    _jumpHwano.dispose();
+    _jumpBeobaek.dispose();
+    super.dispose();
+  }
+
+  void _presentBubbles({
+    required List<String> humanLines,
+    required String? catLine,
+    required bool jumpHumans,
+    required bool jumpCat,
+  }) {
+    _hideTimer?.cancel();
+    setState(() {
+      _humanLines = humanLines;
+      _catLine = catLine ?? '';
+      _showHuman = humanLines.isNotEmpty;
+      _showCat = catLine != null && catLine.isNotEmpty;
+      _humanOpacity = 1;
+      _catOpacity = _showCat ? 1 : 0;
+    });
+
+    if (jumpHumans) {
+      _jumpSeonghi.forward(from: 0);
+      _jumpHwano.forward(from: 0);
+    }
+    if (jumpCat) {
+      _jumpBeobaek.forward(from: 0);
+    }
+
+    _hideTimer = Timer(AppDurations.speechBubbleVisibleDuration, () {
+      if (!mounted) return;
+      setState(() {
+        _humanOpacity = 0;
+        _catOpacity = 0;
+      });
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
+    final jumpPx = widget.height * AppSpacing.partyJumpHeightFactor;
+    final headGap = widget.height * AppSpacing.partyNameTagHeadGapFactor;
+    final bubbleGap = widget.height * AppSpacing.partyBubbleNameGapFactor;
+    final scale = widget.height / AppSpacing.partyBoxDesignHeight;
+
     return Positioned(
-      left: position.dx,
-      top: position.dy,
-      width: width,
-      height: height,
+      left: widget.position.dx,
+      top: widget.position.dy,
+      width: widget.width,
+      height: widget.height,
       child: Stack(
         clipBehavior: Clip.none,
         children: [
-          CharacterLayer(
-            child: SafeAssetImage(
-              assetPath: ArtAssets.partyCharacterPath,
-              label: ArtAssets.defaultCharacterId,
-              fit: BoxFit.contain,
-              alignment: Alignment.bottomCenter,
-              width: width,
-              height: height,
-            ),
+          _characterSlot(
+            centerX: AppSpacing.partySeonghiCenterX,
+            widthFactor: AppSpacing.partySeonghiWidthFactor,
+            heightFactor: AppSpacing.partySeonghiHeightFactor,
+            characterId: 'seonghi',
+            name: widget.nameSeonghi,
+            nameTagWidthFactor: AppSpacing.partyNameTag1WidthFactor,
+            nameTagHeightFactor: AppSpacing.partyNameTag1HeightFactor,
+            jump: _jumpSeonghiAnim,
+            jumpPx: jumpPx,
+            headGap: headGap,
           ),
-          _anchored(
-            x: AppSpacing.partyBubble3X,
-            y: AppSpacing.partyBubble3Y,
-            translation: const Offset(-0.5, -1),
-            child: SpeechBubble(
-              text: speechHwano,
-              width: width * AppSpacing.partyBubble3WidthFactor,
-              height: height * AppSpacing.partyBubble3HeightFactor,
-            ),
+          _characterSlot(
+            centerX: AppSpacing.partyBeobaekCenterX,
+            widthFactor: AppSpacing.partyBeobaekWidthFactor,
+            heightFactor: AppSpacing.partyBeobaekHeightFactor,
+            characterId: 'cat_beobaek',
+            name: widget.nameBeobaek,
+            nameTagWidthFactor: AppSpacing.partyNameTag2WidthFactor,
+            nameTagHeightFactor: AppSpacing.partyNameTag2HeightFactor,
+            jump: _jumpBeobaekAnim,
+            jumpPx: jumpPx,
+            headGap: headGap,
+            bubble: _showCat
+                ? _catBubble(scale: scale, bubbleGap: bubbleGap)
+                : null,
           ),
-          _anchored(
-            x: AppSpacing.partyBubble2X,
-            y: AppSpacing.partyBubble2Y,
-            translation: const Offset(-0.5, -1),
-            child: SpeechBubble(
-              text: speechBeobaek,
-              width: width * AppSpacing.partyBubble2WidthFactor,
-              height: height * AppSpacing.partyBubble2HeightFactor,
-            ),
-          ),
-          _anchored(
-            x: AppSpacing.partyNameTag1X,
-            y: AppSpacing.partyNameTag1Y,
-            translation: const Offset(-0.5, 0),
-            child: SizedBox(
-              width: width * AppSpacing.partyNameTag1WidthFactor,
-              height: height * AppSpacing.partyNameTag1HeightFactor,
-              child: NameTag(label: nameSeonghi),
-            ),
-          ),
-          _anchored(
-            x: AppSpacing.partyNameTag2X,
-            y: AppSpacing.partyNameTag2Y,
-            translation: const Offset(-0.5, 0),
-            child: SizedBox(
-              width: width * AppSpacing.partyNameTag2WidthFactor,
-              height: height * AppSpacing.partyNameTag2HeightFactor,
-              child: NameTag(label: nameBeobaek),
-            ),
-          ),
-          _anchored(
-            x: AppSpacing.partyNameTag3X,
-            y: AppSpacing.partyNameTag3Y,
-            translation: const Offset(-0.5, 0),
-            child: SizedBox(
-              width: width * AppSpacing.partyNameTag3WidthFactor,
-              height: height * AppSpacing.partyNameTag3HeightFactor,
-              child: NameTag(label: nameHwano),
-            ),
+          _characterSlot(
+            centerX: AppSpacing.partyHwanoCenterX,
+            widthFactor: AppSpacing.partyHwanoWidthFactor,
+            heightFactor: AppSpacing.partyHwanoHeightFactor,
+            characterId: 'hwano',
+            name: widget.nameHwano,
+            nameTagWidthFactor: AppSpacing.partyNameTag3WidthFactor,
+            nameTagHeightFactor: AppSpacing.partyNameTag3HeightFactor,
+            jump: _jumpHwanoAnim,
+            jumpPx: jumpPx,
+            headGap: headGap,
+            bubble: _showHuman
+                ? _humanBubble(scale: scale, bubbleGap: bubbleGap)
+                : null,
           ),
         ],
       ),
     );
   }
 
-  Widget _anchored({
-    required double x,
-    required double y,
-    required Offset translation,
-    required Widget child,
+  Widget? _humanBubble({required double scale, required double bubbleGap}) {
+    if (_humanLines.isEmpty) return null;
+    final maxW =
+        widget.width * AppSpacing.partyCombinedBubbleMaxWidthFactor;
+    final nameTagW = widget.width * AppSpacing.partyNameTag3WidthFactor;
+    final nameTagH = widget.height * AppSpacing.partyNameTag3HeightFactor;
+    final boxW = widget.width * AppSpacing.partyHwanoWidthFactor;
+
+    return _BubbleAboveNameTag(
+      nameTagWidth: nameTagW,
+      nameTagHeight: nameTagH,
+      characterBoxWidth: boxW,
+      headGap: widget.height * AppSpacing.partyNameTagHeadGapFactor,
+      bubbleGap: bubbleGap,
+      scale: scale,
+      opacity: _humanOpacity,
+      child: SpeechBubble(
+        lines: _humanLines,
+        maxWidth: maxW,
+        scale: scale,
+      ),
+    );
+  }
+
+  Widget? _catBubble({required double scale, required double bubbleGap}) {
+    if (_catLine.isEmpty) return null;
+    final maxW = widget.width * AppSpacing.partyCatBubbleMaxWidthFactor;
+    final nameTagW = widget.width * AppSpacing.partyNameTag2WidthFactor;
+    final nameTagH = widget.height * AppSpacing.partyNameTag2HeightFactor;
+    final boxW = widget.width * AppSpacing.partyBeobaekWidthFactor;
+
+    return _BubbleAboveNameTag(
+      nameTagWidth: nameTagW,
+      nameTagHeight: nameTagH,
+      characterBoxWidth: boxW,
+      headGap: widget.height * AppSpacing.partyNameTagHeadGapFactor,
+      bubbleGap: bubbleGap,
+      scale: scale,
+      opacity: _catOpacity,
+      child: SpeechBubble(
+        lines: [_catLine],
+        maxWidth: maxW,
+        scale: scale,
+      ),
+    );
+  }
+
+  Widget _characterSlot({
+    required double centerX,
+    required double widthFactor,
+    required double heightFactor,
+    required String characterId,
+    required String name,
+    required double nameTagWidthFactor,
+    required double nameTagHeightFactor,
+    required Animation<double> jump,
+    required double jumpPx,
+    required double headGap,
+    Widget? bubble,
   }) {
+    final boxW = widget.width * widthFactor;
+    final boxH = widget.height * heightFactor;
+    final left = widget.width * centerX - boxW / 2;
+    final top = widget.height * AppSpacing.partyFeetY - boxH;
+    final nameTagW = widget.width * nameTagWidthFactor;
+    final nameTagH = widget.height * nameTagHeightFactor;
+
     return Positioned(
-      left: width * x,
-      top: height * y,
+      left: left,
+      top: top,
+      width: boxW,
+      height: boxH,
+      child: AnimatedBuilder(
+        animation: jump,
+        builder: (context, child) {
+          return Transform.translate(
+            offset: Offset(0, jump.value * jumpPx),
+            child: child,
+          );
+        },
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Positioned.fill(
+              child: CharacterLayer(
+                child: SafeAssetImage(
+                  assetPath: ArtAssets.character(characterId),
+                  label: characterId,
+                  fit: BoxFit.contain,
+                  alignment: Alignment.bottomCenter,
+                  width: boxW,
+                  height: boxH,
+                ),
+              ),
+            ),
+            Positioned(
+              left: (boxW - nameTagW) / 2,
+              top: -headGap - nameTagH,
+              width: nameTagW,
+              height: nameTagH,
+              child: IgnorePointer(
+                child: NameTag(label: name),
+              ),
+            ),
+            ?bubble,
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Positions [child] so its left-bottom tail tip sits just above the name tag
+/// right end (tail tip X = [AppSpacing.speechBubbleTailTipX] × scale of child).
+class _BubbleAboveNameTag extends StatelessWidget {
+  const _BubbleAboveNameTag({
+    required this.nameTagWidth,
+    required this.nameTagHeight,
+    required this.characterBoxWidth,
+    required this.headGap,
+    required this.bubbleGap,
+    required this.scale,
+    required this.opacity,
+    required this.child,
+  });
+
+  final double nameTagWidth;
+  final double nameTagHeight;
+  final double characterBoxWidth;
+  final double headGap;
+  final double bubbleGap;
+  final double scale;
+  final double opacity;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final nameTagLeft = (characterBoxWidth - nameTagWidth) / 2;
+    final nameTagRight = nameTagLeft + nameTagWidth;
+    final nameTagTop = -headGap - nameTagHeight;
+    final appear = opacity == 1;
+    final tailX = AppSpacing.speechBubbleTailTipX * scale;
+
+    return Positioned(
+      left: nameTagRight - tailX,
+      top: nameTagTop - bubbleGap,
       child: FractionalTranslation(
-        translation: translation,
-        child: child,
+        translation: const Offset(0, -1),
+        child: IgnorePointer(
+          ignoring: opacity == 0,
+          child: AnimatedOpacity(
+            opacity: opacity,
+            duration: appear
+                ? AppDurations.speechBubbleAppearDuration
+                : AppDurations.speechBubbleFadeDuration,
+            curve: Curves.easeOut,
+            child: child,
+          ),
+        ),
       ),
     );
   }

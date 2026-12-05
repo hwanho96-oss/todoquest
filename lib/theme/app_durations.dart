@@ -37,4 +37,16 @@ abstract final class AppDurations {
 
   /// Curve for page-dot / label fade-out.
   static const Curve pageDotsFadeCurve = Curves.easeOut;
+
+  /// How long a speech bubble stays fully visible before fading out.
+  static const Duration speechBubbleVisibleDuration = Duration(seconds: 7);
+
+  /// Fade-out duration for speech bubbles.
+  static const Duration speechBubbleFadeDuration = Duration(milliseconds: 500);
+
+  /// Fade-in duration for speech bubbles.
+  static const Duration speechBubbleAppearDuration = Duration(milliseconds: 150);
+
+  /// Two-bounce party jump (up/down × 2).
+  static const Duration partyJumpDuration = Duration(milliseconds: 600);
 }

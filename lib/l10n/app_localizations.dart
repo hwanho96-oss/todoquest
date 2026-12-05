@@ -222,11 +222,29 @@ abstract class AppLocalizations {
   /// **'Beobaek Lv.1'**
   String get characterTagBeobaek;
 
-  /// Hwano speech bubble on the home scene
+  /// Hwano line in the combined speech bubble on task complete
   ///
   /// In en, this message translates to:
   /// **'Nice, one more!'**
   String get speechHwanoEncourage;
+
+  /// Seonghi line in the combined speech bubble on task complete
+  ///
+  /// In en, this message translates to:
+  /// **'Nice work!'**
+  String get speechSeonghiEncourage;
+
+  /// Seonghi welcome line when the app first opens
+  ///
+  /// In en, this message translates to:
+  /// **'Hi!'**
+  String get speechWelcomeSeonghi;
+
+  /// Hwano welcome line when the app first opens
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome!'**
+  String get speechWelcomeHwano;
 
   /// Beobaek speech bubble on the home scene
   ///

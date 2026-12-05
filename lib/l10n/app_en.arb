@@ -126,7 +126,19 @@
   },
   "speechHwanoEncourage": "Nice, one more!",
   "@speechHwanoEncourage": {
-    "description": "Hwano speech bubble on the home scene"
+    "description": "Hwano line in the combined speech bubble on task complete"
+  },
+  "speechSeonghiEncourage": "Nice work!",
+  "@speechSeonghiEncourage": {
+    "description": "Seonghi line in the combined speech bubble on task complete"
+  },
+  "speechWelcomeSeonghi": "Hi!",
+  "@speechWelcomeSeonghi": {
+    "description": "Seonghi welcome line when the app first opens"
+  },
+  "speechWelcomeHwano": "Welcome!",
+  "@speechWelcomeHwano": {
+    "description": "Hwano welcome line when the app first opens"
   },
   "speechBeobaekMeow": "Nya!",
   "@speechBeobaekMeow": {

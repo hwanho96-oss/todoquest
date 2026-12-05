@@ -85,6 +85,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get speechHwanoEncourage => 'Nice, one more!';
 
   @override
+  String get speechSeonghiEncourage => 'Nice work!';
+
+  @override
+  String get speechWelcomeSeonghi => 'Hi!';
+
+  @override
+  String get speechWelcomeHwano => 'Welcome!';
+
+  @override
   String get speechBeobaekMeow => 'Nya!';
 
   @override

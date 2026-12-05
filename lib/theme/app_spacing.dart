@@ -238,29 +238,48 @@ abstract final class AppSpacing {
   static const double partyHeightSafeFactor =
       _partyBoxHeight / safeCanvasDesignHeight;
 
-  // Party overlay anchors (0–1 within the party box / image).
-  // 1 = Seonghi (left), 2 = Beobaek (cat), 3 = Hwano (right).
+  /// Design-px height of the party layout box (for bubble scale).
+  static const double partyBoxDesignHeight = _partyBoxHeight;
+
+  // Party character slots (0–1 within the party box / image space).
   // Measured from characters_party_group.png alpha components.
 
-  /// Beobaek head (bubble tip / bottom-center of bubble).
-  static const double partyBubble2X = 837.1 / 1535;
-  static const double partyBubble2Y = 630 / 1024;
+  static const double partyFeetY = 833 / 1024;
 
-  /// Hwano head (bubble tip / bottom-center of bubble).
-  static const double partyBubble3X = 1115.7 / 1535;
-  static const double partyBubble3Y = 237 / 1024;
+  static const double partySeonghiCenterX = 491.6 / 1535;
+  static const double partyBeobaekCenterX = 808.8 / 1535;
+  static const double partyHwanoCenterX = 1115.8 / 1535;
 
-  /// Seonghi feet (name-tag top-center).
-  static const double partyNameTag1X = 491.6 / 1535;
-  static const double partyNameTag1Y = 830 / 1024;
+  static const double partySeonghiHeadY = 271 / 1024;
+  static const double partyBeobaekHeadY = 630 / 1024;
+  static const double partyHwanoHeadY = 237 / 1024;
 
-  /// Beobaek feet (name-tag top-center).
-  static const double partyNameTag2X = 808.8 / 1535;
-  static const double partyNameTag2Y = 833 / 1024;
+  static const double partySeonghiHeightFactor = (833 - 271) / 1024;
+  static const double partyBeobaekHeightFactor = (833 - 630) / 1024;
+  static const double partyHwanoHeightFactor = (833 - 237) / 1024;
 
-  /// Hwano feet (name-tag top-center).
-  static const double partyNameTag3X = 1115.8 / 1535;
-  static const double partyNameTag3Y = 833 / 1024;
+  /// Source PNG aspect (width / height) for BoxFit.contain slots.
+  static const double partySeonghiAspect = 262 / 441;
+  static const double partyBeobaekAspect = 133 / 180;
+  static const double partyHwanoAspect = 217 / 514;
+
+  static const double partySeonghiWidthFactor = partySeonghiHeightFactor *
+      partySeonghiAspect *
+      (_partyBoxHeight / _partyBoxWidth);
+  static const double partyBeobaekWidthFactor = partyBeobaekHeightFactor *
+      partyBeobaekAspect *
+      (_partyBoxHeight / _partyBoxWidth);
+  static const double partyHwanoWidthFactor = partyHwanoHeightFactor *
+      partyHwanoAspect *
+      (_partyBoxHeight / _partyBoxWidth);
+
+  /// Name-tag center X (same as character centers) and head-top Y.
+  static const double partyNameTag1X = partySeonghiCenterX;
+  static const double partyNameTag1Y = partySeonghiHeadY;
+  static const double partyNameTag2X = partyBeobaekCenterX;
+  static const double partyNameTag2Y = partyBeobaekHeadY;
+  static const double partyNameTag3X = partyHwanoCenterX;
+  static const double partyNameTag3Y = partyHwanoHeadY;
 
   /// Overlay sizes as fractions of the party box (keeps design px).
   static const double partyNameTag1WidthFactor = 66 / _partyBoxWidth;
@@ -270,11 +289,29 @@ abstract final class AppSpacing {
   static const double partyNameTag3WidthFactor = 72 / _partyBoxWidth;
   static const double partyNameTag3HeightFactor = 14 / _partyBoxHeight;
 
-  static const double partyBubble2WidthFactor = 36 / _partyBoxWidth;
-  /// 26px box + ~4px tail tip.
-  static const double partyBubble2HeightFactor = 30 / _partyBoxHeight;
-  static const double partyBubble3WidthFactor = 90 / _partyBoxWidth;
-  static const double partyBubble3HeightFactor = 30 / _partyBoxHeight;
+  /// Gap between name-tag bottom and character head top (design 2px).
+  static const double partyNameTagHeadGapFactor = 2 / _partyBoxHeight;
+
+  /// Gap between bubble tail tip and name-tag top (design 2px).
+  static const double partyBubbleNameGapFactor = 2 / _partyBoxHeight;
+
+  /// Max width for the combined human speech bubble.
+  static const double partyCombinedBubbleMaxWidthFactor = 120 / _partyBoxWidth;
+
+  /// Max width for the cat speech bubble.
+  static const double partyCatBubbleMaxWidthFactor = 48 / _partyBoxWidth;
+
+  /// Local X of the bubble tail tip (pixel-art recipe).
+  static const double speechBubbleTailTipX = 10;
+
+  /// Design height of a one-line bubble (26px box + 4px tail).
+  static const double speechBubbleDesignHeight = 30;
+
+  /// Extra design height per additional bubble line.
+  static const double speechBubbleExtraLineDesignHeight = 14;
+
+  /// Party jump amplitude as a fraction of party box height (design 6px).
+  static const double partyJumpHeightFactor = 6 / _partyBoxHeight;
 
   /// Name-tag padding [top, right, bottom, left].
   static const double nameTagPaddingTop = 1;
