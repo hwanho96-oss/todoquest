@@ -100,7 +100,9 @@ class _PageDotsState extends State<PageDots> {
           AnimatedOpacity(
             opacity: _dotsOpacity,
             duration: _durationFor(_dotsOpacity),
-            curve: AppDurations.pageDotsFadeCurve,
+            curve: _dotsOpacity == 0
+                ? AppDurations.pageDotsOnlyFadeCurve
+                : AppDurations.pageDotsFadeCurve,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [

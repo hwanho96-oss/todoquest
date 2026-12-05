@@ -90,8 +90,7 @@ abstract final class AppTextStyles {
   static TextStyle get speech => GoogleFonts.notoSansKr(
         fontSize: 12,
         fontWeight: FontWeight.w700,
-        fontFamilyFallback: const [pretendardFamily],
-      );
+      ).copyWith(fontFamilyFallback: const [pretendardFamily]);
 
   /// Memory card title.
   static TextStyle get memoryTitle => GoogleFonts.notoSansKr(

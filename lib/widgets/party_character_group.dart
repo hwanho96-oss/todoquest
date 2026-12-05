@@ -10,6 +10,7 @@ import '../theme/app_spacing.dart';
 import '../theme/art_assets.dart';
 import 'character_layer.dart';
 import 'name_tag.dart';
+import 'party_bounce.dart';
 import 'safe_asset_image.dart';
 import 'speech_bubble.dart';
 
@@ -55,9 +56,6 @@ class _PartyCharacterGroupState extends State<PartyCharacterGroup>
   late final AnimationController _jumpSeonghi;
   late final AnimationController _jumpHwano;
   late final AnimationController _jumpBeobaek;
-  late final Animation<double> _jumpSeonghiAnim;
-  late final Animation<double> _jumpHwanoAnim;
-  late final Animation<double> _jumpBeobaekAnim;
 
   List<String> _humanLines = const [];
   String _catLine = '';
@@ -73,9 +71,6 @@ class _PartyCharacterGroupState extends State<PartyCharacterGroup>
     _jumpSeonghi = _createJumpController();
     _jumpHwano = _createJumpController();
     _jumpBeobaek = _createJumpController();
-    _jumpSeonghiAnim = _jumpTween().animate(_jumpSeonghi);
-    _jumpHwanoAnim = _jumpTween().animate(_jumpHwano);
-    _jumpBeobaekAnim = _jumpTween().animate(_jumpBeobaek);
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
@@ -98,37 +93,8 @@ class _PartyCharacterGroupState extends State<PartyCharacterGroup>
   AnimationController _createJumpController() {
     return AnimationController(
       vsync: this,
-      duration: AppDurations.partyJumpDuration,
+      duration: AppDurations.partyBounceDuration,
     );
-  }
-
-  Animatable<double> _jumpTween() {
-    return TweenSequence<double>([
-      TweenSequenceItem(
-        tween: Tween<double>(begin: 0, end: -1).chain(
-          CurveTween(curve: Curves.easeOut),
-        ),
-        weight: 1,
-      ),
-      TweenSequenceItem(
-        tween: Tween<double>(begin: -1, end: 0).chain(
-          CurveTween(curve: Curves.easeIn),
-        ),
-        weight: 1,
-      ),
-      TweenSequenceItem(
-        tween: Tween<double>(begin: 0, end: -1).chain(
-          CurveTween(curve: Curves.easeOut),
-        ),
-        weight: 1,
-      ),
-      TweenSequenceItem(
-        tween: Tween<double>(begin: -1, end: 0).chain(
-          CurveTween(curve: Curves.easeIn),
-        ),
-        weight: 1,
-      ),
-    ]);
   }
 
   @override
@@ -217,7 +183,7 @@ class _PartyCharacterGroupState extends State<PartyCharacterGroup>
             name: widget.nameSeonghi,
             nameTagWidthFactor: AppSpacing.partyNameTag1WidthFactor,
             nameTagHeightFactor: AppSpacing.partyNameTag1HeightFactor,
-            jump: _jumpSeonghiAnim,
+            jump: _jumpSeonghi,
             jumpPx: jumpPx,
             headGap: headGap,
           ),
@@ -229,7 +195,7 @@ class _PartyCharacterGroupState extends State<PartyCharacterGroup>
             name: widget.nameBeobaek,
             nameTagWidthFactor: AppSpacing.partyNameTag2WidthFactor,
             nameTagHeightFactor: AppSpacing.partyNameTag2HeightFactor,
-            jump: _jumpBeobaekAnim,
+            jump: _jumpBeobaek,
             jumpPx: jumpPx,
             headGap: headGap,
           ),
@@ -241,7 +207,7 @@ class _PartyCharacterGroupState extends State<PartyCharacterGroup>
             name: widget.nameHwano,
             nameTagWidthFactor: AppSpacing.partyNameTag3WidthFactor,
             nameTagHeightFactor: AppSpacing.partyNameTag3HeightFactor,
-            jump: _jumpHwanoAnim,
+            jump: _jumpHwano,
             jumpPx: jumpPx,
             headGap: headGap,
           ),
@@ -251,7 +217,7 @@ class _PartyCharacterGroupState extends State<PartyCharacterGroup>
               centerX: AppSpacing.partyBeobaekCenterX,
               widthFactor: AppSpacing.partyBeobaekWidthFactor,
               heightFactor: AppSpacing.partyBeobaekHeightFactor,
-              jump: _jumpBeobaekAnim,
+              jump: _jumpBeobaek,
               jumpPx: jumpPx,
               bubble: _catBubble(scale: scale, bubbleGap: bubbleGap),
             ),
@@ -260,7 +226,7 @@ class _PartyCharacterGroupState extends State<PartyCharacterGroup>
               centerX: AppSpacing.partyHwanoCenterX,
               widthFactor: AppSpacing.partyHwanoWidthFactor,
               heightFactor: AppSpacing.partyHwanoHeightFactor,
-              jump: _jumpHwanoAnim,
+              jump: _jumpHwano,
               jumpPx: jumpPx,
               bubble: _humanBubble(scale: scale, bubbleGap: bubbleGap),
             ),
@@ -325,7 +291,7 @@ class _PartyCharacterGroupState extends State<PartyCharacterGroup>
     required double centerX,
     required double widthFactor,
     required double heightFactor,
-    required Animation<double> jump,
+    required AnimationController jump,
     required double jumpPx,
     required Widget? bubble,
   }) {
@@ -345,7 +311,7 @@ class _PartyCharacterGroupState extends State<PartyCharacterGroup>
         animation: jump,
         builder: (context, child) {
           return Transform.translate(
-            offset: Offset(0, jump.value * jumpPx),
+            offset: Offset(0, partyBounceOffset(jump.value) * jumpPx),
             child: child,
           );
         },
@@ -365,7 +331,7 @@ class _PartyCharacterGroupState extends State<PartyCharacterGroup>
     required String name,
     required double nameTagWidthFactor,
     required double nameTagHeightFactor,
-    required Animation<double> jump,
+    required AnimationController jump,
     required double jumpPx,
     required double headGap,
   }) {
@@ -384,37 +350,46 @@ class _PartyCharacterGroupState extends State<PartyCharacterGroup>
       child: AnimatedBuilder(
         animation: jump,
         builder: (context, child) {
+          final t = jump.value;
+          final squashAmt = partyBounceSquashAt(t);
+          final squash = AppSpacing.partyBounceSquash * squashAmt;
+          final scaleY = 1 - squash;
+          final scaleX = 1 + squash * 0.5;
           return Transform.translate(
-            offset: Offset(0, jump.value * jumpPx),
-            child: child,
+            offset: Offset(0, partyBounceOffset(t) * jumpPx),
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Positioned.fill(
+                  child: Transform.scale(
+                    scaleX: scaleX,
+                    scaleY: scaleY,
+                    alignment: Alignment.bottomCenter,
+                    child: CharacterLayer(
+                      child: SafeAssetImage(
+                        assetPath: ArtAssets.character(characterId),
+                        label: characterId,
+                        fit: BoxFit.contain,
+                        alignment: Alignment.bottomCenter,
+                        width: boxW,
+                        height: boxH,
+                      ),
+                    ),
+                  ),
+                ),
+                Positioned(
+                  left: (boxW - nameTagW) / 2,
+                  top: -headGap - nameTagH,
+                  width: nameTagW,
+                  height: nameTagH,
+                  child: IgnorePointer(
+                    child: NameTag(label: name),
+                  ),
+                ),
+              ],
+            ),
           );
         },
-        child: Stack(
-          clipBehavior: Clip.none,
-          children: [
-            Positioned.fill(
-              child: CharacterLayer(
-                child: SafeAssetImage(
-                  assetPath: ArtAssets.character(characterId),
-                  label: characterId,
-                  fit: BoxFit.contain,
-                  alignment: Alignment.bottomCenter,
-                  width: boxW,
-                  height: boxH,
-                ),
-              ),
-            ),
-            Positioned(
-              left: (boxW - nameTagW) / 2,
-              top: -headGap - nameTagH,
-              width: nameTagW,
-              height: nameTagH,
-              child: IgnorePointer(
-                child: NameTag(label: name),
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }

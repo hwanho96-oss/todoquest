@@ -30,13 +30,16 @@ abstract final class AppDurations {
   static const Duration pageLabelFadeDuration = Duration(milliseconds: 700);
 
   /// Fade duration when page dots disappear.
-  static const Duration pageDotsFadeDuration = Duration(milliseconds: 1000);
+  static const Duration pageDotsFadeDuration = Duration(milliseconds: 2500);
 
   /// Fade duration when page dots / label appear.
   static const Duration pageDotsAppearDuration = Duration(milliseconds: 180);
 
   /// Curve for page-dot / label fade-out.
   static const Curve pageDotsFadeCurve = Curves.easeOut;
+
+  /// Curve for page-dots-only fade-out (label keeps [pageDotsFadeCurve]).
+  static const Curve pageDotsOnlyFadeCurve = Curves.easeInOut;
 
   /// How long a speech bubble stays fully visible before fading out.
   static const Duration speechBubbleVisibleDuration = Duration(seconds: 7);
@@ -47,8 +50,14 @@ abstract final class AppDurations {
   /// Fade-in duration for speech bubbles.
   static const Duration speechBubbleAppearDuration = Duration(milliseconds: 150);
 
-  /// Two-bounce party jump (up/down × 2).
-  static const Duration partyJumpDuration = Duration(milliseconds: 600);
+  /// Party bounce jump (decaying ball bounces).
+  static const Duration partyBounceDuration = Duration(milliseconds: 1100);
+
+  /// Number of decaying bounces in a party jump.
+  static const int partyBounceCount = 3;
+
+  /// Next bounce height = previous × this factor.
+  static const double partyBounceHeightDecay = 0.45;
 
   /// Hold duration to enter island selection mode.
   static const Duration islandSelectHoldDuration = Duration(seconds: 3);

@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
@@ -12,8 +10,8 @@ import '../theme/app_text_styles.dart';
 /// [maxWidth]); height grows with line count. Geometry follows the Figma
 /// local-coordinate recipe.
 ///
-/// Dialogue is drawn with [Text] widgets (not [TextPainter] inside paint) so
-/// Google Fonts can repaint when Noto Sans KR finishes loading.
+/// Width comes from [IntrinsicWidth] so Google Fonts can relayout when Noto
+/// Sans KR finishes loading (no pre-measured [TextPainter] width).
 class SpeechBubble extends StatelessWidget {
   const SpeechBubble({
     super.key,
@@ -32,66 +30,57 @@ class SpeechBubble extends StatelessWidget {
   Widget build(BuildContext context) {
     assert(lines.isNotEmpty, 'SpeechBubble requires at least one line');
 
-    return ListenableBuilder(
-      listenable: PaintingBinding.instance.systemFonts,
-      builder: (context, _) {
-        final style =
-            AppTextStyles.speech.copyWith(color: AppColors.inkPixel);
-        final textMax = (maxWidth - 20 * scale).clamp(8.0, maxWidth);
+    final style =
+        AppTextStyles.speech.copyWith(color: AppColors.inkPixel);
+    final designH = AppSpacing.speechBubbleDesignHeight +
+        (lines.length - 1) * AppSpacing.speechBubbleExtraLineDesignHeight;
+    final height = designH * scale;
 
-        var longest = 0.0;
-        for (final line in lines) {
-          final tp = TextPainter(
-            text: TextSpan(text: line, style: style),
-            textDirection: TextDirection.ltr,
-            maxLines: 1,
-            ellipsis: '…',
-          )..layout(maxWidth: textMax);
-          longest = math.max(longest, tp.width);
-        }
-
-        final width = (longest + 20 * scale).clamp(24.0 * scale, maxWidth);
-        final designH = AppSpacing.speechBubbleDesignHeight +
-            (lines.length - 1) * AppSpacing.speechBubbleExtraLineDesignHeight;
-        final height = designH * scale;
-
-        return IgnorePointer(
+    return IgnorePointer(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          minWidth: 24 * scale,
+          maxWidth: maxWidth,
+        ),
+        child: CustomPaint(
+          painter: _SpeechBubbleFramePainter(
+            lineCount: lines.length,
+            outline: AppColors.inkPixel,
+            fill: AppColors.white,
+            scale: scale,
+          ),
           child: SizedBox(
-            width: width,
             height: height,
-            child: Stack(
-              clipBehavior: Clip.none,
-              children: [
-                CustomPaint(
-                  size: Size(width, height),
-                  painter: _SpeechBubbleFramePainter(
-                    lineCount: lines.length,
-                    outline: AppColors.inkPixel,
-                    fill: AppColors.white,
-                    scale: scale,
-                  ),
+            child: Padding(
+              padding: EdgeInsets.only(
+                left: 10 * scale,
+                right: 10 * scale,
+                top: 4 * scale,
+              ),
+              child: IntrinsicWidth(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (var i = 0; i < lines.length; i++)
+                      SizedBox(
+                        height: i < lines.length - 1
+                            ? AppSpacing.speechBubbleExtraLineDesignHeight *
+                                scale
+                            : null,
+                        child: Text(
+                          lines[i],
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: style,
+                        ),
+                      ),
+                  ],
                 ),
-                for (var i = 0; i < lines.length; i++)
-                  Positioned(
-                    left: 10 * scale,
-                    top: (4 +
-                            i *
-                                AppSpacing
-                                    .speechBubbleExtraLineDesignHeight) *
-                        scale,
-                    width: (width - 20 * scale).clamp(0.0, width),
-                    child: Text(
-                      lines[i],
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: style,
-                    ),
-                  ),
-              ],
+              ),
             ),
           ),
-        );
-      },
+        ),
+      ),
     );
   }
 }

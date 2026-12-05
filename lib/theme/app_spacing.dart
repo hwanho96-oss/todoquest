@@ -376,8 +376,14 @@ abstract final class AppSpacing {
   /// Extra design height per additional bubble line.
   static const double speechBubbleExtraLineDesignHeight = 14;
 
-  /// Party jump amplitude as a fraction of party box height (design 6px).
-  static const double partyJumpHeightFactor = 6 / _partyBoxHeight;
+  /// Party jump amplitude as a fraction of party box height (design 10px).
+  static const double partyJumpHeightFactor = 10 / _partyBoxHeight;
+
+  /// Vertical squash amount at bounce landings (0 disables).
+  static const double partyBounceSquash = 0.08;
+
+  /// Fraction of a bounce segment near landing used for squash.
+  static const double partyBounceSquashWindow = 0.12;
 
   /// Name-tag padding [top, right, bottom, left].
   static const double nameTagPaddingTop = 1;
