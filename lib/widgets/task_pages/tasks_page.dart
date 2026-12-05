@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../state/app_state.dart';
-import '../task_card.dart';
+import '../revolver_list.dart';
 
 /// "Tasks" page: incomplete only, nearest scheduled time first.
 class TasksPage extends StatelessWidget {
@@ -13,15 +13,6 @@ class TasksPage extends StatelessWidget {
     final state = context.watch<AppState>();
     final tasks = state.routineTasksNearestFirst();
 
-    return ListView.builder(
-      padding: EdgeInsets.zero,
-      physics: const AlwaysScrollableScrollPhysics(
-        parent: BouncingScrollPhysics(),
-      ),
-      itemCount: tasks.length,
-      itemBuilder: (context, index) {
-        return TaskCard(task: tasks[index]);
-      },
-    );
+    return RevolverList(tasks: tasks);
   }
 }

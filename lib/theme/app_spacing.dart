@@ -98,6 +98,28 @@ abstract final class AppSpacing {
   /// Expanded sheet cards vertical gap (16 / 874).
   static const double cardGapExpandedFactor = 16 / designHeight;
 
+  /// Normalized |d| of the two fully-visible rest cards in the collapsed band.
+  ///
+  /// Viewport ≈ 2×card + 1×gap; rest |d| = (card + gap) / viewport.
+  static const double revolverRestDistance =
+      (cardHeightFactor + cardGapCollapsedFactor) /
+      (2 * cardHeightFactor + cardGapCollapsedFactor);
+
+  /// Max vertical scale drop at the viewport edge (e = 1).
+  static const double revolverMaxScaleDrop = 0.28;
+
+  /// Horizontal scale drop as a fraction of [revolverMaxScaleDrop].
+  static const double revolverHorizontalScaleFactor = 0.35;
+
+  /// Max X-axis tilt at the viewport edge, in radians.
+  static const double revolverMaxTilt = 0.9;
+
+  /// Perspective entry for revolver Matrix4 (setEntry 3, 2).
+  static const double revolverPerspective = 0.002;
+
+  /// Max opacity drop at the viewport edge (e = 1).
+  static const double revolverMaxFade = 0.55;
+
   /// Progress track height in logical px (spec 6).
   static const double progressBarHeight = 6;
 
