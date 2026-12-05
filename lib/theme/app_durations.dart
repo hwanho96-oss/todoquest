@@ -50,14 +50,20 @@ abstract final class AppDurations {
   /// Fade-in duration for speech bubbles.
   static const Duration speechBubbleAppearDuration = Duration(milliseconds: 150);
 
-  /// Party bounce jump (decaying ball bounces).
-  static const Duration partyBounceDuration = Duration(milliseconds: 1100);
+  /// Party bounce jump (decaying ball bounces), one set.
+  static const Duration partyBounceDuration = Duration(milliseconds: 1000);
 
-  /// Number of decaying bounces in a party jump.
+  /// Number of decaying bounces in a party jump set.
   static const int partyBounceCount = 3;
 
   /// Next bounce height = previous × this factor.
-  static const double partyBounceHeightDecay = 0.45;
+  static const double partyBounceHeightDecay = 0.35;
+
+  /// How many bounce sets to play on task complete.
+  static const int partyBounceRepeatOnComplete = 2;
+
+  /// How many bounce sets to play on welcome greeting.
+  static const int partyBounceRepeatOnWelcome = 1;
 
   /// Hold duration to enter island selection mode.
   static const Duration islandSelectHoldDuration = Duration(seconds: 3);
@@ -93,22 +99,22 @@ abstract final class AppDurations {
   static const Duration dragonFrameDuration = Duration(milliseconds: 120);
 
   /// One parabolic flight across the sky.
-  static const Duration dragonFlightDuration = Duration(seconds: 5);
+  static const Duration dragonFlightDuration = Duration(seconds: 10);
 
   /// Curve for the flight progress along the arc.
   static const Curve dragonFlightCurve = Curves.easeInOut;
 
   /// Minimum idle time between flights.
-  static const Duration dragonAppearMinInterval = Duration(seconds: 20);
+  static const Duration dragonAppearMinInterval = Duration(seconds: 60);
 
   /// Maximum idle time between flights.
-  static const Duration dragonAppearMaxInterval = Duration(seconds: 40);
+  static const Duration dragonAppearMaxInterval = Duration(seconds: 60);
 
   /// First flight after opening home (shorter than the regular range).
-  static const Duration dragonFirstAppearMinInterval = Duration(seconds: 8);
+  static const Duration dragonFirstAppearMinInterval = Duration(seconds: 10);
 
   /// Maximum wait before the first flight.
-  static const Duration dragonFirstAppearMaxInterval = Duration(seconds: 18);
+  static const Duration dragonFirstAppearMaxInterval = Duration(seconds: 10);
 
   /// Cloud puff burst at appear / disappear.
   static const Duration dragonPuffDuration = Duration(milliseconds: 550);

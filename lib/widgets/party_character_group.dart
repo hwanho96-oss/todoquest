@@ -65,6 +65,9 @@ class _PartyCharacterGroupState extends State<PartyCharacterGroup>
   double _catOpacity = 0;
   Timer? _hideTimer;
 
+  /// How many bounce sets the active jump controllers cover (1 = one set).
+  int _bounceRepeats = AppDurations.partyBounceRepeatOnWelcome;
+
   @override
   void initState() {
     super.initState();
@@ -85,6 +88,7 @@ class _PartyCharacterGroupState extends State<PartyCharacterGroup>
           catLine: null,
           jumpHumans: true,
           jumpCat: false,
+          bounceRepeats: AppDurations.partyBounceRepeatOnWelcome,
         );
       }
     });
@@ -111,6 +115,7 @@ class _PartyCharacterGroupState extends State<PartyCharacterGroup>
         catLine: l10n.speechBeobaekMeow,
         jumpHumans: true,
         jumpCat: true,
+        bounceRepeats: AppDurations.partyBounceRepeatOnComplete,
       );
     }
   }
@@ -129,8 +134,11 @@ class _PartyCharacterGroupState extends State<PartyCharacterGroup>
     required String? catLine,
     required bool jumpHumans,
     required bool jumpCat,
+    required int bounceRepeats,
   }) {
     _hideTimer?.cancel();
+    final repeats = bounceRepeats < 1 ? 1 : bounceRepeats;
+    final jumpDuration = AppDurations.partyBounceDuration * repeats;
     setState(() {
       _humanLines = humanLines;
       _catLine = catLine ?? '';
@@ -138,13 +146,17 @@ class _PartyCharacterGroupState extends State<PartyCharacterGroup>
       _showCat = catLine != null && catLine.isNotEmpty;
       _humanOpacity = 1;
       _catOpacity = _showCat ? 1 : 0;
+      _bounceRepeats = repeats;
     });
 
     if (jumpHumans) {
+      _jumpSeonghi.duration = jumpDuration;
+      _jumpHwano.duration = jumpDuration;
       _jumpSeonghi.forward(from: 0);
       _jumpHwano.forward(from: 0);
     }
     if (jumpCat) {
+      _jumpBeobaek.duration = jumpDuration;
       _jumpBeobaek.forward(from: 0);
     }
 
@@ -155,6 +167,17 @@ class _PartyCharacterGroupState extends State<PartyCharacterGroup>
         _catOpacity = 0;
       });
     });
+  }
+
+  /// Maps controller 0…1 across [_bounceRepeats] sets onto one-set 0…1.
+  ///
+  /// Set boundaries land at offset 0 ([partyBounceOffset] at 0 and 1).
+  double _bounceSetT(double controllerValue) {
+    final repeats = _bounceRepeats;
+    if (repeats <= 1) return controllerValue;
+    final scaled = controllerValue.clamp(0.0, 1.0) * repeats;
+    if (scaled >= repeats) return 1.0;
+    return scaled - scaled.floorToDouble();
   }
 
   @override
@@ -310,8 +333,9 @@ class _PartyCharacterGroupState extends State<PartyCharacterGroup>
       child: AnimatedBuilder(
         animation: jump,
         builder: (context, child) {
+          final t = _bounceSetT(jump.value);
           return Transform.translate(
-            offset: Offset(0, partyBounceOffset(jump.value) * jumpPx),
+            offset: Offset(0, partyBounceOffset(t) * jumpPx),
             child: child,
           );
         },
@@ -350,7 +374,7 @@ class _PartyCharacterGroupState extends State<PartyCharacterGroup>
       child: AnimatedBuilder(
         animation: jump,
         builder: (context, child) {
-          final t = jump.value;
+          final t = _bounceSetT(jump.value);
           final squashAmt = partyBounceSquashAt(t);
           final squash = AppSpacing.partyBounceSquash * squashAmt;
           final scaleY = 1 - squash;

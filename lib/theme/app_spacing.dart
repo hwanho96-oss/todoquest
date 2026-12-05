@@ -246,7 +246,7 @@ abstract final class AppSpacing {
   static const double islandSelectDonePaddingV = 12;
 
   /// Island + party bob amplitude in design px.
-  static const double islandBobAmplitude = 5;
+  static const double islandBobAmplitude = 5 / 3;
 
   /// Vertical band for drifting clouds (top of scene).
   static const double cloudLayerTopFactor = 0;
@@ -271,11 +271,11 @@ abstract final class AppSpacing {
 
   /// Quadratic flight path as fractions of the scene size.
   static const double dragonPathStartXFactor = 0.06;
-  static const double dragonPathStartYFactor = 0.18;
+  static const double dragonPathStartYFactor = 0.36;
   static const double dragonPathPeakXFactor = 0.40;
-  static const double dragonPathPeakYFactor = 0.08;
+  static const double dragonPathPeakYFactor = 0.28;
   static const double dragonPathEndXFactor = 0.82;
-  static const double dragonPathEndYFactor = 0.20;
+  static const double dragonPathEndYFactor = 0.38;
 
   /// Cloud puff burst around appear / disappear.
   static const int dragonPuffCount = 5;
