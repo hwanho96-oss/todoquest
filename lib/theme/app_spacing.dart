@@ -120,6 +120,15 @@ abstract final class AppSpacing {
   /// Max opacity drop at the viewport edge (e = 1).
   static const double revolverMaxFade = 0.55;
 
+  /// Mass for the collapsed revolver snap settle spring.
+  static const double revolverSnapSpringMass = 0.5;
+
+  /// Stiffness for the collapsed revolver snap settle spring.
+  static const double revolverSnapSpringStiffness = 100;
+
+  /// Damping ratio for the collapsed revolver snap settle spring.
+  static const double revolverSnapSpringDampingRatio = 1.1;
+
   /// Progress track height in logical px (spec 6).
   static const double progressBarHeight = 6;
 

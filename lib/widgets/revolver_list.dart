@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/physics.dart';
 
 import '../state/task_item.dart';
 import '../theme/app_spacing.dart';
@@ -6,8 +7,9 @@ import 'task_card.dart';
 
 /// Collapsed-panel task list with revolver (wheel) transform on each card.
 ///
-/// Keeps [ListView] + [BouncingScrollPhysics] so pull-to-expand overscroll
-/// notifications still reach [HomeTaskArea]. Does not use [ListWheelScrollView].
+/// Keeps [ListView] + bouncing overscroll so pull-to-expand notifications
+/// still reach [HomeTaskArea]. Snaps to card-top offsets after the finger
+/// lifts. Does not use [ListWheelScrollView].
 class RevolverList extends StatefulWidget {
   const RevolverList({
     super.key,
@@ -56,18 +58,30 @@ class _RevolverListState extends State<RevolverList> {
     return top + _cardHeight(widget.tasks[index], screenHeight) / 2;
   }
 
+  /// Scroll offsets where each card's top edge aligns with the viewport top.
+  List<double> _snapOffsets(double screenHeight, double gap) {
+    final snaps = <double>[];
+    var offset = 0.0;
+    for (var i = 0; i < widget.tasks.length; i++) {
+      snaps.add(offset);
+      offset += _itemStride(widget.tasks[i], screenHeight, gap);
+    }
+    return snaps;
+  }
+
   @override
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.sizeOf(context).height;
     final gap = screenHeight * widget.gapFactor;
     final fallbackViewport =
         2 * (screenHeight * AppSpacing.cardHeightFactor) + gap;
+    final snapOffsets = _snapOffsets(screenHeight, gap);
 
     return ListView.builder(
       controller: _controller,
       padding: EdgeInsets.zero,
-      physics: const AlwaysScrollableScrollPhysics(
-        parent: BouncingScrollPhysics(),
+      physics: AlwaysScrollableScrollPhysics(
+        parent: RevolverSnapScrollPhysics(snapOffsets: snapOffsets),
       ),
       itemCount: widget.tasks.length,
       itemBuilder: (context, index) {
@@ -129,6 +143,81 @@ class _RevolverListState extends State<RevolverList> {
           },
         );
       },
+    );
+  }
+}
+
+/// Bouncing physics that settles on card-top snap offsets after a fling.
+class RevolverSnapScrollPhysics extends BouncingScrollPhysics {
+  const RevolverSnapScrollPhysics({
+    required this.snapOffsets,
+    super.parent,
+  });
+
+  /// Cumulative card-top offsets (reuse of [_RevolverListState._itemStride]).
+  final List<double> snapOffsets;
+
+  @override
+  RevolverSnapScrollPhysics applyTo(ScrollPhysics? ancestor) {
+    return RevolverSnapScrollPhysics(
+      snapOffsets: snapOffsets,
+      parent: buildParent(ancestor),
+    );
+  }
+
+  @override
+  SpringDescription get spring => SpringDescription.withDampingRatio(
+        mass: AppSpacing.revolverSnapSpringMass,
+        stiffness: AppSpacing.revolverSnapSpringStiffness,
+        ratio: AppSpacing.revolverSnapSpringDampingRatio,
+      );
+
+  double _nearestSnap(double value, double min, double max) {
+    if (snapOffsets.isEmpty) {
+      return value.clamp(min, max);
+    }
+    var best = snapOffsets.first.clamp(min, max);
+    var bestDist = (best - value).abs();
+    for (final snap in snapOffsets) {
+      final clamped = snap.clamp(min, max);
+      final dist = (clamped - value).abs();
+      if (dist < bestDist) {
+        best = clamped;
+        bestDist = dist;
+      }
+    }
+    return best;
+  }
+
+  @override
+  Simulation? createBallisticSimulation(
+    ScrollMetrics position,
+    double velocity,
+  ) {
+    // Preserve pull-to-expand / edge bounce while overscrolled.
+    if (position.outOfRange) {
+      return super.createBallisticSimulation(position, velocity);
+    }
+
+    final tolerance = toleranceFor(position);
+    final test = super.createBallisticSimulation(position, velocity);
+    final estimatedEnd = test?.x(double.infinity) ?? position.pixels;
+    final target = _nearestSnap(
+      estimatedEnd,
+      position.minScrollExtent,
+      position.maxScrollExtent,
+    );
+
+    if ((target - position.pixels).abs() < tolerance.distance) {
+      return null;
+    }
+
+    return ScrollSpringSimulation(
+      spring,
+      position.pixels,
+      target,
+      velocity,
+      tolerance: tolerance,
     );
   }
 }
