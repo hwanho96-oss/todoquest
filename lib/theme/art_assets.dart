@@ -10,6 +10,9 @@ abstract final class ArtAssets {
   /// Portrait home sky (768×1376). Legacy landscape stays at `bg_sky.png`.
   static const String skyBackgroundPath = 'assets/backgrounds/bg_sky_portrait.png';
   static const String cloudLayerPath = 'assets/backgrounds/cloud_layer.png';
+  /// Flying dragon sprite strip (4 frames × 48×45 = 192×45).
+  static const String dragonSilhouettePath =
+      'assets/decorations/dragon_silhouette.png';
   static const String chapterIcon1Path = 'assets/icons/chapter_icon_1.png';
   static const String chapterIcon2Path = 'assets/icons/chapter_icon_2.png';
   static const String chapterIcon3Path = 'assets/icons/chapter_icon_3.png';

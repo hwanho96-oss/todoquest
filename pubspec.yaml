@@ -34,6 +34,7 @@ flutter:
     - assets/islands/
     - assets/characters/
     - assets/icons/
+    - assets/decorations/
 
   fonts:
     - family: Pretendard

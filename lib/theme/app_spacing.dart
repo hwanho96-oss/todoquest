@@ -258,6 +258,32 @@ abstract final class AppSpacing {
   /// Near cloud opacity (in front of decoration slot).
   static const double cloudNearOpacity = 0.95;
 
+  /// Dragon sprite strip frame count / pixel size.
+  static const int dragonFrameCount = 4;
+  static const double dragonFrameWidth = 48;
+  static const double dragonFrameHeight = 45;
+
+  /// Display scale so the dragon stays a distant silhouette.
+  static const double dragonScale = 0.85;
+
+  /// Max body tilt along the flight tangent (radians).
+  static const double dragonMaxTilt = 0.22;
+
+  /// Quadratic flight path as fractions of the scene size.
+  static const double dragonPathStartXFactor = 0.06;
+  static const double dragonPathStartYFactor = 0.18;
+  static const double dragonPathPeakXFactor = 0.40;
+  static const double dragonPathPeakYFactor = 0.08;
+  static const double dragonPathEndXFactor = 0.82;
+  static const double dragonPathEndYFactor = 0.20;
+
+  /// Cloud puff burst around appear / disappear.
+  static const int dragonPuffCount = 5;
+  static const double dragonPuffSpreadFactor = 0.045;
+  static const double dragonPuffStartScale = 0.45;
+  static const double dragonPuffEndScale = 1.15;
+  static const double dragonPuffSizeFactor = 0.10;
+
   /// Party sprite (`characters_party_group.png` 1535×1024).
   ///
   /// Alpha bbox (250, 237)–(1299, 833); scale = min(122/1050, 134/597)

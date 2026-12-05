@@ -1,23 +1,19 @@
 import 'package:flutter/material.dart';
 
-/// Placeholder for future sky decorations (dragon, balloon, …).
-///
-/// Entries will be drawn between cloud layers and the island stage.
+import 'dragon_flight.dart';
+
+/// Sky decorations between far and near cloud layers (dragon, later balloon).
 class HomeDecorationLayer extends StatelessWidget {
   const HomeDecorationLayer({super.key});
 
-  /// Reserved decoration slots. Empty until assets are wired.
-  static const List<Widget> decorations = <Widget>[];
-
   @override
   Widget build(BuildContext context) {
-    if (decorations.isEmpty) {
-      return const IgnorePointer(child: SizedBox.expand());
-    }
-    return IgnorePointer(
+    return const IgnorePointer(
       child: Stack(
         fit: StackFit.expand,
-        children: decorations,
+        children: [
+          DragonFlight(),
+        ],
       ),
     );
   }

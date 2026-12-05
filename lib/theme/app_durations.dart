@@ -76,4 +76,28 @@ abstract final class AppDurations {
 
   /// Island + party vertical bob period.
   static const Duration islandBobDuration = Duration(milliseconds: 3000);
+
+  /// One wing-flap sprite frame.
+  static const Duration dragonFrameDuration = Duration(milliseconds: 120);
+
+  /// One parabolic flight across the sky.
+  static const Duration dragonFlightDuration = Duration(seconds: 5);
+
+  /// Curve for the flight progress along the arc.
+  static const Curve dragonFlightCurve = Curves.easeInOut;
+
+  /// Minimum idle time between flights.
+  static const Duration dragonAppearMinInterval = Duration(seconds: 20);
+
+  /// Maximum idle time between flights.
+  static const Duration dragonAppearMaxInterval = Duration(seconds: 40);
+
+  /// First flight after opening home (shorter than the regular range).
+  static const Duration dragonFirstAppearMinInterval = Duration(seconds: 8);
+
+  /// Maximum wait before the first flight.
+  static const Duration dragonFirstAppearMaxInterval = Duration(seconds: 18);
+
+  /// Cloud puff burst at appear / disappear.
+  static const Duration dragonPuffDuration = Duration(milliseconds: 550);
 }

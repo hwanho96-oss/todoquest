@@ -184,7 +184,7 @@ class _HomeSceneState extends State<HomeScene> {
                   durationFactor: AppDurations.cloudFarDurationFactor,
                   opacity: AppSpacing.cloudFarOpacity,
                 ),
-                // d. Decoration slot (empty)
+                // d. Decorations (dragon between far / near clouds)
                 const HomeDecorationLayer(),
                 // c. Near clouds
                 const CloudLayer(
