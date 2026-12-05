@@ -27,6 +27,7 @@ class PartyCharacterGroup extends StatefulWidget {
     required this.nameHwano,
     required this.nameBeobaek,
     required this.taskCompletedTick,
+    this.ignorePointers = false,
   });
 
   /// Top-left of the party box in the parent [Stack].
@@ -41,6 +42,9 @@ class PartyCharacterGroup extends StatefulWidget {
 
   /// Bumped by [AppState] only on incomplete → complete.
   final int taskCompletedTick;
+
+  /// When true, gestures pass through (e.g. island swipe in selection mode).
+  final bool ignorePointers;
 
   @override
   State<PartyCharacterGroup> createState() => _PartyCharacterGroupState();
@@ -199,9 +203,11 @@ class _PartyCharacterGroupState extends State<PartyCharacterGroup>
       top: widget.position.dy,
       width: widget.width,
       height: widget.height,
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
+      child: IgnorePointer(
+        ignoring: widget.ignorePointers,
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
           // Sprites + name tags first (draw order unchanged).
           _characterSlot(
             centerX: AppSpacing.partySeonghiCenterX,
@@ -258,7 +264,8 @@ class _PartyCharacterGroupState extends State<PartyCharacterGroup>
               jumpPx: jumpPx,
               bubble: _humanBubble(scale: scale, bubbleGap: bubbleGap),
             ),
-        ],
+          ],
+        ),
       ),
     );
   }

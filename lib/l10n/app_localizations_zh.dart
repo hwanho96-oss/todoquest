@@ -101,4 +101,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get memoryCardSubtitle => '已加入记忆图鉴 · 去看看 ›';
+
+  @override
+  String get islandSelectDone => '完成';
 }

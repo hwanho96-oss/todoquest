@@ -101,4 +101,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get memoryCardSubtitle => '記憶図鑑に追加されました · 見に行く ›';
+
+  @override
+  String get islandSelectDone => '完了';
 }

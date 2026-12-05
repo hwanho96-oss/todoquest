@@ -54,6 +54,42 @@ abstract final class ArtAssets {
     'snow': snowIslandPath,
   };
 
+  /// Island order (= chapter 1…n). Append here when a 5th island ships.
+  static const List<String> islandIds = [
+    'desert',
+    'jungle',
+    'forest',
+    'snow',
+  ];
+
+  /// Episodes shown per chapter (progress UI only for now).
+  static const int episodesPerChapter = 5;
+
+  /// When true, [isChapterUnlocked] will enforce progression. Off for now.
+  static const bool chapterLockingEnabled = false;
+
+  /// 1-based chapter number for [islandId] (unknown → 1).
+  static int chapterNumberForIsland(String islandId) {
+    final index = islandIds.indexOf(islandId);
+    return index < 0 ? 1 : index + 1;
+  }
+
+  /// Island id for 1-based [chapterNumber].
+  static String islandIdForChapter(int chapterNumber) {
+    final index = chapterNumber - 1;
+    if (index < 0 || index >= islandIds.length) return defaultIslandId;
+    return islandIds[index];
+  }
+
+  /// Chapter lock gate. Always unlocked while [chapterLockingEnabled] is false.
+  static bool isChapterUnlocked(int chapterNumber) {
+    if (!chapterLockingEnabled) return true;
+    return chapterNumber <= 1;
+  }
+
+  /// Chapter pill icon slot. Placeholder: gold sparkle for every chapter.
+  static String chapterIcon(int chapterNumber) => iconSparkleGold;
+
   /// Registered character sprites. Only [defaultCharacterId] is used for now;
   /// the others are reserved for later.
   static const Map<String, String> _characters = {

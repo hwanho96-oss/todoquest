@@ -263,6 +263,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Added to the memory codex · View ›'**
   String get memoryCardSubtitle;
+
+  /// Confirm button for home island selection mode
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get islandSelectDone;
 }
 
 class _AppLocalizationsDelegate

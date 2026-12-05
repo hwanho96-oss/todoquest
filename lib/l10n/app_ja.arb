@@ -26,5 +26,6 @@
   "speechWelcomeHwano": "おかえり！",
   "speechBeobaekMeow": "にゃ！",
   "memoryCardTitle": "記憶のかけらを1つ見つけました！",
-  "memoryCardSubtitle": "記憶図鑑に追加されました · 見に行く ›"
+  "memoryCardSubtitle": "記憶図鑑に追加されました · 見に行く ›",
+  "islandSelectDone": "完了"
 }

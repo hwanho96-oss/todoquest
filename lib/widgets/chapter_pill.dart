@@ -10,10 +10,12 @@ import 'safe_asset_image.dart';
 class ChapterPill extends StatelessWidget {
   const ChapterPill({
     super.key,
+    required this.chapterNumber,
     required this.title,
     required this.subtitle,
   });
 
+  final int chapterNumber;
   final String title;
   final String subtitle;
 
@@ -38,8 +40,8 @@ class ChapterPill extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               SafeAssetImage(
-                assetPath: ArtAssets.iconSparkleGold,
-                label: 'sparkle',
+                assetPath: ArtAssets.chapterIcon(chapterNumber),
+                label: 'chapter_$chapterNumber',
                 width: AppSpacing.md + AppSpacing.xs / 2,
                 height: AppSpacing.md + AppSpacing.xs * 0.7,
               ),

@@ -151,5 +151,9 @@
   "memoryCardSubtitle": "Added to the memory codex · View ›",
   "@memoryCardSubtitle": {
     "description": "Home memory card subtitle (visual only, no navigation yet)"
+  },
+  "islandSelectDone": "Done",
+  "@islandSelectDone": {
+    "description": "Confirm button for home island selection mode"
   }
 }

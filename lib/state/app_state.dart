@@ -43,9 +43,21 @@ class AppState extends ChangeNotifier {
   /// Session-only: welcome speech bubble consumed after first home show.
   bool _welcomeBubbleConsumed = false;
 
+  /// Session-only: home island long-press selection mode.
+  bool _islandSelecting = false;
+
+  /// Session-only preview island while [islandSelecting] is true.
+  String _islandSelectPreviewId = ArtAssets.defaultIslandId;
+
   String get backgroundId => _backgroundId;
   String get islandId => _islandId;
   String get characterId => _characterId;
+
+  /// Whether the home island is in swipe-to-preview selection mode.
+  bool get islandSelecting => _islandSelecting;
+
+  /// Island id shown while selecting (not persisted until confirmed).
+  String get islandSelectPreviewId => _islandSelectPreviewId;
 
   /// Whether the home fullscreen task sheet is open (session-only).
   bool get homeTasksExpanded => _homeTasksExpanded;
@@ -137,6 +149,32 @@ class AppState extends ChangeNotifier {
     if (_welcomeBubbleConsumed) return false;
     _welcomeBubbleConsumed = true;
     return true;
+  }
+
+  /// Enters or leaves island selection mode. Entering seeds preview to current.
+  void setIslandSelecting(bool value) {
+    if (_islandSelecting == value) return;
+    if (value) {
+      _islandSelectPreviewId = _islandId;
+    }
+    _islandSelecting = value;
+    notifyListeners();
+  }
+
+  /// Updates the in-selection preview island (no persist).
+  void setIslandSelectPreviewId(String id) {
+    if (!_islandSelecting || _islandSelectPreviewId == id) return;
+    _islandSelectPreviewId = id;
+    notifyListeners();
+  }
+
+  /// Persists the preview island and exits selection mode.
+  Future<void> confirmIslandSelection() async {
+    if (!_islandSelecting) return;
+    final preview = _islandSelectPreviewId;
+    _islandSelecting = false;
+    notifyListeners();
+    await setIslandId(preview);
   }
 
   Future<void> setBackgroundId(String id) async {

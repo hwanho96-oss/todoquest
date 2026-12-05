@@ -1,8 +1,12 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../l10n/app_localizations.dart';
 import '../state/app_state.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_durations.dart';
 import '../theme/app_spacing.dart';
 import '../theme/art_assets.dart';
 import '../theme/background_palette.dart';
@@ -15,7 +19,7 @@ import 'safe_asset_image.dart';
 ///
 /// Cyan frame Y includes a 54px status bar; this widget lives inside
 /// [SafeArea], so vertical placement uses (cyanY − 54) / 820 factors.
-class HomeScene extends StatelessWidget {
+class HomeScene extends StatefulWidget {
   const HomeScene({
     super.key,
     required this.palette,
@@ -32,17 +36,70 @@ class HomeScene extends StatelessWidget {
   final String characterId;
 
   @override
+  State<HomeScene> createState() => _HomeSceneState();
+}
+
+class _HomeSceneState extends State<HomeScene> {
+  PageController? _pageController;
+  int _previewIndex = 0;
+  late AppState _appState;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _appState = context.read<AppState>();
+  }
+
+  @override
+  void dispose() {
+    if (_appState.islandSelecting) {
+      _appState.setIslandSelecting(false);
+    }
+    _pageController?.dispose();
+    super.dispose();
+  }
+
+  void _enterSelection(AppState state) {
+    final index = ArtAssets.islandIds.indexOf(state.islandId);
+    _previewIndex = index < 0 ? 0 : index;
+    _pageController?.dispose();
+    _pageController = PageController(initialPage: _previewIndex);
+    HapticFeedback.mediumImpact();
+    state.setIslandSelecting(true);
+  }
+
+  void _onPageChanged(AppState state, int index) {
+    _previewIndex = index;
+    state.setIslandSelectPreviewId(ArtAssets.islandIds[index]);
+  }
+
+  Future<void> _animateTo(AppState state, int index) async {
+    final controller = _pageController;
+    if (controller == null) return;
+    if (index < 0 || index >= ArtAssets.islandIds.length) return;
+    await controller.animateToPage(
+      index,
+      duration: AppDurations.islandSlideDuration,
+      curve: Curves.easeOutCubic,
+    );
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final state = context.watch<AppState>();
+    final selecting = state.islandSelecting;
+    final displayIslandId =
+        selecting ? state.islandSelectPreviewId : widget.islandId;
+    final chapterNumber = ArtAssets.chapterNumberForIsland(displayIslandId);
     final backgroundPath =
-        palette.imageAsset ?? ArtAssets.background(backgroundId);
-    final islandPath = ArtAssets.island(islandId);
+        widget.palette.imageAsset ?? ArtAssets.background(widget.backgroundId);
     final taskCompletedTick = context.select<AppState, int>(
-      (state) => state.taskCompletedTick,
+      (s) => s.taskCompletedTick,
     );
 
     return ColoredBox(
-      color: palette.screenBg,
+      color: widget.palette.screenBg,
       child: LayoutBuilder(
         builder: (context, constraints) {
           final w = constraints.maxWidth;
@@ -59,55 +116,159 @@ class HomeScene extends StatelessWidget {
           );
           final partyWidth = lw(AppSpacing.partyWidthFactor);
           final partyHeight = lh(AppSpacing.partyHeightSafeFactor);
+          final islandW = lw(AppSpacing.islandGroupWidthFactor);
+          final islandH = lh(AppSpacing.islandGroupHeightSafeFactor);
+          final chevronSize = lw(AppSpacing.islandChevronSizeFactor);
 
-          return Stack(
-            fit: StackFit.expand,
-            clipBehavior: Clip.none,
-            children: [
-              SafeAssetImage(
-                assetPath: backgroundPath,
-                label: backgroundId,
-                fit: BoxFit.cover,
-                width: double.infinity,
-                height: double.infinity,
-              ),
-              Positioned(
-                left: lx(AppSpacing.islandGroupLeftFactor),
-                top: ly(AppSpacing.islandGroupTopSafeFactor),
-                width: lw(AppSpacing.islandGroupWidthFactor),
-                height: lh(AppSpacing.islandGroupHeightSafeFactor),
-                child: IslandLayer(
-                  child: SafeAssetImage(
-                    assetPath: islandPath,
-                    label: islandId,
-                    fit: BoxFit.contain,
-                    width: lw(AppSpacing.islandGroupWidthFactor),
-                    height: lh(AppSpacing.islandGroupHeightSafeFactor),
+          return RawGestureDetector(
+            behavior: HitTestBehavior.translucent,
+            gestures: selecting
+                ? const <Type, GestureRecognizerFactory>{}
+                : <Type, GestureRecognizerFactory>{
+                    LongPressGestureRecognizer:
+                        GestureRecognizerFactoryWithHandlers<
+                            LongPressGestureRecognizer>(
+                      () => LongPressGestureRecognizer(
+                        duration: AppDurations.islandSelectHoldDuration,
+                      ),
+                      (instance) {
+                        instance.onLongPress = () => _enterSelection(state);
+                      },
+                    ),
+                  },
+            child: Stack(
+              fit: StackFit.expand,
+              clipBehavior: Clip.none,
+              children: [
+                SafeAssetImage(
+                  assetPath: backgroundPath,
+                  label: widget.backgroundId,
+                  fit: BoxFit.cover,
+                  width: double.infinity,
+                  height: double.infinity,
+                ),
+                Positioned(
+                  left: lx(AppSpacing.islandGroupLeftFactor),
+                  top: ly(AppSpacing.islandGroupTopSafeFactor),
+                  width: islandW,
+                  height: islandH,
+                  child: AnimatedScale(
+                    scale: selecting ? AppSpacing.islandSelectedScale : 1,
+                    duration: AppDurations.islandSelectScaleDuration,
+                    curve: Curves.easeOutCubic,
+                    child: IslandLayer(
+                      child: selecting
+                          ? PageView.builder(
+                              controller: _pageController,
+                              itemCount: ArtAssets.islandIds.length,
+                              onPageChanged: (i) => _onPageChanged(state, i),
+                              itemBuilder: (context, index) {
+                                final id = ArtAssets.islandIds[index];
+                                return SafeAssetImage(
+                                  assetPath: ArtAssets.island(id),
+                                  label: id,
+                                  fit: BoxFit.contain,
+                                  width: islandW,
+                                  height: islandH,
+                                );
+                              },
+                            )
+                          : SafeAssetImage(
+                              assetPath: ArtAssets.island(displayIslandId),
+                              label: displayIslandId,
+                              fit: BoxFit.contain,
+                              width: islandW,
+                              height: islandH,
+                            ),
+                    ),
                   ),
                 ),
-              ),
-              PartyCharacterGroup(
-                position: partyPosition,
-                width: partyWidth,
-                height: partyHeight,
-                nameSeonghi: l10n.characterTagSeonghi,
-                nameHwano: l10n.characterTagHwano,
-                nameBeobaek: l10n.characterTagBeobaek,
-                taskCompletedTick: taskCompletedTick,
-              ),
-              Positioned(
-                left: lx(AppSpacing.chapterLeftFactor),
-                top: ly(AppSpacing.chapterTopSafeFactor),
-                width: lw(AppSpacing.chapterWidthFactor),
-                height: lh(AppSpacing.chapterHeightSafeFactor),
-                child: ChapterPill(
-                  title: l10n.chapterTitle(1),
-                  subtitle: l10n.chapterEpisodeSub(1, 6),
+                if (selecting) ...[
+                  Positioned(
+                    left: lx(AppSpacing.islandGroupLeftFactor),
+                    top: ly(AppSpacing.islandGroupTopSafeFactor),
+                    width: chevronSize,
+                    height: islandH,
+                    child: _IslandChevron(
+                      icon: Icons.chevron_left,
+                      size: chevronSize,
+                      enabled: _previewIndex > 0,
+                      onTap: () => _animateTo(state, _previewIndex - 1),
+                    ),
+                  ),
+                  Positioned(
+                    left: lx(AppSpacing.islandGroupLeftFactor) +
+                        islandW -
+                        chevronSize,
+                    top: ly(AppSpacing.islandGroupTopSafeFactor),
+                    width: chevronSize,
+                    height: islandH,
+                    child: _IslandChevron(
+                      icon: Icons.chevron_right,
+                      size: chevronSize,
+                      enabled: _previewIndex < ArtAssets.islandIds.length - 1,
+                      onTap: () => _animateTo(state, _previewIndex + 1),
+                    ),
+                  ),
+                ],
+                PartyCharacterGroup(
+                  position: partyPosition,
+                  width: partyWidth,
+                  height: partyHeight,
+                  nameSeonghi: l10n.characterTagSeonghi,
+                  nameHwano: l10n.characterTagHwano,
+                  nameBeobaek: l10n.characterTagBeobaek,
+                  taskCompletedTick: taskCompletedTick,
+                  ignorePointers: selecting,
                 ),
-              ),
-            ],
+                Positioned(
+                  left: lx(AppSpacing.chapterLeftFactor),
+                  top: ly(AppSpacing.chapterTopSafeFactor),
+                  width: lw(AppSpacing.chapterWidthFactor),
+                  height: lh(AppSpacing.chapterHeightSafeFactor),
+                  child: ChapterPill(
+                    chapterNumber: chapterNumber,
+                    title: l10n.chapterTitle(chapterNumber),
+                    subtitle: l10n.chapterEpisodeSub(
+                      1,
+                      ArtAssets.episodesPerChapter,
+                    ),
+                  ),
+                ),
+              ],
+            ),
           );
         },
+      ),
+    );
+  }
+}
+
+class _IslandChevron extends StatelessWidget {
+  const _IslandChevron({
+    required this.icon,
+    required this.size,
+    required this.enabled,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final double size;
+  final bool enabled;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Opacity(
+        opacity: enabled ? 1 : AppSpacing.islandChevronDisabledOpacity,
+        child: IconButton(
+          onPressed: enabled ? onTap : null,
+          iconSize: size,
+          padding: EdgeInsets.zero,
+          constraints: BoxConstraints.tightFor(width: size, height: size),
+          icon: Icon(icon, color: AppColors.white),
+        ),
       ),
     );
   }

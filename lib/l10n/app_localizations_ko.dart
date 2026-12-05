@@ -101,4 +101,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get memoryCardSubtitle => '기억 도감에 추가됐어요 · 보러 가기 ›';
+
+  @override
+  String get islandSelectDone => '완료';
 }

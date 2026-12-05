@@ -227,6 +227,24 @@ abstract final class AppSpacing {
   static const double islandGroupHeightSafeFactor =
       310 / safeCanvasDesignHeight;
 
+  /// Island scale while selection mode is active.
+  static const double islandSelectedScale = 0.94;
+
+  /// Chevron size as a fraction of island group width.
+  static const double islandChevronSizeFactor = 28 / designWidth;
+
+  /// Opacity for disabled edge chevrons (first / last island).
+  static const double islandChevronDisabledOpacity = 0.3;
+
+  /// Gap between island select Done button and floating tab bar (design px).
+  static const double islandSelectDoneBottomGap = 12;
+
+  /// Horizontal padding inside the island select Done button.
+  static const double islandSelectDonePaddingH = 28;
+
+  /// Vertical padding inside the island select Done button.
+  static const double islandSelectDonePaddingV = 12;
+
   /// Party sprite (`characters_party_group.png` 1535×1024).
   ///
   /// Alpha bbox (250, 237)–(1299, 833); scale = min(122/1050, 134/597)

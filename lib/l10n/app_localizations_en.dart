@@ -101,4 +101,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get memoryCardSubtitle => 'Added to the memory codex · View ›';
+
+  @override
+  String get islandSelectDone => 'Done';
 }

@@ -49,4 +49,22 @@ abstract final class AppDurations {
 
   /// Two-bounce party jump (up/down × 2).
   static const Duration partyJumpDuration = Duration(milliseconds: 600);
+
+  /// Hold duration to enter island selection mode.
+  static const Duration islandSelectHoldDuration = Duration(seconds: 3);
+
+  /// Island scale animation when entering / leaving selection mode.
+  static const Duration islandSelectScaleDuration = Duration(milliseconds: 250);
+
+  /// PageView / chevron animateToPage duration in selection mode.
+  static const Duration islandSlideDuration = Duration(milliseconds: 300);
+
+  /// Done button bounce-in duration.
+  static const Duration islandDoneBounceDuration = Duration(milliseconds: 500);
+
+  /// Done button bounce-in curve (overshoot).
+  static const Curve islandDoneBounceCurve = Curves.elasticOut;
+
+  /// Done button hide (slide down + fade) duration.
+  static const Duration islandDoneHideDuration = Duration(milliseconds: 200);
 }
