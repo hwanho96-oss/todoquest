@@ -65,6 +65,9 @@ abstract final class AppDurations {
   /// Island scale animation when entering / leaving selection mode.
   static const Duration islandSelectScaleDuration = Duration(milliseconds: 250);
 
+  /// Fade in / out for the island selection dim scrim.
+  static const Duration islandSelectDimDuration = Duration(milliseconds: 220);
+
   /// PageView / chevron animateToPage duration in selection mode.
   static const Duration islandSlideDuration = Duration(milliseconds: 300);
 

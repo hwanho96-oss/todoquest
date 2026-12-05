@@ -14,6 +14,7 @@ import 'chapter_pill.dart';
 import 'cloud_layer.dart';
 import 'home_decoration_layer.dart';
 import 'island_layer.dart';
+import 'island_select_dim.dart';
 import 'party_character_group.dart';
 import 'safe_asset_image.dart';
 
@@ -123,32 +124,46 @@ class _HomeSceneState extends State<HomeScene> {
           final chevronSize = lw(AppSpacing.islandChevronSizeFactor);
           final islandLeft = lx(AppSpacing.islandGroupLeftFactor);
           final islandTop = ly(AppSpacing.islandGroupTopSafeFactor);
+          // Keep scale origin on the island center when PageView is full-bleed.
+          final selectAlignX =
+              ((islandLeft + islandW / 2) / w) * 2 - 1;
+
+          Widget islandImage(String id) {
+            return SafeAssetImage(
+              assetPath: ArtAssets.island(id),
+              label: id,
+              fit: BoxFit.contain,
+              width: islandW,
+              height: islandH,
+            );
+          }
 
           Widget islandSprite() {
             if (selecting) {
               return PageView.builder(
                 controller: _pageController,
+                clipBehavior: Clip.none,
                 itemCount: ArtAssets.islandIds.length,
                 onPageChanged: (i) => _onPageChanged(state, i),
                 itemBuilder: (context, index) {
                   final id = ArtAssets.islandIds[index];
-                  return SafeAssetImage(
-                    assetPath: ArtAssets.island(id),
-                    label: id,
-                    fit: BoxFit.contain,
-                    width: islandW,
-                    height: islandH,
+                  return Stack(
+                    fit: StackFit.expand,
+                    clipBehavior: Clip.none,
+                    children: [
+                      Positioned(
+                        left: islandLeft,
+                        top: 0,
+                        width: islandW,
+                        height: islandH,
+                        child: islandImage(id),
+                      ),
+                    ],
                   );
                 },
               );
             }
-            return SafeAssetImage(
-              assetPath: ArtAssets.island(displayIslandId),
-              label: displayIslandId,
-              fit: BoxFit.contain,
-              width: islandW,
-              height: islandH,
-            );
+            return islandImage(displayIslandId);
           }
 
           return RawGestureDetector(
@@ -190,22 +205,45 @@ class _HomeSceneState extends State<HomeScene> {
                 const CloudLayer(
                   opacity: AppSpacing.cloudNearOpacity,
                 ),
-                // e. Island + party (bob together); scale for selection
+                // f. Chapter pill under the selection dim
+                Positioned(
+                  left: lx(AppSpacing.chapterLeftFactor),
+                  top: ly(AppSpacing.chapterTopSafeFactor),
+                  width: lw(AppSpacing.chapterWidthFactor),
+                  height: lh(AppSpacing.chapterHeightSafeFactor),
+                  child: ChapterPill(
+                    chapterNumber: chapterNumber,
+                    title: l10n.chapterTitle(chapterNumber),
+                    subtitle: l10n.chapterEpisodeSub(
+                      1,
+                      ArtAssets.episodesPerChapter,
+                    ),
+                  ),
+                ),
+                // Selection dim: sky / clouds / dragon / chapter
+                Positioned.fill(
+                  child: IslandSelectDim(visible: selecting),
+                ),
+                // e. Island + party (bob together); above dim
                 IslandLayer(
                   child: Stack(
                     fit: StackFit.expand,
                     clipBehavior: Clip.none,
                     children: [
                       Positioned(
-                        left: islandLeft,
+                        left: selecting ? 0 : islandLeft,
                         top: islandTop,
-                        width: islandW,
+                        width: selecting ? w : islandW,
                         height: islandH,
                         child: AnimatedScale(
-                          scale:
-                              selecting ? AppSpacing.islandSelectedScale : 1,
+                          scale: selecting
+                              ? AppSpacing.islandSelectedScale
+                              : 1,
                           duration: AppDurations.islandSelectScaleDuration,
                           curve: Curves.easeOutCubic,
+                          alignment: selecting
+                              ? Alignment(selectAlignX, 0)
+                              : Alignment.center,
                           child: islandSprite(),
                         ),
                       ),
@@ -222,7 +260,7 @@ class _HomeSceneState extends State<HomeScene> {
                     ],
                   ),
                 ),
-                // Selection chevrons stay fixed (outside bob)
+                // Selection chevrons stay fixed (outside bob), above dim
                 if (selecting) ...[
                   Positioned(
                     left: islandLeft,
@@ -249,21 +287,6 @@ class _HomeSceneState extends State<HomeScene> {
                     ),
                   ),
                 ],
-                // f. Chapter pill (fixed)
-                Positioned(
-                  left: lx(AppSpacing.chapterLeftFactor),
-                  top: ly(AppSpacing.chapterTopSafeFactor),
-                  width: lw(AppSpacing.chapterWidthFactor),
-                  height: lh(AppSpacing.chapterHeightSafeFactor),
-                  child: ChapterPill(
-                    chapterNumber: chapterNumber,
-                    title: l10n.chapterTitle(chapterNumber),
-                    subtitle: l10n.chapterEpisodeSub(
-                      1,
-                      ArtAssets.episodesPerChapter,
-                    ),
-                  ),
-                ),
               ],
             ),
           );

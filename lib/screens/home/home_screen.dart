@@ -12,6 +12,7 @@ import '../../theme/art_assets.dart';
 import '../../widgets/home_header.dart';
 import '../../widgets/home_scene.dart';
 import '../../widgets/home_task_area.dart';
+import '../../widgets/island_select_dim.dart';
 import '../../widgets/memory_card.dart';
 import '../../widgets/wood_plus_button.dart';
 
@@ -84,20 +85,32 @@ class _HomeScreenState extends State<HomeScreen> {
                               heightFactor: visible,
                               child: Opacity(
                                 opacity: visible,
-                                child: Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
+                                child: Stack(
                                   children: [
-                                    SizedBox(
-                                      height: screenHeight *
-                                          AppSpacing.headerTopInsetFactor,
+                                    IgnorePointer(
+                                      ignoring: selecting,
+                                      child: Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.stretch,
+                                        children: [
+                                          SizedBox(
+                                            height: screenHeight *
+                                                AppSpacing.headerTopInsetFactor,
+                                          ),
+                                          HomeHeader(palette: palette),
+                                          SizedBox(
+                                            height: screenHeight *
+                                                AppSpacing
+                                                    .collapsedTaskPanelTopGapFactor,
+                                          ),
+                                        ],
+                                      ),
                                     ),
-                                    HomeHeader(palette: palette),
-                                    SizedBox(
-                                      height: screenHeight *
-                                          AppSpacing
-                                              .collapsedTaskPanelTopGapFactor,
+                                    Positioned.fill(
+                                      child: IslandSelectDim(
+                                        visible: selecting,
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -109,8 +122,22 @@ class _HomeScreenState extends State<HomeScreen> {
                       Expanded(
                         child: IgnorePointer(
                           ignoring: selecting,
-                          child: HomeTaskArea(
-                            expandProgress: _expandProgress,
+                          child: Stack(
+                            alignment: Alignment.topCenter,
+                            children: [
+                              HomeTaskArea(
+                                expandProgress: _expandProgress,
+                              ),
+                              Positioned(
+                                top: 0,
+                                left: 0,
+                                right: 0,
+                                height: AppSpacing.collapsedTaskAreaHeight(
+                                  screenHeight,
+                                ),
+                                child: IslandSelectDim(visible: selecting),
+                              ),
+                            ],
                           ),
                         ),
                       ),
@@ -131,9 +158,15 @@ class _HomeScreenState extends State<HomeScreen> {
                         ignoring: t > 0 || selecting,
                         child: Opacity(
                           opacity: visible,
-                          child: MemoryCard(
-                            title: l10n.memoryCardTitle,
-                            subtitle: l10n.memoryCardSubtitle,
+                          child: Stack(
+                            fit: StackFit.expand,
+                            children: [
+                              MemoryCard(
+                                title: l10n.memoryCardTitle,
+                                subtitle: l10n.memoryCardSubtitle,
+                              ),
+                              IslandSelectDim(visible: selecting),
+                            ],
                           ),
                         ),
                       ),
@@ -154,9 +187,15 @@ class _HomeScreenState extends State<HomeScreen> {
                         ignoring: t > 0 || selecting,
                         child: Opacity(
                           opacity: visible,
-                          child: WoodPlusButton(
-                            tooltip: l10n.createQuest,
-                            onPressed: () => context.push('/create'),
+                          child: Stack(
+                            fit: StackFit.expand,
+                            children: [
+                              WoodPlusButton(
+                                tooltip: l10n.createQuest,
+                                onPressed: () => context.push('/create'),
+                              ),
+                              IslandSelectDim(visible: selecting),
+                            ],
                           ),
                         ),
                       ),

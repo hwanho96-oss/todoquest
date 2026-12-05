@@ -118,6 +118,9 @@ abstract final class AppColors {
   /// Memory card inner fill (#FFF9EC).
   static const Color memoryFill = Color(0xFFFFF9EC);
 
+  /// Island selection scrim (black ≈54%) — sky / chrome stay faintly visible.
+  static const Color islandSelectDim = Color(0x8A000000);
+
   /// Panel handle bar (black 50%).
   static const Color handle = Color(0x80000000);
 
