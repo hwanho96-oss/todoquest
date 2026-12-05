@@ -242,26 +242,26 @@ abstract final class AppSpacing {
   static const double partyBoxDesignHeight = _partyBoxHeight;
 
   // Party character slots (0–1 within the party box / image space).
-  // Measured from characters_party_group.png alpha components.
+  // Measured from 「투명 배경 픽셀 아트 캐릭터 그룹.png」 alpha components.
 
   static const double partyFeetY = 833 / 1024;
 
-  static const double partySeonghiCenterX = 491.6 / 1535;
-  static const double partyBeobaekCenterX = 808.8 / 1535;
-  static const double partyHwanoCenterX = 1115.8 / 1535;
+  static const double partySeonghiCenterX = 464.5 / 1535;
+  static const double partyBeobaekCenterX = 798.5 / 1535;
+  static const double partyHwanoCenterX = 1105.5 / 1535;
 
   static const double partySeonghiHeadY = 271 / 1024;
   static const double partyBeobaekHeadY = 630 / 1024;
   static const double partyHwanoHeadY = 237 / 1024;
 
-  static const double partySeonghiHeightFactor = (833 - 271) / 1024;
-  static const double partyBeobaekHeightFactor = (833 - 630) / 1024;
-  static const double partyHwanoHeightFactor = (833 - 237) / 1024;
+  static const double partySeonghiHeightFactor = 560 / 1024;
+  static const double partyBeobaekHeightFactor = 204 / 1024;
+  static const double partyHwanoHeightFactor = 597 / 1024;
 
   /// Source PNG aspect (width / height) for BoxFit.contain slots.
-  static const double partySeonghiAspect = 262 / 441;
-  static const double partyBeobaekAspect = 133 / 180;
-  static const double partyHwanoAspect = 217 / 514;
+  static const double partySeonghiAspect = 430 / 560;
+  static const double partyBeobaekAspect = 248 / 204;
+  static const double partyHwanoAspect = 388 / 597;
 
   static const double partySeonghiWidthFactor = partySeonghiHeightFactor *
       partySeonghiAspect *
