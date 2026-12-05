@@ -84,9 +84,13 @@ abstract final class AppTextStyles {
       );
 
   /// Speech bubble text.
+  ///
+  /// Falls back to bundled Pretendard so welcome lines stay readable before
+  /// Noto Sans KR finishes downloading.
   static TextStyle get speech => GoogleFonts.notoSansKr(
         fontSize: 12,
         fontWeight: FontWeight.w700,
+        fontFamilyFallback: const [pretendardFamily],
       );
 
   /// Memory card title.

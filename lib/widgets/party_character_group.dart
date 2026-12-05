@@ -202,6 +202,7 @@ class _PartyCharacterGroupState extends State<PartyCharacterGroup>
       child: Stack(
         clipBehavior: Clip.none,
         children: [
+          // Sprites + name tags first (draw order unchanged).
           _characterSlot(
             centerX: AppSpacing.partySeonghiCenterX,
             widthFactor: AppSpacing.partySeonghiWidthFactor,
@@ -225,9 +226,6 @@ class _PartyCharacterGroupState extends State<PartyCharacterGroup>
             jump: _jumpBeobaekAnim,
             jumpPx: jumpPx,
             headGap: headGap,
-            bubble: _showCat
-                ? _catBubble(scale: scale, bubbleGap: bubbleGap)
-                : null,
           ),
           _characterSlot(
             centerX: AppSpacing.partyHwanoCenterX,
@@ -240,10 +238,26 @@ class _PartyCharacterGroupState extends State<PartyCharacterGroup>
             jump: _jumpHwanoAnim,
             jumpPx: jumpPx,
             headGap: headGap,
-            bubble: _showHuman
-                ? _humanBubble(scale: scale, bubbleGap: bubbleGap)
-                : null,
           ),
+          // Bubbles above every character; cat then combined human.
+          if (_showCat)
+            _bubbleSlot(
+              centerX: AppSpacing.partyBeobaekCenterX,
+              widthFactor: AppSpacing.partyBeobaekWidthFactor,
+              heightFactor: AppSpacing.partyBeobaekHeightFactor,
+              jump: _jumpBeobaekAnim,
+              jumpPx: jumpPx,
+              bubble: _catBubble(scale: scale, bubbleGap: bubbleGap),
+            ),
+          if (_showHuman)
+            _bubbleSlot(
+              centerX: AppSpacing.partyHwanoCenterX,
+              widthFactor: AppSpacing.partyHwanoWidthFactor,
+              heightFactor: AppSpacing.partyHwanoHeightFactor,
+              jump: _jumpHwanoAnim,
+              jumpPx: jumpPx,
+              bubble: _humanBubble(scale: scale, bubbleGap: bubbleGap),
+            ),
         ],
       ),
     );
@@ -296,6 +310,46 @@ class _PartyCharacterGroupState extends State<PartyCharacterGroup>
     );
   }
 
+  /// Party-box slot that only hosts a bubble, sharing the character's jump.
+  ///
+  /// [left]/[top] match the character sprite slot so [_BubbleAboveNameTag]
+  /// math stays relative to the character box.
+  Widget _bubbleSlot({
+    required double centerX,
+    required double widthFactor,
+    required double heightFactor,
+    required Animation<double> jump,
+    required double jumpPx,
+    required Widget? bubble,
+  }) {
+    if (bubble == null) return const SizedBox.shrink();
+
+    final boxW = widget.width * widthFactor;
+    final boxH = widget.height * heightFactor;
+    final left = widget.width * centerX - boxW / 2;
+    final top = widget.height * AppSpacing.partyFeetY - boxH;
+
+    return Positioned(
+      left: left,
+      top: top,
+      width: boxW,
+      height: boxH,
+      child: AnimatedBuilder(
+        animation: jump,
+        builder: (context, child) {
+          return Transform.translate(
+            offset: Offset(0, jump.value * jumpPx),
+            child: child,
+          );
+        },
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [bubble],
+        ),
+      ),
+    );
+  }
+
   Widget _characterSlot({
     required double centerX,
     required double widthFactor,
@@ -307,7 +361,6 @@ class _PartyCharacterGroupState extends State<PartyCharacterGroup>
     required Animation<double> jump,
     required double jumpPx,
     required double headGap,
-    Widget? bubble,
   }) {
     final boxW = widget.width * widthFactor;
     final boxH = widget.height * heightFactor;
@@ -353,7 +406,6 @@ class _PartyCharacterGroupState extends State<PartyCharacterGroup>
                 child: NameTag(label: name),
               ),
             ),
-            ?bubble,
           ],
         ),
       ),
