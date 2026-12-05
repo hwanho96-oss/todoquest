@@ -6,8 +6,7 @@ import 'safe_asset_image.dart';
 
 /// Cyan-style quest check for home task rows.
 ///
-/// Incomplete uses [ArtAssets.iconCheckUnchecked] (gray tile), not the official
-/// Off asset [ArtAssets.iconCheckOff] (white tile). Completed uses
+/// Incomplete uses [ArtAssets.iconCheckUnchecked] (gray tile). Completed uses
 /// [ArtAssets.iconCheckOn].
 class QuestCheck extends StatelessWidget {
   const QuestCheck({

@@ -284,7 +284,7 @@ abstract final class AppSpacing {
   static const double dragonPuffEndScale = 1.15;
   static const double dragonPuffSizeFactor = 0.10;
 
-  /// Party sprite (`characters_party_group.png` 1535×1024).
+  /// Party layout box (design 1535×1024 reference for individual char slots).
   ///
   /// Alpha bbox (250, 237)–(1299, 833); scale = min(122/1050, 134/597)
   /// so the visible trio matches cyan ~122×134, center x=193, feet y=584.

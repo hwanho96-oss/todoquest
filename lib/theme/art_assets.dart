@@ -4,10 +4,13 @@
 abstract final class ArtAssets {
   static const String defaultBackgroundId = 'sky';
   static const String defaultIslandId = 'desert';
+
+  /// Logical party-group id (anchor / state). Individual sprites are
+  /// [seonghiCharacterPath], [hwanoCharacterPath], [catBeobaekCharacterPath].
   static const String defaultCharacterId = 'party';
 
   // Const path tokens (safe to reference from other const constructors).
-  /// Portrait home sky (768×1376). Legacy landscape stays at `bg_sky.png`.
+  /// Portrait home sky (768×1376).
   static const String skyBackgroundPath = 'assets/backgrounds/bg_sky_portrait.png';
   static const String cloudLayerPath = 'assets/backgrounds/cloud_layer.png';
   /// Flying dragon sprite strip (4 frames × 48×45 = 192×45).
@@ -21,8 +24,6 @@ abstract final class ArtAssets {
   static const String jungleIslandPath = 'assets/islands/island_jungle.png';
   static const String forestIslandPath = 'assets/islands/island_forest.png';
   static const String snowIslandPath = 'assets/islands/island_snow.png';
-  static const String partyCharacterPath =
-      'assets/characters/characters_party_group.png';
   static const String seonghiCharacterPath =
       'assets/characters/char_seonghi.png';
   static const String hwanoCharacterPath = 'assets/characters/char_hwano.png';
@@ -35,20 +36,15 @@ abstract final class ArtAssets {
   static const String tabCharacter = 'assets/icons/tab_character.png';
   static const String tabAnalysis = 'assets/icons/tab_analysis.png';
   static const String tabSettings = 'assets/icons/tab_settings.png';
-  /// Official Off check (white tile). Not the home incomplete check — see
-  /// [iconCheckUnchecked] (used from step 3-5).
-  static const String iconCheckOff = 'assets/icons/icon_check_off.png';
   static const String iconCheckOn = 'assets/icons/icon_check_on.png';
 
-  /// Home incomplete quest check (gray tile from the Figma cyan). Prefer this
-  /// over [iconCheckOff] on home task cards.
+  /// Home incomplete quest check (gray tile from the Figma cyan).
   static const String iconCheckUnchecked =
       'assets/icons/icon_check_unchecked.png';
   static const String iconBook = 'assets/icons/icon_book.png';
   static const String iconSparkleGold = 'assets/icons/icon_sparkle_gold.png';
-  static const String logoTodoquest = 'assets/icons/logo_todoquest.png';
 
-  /// Header wordmark only (no check mark). Prefer over [logoTodoquest] on home.
+  /// Header wordmark only (no check mark).
   static const String logoTodoquestWordmark =
       'assets/icons/logo_todoquest_wordmark.png';
 
@@ -107,10 +103,8 @@ abstract final class ArtAssets {
   static String chapterIcon(int chapterNumber) =>
       _chapterIcons[chapterNumber] ?? iconSparkleGold;
 
-  /// Registered character sprites. Only [defaultCharacterId] is used for now;
-  /// the others are reserved for later.
+  /// Registered individual character sprites.
   static const Map<String, String> _characters = {
-    'party': partyCharacterPath,
     'seonghi': seonghiCharacterPath,
     'hwano': hwanoCharacterPath,
     'cat_beobaek': catBeobaekCharacterPath,
