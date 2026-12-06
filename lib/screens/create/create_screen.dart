@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/app_rules.dart';
+import '../../core/route_origin.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/task_draft.dart';
 import '../../models/task_repeat.dart';
@@ -101,8 +102,15 @@ class _CreateScreenState extends State<CreateScreen> {
       weekDays: _repeatKind == TaskRepeatKind.weekly ? _weekDays : const [],
       tag: _tag,
     );
-    context.read<AppState>().addTask(draft);
-    context.pop();
+    final state = context.read<AppState>();
+    state.addTask(draft);
+    // Capture before leaving: this context is gone after pop/go.
+    if (isPreviousRouteHome(context)) {
+      context.pop();
+    } else {
+      context.go('/home');
+    }
+    state.requestTaskOverview();
   }
 
   static String _formatDate(DateTime date) {

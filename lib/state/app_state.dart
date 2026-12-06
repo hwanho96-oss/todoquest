@@ -56,6 +56,9 @@ class AppState extends ChangeNotifier with GoalBundleStore, GoalRecordStore {
   /// Session-only counter: incomplete → complete transitions.
   int _taskCompletedTick = 0;
 
+  /// Session-only counter: bumped to ask home to briefly show the task sheet.
+  int _taskOverviewTick = 0;
+
   /// Session-only: welcome speech bubble consumed after first home show.
   bool _welcomeBubbleConsumed = false;
 
@@ -80,6 +83,9 @@ class AppState extends ChangeNotifier with GoalBundleStore, GoalRecordStore {
 
   /// Bumped only when a task flips incomplete → complete (not on undo).
   int get taskCompletedTick => _taskCompletedTick;
+
+  /// Bumped by [requestTaskOverview]; home opens the task sheet on change.
+  int get taskOverviewTick => _taskOverviewTick;
 
   /// Persisted island name, or null when the localized default should be shown.
   String? get islandName {
@@ -204,6 +210,12 @@ class AppState extends ChangeNotifier with GoalBundleStore, GoalRecordStore {
   void setHomeTasksExpanded(bool value) {
     if (_homeTasksExpanded == value) return;
     _homeTasksExpanded = value;
+    notifyListeners();
+  }
+
+  /// Asks home to show the fullscreen task sheet briefly. Not written to prefs.
+  void requestTaskOverview() {
+    _taskOverviewTick++;
     notifyListeners();
   }
 

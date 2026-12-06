@@ -17,6 +17,10 @@ abstract final class AppDurations {
   /// Home task sheet auto expand (tap / pull release).
   static const Duration homeSheetExpandDuration = Duration(milliseconds: 2000);
 
+  /// Wait after the sheet is fully open before it auto-closes (task overview
+  /// after creating a task); excludes [homeSheetExpandDuration].
+  static const Duration taskOverviewAutoClose = Duration(seconds: 3);
+
   /// Snap after releasing a handle drag (finger-follow part is not animated).
   static const Duration homeSheetDragSnapDuration = Duration(
     milliseconds: 1040,

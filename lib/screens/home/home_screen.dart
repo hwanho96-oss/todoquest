@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -26,28 +28,99 @@ class _HomeScreenState extends State<HomeScreen>
     with SingleTickerProviderStateMixin {
   late final AnimationController _expandController;
 
+  /// Last seen [AppState.taskOverviewTick]; null until the first build.
+  int? _seenOverviewTick;
+
+  /// True from a task-overview request until the user takes over or it closes.
+  bool _overviewArmed = false;
+
+  Timer? _autoCloseTimer;
+
   @override
   void initState() {
     super.initState();
-    _expandController = AnimationController(
-      vsync: this,
-      duration: AppDurations.homeSheetExpandDuration,
-      animationBehavior: AnimationBehavior.preserve,
-    )..addStatusListener(_onExpandStatus);
+    _expandController =
+        AnimationController(
+            vsync: this,
+            duration: AppDurations.homeSheetExpandDuration,
+            animationBehavior: AnimationBehavior.preserve,
+          )
+          ..addStatusListener(_onExpandStatus)
+          ..addListener(_onExpandValue);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final tick = Provider.of<AppState>(context).taskOverviewTick;
+    final seen = _seenOverviewTick;
+    _seenOverviewTick = tick;
+    if (seen != null && seen != tick) _openTaskOverview();
   }
 
   @override
   void dispose() {
+    _autoCloseTimer?.cancel();
     _expandController.removeStatusListener(_onExpandStatus);
+    _expandController.removeListener(_onExpandValue);
     _expandController.dispose();
     super.dispose();
   }
 
+  /// Shows the full task list briefly after a task was created.
+  void _openTaskOverview() {
+    if (context.read<AppState>().islandSelecting) return;
+    _overviewArmed = true;
+    _autoCloseTimer?.cancel();
+    if (_expandController.value >= 1) {
+      _startAutoCloseTimer();
+    } else {
+      // Timer starts once the sheet reports `completed`.
+      _expandController.forward();
+    }
+  }
+
+  void _startAutoCloseTimer() {
+    _autoCloseTimer?.cancel();
+    _autoCloseTimer = Timer(AppDurations.taskOverviewAutoClose, () {
+      if (!mounted || !_overviewArmed) return;
+      _overviewArmed = false;
+      _expandController.animateBack(
+        0,
+        duration: AppDurations.homeSheetCollapseDuration,
+        curve: AppDurations.homeSheetCollapseCurve,
+      );
+    });
+  }
+
+  void _cancelOverview() {
+    _overviewArmed = false;
+    _autoCloseTimer?.cancel();
+    _autoCloseTimer = null;
+  }
+
+  /// A handle drag stops the controller between 0 and 1: user took over.
+  void _onExpandValue() {
+    final v = _expandController.value;
+    if (_overviewArmed && !_expandController.isAnimating && v > 0 && v < 1) {
+      _cancelOverview();
+    }
+  }
+
   void _onExpandStatus(AnimationStatus status) {
-    if (status == AnimationStatus.completed) {
-      context.read<AppState>().setHomeTasksExpanded(true);
-    } else if (status == AnimationStatus.dismissed) {
-      context.read<AppState>().setHomeTasksExpanded(false);
+    final state = context.read<AppState>();
+    switch (status) {
+      case AnimationStatus.completed:
+        state.setHomeTasksExpanded(true);
+        if (_overviewArmed) _startAutoCloseTimer();
+      case AnimationStatus.dismissed:
+        _cancelOverview();
+        state.setHomeTasksExpanded(false);
+      case AnimationStatus.reverse:
+        // Handle tap / drag release collapse cancels the pending auto-close.
+        if (_overviewArmed) _cancelOverview();
+      case AnimationStatus.forward:
+        break;
     }
   }
 
