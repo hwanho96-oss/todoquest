@@ -160,7 +160,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get formRepeatOff => 'No repeat';
 
   @override
-  String get formRepeatDaily => 'Repeat daily';
+  String get formRepeatDaily => 'Daily';
+
+  @override
+  String get formRepeatWeekly => 'Weekly';
+
+  @override
+  String get formRepeatMonthly => 'Monthly';
+
+  @override
+  String get formRepeatYearly => 'Yearly';
+
+  @override
+  String repeatWeeklyOn(String weekday) {
+    return 'Every $weekday';
+  }
+
+  @override
+  String repeatMonthlyOn(int day) {
+    return 'Monthly on day $day';
+  }
+
+  @override
+  String repeatYearlyOn(int month, int day) {
+    return 'Every year on $month/$day';
+  }
+
+  @override
+  String get noTasksToday => 'No tasks today. Tap + to create one';
 
   @override
   String get tagExercise => 'Exercise';

@@ -378,11 +378,53 @@ abstract class AppLocalizations {
   /// **'No repeat'**
   String get formRepeatOff;
 
-  /// Repeat row text while the switch is on
+  /// Repeat option: every day
   ///
   /// In en, this message translates to:
-  /// **'Repeat daily'**
+  /// **'Daily'**
   String get formRepeatDaily;
+
+  /// Repeat option: every week on the start date's weekday
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get formRepeatWeekly;
+
+  /// Repeat option: every month on the start date's day
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get formRepeatMonthly;
+
+  /// Repeat option: every year on the start date's month and day
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get formRepeatYearly;
+
+  /// Hint under the repeat row for weekly repeat
+  ///
+  /// In en, this message translates to:
+  /// **'Every {weekday}'**
+  String repeatWeeklyOn(String weekday);
+
+  /// Hint under the repeat row for monthly repeat
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly on day {day}'**
+  String repeatMonthlyOn(int day);
+
+  /// Hint under the repeat row for yearly repeat
+  ///
+  /// In en, this message translates to:
+  /// **'Every year on {month}/{day}'**
+  String repeatYearlyOn(int month, int day);
+
+  /// Home notice when there are no tasks for today at all
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks today. Tap + to create one'**
+  String get noTasksToday;
 
   /// Task tag: exercise
   ///

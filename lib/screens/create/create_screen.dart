@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../../core/app_rules.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/task_draft.dart';
+import '../../models/task_repeat.dart';
 import '../../models/task_tag.dart';
 import '../../state/app_state.dart';
 import '../../theme/app_spacing.dart';
@@ -13,9 +14,9 @@ import '../../widgets/create/checklist_editor.dart';
 import '../../widgets/create/create_form_scaffold.dart';
 import '../../widgets/create/form_primary_button.dart';
 import '../../widgets/create/form_section.dart';
-import '../../widgets/create/form_switch_row.dart';
 import '../../widgets/create/form_text_field.dart';
 import '../../widgets/create/form_value_row.dart';
+import '../../widgets/create/repeat_select_field.dart';
 import '../../widgets/create/tag_select_field.dart';
 
 /// Create-task form — pushed above the tab shell via `/create`.
@@ -32,7 +33,7 @@ class _CreateScreenState extends State<CreateScreen> {
   final List<String> _checklist = [];
   late DateTime _date;
   TimeOfDay? _time;
-  bool _repeatDaily = false;
+  TaskRepeatKind _repeatKind = TaskRepeatKind.none;
   TaskTag? _tag;
 
   @override
@@ -88,16 +89,18 @@ class _CreateScreenState extends State<CreateScreen> {
   }
 
   void _submit() {
+    final title = _titleController.text.trim();
+    if (title.isEmpty) return;
     final draft = TaskDraft(
-      title: _titleController.text.trim(),
+      title: title,
       checklist: List.unmodifiable(_checklist),
       date: _date,
       time: _time,
-      repeatDaily: _repeatDaily,
+      repeatKind: _repeatKind,
       tag: _tag,
     );
-    // TODO(7-2): save the draft through AppState instead of only closing.
-    context.pop(draft);
+    context.read<AppState>().addTask(draft);
+    context.pop();
   }
 
   static String _formatDate(DateTime date) {
@@ -191,10 +194,10 @@ class _CreateScreenState extends State<CreateScreen> {
         ),
         FormSection(
           label: l10n.formRepeatLabel,
-          child: FormSwitchRow(
-            label: _repeatDaily ? l10n.formRepeatDaily : l10n.formRepeatOff,
-            value: _repeatDaily,
-            onChanged: (value) => setState(() => _repeatDaily = value),
+          child: RepeatSelectField(
+            kind: _repeatKind,
+            date: _date,
+            onChanged: (kind) => setState(() => _repeatKind = kind),
           ),
         ),
         FormSection(

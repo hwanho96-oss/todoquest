@@ -638,6 +638,9 @@ abstract final class AppSpacing {
   /// Repeat switch row height.
   static const double formSwitchRowHeight = 30;
 
+  /// Gap between a form row and the small hint text under it (repeat rule).
+  static const double formHintGap = 6;
+
   /// Primary button height.
   static const double formButtonHeight = 56;
 

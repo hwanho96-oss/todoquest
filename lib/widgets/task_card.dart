@@ -38,11 +38,13 @@ class TaskCard extends StatelessWidget {
     final size = MediaQuery.sizeOf(context);
     final completed = task.isCompleted;
 
-    final cardWidth = size.width *
+    final cardWidth =
+        size.width *
         (completed
             ? AppSpacing.cardCompletedWidthFactor
             : AppSpacing.cardWidthFactor);
-    final cardHeight = size.height *
+    final cardHeight =
+        size.height *
         (completed
             ? AppSpacing.cardCompletedHeightFactor
             : AppSpacing.cardHeightFactor);
@@ -52,6 +54,9 @@ class TaskCard extends StatelessWidget {
     final listGap = size.height * gapFactor;
 
     final subColor = completed ? AppColors.white74 : AppColors.subtitle;
+    final memo = task.memo;
+    final hasMemo = memo != null && memo.isNotEmpty;
+    final hasSubtitle = task.hasTime || hasMemo;
 
     return Padding(
       padding: EdgeInsets.only(bottom: listGap),
@@ -65,10 +70,7 @@ class TaskCard extends StatelessWidget {
             child: GlassCard(
               color: completed ? AppColors.cardTeal70 : AppColors.cardTeal20,
               borderRadius: BorderRadius.circular(AppSpacing.radiusCard),
-              padding: EdgeInsets.only(
-                left: checkLeft,
-                right: rewardRight,
-              ),
+              padding: EdgeInsets.only(left: checkLeft, right: rewardRight),
               child: Row(
                 children: [
                   QuestCheck(isCompleted: completed),
@@ -86,44 +88,43 @@ class TaskCard extends StatelessWidget {
                             color: AppColors.white,
                           ),
                         ),
-                        const SizedBox(height: 2),
-                        Text.rich(
-                          TextSpan(
-                            children: [
-                              TextSpan(
-                                text: _formatTime(task.scheduledTime),
-                                style: AppTextStyles.cardTime.copyWith(
-                                  color: subColor,
-                                ),
-                              ),
-                              if (task.memo != null &&
-                                  task.memo!.isNotEmpty) ...[
-                                TextSpan(
-                                  text: '   ',
-                                  style: AppTextStyles.cardTime.copyWith(
-                                    color: subColor,
+                        if (hasSubtitle) ...[
+                          const SizedBox(height: 2),
+                          Text.rich(
+                            TextSpan(
+                              children: [
+                                if (task.hasTime)
+                                  TextSpan(
+                                    text: _formatTime(task.scheduledTime),
+                                    style: AppTextStyles.cardTime.copyWith(
+                                      color: subColor,
+                                    ),
                                   ),
-                                ),
-                                TextSpan(
-                                  text: task.memo,
-                                  style: AppTextStyles.cardMemo.copyWith(
-                                    color: subColor,
+                                if (task.hasTime && hasMemo)
+                                  TextSpan(
+                                    text: '   ',
+                                    style: AppTextStyles.cardTime.copyWith(
+                                      color: subColor,
+                                    ),
                                   ),
-                                ),
+                                if (hasMemo)
+                                  TextSpan(
+                                    text: memo,
+                                    style: AppTextStyles.cardMemo.copyWith(
+                                      color: subColor,
+                                    ),
+                                  ),
                               ],
-                            ],
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                           ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
+                        ],
                       ],
                     ),
                   ),
                   const SizedBox(width: AppSpacing.xs),
-                  RewardPill(
-                    amount: task.goldReward,
-                    isCompleted: completed,
-                  ),
+                  RewardPill(amount: task.goldReward, isCompleted: completed),
                 ],
               ),
             ),

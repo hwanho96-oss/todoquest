@@ -2,11 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:todoquest/app.dart';
+import 'package:todoquest/models/task_repeat.dart';
 import 'package:todoquest/state/app_state.dart';
 
 import 'test_helpers.dart';
 
-Future<void> _pumpApp(WidgetTester tester) async {
+Future<AppState> _pumpApp(WidgetTester tester) async {
   tester.view.physicalSize = const Size(402, 874);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -16,6 +17,7 @@ Future<void> _pumpApp(WidgetTester tester) async {
   await appState.init();
   await tester.pumpWidget(TodoquestApp(appState: appState));
   await pumpFrames(tester);
+  return appState;
 }
 
 String _monthTitle(DateTime month) =>
@@ -91,7 +93,7 @@ void main() {
   });
 
   testWidgets('create task form inputs and submit', (tester) async {
-    await _pumpApp(tester);
+    final appState = await _pumpApp(tester);
     await _openMenu(tester);
 
     await tester.tap(find.text('Create a task'));
@@ -120,9 +122,16 @@ void main() {
     expect(find.text('Stretch'), findsNothing);
 
     expect(find.text('No repeat'), findsOneWidget);
-    await tester.tap(find.byType(Switch));
-    await tester.pump();
-    expect(find.text('Repeat daily'), findsOneWidget);
+    await tester.ensureVisible(find.text('No repeat'));
+    await tester.tap(find.text('No repeat'));
+    await pumpFrames(tester);
+    for (final label in ['Daily', 'Weekly', 'Monthly', 'Yearly']) {
+      expect(find.text(label), findsOneWidget);
+    }
+    await tester.tap(find.text('Monthly'));
+    await pumpFrames(tester);
+    expect(find.text('Monthly'), findsOneWidget);
+    expect(find.text('Monthly on day ${DateTime.now().day}'), findsOneWidget);
 
     await tester.ensureVisible(find.text('Choose a tag'));
     await tester.tap(find.text('Choose a tag'));
@@ -136,5 +145,11 @@ void main() {
     await tester.tap(find.text('Add'));
     await pumpFrames(tester);
     expect(find.text('New task'), findsNothing);
+    final added = appState.incompleteTasks.singleWhere(
+      (t) => t.title == 'Morning run',
+    );
+    expect(added.repeatKind, TaskRepeatKind.monthly);
+    expect(added.tagId, 'study');
+    expect(added.hasTime, isFalse);
   });
 }

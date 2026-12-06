@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'task_repeat.dart';
 import 'task_tag.dart';
 
 /// Values collected by the create-task form before they become a task.
@@ -9,7 +10,7 @@ class TaskDraft {
     required this.checklist,
     required this.date,
     this.time,
-    required this.repeatDaily,
+    this.repeatKind = TaskRepeatKind.none,
     this.tag,
   });
 
@@ -22,6 +23,6 @@ class TaskDraft {
   /// Optional time-of-day; null means "not set".
   final TimeOfDay? time;
 
-  final bool repeatDaily;
+  final TaskRepeatKind repeatKind;
   final TaskTag? tag;
 }

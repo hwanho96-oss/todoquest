@@ -160,7 +160,34 @@ class AppLocalizationsJa extends AppLocalizations {
   String get formRepeatOff => '繰り返さない';
 
   @override
-  String get formRepeatDaily => '毎日繰り返す';
+  String get formRepeatDaily => '毎日';
+
+  @override
+  String get formRepeatWeekly => '毎週';
+
+  @override
+  String get formRepeatMonthly => '毎月';
+
+  @override
+  String get formRepeatYearly => '毎年';
+
+  @override
+  String repeatWeeklyOn(String weekday) {
+    return '毎週$weekday';
+  }
+
+  @override
+  String repeatMonthlyOn(int day) {
+    return '毎月$day日';
+  }
+
+  @override
+  String repeatYearlyOn(int month, int day) {
+    return '毎年$month月$day日';
+  }
+
+  @override
+  String get noTasksToday => '今日のタスクはありません。+ で作成しましょう';
 
   @override
   String get tagExercise => '運動';

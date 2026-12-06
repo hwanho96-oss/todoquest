@@ -1,9 +1,14 @@
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../core/app_rules.dart';
 import '../core/day_clock.dart';
+import '../core/task_recurrence.dart';
+import '../models/task_draft.dart';
+import '../models/task_repeat.dart';
 import '../theme/art_assets.dart';
 import '../theme/background_palette.dart';
+import 'sample_tasks.dart';
 import 'task_item.dart';
 
 const _prefBackgroundId = 'background_id';
@@ -15,10 +20,7 @@ const _prefGoldGoal = 'gold_goal';
 
 /// Root app state. Screens read the current [BackgroundPalette] from here.
 class AppState extends ChangeNotifier {
-  AppState({
-    this._prefs,
-    this.dayClock = const DayClock(),
-  });
+  AppState({this._prefs, this.dayClock = const DayClock()});
 
   SharedPreferences? _prefs;
   final DayClock dayClock;
@@ -32,7 +34,19 @@ class AppState extends ChangeNotifier {
   int _gold = 0;
   int _goldGoal = 200;
   DateTime? _firstLaunchDay;
-  final List<TaskItem> _tasks = _buildSampleTasks();
+
+  /// Seeds dev dummy tasks on startup until real storage lands.
+  static const bool _seedSampleTasks = true;
+
+  late final List<TaskItem> _tasks = _seedSampleTasks
+      ? buildSampleTasks(dayClock.today())
+      : <TaskItem>[];
+
+  /// Quest-day when repeating tasks were last reset to incomplete.
+  DateTime? _lastRolloverDay;
+
+  /// Last id timestamp; clock ticks can repeat, so ids are bumped to stay unique.
+  int _lastTaskMicros = 0;
 
   /// Ephemeral UI flag: home task sheet is expanded. Not persisted.
   bool _homeTasksExpanded = false;
@@ -77,17 +91,38 @@ class AppState extends ChangeNotifier {
 
   BackgroundPalette get palette => BackgroundPalettes.resolve(_backgroundId);
 
-  List<TaskItem> get tasks => List.unmodifiable(_tasks);
+  /// Tasks due on today's quest-day (single filter for every task getter).
+  List<TaskItem> _todayTasks() {
+    final today = dayClock.today();
+    _rolloverIfNeeded(today);
+    return _tasks
+        .where((t) => occursOn(t.repeatKind, t.date, today, dayClock))
+        .toList();
+  }
+
+  /// Resets repeating tasks when the quest-day changes. No notify (getter).
+  void _rolloverIfNeeded(DateTime today) {
+    final last = _lastRolloverDay;
+    _lastRolloverDay = today;
+    if (last == null || last == today) return;
+    for (final task in _tasks) {
+      if (task.repeatKind == TaskRepeatKind.none) continue;
+      task.isCompleted = false;
+      task.goldAwarded = false;
+    }
+  }
+
+  List<TaskItem> get tasks => List.unmodifiable(_todayTasks());
 
   List<TaskItem> get incompleteTasks =>
-      _tasks.where((task) => !task.isCompleted).toList();
+      _todayTasks().where((task) => !task.isCompleted).toList();
 
   List<TaskItem> get completedTasks =>
-      _tasks.where((task) => task.isCompleted).toList();
+      _todayTasks().where((task) => task.isCompleted).toList();
 
   int get completedCount => completedTasks.length;
 
-  int get totalCount => _tasks.length;
+  int get totalCount => _todayTasks().length;
 
   /// Adventure day number since first launch (1-based).
   int get adventureDay {
@@ -98,15 +133,42 @@ class AppState extends ChangeNotifier {
   /// Incomplete tasks sorted by nearest scheduled time-of-day to [now].
   ///
   /// Uses [DayClock] for "now" and midnight-wrapping distance (23:50 ↔ 00:10).
+  /// Tasks without a time come after all timed ones, in insertion order.
   List<TaskItem> routineTasksNearestFirst({DateTime? now}) {
     final reference = now ?? dayClock.now();
-    final pending = incompleteTasks.toList()
+    final pending = incompleteTasks;
+    final timed = pending.where((t) => t.hasTime).toList()
       ..sort((a, b) {
         final da = dayClock.circularMinuteDistance(a.scheduledTime, reference);
         final db = dayClock.circularMinuteDistance(b.scheduledTime, reference);
         return da.compareTo(db);
       });
-    return pending;
+    return [...timed, ...pending.where((t) => !t.hasTime)];
+  }
+
+  /// Adds a user-created task from the create form.
+  void addTask(TaskDraft draft) {
+    final date = DateTime(draft.date.year, draft.date.month, draft.date.day);
+    final time = draft.time;
+    final now = DateTime.now().microsecondsSinceEpoch;
+    _lastTaskMicros = now > _lastTaskMicros ? now : _lastTaskMicros + 1;
+    _tasks.add(
+      TaskItem(
+        id: 'task_$_lastTaskMicros',
+        title: draft.title,
+        scheduledTime: time == null
+            ? date
+            : date.add(Duration(hours: time.hour, minutes: time.minute)),
+        hasTime: time != null,
+        date: date,
+        repeatKind: draft.repeatKind,
+        checklist: List.unmodifiable(draft.checklist),
+        tagId: draft.tag?.id,
+        goldReward: AppRules.defaultTaskGold,
+        memo: draft.checklist.isEmpty ? null : draft.checklist.join(', '),
+      ),
+    );
+    notifyListeners();
   }
 
   /// Loads persisted preferences. Call once before [runApp] or right after.
@@ -114,11 +176,11 @@ class AppState extends ChangeNotifier {
     _prefs ??= await SharedPreferences.getInstance();
     _backgroundId =
         _prefs!.getString(_prefBackgroundId) ?? BackgroundPalettes.defaultId;
-    _islandId =
-        _prefs!.getString(_prefIslandId) ?? ArtAssets.defaultIslandId;
+    _islandId = _prefs!.getString(_prefIslandId) ?? ArtAssets.defaultIslandId;
     final storedName = _prefs!.getString(_prefIslandName);
-    _islandName =
-        (storedName == null || storedName.isEmpty) ? null : storedName;
+    _islandName = (storedName == null || storedName.isEmpty)
+        ? null
+        : storedName;
     _gold = _prefs!.getInt(_prefGold) ?? 0;
     _goldGoal = _prefs!.getInt(_prefGoldGoal) ?? 200;
 
@@ -228,40 +290,5 @@ class AppState extends ChangeNotifier {
       await _prefs!.setInt(_prefGold, _gold);
     }
     notifyListeners();
-  }
-
-  /// Dev-only dummy todos (not l10n). Replace when real task storage lands.
-  static List<TaskItem> _buildSampleTasks() {
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
-    return [
-      TaskItem(
-        id: 'sample_1',
-        title: 'Morning stretch', // DEV dummy — not localized
-        scheduledTime: today.add(const Duration(hours: 7, minutes: 30)),
-        goldReward: 10,
-        memo: 'Light warm-up before coffee', // DEV dummy — not localized
-      ),
-      TaskItem(
-        id: 'sample_2',
-        title: 'Read 10 pages', // DEV dummy — not localized
-        scheduledTime: today.add(const Duration(hours: 12, minutes: 0)),
-        goldReward: 15,
-        memo: 'Any chapter is fine', // DEV dummy — not localized
-      ),
-      TaskItem(
-        id: 'sample_3',
-        title: 'Walk outside', // DEV dummy — not localized
-        scheduledTime: today.add(const Duration(hours: 18, minutes: 0)),
-        goldReward: 10,
-      ),
-      TaskItem(
-        id: 'sample_4',
-        title: 'Plan tomorrow', // DEV dummy — not localized
-        scheduledTime: today.add(const Duration(hours: 21, minutes: 30)),
-        goldReward: 5,
-        memo: 'Three top priorities', // DEV dummy — not localized
-      ),
-    ];
   }
 }

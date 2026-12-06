@@ -160,7 +160,34 @@ class AppLocalizationsKo extends AppLocalizations {
   String get formRepeatOff => '반복 안 함';
 
   @override
-  String get formRepeatDaily => '매일 반복';
+  String get formRepeatDaily => '매일';
+
+  @override
+  String get formRepeatWeekly => '매주';
+
+  @override
+  String get formRepeatMonthly => '매월';
+
+  @override
+  String get formRepeatYearly => '매년';
+
+  @override
+  String repeatWeeklyOn(String weekday) {
+    return '매주 $weekday';
+  }
+
+  @override
+  String repeatMonthlyOn(int day) {
+    return '매월 $day일';
+  }
+
+  @override
+  String repeatYearlyOn(int month, int day) {
+    return '매년 $month월 $day일';
+  }
+
+  @override
+  String get noTasksToday => '오늘은 할 일이 없어요. + 로 만들어 보세요';
 
   @override
   String get tagExercise => '운동';

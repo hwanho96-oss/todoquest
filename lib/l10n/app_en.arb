@@ -228,9 +228,59 @@
   "@formRepeatOff": {
     "description": "Repeat row text while the switch is off"
   },
-  "formRepeatDaily": "Repeat daily",
+  "formRepeatDaily": "Daily",
   "@formRepeatDaily": {
-    "description": "Repeat row text while the switch is on"
+    "description": "Repeat option: every day"
+  },
+  "formRepeatWeekly": "Weekly",
+  "@formRepeatWeekly": {
+    "description": "Repeat option: every week on the start date's weekday"
+  },
+  "formRepeatMonthly": "Monthly",
+  "@formRepeatMonthly": {
+    "description": "Repeat option: every month on the start date's day"
+  },
+  "formRepeatYearly": "Yearly",
+  "@formRepeatYearly": {
+    "description": "Repeat option: every year on the start date's month and day"
+  },
+  "repeatWeeklyOn": "Every {weekday}",
+  "@repeatWeeklyOn": {
+    "description": "Hint under the repeat row for weekly repeat",
+    "placeholders": {
+      "weekday": {
+        "type": "String",
+        "example": "Sunday"
+      }
+    }
+  },
+  "repeatMonthlyOn": "Monthly on day {day}",
+  "@repeatMonthlyOn": {
+    "description": "Hint under the repeat row for monthly repeat",
+    "placeholders": {
+      "day": {
+        "type": "int",
+        "example": "6"
+      }
+    }
+  },
+  "repeatYearlyOn": "Every year on {month}/{day}",
+  "@repeatYearlyOn": {
+    "description": "Hint under the repeat row for yearly repeat",
+    "placeholders": {
+      "month": {
+        "type": "int",
+        "example": "12"
+      },
+      "day": {
+        "type": "int",
+        "example": "6"
+      }
+    }
+  },
+  "noTasksToday": "No tasks today. Tap + to create one",
+  "@noTasksToday": {
+    "description": "Home notice when there are no tasks for today at all"
   },
   "tagExercise": "Exercise",
   "@tagExercise": {

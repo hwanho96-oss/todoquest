@@ -160,7 +160,34 @@ class AppLocalizationsZh extends AppLocalizations {
   String get formRepeatOff => '不重复';
 
   @override
-  String get formRepeatDaily => '每天重复';
+  String get formRepeatDaily => '每天';
+
+  @override
+  String get formRepeatWeekly => '每周';
+
+  @override
+  String get formRepeatMonthly => '每月';
+
+  @override
+  String get formRepeatYearly => '每年';
+
+  @override
+  String repeatWeeklyOn(String weekday) {
+    return '每周$weekday';
+  }
+
+  @override
+  String repeatMonthlyOn(int day) {
+    return '每月$day日';
+  }
+
+  @override
+  String repeatYearlyOn(int month, int day) {
+    return '每年$month月$day日';
+  }
+
+  @override
+  String get noTasksToday => '今天没有待办事项。点 + 创建一个吧';
 
   @override
   String get tagExercise => '运动';
