@@ -118,11 +118,14 @@ class _PageDotsState extends State<PageDots> {
             opacity: _labelOpacity,
             duration: _labelDurationFor(_labelOpacity),
             curve: AppDurations.pageDotsFadeCurve,
-            child: Text(
-              widget.label,
-              textAlign: TextAlign.center,
-              style: AppTextStyles.sectionLabel.copyWith(
-                color: AppColors.section,
+            child: SizedBox(
+              height: AppSpacing.pageLabelHeight,
+              child: Text(
+                widget.label,
+                textAlign: TextAlign.center,
+                style: AppTextStyles.sectionLabel.copyWith(
+                  color: AppColors.section,
+                ),
               ),
             ),
           ),

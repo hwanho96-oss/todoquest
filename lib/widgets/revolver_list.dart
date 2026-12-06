@@ -74,7 +74,7 @@ class _RevolverListState extends State<RevolverList> {
     final screenHeight = MediaQuery.sizeOf(context).height;
     final gap = screenHeight * widget.gapFactor;
     final fallbackViewport =
-        2 * (screenHeight * AppSpacing.cardHeightFactor) + gap;
+        AppSpacing.collapsedTaskListHeight(screenHeight);
     final snapOffsets = _snapOffsets(screenHeight, gap);
 
     return ListView.builder(

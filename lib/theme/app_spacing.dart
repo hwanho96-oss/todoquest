@@ -98,12 +98,32 @@ abstract final class AppSpacing {
   /// Expanded sheet cards vertical gap (16 / 874).
   static const double cardGapExpandedFactor = 16 / designHeight;
 
+  /// Empty space under the second collapsed card (~4 / 874).
+  static const double revolverBottomSlackFactor = 4 / designHeight;
+
+  static const double _cardMaxHeightFactor =
+      cardCompletedHeightFactor > cardHeightFactor
+          ? cardCompletedHeightFactor
+          : cardHeightFactor;
+  static const double _cardMinHeightFactor =
+      cardCompletedHeightFactor < cardHeightFactor
+          ? cardCompletedHeightFactor
+          : cardHeightFactor;
+
+  /// Collapsed revolver viewport: tallest card pair + 1 gap + bottom slack,
+  /// so any snap position shows two whole cards.
+  static const double collapsedTaskListHeightFactor =
+      2 * _cardMaxHeightFactor +
+          cardGapCollapsedFactor +
+          revolverBottomSlackFactor;
+
   /// Normalized |d| of the two fully-visible rest cards in the collapsed band.
   ///
-  /// Viewport ≈ 2×card + 1×gap; rest |d| = (card + gap) / viewport.
+  /// The top card's |d| is largest when it is the shortest card:
+  /// 1 − card / viewport. Both rest cards stay flat (no tilt / fade).
   static const double revolverRestDistance =
-      (cardHeightFactor + cardGapCollapsedFactor) /
-      (2 * cardHeightFactor + cardGapCollapsedFactor);
+      (collapsedTaskListHeightFactor - _cardMinHeightFactor) /
+          collapsedTaskListHeightFactor;
 
   /// Max vertical scale drop at the viewport edge (e = 1).
   static const double revolverMaxScaleDrop = 0.28;
@@ -182,9 +202,12 @@ abstract final class AppSpacing {
   /// Gap above page dots under collapsed cards (design 6px).
   static const double pageDotsTopGap = 6;
 
-  /// Reserved block under collapsed cards: top gap + dots + gap + page name (~16).
+  /// Fixed line box for the page name under the dots (12px Noto Sans KR ≈ 17.4).
+  static const double pageLabelHeight = 18;
+
+  /// Reserved block under collapsed cards: top gap + dots + gap + page name.
   static const double pageDotsBlockHeight =
-      pageDotsTopGap + pageDotSize + xs + 16;
+      pageDotsTopGap + pageDotSize + xs + pageLabelHeight;
 
   // --- Home element layout factors (left, top, width, height) ---
 
@@ -529,15 +552,18 @@ abstract final class AppSpacing {
   static const double collapsedTaskPanelTopGapFactor =
       (125 - 66 - 26) / designHeight;
 
-  /// Collapsed task-band height: 2×68 cards + 6 gap + dots/label.
+  /// Collapsed task-band height: list viewport + dots/label.
   ///
   /// The collapsed black handle was removed (pull-to-expand replaces it);
   /// content is lifted so that gap is not left empty. Measured against
   /// screen height (tab bar already excluded by the shell).
   static double collapsedTaskAreaHeight(double screenHeight) {
-    final cards = 2 * (screenHeight * cardHeightFactor) +
-        screenHeight * cardGapCollapsedFactor;
-    return cards + pageDotsBlockHeight;
+    return collapsedTaskListHeight(screenHeight) + pageDotsBlockHeight;
+  }
+
+  /// Collapsed revolver list viewport ([collapsedTaskListHeightFactor]).
+  static double collapsedTaskListHeight(double screenHeight) {
+    return screenHeight * collapsedTaskListHeightFactor;
   }
 
   /// Island width as a fraction of available scene width.

@@ -79,9 +79,11 @@ class _HomeScreenState extends State<HomeScreen> {
                         valueListenable: _expandProgress,
                         builder: (context, t, _) {
                           final visible = (1 - t).clamp(0.0, 1.0);
+                          // Bottom-anchored so the header rides on the panel's
+                          // top edge instead of staying pinned to the screen top.
                           return ClipRect(
                             child: Align(
-                              alignment: Alignment.topCenter,
+                              alignment: Alignment.bottomCenter,
                               heightFactor: visible,
                               child: Opacity(
                                 opacity: visible,
