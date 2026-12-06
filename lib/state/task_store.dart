@@ -1,0 +1,186 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../core/app_rules.dart';
+import '../core/date_key.dart';
+import '../core/day_clock.dart';
+import '../models/task_draft.dart';
+import '../models/task_repeat.dart';
+import 'sample_tasks.dart';
+import 'storage_keys.dart';
+import 'task_item.dart';
+
+/// Tasks, repeat rollover and first-completion flag, persisted to prefs.
+mixin TaskStore on ChangeNotifier {
+  DayClock get dayClock;
+
+  /// Null until [AppState.init]; saves are skipped before that.
+  SharedPreferences? get storagePrefs;
+
+  /// Credits [amount] gold for a first-time completion.
+  @protected
+  Future<void> awardGold(int amount);
+
+  /// Seeds dev dummy tasks only when no task list was ever saved.
+  static const bool _seedSampleTasks = true;
+
+  late final List<TaskItem> _tasks = _seedSampleTasks
+      ? buildSampleTasks(dayClock.today())
+      : <TaskItem>[];
+
+  /// Quest-day when repeating tasks were last reset to incomplete.
+  DateTime? _lastRolloverDay;
+
+  bool _firstTaskCompleted = false;
+
+  /// Last id timestamp; clock ticks can repeat, so ids are bumped to stay unique.
+  int _lastTaskMicros = 0;
+
+  /// Session-only counter: incomplete → complete transitions.
+  int _taskCompletedTick = 0;
+
+  /// Bumped only when a task flips incomplete → complete (not on undo).
+  int get taskCompletedTick => _taskCompletedTick;
+
+  /// True once any task was ever completed (kept after undo).
+  bool get hasCompletedFirstTask => _firstTaskCompleted;
+
+  /// Tasks due on today's quest-day (single filter for every task getter).
+  List<TaskItem> _todayTasks() {
+    final today = dayClock.today();
+    _rolloverIfNeeded(today);
+    return _tasks.where((t) => t.isDueOn(today, dayClock)).toList();
+  }
+
+  /// Resets repeating tasks when the quest-day changes. No notify (getter).
+  void _rolloverIfNeeded(DateTime today) {
+    final last = _lastRolloverDay;
+    if (last == today) return;
+    _lastRolloverDay = today;
+    if (last != null) {
+      for (final task in _tasks) {
+        if (task.repeatKind == TaskRepeatKind.none) continue;
+        task.isCompleted = false;
+        task.goldAwarded = false;
+      }
+      unawaited(_saveTasks());
+    }
+    unawaited(_saveLastRolloverDay());
+  }
+
+  List<TaskItem> get tasks => List.unmodifiable(_todayTasks());
+
+  List<TaskItem> get incompleteTasks =>
+      _todayTasks().where((task) => !task.isCompleted).toList();
+
+  List<TaskItem> get completedTasks =>
+      _todayTasks().where((task) => task.isCompleted).toList();
+
+  int get completedCount => completedTasks.length;
+
+  int get totalCount => _todayTasks().length;
+
+  /// Incomplete tasks sorted by nearest scheduled time-of-day to [now].
+  ///
+  /// Uses [DayClock] for "now" and midnight-wrapping distance (23:50 ↔ 00:10).
+  /// Tasks without a time come after all timed ones, in insertion order.
+  List<TaskItem> routineTasksNearestFirst({DateTime? now}) {
+    final reference = now ?? dayClock.now();
+    final pending = incompleteTasks;
+    final timed = pending.where((t) => t.hasTime).toList()
+      ..sort((a, b) {
+        final da = dayClock.circularMinuteDistance(a.scheduledTime, reference);
+        final db = dayClock.circularMinuteDistance(b.scheduledTime, reference);
+        return da.compareTo(db);
+      });
+    return [...timed, ...pending.where((t) => !t.hasTime)];
+  }
+
+  /// Adds a user-created task from the create form.
+  void addTask(TaskDraft draft) {
+    final date = DateTime(draft.date.year, draft.date.month, draft.date.day);
+    final time = draft.time;
+    final now = DateTime.now().microsecondsSinceEpoch;
+    _lastTaskMicros = now > _lastTaskMicros ? now : _lastTaskMicros + 1;
+    _tasks.add(
+      TaskItem(
+        id: 'task_$_lastTaskMicros',
+        title: draft.title,
+        scheduledTime: time == null
+            ? date
+            : date.add(Duration(hours: time.hour, minutes: time.minute)),
+        hasTime: time != null,
+        date: date,
+        repeatKind: draft.repeatKind,
+        weekDays: List.unmodifiable(draft.weekDays),
+        checklist: List.unmodifiable(draft.checklist),
+        tagId: draft.tag?.id,
+        goldReward: AppRules.defaultTaskGold,
+        memo: draft.checklist.isEmpty ? null : draft.checklist.join(', '),
+      ),
+    );
+    unawaited(_saveTasks());
+    notifyListeners();
+  }
+
+  Future<void> toggleTaskCompleted(String taskId) async {
+    final index = _tasks.indexWhere((task) => task.id == taskId);
+    if (index < 0) return;
+
+    final task = _tasks[index];
+    if (task.isCompleted) {
+      task.isCompleted = false;
+      notifyListeners();
+      await _saveTasks();
+      return;
+    }
+
+    task.isCompleted = true;
+    _taskCompletedTick++;
+    if (!task.goldAwarded) {
+      task.goldAwarded = true;
+      await awardGold(task.goldReward);
+    }
+    if (!_firstTaskCompleted) {
+      _firstTaskCompleted = true;
+      await storagePrefs?.setBool(StorageKeys.firstTaskCompleted, true);
+    }
+    notifyListeners();
+    await _saveTasks();
+  }
+
+  /// Restores tasks; keeps the sample seed only when the key never existed.
+  @protected
+  void loadTasks(SharedPreferences prefs) {
+    final raw = prefs.getString(StorageKeys.tasks);
+    if (raw != null) {
+      _tasks
+        ..clear()
+        ..addAll(decodeJsonList(raw, TaskItem.fromJson, StorageKeys.tasks));
+    }
+    _lastRolloverDay = parseDateKey(
+      prefs.getString(StorageKeys.lastRolloverDay),
+    );
+    _firstTaskCompleted =
+        prefs.getBool(StorageKeys.firstTaskCompleted) ?? false;
+  }
+
+  Future<void> _saveTasks() async {
+    final prefs = storagePrefs;
+    if (prefs == null) return;
+    await prefs.setString(
+      StorageKeys.tasks,
+      jsonEncode([for (final t in _tasks) t.toJson()]),
+    );
+  }
+
+  Future<void> _saveLastRolloverDay() async {
+    final day = _lastRolloverDay;
+    final prefs = storagePrefs;
+    if (prefs == null || day == null) return;
+    await prefs.setString(StorageKeys.lastRolloverDay, dateKey(day));
+  }
+}

@@ -1,12 +1,22 @@
+import 'dart:async';
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/app_rules.dart';
+import '../core/date_key.dart';
 import '../core/day_clock.dart';
 import '../models/goal_bundle.dart';
+import 'storage_keys.dart';
 
-/// Per-day goal records and stopwatches (session only, not persisted).
+/// Per-day goal records (persisted) and stopwatches (session only, so an
+/// app restart resets running timers).
 mixin GoalRecordStore on ChangeNotifier {
   DayClock get dayClock;
+
+  /// Null until [AppState.init]; saves are skipped before that.
+  SharedPreferences? get storagePrefs;
 
   /// itemId → (`YYYY-MM-DD` → recorded total, never negative).
   final Map<String, Map<String, int>> _goalRecords = {};
@@ -18,17 +28,41 @@ mixin GoalRecordStore on ChangeNotifier {
   final Map<String, int> _goalTimerRemainSeconds = {};
 
   /// Record map key for a calendar [day].
-  static String dayKey(DateTime day) {
-    String two(int v) => v.toString().padLeft(2, '0');
-    return '${day.year.toString().padLeft(4, '0')}-'
-        '${two(day.month)}-${two(day.day)}';
+  static String dayKey(DateTime day) => dateKey(day);
+
+  @protected
+  void loadGoalRecords(SharedPreferences prefs) {
+    _goalRecords.clear();
+    final raw = prefs.getString(StorageKeys.goalRecords);
+    if (raw == null) return;
+    try {
+      final decoded = jsonDecode(raw) as Map<String, dynamic>;
+      decoded.forEach((itemId, days) {
+        _goalRecords[itemId] = {
+          for (final e in (days as Map<String, dynamic>).entries)
+            e.key: e.value as int,
+        };
+      });
+    } catch (e) {
+      _goalRecords.clear();
+      debugPrint('Ignoring broken ${StorageKeys.goalRecords}: $e');
+    }
+  }
+
+  Future<void> _saveGoalRecords() async {
+    final prefs = storagePrefs;
+    if (prefs == null) return;
+    await prefs.setString(StorageKeys.goalRecords, jsonEncode(_goalRecords));
   }
 
   static DateTime _dateOnly(DateTime day) =>
       DateTime(day.year, day.month, day.day);
 
   /// First and last calendar day of [period] containing [anchorDay].
-  static (DateTime, DateTime) periodRange(GoalPeriod period, DateTime anchorDay) {
+  static (DateTime, DateTime) periodRange(
+    GoalPeriod period,
+    DateTime anchorDay,
+  ) {
     final day = _dateOnly(anchorDay);
     switch (period) {
       case GoalPeriod.week:
@@ -72,6 +106,7 @@ mixin GoalRecordStore on ChangeNotifier {
     final next = current + delta < 0 ? 0 : current + delta;
     if (next == current) return;
     records[key] = next;
+    unawaited(_saveGoalRecords());
     notifyListeners();
   }
 

@@ -35,6 +35,24 @@ class GoalItem {
       target > 0 &&
       step > 0 &&
       (kind == GoalKind.time || unit.trim().isNotEmpty);
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'name': name,
+    'period': period.name,
+    'target': target,
+    'unit': unit,
+    'step': step,
+  };
+
+  factory GoalItem.fromJson(Map<String, dynamic> json) => GoalItem(
+    id: json['id'] as String,
+    name: json['name'] as String,
+    period: GoalPeriod.values.asNameMap()[json['period']] ?? GoalPeriod.week,
+    target: json['target'] as int,
+    unit: json['unit'] as String? ?? '',
+    step: json['step'] as int,
+  );
 }
 
 /// A named group of [GoalItem]s sharing one [GoalKind].
@@ -61,4 +79,25 @@ class GoalBundle {
       items.isNotEmpty &&
       items.length <= AppRules.maxBundleItems &&
       items.every((item) => item.isValidFor(kind));
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'name': name,
+    'kind': kind.name,
+    'tagId': tagId,
+    'items': [for (final item in items) item.toJson()],
+    'createdAt': createdAt.toIso8601String(),
+  };
+
+  factory GoalBundle.fromJson(Map<String, dynamic> json) => GoalBundle(
+    id: json['id'] as String,
+    name: json['name'] as String,
+    kind: GoalKind.values.asNameMap()[json['kind']] ?? GoalKind.amount,
+    tagId: json['tagId'] as String?,
+    items: List.unmodifiable([
+      for (final item in json['items'] as List)
+        GoalItem.fromJson(item as Map<String, dynamic>),
+    ]),
+    createdAt: DateTime.parse(json['createdAt'] as String),
+  );
 }

@@ -1,3 +1,4 @@
+import '../core/date_key.dart';
 import '../core/day_clock.dart';
 import '../core/task_recurrence.dart';
 import '../models/task_repeat.dart';
@@ -52,10 +53,52 @@ class TaskItem {
 
   final int goldReward;
 
-  /// Display-only subtitle under the time. Not persisted; no editor yet.
+  /// Display-only subtitle under the time; no editor yet.
   final String? memo;
 
   /// Whether this task is scheduled on [day] per its repeat rule.
   bool isDueOn(DateTime day, DayClock clock) =>
       occursOn(repeatKind, date, day, clock, weekDays: weekDays);
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'title': title,
+    'scheduledTime': scheduledTime.toIso8601String(),
+    'hasTime': hasTime,
+    'date': dateKey(date),
+    'repeatKind': repeatKind.name,
+    'weekDays': weekDays,
+    'checklist': checklist,
+    'tagId': tagId,
+    'isCompleted': isCompleted,
+    'goldAwarded': goldAwarded,
+    'goldReward': goldReward,
+    'memo': memo,
+  };
+
+  /// Throws on missing / mistyped required fields; callers drop the list.
+  factory TaskItem.fromJson(Map<String, dynamic> json) {
+    final scheduled = DateTime.parse(json['scheduledTime'] as String);
+    return TaskItem(
+      id: json['id'] as String,
+      title: json['title'] as String,
+      scheduledTime: scheduled,
+      hasTime: json['hasTime'] as bool? ?? true,
+      date: parseDateKey(json['date'] as String?) ?? scheduled,
+      repeatKind:
+          TaskRepeatKind.values.asNameMap()[json['repeatKind']] ??
+          TaskRepeatKind.none,
+      weekDays: List.unmodifiable([
+        for (final d in json['weekDays'] as List? ?? const []) d as int,
+      ]),
+      checklist: List.unmodifiable([
+        for (final c in json['checklist'] as List? ?? const []) c as String,
+      ]),
+      tagId: json['tagId'] as String?,
+      isCompleted: json['isCompleted'] as bool? ?? false,
+      goldAwarded: json['goldAwarded'] as bool? ?? false,
+      goldReward: json['goldReward'] as int? ?? 10,
+      memo: json['memo'] as String?,
+    );
+  }
 }
