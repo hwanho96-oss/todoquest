@@ -188,4 +188,16 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get a11yRemoveItem => '항목 삭제';
+
+  @override
+  String get calendarSave => '저장';
+
+  @override
+  String get calendarPickDateHint => '날짜를 골라 보세요';
+
+  @override
+  String get a11yPrevMonth => '이전 달';
+
+  @override
+  String get a11yNextMonth => '다음 달';
 }

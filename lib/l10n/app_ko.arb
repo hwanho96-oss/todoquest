@@ -55,5 +55,9 @@
   "formSubmit": "등록",
   "a11yClose": "닫기",
   "a11yAddItem": "항목 추가",
-  "a11yRemoveItem": "항목 삭제"
+  "a11yRemoveItem": "항목 삭제",
+  "calendarSave": "저장",
+  "calendarPickDateHint": "날짜를 골라 보세요",
+  "a11yPrevMonth": "이전 달",
+  "a11yNextMonth": "다음 달"
 }

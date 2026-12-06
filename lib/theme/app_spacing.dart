@@ -678,4 +678,54 @@ abstract final class AppSpacing {
 
   /// Gap between row icon and label.
   static const double createMenuIconGap = 14;
+
+  // --- Calendar card (Figma 349:895) ---
+
+  /// Calendar card left / right inset on screen (29 / 402).
+  static const double calendarSideFactor = 29 / designWidth;
+
+  /// Inner padding of the calendar card.
+  static const double calendarCardPadding = 14;
+
+  /// Header row height (round nav buttons, pill).
+  static const double calendarHeaderHeight = 32;
+
+  /// Round previous / next month button diameter.
+  static const double calendarNavButtonSize = 32;
+
+  /// Chevron size inside the round nav buttons.
+  static const double calendarNavIconSize = 20;
+
+  /// Gap between a nav button and the month title (42 − 32).
+  static const double calendarHeaderGap = 10;
+
+  /// Header trailing slot max width as a fraction of the header width.
+  static const double calendarTrailingMaxWidthFactor = 0.4;
+
+  /// Opacity of a nav button that cannot move further.
+  static const double calendarNavDisabledOpacity = 0.4;
+
+  /// Gap between header and hint, and between hint and weekdays.
+  static const double calendarHintGap = 8;
+
+  /// Weekday label row height.
+  static const double calendarWeekdayHeight = 22;
+
+  /// Gap between weekday row and the date grid.
+  static const double calendarWeekdayGap = 4;
+
+  /// One week row height in the date grid.
+  static const double calendarDayRowHeight = 38;
+
+  /// Selected / today circle diameter.
+  static const double calendarDayCircleSize = 34;
+
+  /// Header pill (save, select) height.
+  static const double calendarPillHeight = 32;
+
+  /// Header pill horizontal padding.
+  static const double calendarPillPaddingH = 14;
+
+  /// Date picker overlay scale at the start of its entrance.
+  static const double appDatePickerStartScale = 0.95;
 }

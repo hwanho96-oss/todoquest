@@ -137,4 +137,10 @@ abstract final class AppDurations {
 
   /// Plus-menu bottom sheet slide in / out.
   static const Duration createMenuSheetDuration = Duration(milliseconds: 250);
+
+  /// Date picker overlay fade / scale in and out.
+  static const Duration appDatePickerDuration = Duration(milliseconds: 200);
+
+  /// Curve for the date picker overlay fade / scale.
+  static const Curve appDatePickerCurve = Curves.easeOut;
 }

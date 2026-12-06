@@ -267,5 +267,21 @@
   "a11yRemoveItem": "Remove item",
   "@a11yRemoveItem": {
     "description": "Semantics label for removing a checklist item or value"
+  },
+  "calendarSave": "Save",
+  "@calendarSave": {
+    "description": "Date picker overlay pill that confirms the selected date"
+  },
+  "calendarPickDateHint": "Pick a date",
+  "@calendarPickDateHint": {
+    "description": "Hint under the date picker overlay header"
+  },
+  "a11yPrevMonth": "Previous month",
+  "@a11yPrevMonth": {
+    "description": "Semantics label for the calendar previous-month button"
+  },
+  "a11yNextMonth": "Next month",
+  "@a11yNextMonth": {
+    "description": "Semantics label for the calendar next-month button"
   }
 }

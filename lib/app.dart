@@ -83,45 +83,6 @@ Color _onAccent(Set<WidgetState> states, BackgroundPalette palette) =>
 ButtonStyle _pickerButtonStyle(BackgroundPalette palette) =>
     TextButton.styleFrom(foregroundColor: palette.textPrimary);
 
-DatePickerThemeData _datePickerTheme(BackgroundPalette palette) {
-  return DatePickerThemeData(
-    backgroundColor: palette.screenBg,
-    surfaceTintColor: AppColors.transparent,
-    headerBackgroundColor: palette.screenBg,
-    headerForegroundColor: palette.textPrimary,
-    weekdayStyle: TextStyle(color: palette.textSecondary),
-    dividerColor: palette.fieldBorder,
-    dayForegroundColor: WidgetStateProperty.resolveWith((states) {
-      if (states.contains(WidgetState.disabled)) return palette.textSecondary;
-      return _onAccent(states, palette);
-    }),
-    dayBackgroundColor: WidgetStateProperty.resolveWith(
-      (states) => states.contains(WidgetState.selected)
-          ? palette.accent
-          : AppColors.transparent,
-    ),
-    todayForegroundColor: WidgetStateProperty.resolveWith(
-      (states) => _onAccent(states, palette),
-    ),
-    todayBackgroundColor: WidgetStateProperty.resolveWith(
-      (states) => states.contains(WidgetState.selected)
-          ? palette.accent
-          : AppColors.transparent,
-    ),
-    todayBorder: BorderSide(color: palette.accent),
-    yearForegroundColor: WidgetStateProperty.resolveWith(
-      (states) => _onAccent(states, palette),
-    ),
-    yearBackgroundColor: WidgetStateProperty.resolveWith(
-      (states) => states.contains(WidgetState.selected)
-          ? palette.accent
-          : AppColors.transparent,
-    ),
-    cancelButtonStyle: _pickerButtonStyle(palette),
-    confirmButtonStyle: _pickerButtonStyle(palette),
-  );
-}
-
 TimePickerThemeData _timePickerTheme(BackgroundPalette palette) {
   return TimePickerThemeData(
     backgroundColor: palette.screenBg,
@@ -216,7 +177,6 @@ class _TodoquestAppState extends State<TodoquestApp> {
                   );
                 }),
               ),
-              datePickerTheme: _datePickerTheme(palette),
               timePickerTheme: _timePickerTheme(palette),
             ),
             supportedLocales: AppLocalizations.supportedLocales,

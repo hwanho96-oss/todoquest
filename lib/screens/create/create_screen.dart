@@ -8,6 +8,7 @@ import '../../models/task_draft.dart';
 import '../../models/task_tag.dart';
 import '../../state/app_state.dart';
 import '../../theme/app_spacing.dart';
+import '../../widgets/calendar/app_date_picker.dart';
 import '../../widgets/create/checklist_editor.dart';
 import '../../widgets/create/create_form_scaffold.dart';
 import '../../widgets/create/form_primary_button.dart';
@@ -67,7 +68,7 @@ class _CreateScreenState extends State<CreateScreen> {
       today.month,
       today.day,
     );
-    final picked = await showDatePicker(
+    final picked = await showAppDatePicker(
       context: context,
       initialDate: _date.isBefore(today) ? today : _date,
       firstDate: today,

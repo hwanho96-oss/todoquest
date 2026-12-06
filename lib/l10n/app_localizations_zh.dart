@@ -188,4 +188,16 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get a11yRemoveItem => '删除项目';
+
+  @override
+  String get calendarSave => '保存';
+
+  @override
+  String get calendarPickDateHint => '请选择日期';
+
+  @override
+  String get a11yPrevMonth => '上个月';
+
+  @override
+  String get a11yNextMonth => '下个月';
 }

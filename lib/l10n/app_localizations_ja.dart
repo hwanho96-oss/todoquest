@@ -188,4 +188,16 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get a11yRemoveItem => '項目を削除';
+
+  @override
+  String get calendarSave => '保存';
+
+  @override
+  String get calendarPickDateHint => '日付を選んでください';
+
+  @override
+  String get a11yPrevMonth => '前の月';
+
+  @override
+  String get a11yNextMonth => '次の月';
 }

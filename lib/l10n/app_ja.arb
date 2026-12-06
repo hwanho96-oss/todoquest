@@ -55,5 +55,9 @@
   "formSubmit": "登録",
   "a11yClose": "閉じる",
   "a11yAddItem": "項目を追加",
-  "a11yRemoveItem": "項目を削除"
+  "a11yRemoveItem": "項目を削除",
+  "calendarSave": "保存",
+  "calendarPickDateHint": "日付を選んでください",
+  "a11yPrevMonth": "前の月",
+  "a11yNextMonth": "次の月"
 }

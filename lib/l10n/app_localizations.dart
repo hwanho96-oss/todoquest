@@ -437,6 +437,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove item'**
   String get a11yRemoveItem;
+
+  /// Date picker overlay pill that confirms the selected date
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get calendarSave;
+
+  /// Hint under the date picker overlay header
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date'**
+  String get calendarPickDateHint;
+
+  /// Semantics label for the calendar previous-month button
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get a11yPrevMonth;
+
+  /// Semantics label for the calendar next-month button
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get a11yNextMonth;
 }
 
 class _AppLocalizationsDelegate

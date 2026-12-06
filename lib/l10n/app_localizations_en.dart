@@ -188,4 +188,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get a11yRemoveItem => 'Remove item';
+
+  @override
+  String get calendarSave => 'Save';
+
+  @override
+  String get calendarPickDateHint => 'Pick a date';
+
+  @override
+  String get a11yPrevMonth => 'Previous month';
+
+  @override
+  String get a11yNextMonth => 'Next month';
 }

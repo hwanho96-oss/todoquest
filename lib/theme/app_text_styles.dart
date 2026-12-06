@@ -149,4 +149,34 @@ abstract final class AppTextStyles {
         fontSize: 16,
         fontWeight: FontWeight.w700,
       );
+
+  /// Calendar header month title (Figma 18 Bold).
+  static TextStyle get calendarMonth => GoogleFonts.notoSansKr(
+        fontSize: 18,
+        fontWeight: FontWeight.w700,
+      );
+
+  /// Calendar hint under the header (Figma 12 Medium).
+  static TextStyle get calendarHint => GoogleFonts.notoSansKr(
+        fontSize: 12,
+        fontWeight: FontWeight.w500,
+      );
+
+  /// Calendar weekday labels (Figma 11 Medium).
+  static TextStyle get calendarWeekday => GoogleFonts.notoSansKr(
+        fontSize: 11,
+        fontWeight: FontWeight.w500,
+      );
+
+  /// Calendar date numbers (Figma 14 Medium; bold when highlighted).
+  static TextStyle get calendarDay => GoogleFonts.notoSansKr(
+        fontSize: 14,
+        fontWeight: FontWeight.w500,
+      );
+
+  /// Calendar header pill label (Figma 13 Bold).
+  static TextStyle get calendarPill => GoogleFonts.notoSansKr(
+        fontSize: 13,
+        fontWeight: FontWeight.w700,
+      );
 }

@@ -18,6 +18,9 @@ Future<void> _pumpApp(WidgetTester tester) async {
   await pumpFrames(tester);
 }
 
+String _monthTitle(DateTime month) =>
+    const DefaultMaterialLocalizations().formatMonthYear(month);
+
 Future<void> _openMenu(WidgetTester tester) async {
   await tester.tap(find.byTooltip('Create quest'));
   await pumpFrames(tester);
@@ -42,6 +45,49 @@ void main() {
     await pumpFrames(tester);
     expect(find.text('New goal bundle'), findsNothing);
     expect(find.byTooltip('Create quest'), findsOneWidget);
+  });
+
+  testWidgets('date row opens calendar overlay and saves picked day', (
+    tester,
+  ) async {
+    await _pumpApp(tester);
+    await _openMenu(tester);
+    await tester.tap(find.text('Create a task'));
+    await pumpFrames(tester);
+
+    await tester.tap(find.byIcon(Icons.calendar_today));
+    await pumpFrames(tester);
+    expect(find.text('Pick a date'), findsOneWidget);
+    expect(find.byType(CalendarDatePicker), findsNothing);
+
+    // Tapping the dim backdrop closes without a change.
+    await tester.tapAt(const Offset(4, 4));
+    await pumpFrames(tester);
+    expect(find.text('Pick a date'), findsNothing);
+
+    await tester.tap(find.byIcon(Icons.calendar_today));
+    await pumpFrames(tester);
+
+    // Past months are out of range.
+    await tester.tap(find.bySemanticsLabel('Previous month'));
+    await pumpFrames(tester);
+    final today = DateTime.now();
+    final thisMonth = DateTime(today.year, today.month);
+    expect(find.text(_monthTitle(thisMonth)), findsOneWidget);
+
+    await tester.tap(find.bySemanticsLabel('Next month'));
+    await pumpFrames(tester);
+    final next = DateTime(today.year, today.month + 1);
+    expect(find.text(_monthTitle(next)), findsOneWidget);
+
+    await tester.tap(find.text('15'));
+    await tester.pump();
+    await tester.tap(find.text('Save'));
+    await pumpFrames(tester);
+
+    expect(find.text('Pick a date'), findsNothing);
+    final m = next.month.toString().padLeft(2, '0');
+    expect(find.text('${next.year}-$m-15'), findsOneWidget);
   });
 
   testWidgets('create task form inputs and submit', (tester) async {

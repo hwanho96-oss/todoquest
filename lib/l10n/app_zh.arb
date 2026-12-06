@@ -55,5 +55,9 @@
   "formSubmit": "添加",
   "a11yClose": "关闭",
   "a11yAddItem": "添加项目",
-  "a11yRemoveItem": "删除项目"
+  "a11yRemoveItem": "删除项目",
+  "calendarSave": "保存",
+  "calendarPickDateHint": "请选择日期",
+  "a11yPrevMonth": "上个月",
+  "a11yNextMonth": "下个月"
 }
