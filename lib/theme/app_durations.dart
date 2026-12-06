@@ -143,4 +143,10 @@ abstract final class AppDurations {
 
   /// Curve for the date picker overlay fade / scale.
   static const Curve appDatePickerCurve = Curves.easeOut;
+
+  /// Scroll to a newly added goal item card.
+  static const Duration formScrollToItemDuration = Duration(milliseconds: 300);
+
+  /// Curve for [formScrollToItemDuration].
+  static const Curve formScrollToItemCurve = Curves.easeOut;
 }

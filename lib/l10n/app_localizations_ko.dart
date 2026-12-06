@@ -227,4 +227,69 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get a11yNextMonth => '다음 달';
+
+  @override
+  String get bundleNameLabel => '묶음 이름';
+
+  @override
+  String get bundleNameHint => '예: 공부';
+
+  @override
+  String get bundleKindLabel => '종류';
+
+  @override
+  String get bundleKindAmount => '양';
+
+  @override
+  String get bundleKindTime => '시간';
+
+  @override
+  String bundleItemLabel(int number) {
+    return '항목 $number';
+  }
+
+  @override
+  String get bundleItemNameLabel => '항목 이름';
+
+  @override
+  String get bundleItemNameHint => '예: 물 마시기';
+
+  @override
+  String get bundlePeriodLabel => '기간';
+
+  @override
+  String get bundlePeriodWeek => '주';
+
+  @override
+  String get bundlePeriodMonth => '월';
+
+  @override
+  String get bundleWeekTargetLabel => '주 목표량';
+
+  @override
+  String get bundleMonthTargetLabel => '월 목표량';
+
+  @override
+  String get bundleTargetHint => '예: 700';
+
+  @override
+  String get bundleUnitLabel => '단위';
+
+  @override
+  String get bundleUnitHint => '예: ml';
+
+  @override
+  String get bundleStepLabel => '1회 증감값';
+
+  @override
+  String get bundleStepHint => '예: 100';
+
+  @override
+  String get bundleAddItem => '항목 추가';
+
+  @override
+  String get bundleSubmit => '만들기';
+
+  @override
+  String get bundleMinutes => '분';
 }

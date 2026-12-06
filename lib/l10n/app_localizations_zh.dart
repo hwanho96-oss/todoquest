@@ -227,4 +227,69 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get a11yNextMonth => '下个月';
+
+  @override
+  String get bundleNameLabel => '目标组名称';
+
+  @override
+  String get bundleNameHint => '例：学习';
+
+  @override
+  String get bundleKindLabel => '类型';
+
+  @override
+  String get bundleKindAmount => '数量';
+
+  @override
+  String get bundleKindTime => '时间';
+
+  @override
+  String bundleItemLabel(int number) {
+    return '项目 $number';
+  }
+
+  @override
+  String get bundleItemNameLabel => '项目名称';
+
+  @override
+  String get bundleItemNameHint => '例：喝水';
+
+  @override
+  String get bundlePeriodLabel => '周期';
+
+  @override
+  String get bundlePeriodWeek => '周';
+
+  @override
+  String get bundlePeriodMonth => '月';
+
+  @override
+  String get bundleWeekTargetLabel => '每周目标';
+
+  @override
+  String get bundleMonthTargetLabel => '每月目标';
+
+  @override
+  String get bundleTargetHint => '例：700';
+
+  @override
+  String get bundleUnitLabel => '单位';
+
+  @override
+  String get bundleUnitHint => '例：ml';
+
+  @override
+  String get bundleStepLabel => '每次增减量';
+
+  @override
+  String get bundleStepHint => '例：100';
+
+  @override
+  String get bundleAddItem => '添加项目';
+
+  @override
+  String get bundleSubmit => '创建';
+
+  @override
+  String get bundleMinutes => '分钟';
 }

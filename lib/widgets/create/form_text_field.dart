@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../../state/app_state.dart';
@@ -16,6 +17,8 @@ class FormTextField extends StatelessWidget {
     this.onSubmitted,
     this.onEditingComplete,
     this.trailing,
+    this.keyboardType,
+    this.inputFormatters,
   });
 
   final TextEditingController controller;
@@ -29,6 +32,9 @@ class FormTextField extends StatelessWidget {
 
   /// Optional icon button shown inside the field on the right.
   final Widget? trailing;
+
+  final TextInputType? keyboardType;
+  final List<TextInputFormatter>? inputFormatters;
 
   @override
   Widget build(BuildContext context) {
@@ -56,6 +62,8 @@ class FormTextField extends StatelessWidget {
               focusNode: focusNode,
               maxLines: 1,
               textInputAction: textInputAction,
+              keyboardType: keyboardType,
+              inputFormatters: inputFormatters,
               onSubmitted: onSubmitted,
               onEditingComplete: onEditingComplete,
               cursorColor: palette.textPrimary,

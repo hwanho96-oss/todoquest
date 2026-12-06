@@ -503,6 +503,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next month'**
   String get a11yNextMonth;
+
+  /// Goal bundle form: bundle name section label
+  ///
+  /// In en, this message translates to:
+  /// **'Bundle name'**
+  String get bundleNameLabel;
+
+  /// Goal bundle form: bundle name placeholder
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Study'**
+  String get bundleNameHint;
+
+  /// Goal bundle form: amount / time type section label
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get bundleKindLabel;
+
+  /// Goal bundle type option: counted amount
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get bundleKindAmount;
+
+  /// Goal bundle type option: minutes of time
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get bundleKindTime;
+
+  /// Goal bundle form: goal item card label
+  ///
+  /// In en, this message translates to:
+  /// **'Item {number}'**
+  String bundleItemLabel(int number);
+
+  /// Goal item: name field label
+  ///
+  /// In en, this message translates to:
+  /// **'Item name'**
+  String get bundleItemNameLabel;
+
+  /// Goal item: name placeholder
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Drink water'**
+  String get bundleItemNameHint;
+
+  /// Goal item: week / month period label
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get bundlePeriodLabel;
+
+  /// Goal item period option: weekly
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get bundlePeriodWeek;
+
+  /// Goal item period option: monthly
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get bundlePeriodMonth;
+
+  /// Goal item: target amount label for a weekly period
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly goal'**
+  String get bundleWeekTargetLabel;
+
+  /// Goal item: target amount label for a monthly period
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly goal'**
+  String get bundleMonthTargetLabel;
+
+  /// Goal item: target amount placeholder
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 700'**
+  String get bundleTargetHint;
+
+  /// Goal item: unit field label
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get bundleUnitLabel;
+
+  /// Goal item: unit placeholder
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. ml'**
+  String get bundleUnitHint;
+
+  /// Goal item: amount added or removed per tap
+  ///
+  /// In en, this message translates to:
+  /// **'Step per tap'**
+  String get bundleStepLabel;
+
+  /// Goal item: step placeholder
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 100'**
+  String get bundleStepHint;
+
+  /// Goal bundle form: button that adds another goal item
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get bundleAddItem;
+
+  /// Goal bundle form: primary submit button
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get bundleSubmit;
+
+  /// Unit suffix for time-type goal values (minutes)
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get bundleMinutes;
 }
 
 class _AppLocalizationsDelegate

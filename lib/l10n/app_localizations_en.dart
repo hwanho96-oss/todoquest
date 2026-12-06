@@ -227,4 +227,69 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get a11yNextMonth => 'Next month';
+
+  @override
+  String get bundleNameLabel => 'Bundle name';
+
+  @override
+  String get bundleNameHint => 'e.g. Study';
+
+  @override
+  String get bundleKindLabel => 'Type';
+
+  @override
+  String get bundleKindAmount => 'Amount';
+
+  @override
+  String get bundleKindTime => 'Time';
+
+  @override
+  String bundleItemLabel(int number) {
+    return 'Item $number';
+  }
+
+  @override
+  String get bundleItemNameLabel => 'Item name';
+
+  @override
+  String get bundleItemNameHint => 'e.g. Drink water';
+
+  @override
+  String get bundlePeriodLabel => 'Period';
+
+  @override
+  String get bundlePeriodWeek => 'Week';
+
+  @override
+  String get bundlePeriodMonth => 'Month';
+
+  @override
+  String get bundleWeekTargetLabel => 'Weekly goal';
+
+  @override
+  String get bundleMonthTargetLabel => 'Monthly goal';
+
+  @override
+  String get bundleTargetHint => 'e.g. 700';
+
+  @override
+  String get bundleUnitLabel => 'Unit';
+
+  @override
+  String get bundleUnitHint => 'e.g. ml';
+
+  @override
+  String get bundleStepLabel => 'Step per tap';
+
+  @override
+  String get bundleStepHint => 'e.g. 100';
+
+  @override
+  String get bundleAddItem => 'Add item';
+
+  @override
+  String get bundleSubmit => 'Create';
+
+  @override
+  String get bundleMinutes => 'min';
 }

@@ -656,6 +656,23 @@ abstract final class AppSpacing {
   /// Gap above the fixed bottom button area.
   static const double formButtonTopGap = 16;
 
+  // --- Goal bundle form (Figma 334:460) ---
+
+  /// Gap between a small in-card label and its field.
+  static const double formSubLabelGap = 6;
+
+  /// Flex of the target field vs [formUnitFlex] in the target / unit row.
+  static const int formTargetFlex = 2;
+
+  /// Flex of the unit field in the target / unit row.
+  static const int formUnitFlex = 1;
+
+  /// "+ Add item" outline button height.
+  static const double formAddItemHeight = 52;
+
+  /// "+ Add item" outline button stroke width.
+  static const double formAddItemBorderWidth = 1.5;
+
   // --- Plus menu sheet (Figma 357:355) ---
 
   /// Plus-menu sheet top corner radius.

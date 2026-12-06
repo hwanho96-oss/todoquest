@@ -227,4 +227,69 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get a11yNextMonth => '次の月';
+
+  @override
+  String get bundleNameLabel => 'セット名';
+
+  @override
+  String get bundleNameHint => '例: 勉強';
+
+  @override
+  String get bundleKindLabel => '種類';
+
+  @override
+  String get bundleKindAmount => '量';
+
+  @override
+  String get bundleKindTime => '時間';
+
+  @override
+  String bundleItemLabel(int number) {
+    return '項目 $number';
+  }
+
+  @override
+  String get bundleItemNameLabel => '項目名';
+
+  @override
+  String get bundleItemNameHint => '例: 水を飲む';
+
+  @override
+  String get bundlePeriodLabel => '期間';
+
+  @override
+  String get bundlePeriodWeek => '週';
+
+  @override
+  String get bundlePeriodMonth => '月';
+
+  @override
+  String get bundleWeekTargetLabel => '週の目標量';
+
+  @override
+  String get bundleMonthTargetLabel => '月の目標量';
+
+  @override
+  String get bundleTargetHint => '例: 700';
+
+  @override
+  String get bundleUnitLabel => '単位';
+
+  @override
+  String get bundleUnitHint => '例: ml';
+
+  @override
+  String get bundleStepLabel => '1回の増減量';
+
+  @override
+  String get bundleStepHint => '例: 100';
+
+  @override
+  String get bundleAddItem => '項目を追加';
+
+  @override
+  String get bundleSubmit => '作成';
+
+  @override
+  String get bundleMinutes => '分';
 }

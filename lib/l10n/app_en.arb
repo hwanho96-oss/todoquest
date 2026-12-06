@@ -333,5 +333,95 @@
   "a11yNextMonth": "Next month",
   "@a11yNextMonth": {
     "description": "Semantics label for the calendar next-month button"
+  },
+  "bundleNameLabel": "Bundle name",
+  "@bundleNameLabel": {
+    "description": "Goal bundle form: bundle name section label"
+  },
+  "bundleNameHint": "e.g. Study",
+  "@bundleNameHint": {
+    "description": "Goal bundle form: bundle name placeholder"
+  },
+  "bundleKindLabel": "Type",
+  "@bundleKindLabel": {
+    "description": "Goal bundle form: amount / time type section label"
+  },
+  "bundleKindAmount": "Amount",
+  "@bundleKindAmount": {
+    "description": "Goal bundle type option: counted amount"
+  },
+  "bundleKindTime": "Time",
+  "@bundleKindTime": {
+    "description": "Goal bundle type option: minutes of time"
+  },
+  "bundleItemLabel": "Item {number}",
+  "@bundleItemLabel": {
+    "description": "Goal bundle form: goal item card label",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "bundleItemNameLabel": "Item name",
+  "@bundleItemNameLabel": {
+    "description": "Goal item: name field label"
+  },
+  "bundleItemNameHint": "e.g. Drink water",
+  "@bundleItemNameHint": {
+    "description": "Goal item: name placeholder"
+  },
+  "bundlePeriodLabel": "Period",
+  "@bundlePeriodLabel": {
+    "description": "Goal item: week / month period label"
+  },
+  "bundlePeriodWeek": "Week",
+  "@bundlePeriodWeek": {
+    "description": "Goal item period option: weekly"
+  },
+  "bundlePeriodMonth": "Month",
+  "@bundlePeriodMonth": {
+    "description": "Goal item period option: monthly"
+  },
+  "bundleWeekTargetLabel": "Weekly goal",
+  "@bundleWeekTargetLabel": {
+    "description": "Goal item: target amount label for a weekly period"
+  },
+  "bundleMonthTargetLabel": "Monthly goal",
+  "@bundleMonthTargetLabel": {
+    "description": "Goal item: target amount label for a monthly period"
+  },
+  "bundleTargetHint": "e.g. 700",
+  "@bundleTargetHint": {
+    "description": "Goal item: target amount placeholder"
+  },
+  "bundleUnitLabel": "Unit",
+  "@bundleUnitLabel": {
+    "description": "Goal item: unit field label"
+  },
+  "bundleUnitHint": "e.g. ml",
+  "@bundleUnitHint": {
+    "description": "Goal item: unit placeholder"
+  },
+  "bundleStepLabel": "Step per tap",
+  "@bundleStepLabel": {
+    "description": "Goal item: amount added or removed per tap"
+  },
+  "bundleStepHint": "e.g. 100",
+  "@bundleStepHint": {
+    "description": "Goal item: step placeholder"
+  },
+  "bundleAddItem": "Add item",
+  "@bundleAddItem": {
+    "description": "Goal bundle form: button that adds another goal item"
+  },
+  "bundleSubmit": "Create",
+  "@bundleSubmit": {
+    "description": "Goal bundle form: primary submit button"
+  },
+  "bundleMinutes": "min",
+  "@bundleMinutes": {
+    "description": "Unit suffix for time-type goal values (minutes)"
   }
 }
