@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
@@ -148,25 +150,34 @@ class _TodoquestAppState extends State<TodoquestApp> {
     _precacheStartupImages();
   }
 
+  Future<void> _precacheAll(List<String> paths) {
+    return Future.wait(
+      paths.map(
+        (path) => precacheImage(
+          AssetImage(path),
+          context,
+          onError: (error, stackTrace) {},
+        ),
+      ),
+    );
+  }
+
   Future<void> _precacheStartupImages() async {
     final paletteId = widget.appState.palette.id;
-    final paths = ArtAssets.startupImages(
+    final critical = ArtAssets.criticalStartupImages(
       paletteId.isEmpty ? ArtAssets.defaultBackgroundId : paletteId,
       widget.appState.islandId,
     );
-    final loads = paths.map(
-      (path) => precacheImage(
-        AssetImage(path),
-        context,
-        onError: (error, stackTrace) {},
-      ),
-    );
     try {
-      await Future.wait(loads).timeout(AppDurations.startupPrecacheTimeout);
+      await _precacheAll(
+        critical,
+      ).timeout(AppDurations.startupPrecacheTimeout);
     } catch (_) {
       // Timeout: show whatever has loaded rather than block startup.
     }
     _allowFirstFrame();
+    if (!mounted) return;
+    unawaited(_precacheAll(ArtAssets.deferredStartupImages()));
   }
 
   void _allowFirstFrame() {

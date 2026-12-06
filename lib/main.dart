@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -7,23 +9,25 @@ import 'app.dart';
 import 'firebase_options.dart';
 import 'state/app_state.dart';
 
-/// Starts Firebase Analytics; falls back to Noop so the app always runs.
-Future<AnalyticsService> _initAnalytics() async {
+/// Starts Firebase Analytics in the background; on failure events are dropped.
+Future<void> _initAnalytics(QueuedAnalyticsService analytics) async {
   try {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
     );
-    return FirebaseAnalyticsService();
+    analytics.attach(FirebaseAnalyticsService());
   } catch (e) {
     debugPrint('Firebase init failed, analytics disabled: $e');
-    return const NoopAnalyticsService();
+    analytics.discard();
   }
 }
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  final analytics = await _initAnalytics();
+  final analytics = QueuedAnalyticsService();
+  unawaited(_initAnalytics(analytics));
+
   final appState = AppState(analytics: analytics);
   await appState.init();
 

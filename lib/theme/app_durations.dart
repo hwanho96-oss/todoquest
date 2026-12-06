@@ -158,5 +158,5 @@ abstract final class AppDurations {
   static const Duration goalTimerTick = Duration(seconds: 1);
 
   /// Max wait for startup image precache before the first frame is shown.
-  static const Duration startupPrecacheTimeout = Duration(seconds: 3);
+  static const Duration startupPrecacheTimeout = Duration(milliseconds: 800);
 }

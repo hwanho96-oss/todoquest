@@ -128,12 +128,18 @@ abstract final class ArtAssets {
     return _characters[id] ?? 'assets/characters/$id.png';
   }
 
-  /// Images visible on the first home frame; precached before it is drawn.
-  static List<String> startupImages(String backgroundId, String islandId) {
+  /// Large home images precached before the first frame is drawn.
+  static List<String> criticalStartupImages(
+    String backgroundId,
+    String islandId,
+  ) {
+    return [background(backgroundId), island(islandId)];
+  }
+
+  /// Remaining home images, precached right after the first frame.
+  static List<String> deferredStartupImages() {
     return [
-      background(backgroundId),
       cloudLayerPath,
-      island(islandId),
       ..._characters.values,
       tabHome,
       tabCharacter,
