@@ -578,4 +578,104 @@ abstract final class AppSpacing {
 
   /// Character width as a fraction of island width.
   static const double characterWidthFactor = 0.42;
+
+  // --- Create form (Figma 334:366) ---
+
+  /// Create-form left / right inset (29 / 402).
+  static const double formSideFactor = 29 / designWidth;
+
+  /// Gap below SafeArea before the title bar (62 − 54).
+  static const double formTitleBarTopGap = 8;
+
+  /// Title bar row height (close button diameter).
+  static const double formTitleBarHeight = 36;
+
+  /// Gap between title bar and first section (118 − 98).
+  static const double formTitleBarBottomGap = 20;
+
+  /// Round icon button diameter (close, checklist add).
+  static const double formRoundButtonSize = 36;
+
+  /// Icon size inside round buttons and value rows.
+  static const double formIconSize = 20;
+
+  /// Small remove icon inside checklist rows / time row.
+  static const double formSmallIconSize = 16;
+
+  /// Gap between sections.
+  static const double formSectionGap = 12;
+
+  /// Gap between a section label and its card.
+  static const double formLabelGap = 8;
+
+  /// Inner padding of a section card.
+  static const double formCardPadding = 14;
+
+  /// Gap between rows inside a section card.
+  static const double formRowGap = 10;
+
+  /// Input / value row height.
+  static const double formFieldHeight = 48;
+
+  /// Tag dropdown height.
+  static const double formDropdownHeight = 56;
+
+  /// Input / value row corner radius.
+  static const double radiusInput = 14;
+
+  /// Input left padding.
+  static const double formFieldPaddingLeft = 16;
+
+  /// Input right padding (icon side).
+  static const double formFieldPaddingRight = 12;
+
+  /// Gap between float label and value in the tag dropdown.
+  static const double formFloatLabelGap = 2;
+
+  /// Checklist item row height.
+  static const double formChecklistItemHeight = 36;
+
+  /// Repeat switch row height.
+  static const double formSwitchRowHeight = 30;
+
+  /// Primary button height.
+  static const double formButtonHeight = 56;
+
+  /// Gap below the primary button above the device safe area (874 − 840).
+  static const double formButtonBottomGap = 34;
+
+  /// Gap above the fixed bottom button area.
+  static const double formButtonTopGap = 16;
+
+  // --- Plus menu sheet (Figma 357:355) ---
+
+  /// Plus-menu sheet top corner radius.
+  static const double radiusSheetTop = 20;
+
+  /// Plus-menu sheet horizontal padding.
+  static const double createMenuPaddingH = 24;
+
+  /// Plus-menu sheet top padding (above handle).
+  static const double createMenuPaddingTop = 12;
+
+  /// Plus-menu sheet bottom padding (above device safe area).
+  static const double createMenuPaddingBottom = 28;
+
+  /// Gap between handle and rows / between rows.
+  static const double createMenuGap = 8;
+
+  /// Plus-menu handle bar width.
+  static const double createMenuHandleWidth = 40;
+
+  /// Plus-menu row height.
+  static const double createMenuRowHeight = 56;
+
+  /// Plus-menu row inner horizontal padding.
+  static const double createMenuRowPaddingH = 4;
+
+  /// Plus-menu row icon size.
+  static const double createMenuIconSize = 24;
+
+  /// Gap between row icon and label.
+  static const double createMenuIconGap = 14;
 }

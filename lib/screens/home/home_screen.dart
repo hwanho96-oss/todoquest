@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../l10n/app_localizations.dart';
@@ -7,6 +6,7 @@ import '../../state/app_state.dart';
 import '../../theme/app_durations.dart';
 import '../../theme/app_spacing.dart';
 import '../../theme/art_assets.dart';
+import '../../widgets/create/create_menu_sheet.dart';
 import '../../widgets/home_header.dart';
 import '../../widgets/home_scene.dart';
 import '../../widgets/home_task_area.dart';
@@ -179,7 +179,8 @@ class _HomeScreenState extends State<HomeScreen>
                                   opacity: visible,
                                   child: WoodPlusButton(
                                     tooltip: l10n.createQuest,
-                                    onPressed: () => context.push('/create'),
+                                    onPressed: () =>
+                                        showCreateMenuSheet(context),
                                   ),
                                 ),
                               ),

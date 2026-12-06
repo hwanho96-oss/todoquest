@@ -159,5 +159,113 @@
   "allTasksDone": "All done!",
   "@allTasksDone": {
     "description": "Collapsed tasks page notice when no incomplete tasks remain"
+  },
+  "createMenuTask": "Create a task",
+  "@createMenuTask": {
+    "description": "Plus menu sheet row that opens the create-task form"
+  },
+  "createMenuBundle": "Create a goal bundle",
+  "@createMenuBundle": {
+    "description": "Plus menu sheet row that opens the goal bundle form"
+  },
+  "createTaskTitle": "New task",
+  "@createTaskTitle": {
+    "description": "Create-task form screen title"
+  },
+  "createBundleTitle": "New goal bundle",
+  "@createBundleTitle": {
+    "description": "Goal bundle form screen title"
+  },
+  "formTitleLabel": "Title",
+  "@formTitleLabel": {
+    "description": "Create form section label for the task title"
+  },
+  "formChecklistLabel": "Checklist",
+  "@formChecklistLabel": {
+    "description": "Create form section label for checklist items"
+  },
+  "formDateTimeLabel": "Date · Time",
+  "@formDateTimeLabel": {
+    "description": "Create form section label for date and time"
+  },
+  "formDateLabel": "Date",
+  "@formDateLabel": {
+    "description": "Create form date row label"
+  },
+  "formTimeLabel": "Time",
+  "@formTimeLabel": {
+    "description": "Create form time row label"
+  },
+  "formRepeatLabel": "Repeat",
+  "@formRepeatLabel": {
+    "description": "Create form section label for repeat"
+  },
+  "formTagLabel": "Tag",
+  "@formTagLabel": {
+    "description": "Create form section label for tag"
+  },
+  "formTitleHint": "e.g. Morning workout",
+  "@formTitleHint": {
+    "description": "Placeholder for the task title input"
+  },
+  "formChecklistHint": "Add an item",
+  "@formChecklistHint": {
+    "description": "Placeholder for the checklist item input"
+  },
+  "formTagFloatLabel": "Select tag",
+  "@formTagFloatLabel": {
+    "description": "Small label above the tag dropdown value"
+  },
+  "formTagHint": "Choose a tag",
+  "@formTagHint": {
+    "description": "Tag dropdown placeholder when no tag is selected"
+  },
+  "formTimeNone": "Not set",
+  "@formTimeNone": {
+    "description": "Time row value when no time is selected"
+  },
+  "formRepeatOff": "No repeat",
+  "@formRepeatOff": {
+    "description": "Repeat row text while the switch is off"
+  },
+  "formRepeatDaily": "Repeat daily",
+  "@formRepeatDaily": {
+    "description": "Repeat row text while the switch is on"
+  },
+  "tagExercise": "Exercise",
+  "@tagExercise": {
+    "description": "Task tag: exercise"
+  },
+  "tagStudy": "Study",
+  "@tagStudy": {
+    "description": "Task tag: study"
+  },
+  "tagHealth": "Health",
+  "@tagHealth": {
+    "description": "Task tag: health"
+  },
+  "tagDaily": "Daily life",
+  "@tagDaily": {
+    "description": "Task tag: daily life"
+  },
+  "tagEtc": "Other",
+  "@tagEtc": {
+    "description": "Task tag: other"
+  },
+  "formSubmit": "Add",
+  "@formSubmit": {
+    "description": "Create form primary submit button"
+  },
+  "a11yClose": "Close",
+  "@a11yClose": {
+    "description": "Semantics label for close buttons"
+  },
+  "a11yAddItem": "Add item",
+  "@a11yAddItem": {
+    "description": "Semantics label for the checklist add button"
+  },
+  "a11yRemoveItem": "Remove item",
+  "@a11yRemoveItem": {
+    "description": "Semantics label for removing a checklist item or value"
   }
 }

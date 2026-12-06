@@ -107,4 +107,85 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get allTasksDone => 'All done!';
+
+  @override
+  String get createMenuTask => 'Create a task';
+
+  @override
+  String get createMenuBundle => 'Create a goal bundle';
+
+  @override
+  String get createTaskTitle => 'New task';
+
+  @override
+  String get createBundleTitle => 'New goal bundle';
+
+  @override
+  String get formTitleLabel => 'Title';
+
+  @override
+  String get formChecklistLabel => 'Checklist';
+
+  @override
+  String get formDateTimeLabel => 'Date · Time';
+
+  @override
+  String get formDateLabel => 'Date';
+
+  @override
+  String get formTimeLabel => 'Time';
+
+  @override
+  String get formRepeatLabel => 'Repeat';
+
+  @override
+  String get formTagLabel => 'Tag';
+
+  @override
+  String get formTitleHint => 'e.g. Morning workout';
+
+  @override
+  String get formChecklistHint => 'Add an item';
+
+  @override
+  String get formTagFloatLabel => 'Select tag';
+
+  @override
+  String get formTagHint => 'Choose a tag';
+
+  @override
+  String get formTimeNone => 'Not set';
+
+  @override
+  String get formRepeatOff => 'No repeat';
+
+  @override
+  String get formRepeatDaily => 'Repeat daily';
+
+  @override
+  String get tagExercise => 'Exercise';
+
+  @override
+  String get tagStudy => 'Study';
+
+  @override
+  String get tagHealth => 'Health';
+
+  @override
+  String get tagDaily => 'Daily life';
+
+  @override
+  String get tagEtc => 'Other';
+
+  @override
+  String get formSubmit => 'Add';
+
+  @override
+  String get a11yClose => 'Close';
+
+  @override
+  String get a11yAddItem => 'Add item';
+
+  @override
+  String get a11yRemoveItem => 'Remove item';
 }

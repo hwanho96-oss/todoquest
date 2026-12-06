@@ -107,4 +107,85 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get allTasksDone => 'すべて完了！';
+
+  @override
+  String get createMenuTask => 'やることを作る';
+
+  @override
+  String get createMenuBundle => '目標セットを作る';
+
+  @override
+  String get createTaskTitle => 'やることを作成';
+
+  @override
+  String get createBundleTitle => '目標セットを作る';
+
+  @override
+  String get formTitleLabel => 'タイトル';
+
+  @override
+  String get formChecklistLabel => 'チェックリスト';
+
+  @override
+  String get formDateTimeLabel => '日付 · 時間';
+
+  @override
+  String get formDateLabel => '日付';
+
+  @override
+  String get formTimeLabel => '時間';
+
+  @override
+  String get formRepeatLabel => '繰り返し';
+
+  @override
+  String get formTagLabel => 'タグ';
+
+  @override
+  String get formTitleHint => '例: 朝の運動';
+
+  @override
+  String get formChecklistHint => '項目を入力';
+
+  @override
+  String get formTagFloatLabel => 'タグを選択';
+
+  @override
+  String get formTagHint => 'タグを選んでください';
+
+  @override
+  String get formTimeNone => '指定なし';
+
+  @override
+  String get formRepeatOff => '繰り返さない';
+
+  @override
+  String get formRepeatDaily => '毎日繰り返す';
+
+  @override
+  String get tagExercise => '運動';
+
+  @override
+  String get tagStudy => '勉強';
+
+  @override
+  String get tagHealth => '健康';
+
+  @override
+  String get tagDaily => '日常';
+
+  @override
+  String get tagEtc => 'その他';
+
+  @override
+  String get formSubmit => '登録';
+
+  @override
+  String get a11yClose => '閉じる';
+
+  @override
+  String get a11yAddItem => '項目を追加';
+
+  @override
+  String get a11yRemoveItem => '項目を削除';
 }

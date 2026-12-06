@@ -7,12 +7,14 @@ import 'package:provider/provider.dart';
 import 'core/app_scroll_behavior.dart';
 import 'l10n/app_localizations.dart';
 import 'screens/character/character_screen.dart';
+import 'screens/create/bundle_create_screen.dart';
 import 'screens/create/create_screen.dart';
 import 'screens/home/home_screen.dart';
 import 'screens/settings/settings_screen.dart';
 import 'screens/stats/stats_screen.dart';
 import 'state/app_state.dart';
 import 'theme/app_colors.dart';
+import 'theme/background_palette.dart';
 import 'widgets/main_shell.dart';
 import 'widgets/mobile_frame.dart';
 
@@ -62,8 +64,93 @@ GoRouter createRouter() {
       GoRoute(
         path: '/create',
         builder: (context, state) => const CreateScreen(),
+        routes: [
+          GoRoute(
+            path: 'bundle',
+            builder: (context, state) => const BundleCreateScreen(),
+          ),
+        ],
       ),
     ],
+  );
+}
+
+Color _onAccent(Set<WidgetState> states, BackgroundPalette palette) =>
+    states.contains(WidgetState.selected)
+    ? palette.accentText
+    : palette.textPrimary;
+
+ButtonStyle _pickerButtonStyle(BackgroundPalette palette) =>
+    TextButton.styleFrom(foregroundColor: palette.textPrimary);
+
+DatePickerThemeData _datePickerTheme(BackgroundPalette palette) {
+  return DatePickerThemeData(
+    backgroundColor: palette.screenBg,
+    surfaceTintColor: AppColors.transparent,
+    headerBackgroundColor: palette.screenBg,
+    headerForegroundColor: palette.textPrimary,
+    weekdayStyle: TextStyle(color: palette.textSecondary),
+    dividerColor: palette.fieldBorder,
+    dayForegroundColor: WidgetStateProperty.resolveWith((states) {
+      if (states.contains(WidgetState.disabled)) return palette.textSecondary;
+      return _onAccent(states, palette);
+    }),
+    dayBackgroundColor: WidgetStateProperty.resolveWith(
+      (states) => states.contains(WidgetState.selected)
+          ? palette.accent
+          : AppColors.transparent,
+    ),
+    todayForegroundColor: WidgetStateProperty.resolveWith(
+      (states) => _onAccent(states, palette),
+    ),
+    todayBackgroundColor: WidgetStateProperty.resolveWith(
+      (states) => states.contains(WidgetState.selected)
+          ? palette.accent
+          : AppColors.transparent,
+    ),
+    todayBorder: BorderSide(color: palette.accent),
+    yearForegroundColor: WidgetStateProperty.resolveWith(
+      (states) => _onAccent(states, palette),
+    ),
+    yearBackgroundColor: WidgetStateProperty.resolveWith(
+      (states) => states.contains(WidgetState.selected)
+          ? palette.accent
+          : AppColors.transparent,
+    ),
+    cancelButtonStyle: _pickerButtonStyle(palette),
+    confirmButtonStyle: _pickerButtonStyle(palette),
+  );
+}
+
+TimePickerThemeData _timePickerTheme(BackgroundPalette palette) {
+  return TimePickerThemeData(
+    backgroundColor: palette.screenBg,
+    hourMinuteColor: WidgetStateColor.resolveWith(
+      (states) => states.contains(WidgetState.selected)
+          ? palette.accent
+          : palette.inputBg,
+    ),
+    hourMinuteTextColor: WidgetStateColor.resolveWith(
+      (states) => _onAccent(states, palette),
+    ),
+    dayPeriodColor: WidgetStateColor.resolveWith(
+      (states) => states.contains(WidgetState.selected)
+          ? palette.accent
+          : AppColors.transparent,
+    ),
+    dayPeriodTextColor: WidgetStateColor.resolveWith(
+      (states) => _onAccent(states, palette),
+    ),
+    dayPeriodBorderSide: BorderSide(color: palette.fieldBorder),
+    dialBackgroundColor: palette.inputBg,
+    dialHandColor: palette.accent,
+    dialTextColor: WidgetStateColor.resolveWith(
+      (states) => _onAccent(states, palette),
+    ),
+    entryModeIconColor: palette.textPrimary,
+    helpTextStyle: TextStyle(color: palette.textPrimary),
+    cancelButtonStyle: _pickerButtonStyle(palette),
+    confirmButtonStyle: _pickerButtonStyle(palette),
   );
 }
 
@@ -87,8 +174,9 @@ class _TodoquestAppState extends State<TodoquestApp> {
         builder: (context, state, _) {
           final palette = state.palette;
 
-          final brightness =
-              palette.isLight ? Brightness.light : Brightness.dark;
+          final brightness = palette.isLight
+              ? Brightness.light
+              : Brightness.dark;
           final baseTextTheme = ThemeData(
             brightness: brightness,
             useMaterial3: true,
@@ -124,11 +212,12 @@ class _TodoquestAppState extends State<TodoquestApp> {
                         ? palette.textPrimary
                         : palette.textSecondary,
                     fontSize: 12,
-                    fontWeight:
-                        selected ? FontWeight.w600 : FontWeight.w400,
+                    fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
                   );
                 }),
               ),
+              datePickerTheme: _datePickerTheme(palette),
+              timePickerTheme: _timePickerTheme(palette),
             ),
             supportedLocales: AppLocalizations.supportedLocales,
             localizationsDelegates: const [

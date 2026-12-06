@@ -275,6 +275,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All done!'**
   String get allTasksDone;
+
+  /// Plus menu sheet row that opens the create-task form
+  ///
+  /// In en, this message translates to:
+  /// **'Create a task'**
+  String get createMenuTask;
+
+  /// Plus menu sheet row that opens the goal bundle form
+  ///
+  /// In en, this message translates to:
+  /// **'Create a goal bundle'**
+  String get createMenuBundle;
+
+  /// Create-task form screen title
+  ///
+  /// In en, this message translates to:
+  /// **'New task'**
+  String get createTaskTitle;
+
+  /// Goal bundle form screen title
+  ///
+  /// In en, this message translates to:
+  /// **'New goal bundle'**
+  String get createBundleTitle;
+
+  /// Create form section label for the task title
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get formTitleLabel;
+
+  /// Create form section label for checklist items
+  ///
+  /// In en, this message translates to:
+  /// **'Checklist'**
+  String get formChecklistLabel;
+
+  /// Create form section label for date and time
+  ///
+  /// In en, this message translates to:
+  /// **'Date · Time'**
+  String get formDateTimeLabel;
+
+  /// Create form date row label
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get formDateLabel;
+
+  /// Create form time row label
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get formTimeLabel;
+
+  /// Create form section label for repeat
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get formRepeatLabel;
+
+  /// Create form section label for tag
+  ///
+  /// In en, this message translates to:
+  /// **'Tag'**
+  String get formTagLabel;
+
+  /// Placeholder for the task title input
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Morning workout'**
+  String get formTitleHint;
+
+  /// Placeholder for the checklist item input
+  ///
+  /// In en, this message translates to:
+  /// **'Add an item'**
+  String get formChecklistHint;
+
+  /// Small label above the tag dropdown value
+  ///
+  /// In en, this message translates to:
+  /// **'Select tag'**
+  String get formTagFloatLabel;
+
+  /// Tag dropdown placeholder when no tag is selected
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a tag'**
+  String get formTagHint;
+
+  /// Time row value when no time is selected
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get formTimeNone;
+
+  /// Repeat row text while the switch is off
+  ///
+  /// In en, this message translates to:
+  /// **'No repeat'**
+  String get formRepeatOff;
+
+  /// Repeat row text while the switch is on
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat daily'**
+  String get formRepeatDaily;
+
+  /// Task tag: exercise
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise'**
+  String get tagExercise;
+
+  /// Task tag: study
+  ///
+  /// In en, this message translates to:
+  /// **'Study'**
+  String get tagStudy;
+
+  /// Task tag: health
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get tagHealth;
+
+  /// Task tag: daily life
+  ///
+  /// In en, this message translates to:
+  /// **'Daily life'**
+  String get tagDaily;
+
+  /// Task tag: other
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get tagEtc;
+
+  /// Create form primary submit button
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get formSubmit;
+
+  /// Semantics label for close buttons
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get a11yClose;
+
+  /// Semantics label for the checklist add button
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get a11yAddItem;
+
+  /// Semantics label for removing a checklist item or value
+  ///
+  /// In en, this message translates to:
+  /// **'Remove item'**
+  String get a11yRemoveItem;
 }
 
 class _AppLocalizationsDelegate

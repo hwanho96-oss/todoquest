@@ -119,4 +119,34 @@ abstract final class AppTextStyles {
         fontSize: 12,
         fontWeight: FontWeight.w700,
       );
+
+  /// Create-form screen title (Figma 22 Bold).
+  static TextStyle get formTitle => GoogleFonts.notoSansKr(
+        fontSize: 22,
+        fontWeight: FontWeight.w700,
+      );
+
+  /// Create-form section label above a card (Figma 14 Bold).
+  static TextStyle get formLabel => GoogleFonts.notoSansKr(
+        fontSize: 14,
+        fontWeight: FontWeight.w700,
+      );
+
+  /// Create-form input / row text (Figma 14 Medium).
+  static TextStyle get formInput => GoogleFonts.notoSansKr(
+        fontSize: 14,
+        fontWeight: FontWeight.w500,
+      );
+
+  /// Tag dropdown floating label (Figma 11 Bold).
+  static TextStyle get formFloatLabel => GoogleFonts.notoSansKr(
+        fontSize: 11,
+        fontWeight: FontWeight.w700,
+      );
+
+  /// Create-form primary button and plus-menu row labels (Figma 16 Bold).
+  static TextStyle get formButton => GoogleFonts.notoSansKr(
+        fontSize: 16,
+        fontWeight: FontWeight.w700,
+      );
 }

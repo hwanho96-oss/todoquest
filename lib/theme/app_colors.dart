@@ -133,6 +133,18 @@ abstract final class AppColors {
   /// Soft dark border for light fields.
   static const Color black24 = Color(0x3D000000);
 
+  /// Create-form inset fill: input, switch track, round button (#25363C at 35%).
+  static const Color fieldInset = Color(0x5925363C);
+
+  /// White at 40% — disabled primary button text.
+  static const Color white40 = Color(0x66FFFFFF);
+
+  /// White at 50% — plus-menu sheet handle bar.
+  static const Color white50 = Color(0x80FFFFFF);
+
+  /// Plus-menu bottom sheet fill (#21533A).
+  static const Color createMenuSheetBg = Color(0xFF21533A);
+
   /// Fill for missing art placeholders.
   static const Color placeholderFill = Color(0xFFBDBDBD);
 

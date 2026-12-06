@@ -107,4 +107,85 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get allTasksDone => '全部完成！';
+
+  @override
+  String get createMenuTask => '创建待办';
+
+  @override
+  String get createMenuBundle => '创建目标组';
+
+  @override
+  String get createTaskTitle => '新建待办';
+
+  @override
+  String get createBundleTitle => '创建目标组';
+
+  @override
+  String get formTitleLabel => '标题';
+
+  @override
+  String get formChecklistLabel => '详细清单';
+
+  @override
+  String get formDateTimeLabel => '日期 · 时间';
+
+  @override
+  String get formDateLabel => '日期';
+
+  @override
+  String get formTimeLabel => '时间';
+
+  @override
+  String get formRepeatLabel => '重复';
+
+  @override
+  String get formTagLabel => '标签';
+
+  @override
+  String get formTitleHint => '例：晨练';
+
+  @override
+  String get formChecklistHint => '输入项目';
+
+  @override
+  String get formTagFloatLabel => '选择标签';
+
+  @override
+  String get formTagHint => '请选择标签';
+
+  @override
+  String get formTimeNone => '未设置';
+
+  @override
+  String get formRepeatOff => '不重复';
+
+  @override
+  String get formRepeatDaily => '每天重复';
+
+  @override
+  String get tagExercise => '运动';
+
+  @override
+  String get tagStudy => '学习';
+
+  @override
+  String get tagHealth => '健康';
+
+  @override
+  String get tagDaily => '日常';
+
+  @override
+  String get tagEtc => '其他';
+
+  @override
+  String get formSubmit => '添加';
+
+  @override
+  String get a11yClose => '关闭';
+
+  @override
+  String get a11yAddItem => '添加项目';
+
+  @override
+  String get a11yRemoveItem => '删除项目';
 }

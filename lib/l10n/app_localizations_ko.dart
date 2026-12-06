@@ -107,4 +107,85 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get allTasksDone => '모두 완료!';
+
+  @override
+  String get createMenuTask => '할 일 만들기';
+
+  @override
+  String get createMenuBundle => '목표 묶음 만들기';
+
+  @override
+  String get createTaskTitle => '할 일 작성하기';
+
+  @override
+  String get createBundleTitle => '목표 묶음 만들기';
+
+  @override
+  String get formTitleLabel => '제목';
+
+  @override
+  String get formChecklistLabel => '세부 체크리스트';
+
+  @override
+  String get formDateTimeLabel => '날짜 · 시간';
+
+  @override
+  String get formDateLabel => '날짜';
+
+  @override
+  String get formTimeLabel => '시간';
+
+  @override
+  String get formRepeatLabel => '반복';
+
+  @override
+  String get formTagLabel => '태그';
+
+  @override
+  String get formTitleHint => '예: 아침 운동';
+
+  @override
+  String get formChecklistHint => '항목 입력';
+
+  @override
+  String get formTagFloatLabel => '태그 선택';
+
+  @override
+  String get formTagHint => '태그를 선택하세요';
+
+  @override
+  String get formTimeNone => '선택 안 함';
+
+  @override
+  String get formRepeatOff => '반복 안 함';
+
+  @override
+  String get formRepeatDaily => '매일 반복';
+
+  @override
+  String get tagExercise => '운동';
+
+  @override
+  String get tagStudy => '공부';
+
+  @override
+  String get tagHealth => '건강';
+
+  @override
+  String get tagDaily => '일상';
+
+  @override
+  String get tagEtc => '기타';
+
+  @override
+  String get formSubmit => '등록';
+
+  @override
+  String get a11yClose => '닫기';
+
+  @override
+  String get a11yAddItem => '항목 추가';
+
+  @override
+  String get a11yRemoveItem => '항목 삭제';
 }

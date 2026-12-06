@@ -7,6 +7,7 @@ import '../state/app_state.dart';
 import '../theme/app_spacing.dart';
 import '../theme/art_assets.dart';
 import 'app_tab_bar.dart';
+import 'create/create_menu_sheet.dart';
 import 'safe_asset_image.dart';
 
 /// Bottom-tab shell: Home, Character, Stats, Settings.
@@ -67,7 +68,7 @@ class MainShell extends StatelessWidget {
           ? Padding(
               padding: EdgeInsets.only(bottom: tabOccupied),
               child: FloatingActionButton(
-                onPressed: () => context.push('/create'),
+                onPressed: () => showCreateMenuSheet(context),
                 backgroundColor: palette.fieldBg,
                 elevation: 2,
                 tooltip: l10n.createQuest,

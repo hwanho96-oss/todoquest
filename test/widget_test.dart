@@ -3,6 +3,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:todoquest/app.dart';
 import 'package:todoquest/state/app_state.dart';
 
+import 'test_helpers.dart';
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -12,8 +14,8 @@ void main() {
     await appState.init();
 
     await tester.pumpWidget(TodoquestApp(appState: appState));
-    await tester.pumpAndSettle();
+    await pumpFrames(tester);
 
-    expect(find.text('Home'), findsWidgets);
+    expect(find.byTooltip('Home'), findsWidgets);
   });
 }

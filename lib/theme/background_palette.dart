@@ -19,6 +19,12 @@ class BackgroundPalette {
     required this.buttonBg,
     required this.buttonText,
     required this.isLight,
+    required this.groupBg,
+    required this.inputBg,
+    required this.accent,
+    required this.accentText,
+    required this.buttonDisabledBg,
+    required this.buttonDisabledText,
   });
 
   final String id;
@@ -34,6 +40,24 @@ class BackgroundPalette {
   final Color buttonBg;
   final Color buttonText;
   final bool isLight;
+
+  /// Create-form section card fill.
+  final Color groupBg;
+
+  /// Create-form input, switch track and round button fill.
+  final Color inputBg;
+
+  /// Highlight fill: selected segment, enabled primary button.
+  final Color accent;
+
+  /// Text on [accent].
+  final Color accentText;
+
+  /// Disabled primary button fill.
+  final Color buttonDisabledBg;
+
+  /// Disabled primary button text.
+  final Color buttonDisabledText;
 
   /// Relative luminance of [color] (0 = black, 1 = white).
   static double luminanceOf(Color color) => color.computeLuminance();
@@ -72,6 +96,12 @@ class BackgroundPalette {
       buttonBg: light ? AppColors.ink : AppColors.white,
       buttonText: light ? AppColors.white : AppColors.ink,
       isLight: light,
+      groupBg: light ? AppColors.black12 : AppColors.cardTeal20,
+      inputBg: light ? AppColors.black12 : AppColors.fieldInset,
+      accent: AppColors.rewardGold,
+      accentText: AppColors.textOnGold,
+      buttonDisabledBg: light ? AppColors.black12 : AppColors.cardTeal70,
+      buttonDisabledText: light ? AppColors.inkSecondary : AppColors.white40,
     );
   }
 }
@@ -91,6 +121,12 @@ abstract final class BackgroundPalettes {
     buttonBg: AppColors.white,
     buttonText: AppColors.ink,
     isLight: false,
+    groupBg: AppColors.cardTeal20,
+    inputBg: AppColors.fieldInset,
+    accent: AppColors.rewardGold,
+    accentText: AppColors.textOnGold,
+    buttonDisabledBg: AppColors.cardTeal70,
+    buttonDisabledText: AppColors.white40,
   );
 
   static const Map<String, BackgroundPalette> all = {

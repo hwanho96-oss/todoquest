@@ -134,4 +134,7 @@ abstract final class AppDurations {
 
   /// Cloud puff burst at appear / disappear.
   static const Duration dragonPuffDuration = Duration(milliseconds: 550);
+
+  /// Plus-menu bottom sheet slide in / out.
+  static const Duration createMenuSheetDuration = Duration(milliseconds: 250);
 }
