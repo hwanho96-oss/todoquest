@@ -1,10 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
 import '../l10n/app_localizations.dart';
-import '../state/app_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_durations.dart';
 import '../theme/app_spacing.dart';
@@ -18,38 +16,26 @@ import 'task_pages/analysis_page.dart';
 import 'task_pages/expanded_tasks_body.dart';
 import 'task_pages/tasks_page.dart';
 
-/// Top home band for tasks: collapsed PageView or expanded full list.
+/// Collapsed home task band. Pulling down past the threshold starts
+/// [expandController]; the expanded list itself is drawn by [HomeTaskSheet].
 class HomeTaskArea extends StatefulWidget {
-  const HomeTaskArea({
-    super.key,
-    required this.expandProgress,
-  });
+  const HomeTaskArea({super.key, required this.expandController});
 
-  /// 0 = collapsed, 1 = expanded. Updated every animation tick for HomeScreen.
-  final ValueNotifier<double> expandProgress;
+  /// 0 = collapsed, 1 = expanded. Owned by HomeScreen.
+  final AnimationController expandController;
 
   @override
   State<HomeTaskArea> createState() => _HomeTaskAreaState();
 }
 
-class _HomeTaskAreaState extends State<HomeTaskArea>
-    with SingleTickerProviderStateMixin {
+class _HomeTaskAreaState extends State<HomeTaskArea> {
   static const int _pageCount = 3;
   static const int _initialPage = 1;
 
-  late final AnimationController _expandController;
   late final PageController _pageController;
   int _pageIndex = _initialPage;
   int _dotsActivityTick = 0;
   bool _pageSwiping = false;
-  double _dragStartValue = 0;
-
-  /// Settled handle placement. Updated only after expand/collapse finishes so a
-  /// mid-drag rebuild does not unmount the active [GestureDetector].
-  bool _handleAtBottom = false;
-
-  /// True from drag start until the snap animation completes.
-  bool _deferHandlePlacement = false;
 
   /// Current pull-down distance while overscrolling the collapsed list.
   double _pullDistance = 0;
@@ -63,88 +49,36 @@ class _HomeTaskAreaState extends State<HomeTaskArea>
   /// True while the post-threshold spinner runs before expanding.
   bool _pullSpinning = false;
 
-  bool get _expanded => _expandController.value > 0.5;
+  bool get _sheetOpen => widget.expandController.value > 0;
 
   @override
   void initState() {
     super.initState();
-    _expandController = AnimationController(
-      vsync: this,
-      duration: AppDurations.homeSheetExpandDuration,
-      animationBehavior: AnimationBehavior.preserve,
-    )
-      ..addStatusListener(_onExpandStatus)
-      ..addListener(_onExpandTick);
     _pageController = PageController(initialPage: _initialPage);
-    widget.expandProgress.value = _expandController.value;
   }
 
   @override
   void dispose() {
-    _expandController.removeStatusListener(_onExpandStatus);
-    _expandController.removeListener(_onExpandTick);
-    _expandController.dispose();
     _pageController.dispose();
     super.dispose();
   }
 
-  void _onExpandTick() {
-    widget.expandProgress.value = _expandController.value;
-  }
-
-  void _onExpandStatus(AnimationStatus status) {
-    if (_deferHandlePlacement) return;
-    if (status == AnimationStatus.completed) {
-      if (!_handleAtBottom) setState(() => _handleAtBottom = true);
-    } else if (status == AnimationStatus.dismissed) {
-      if (_handleAtBottom) setState(() => _handleAtBottom = false);
-    }
-  }
-
-  void _syncHandlePlacement() {
-    final atBottom = _expandController.isCompleted;
-    if (_handleAtBottom != atBottom) {
-      setState(() => _handleAtBottom = atBottom);
-    }
-  }
-
-  void _setExpandedFlag(bool value) {
-    context.read<AppState>().setHomeTasksExpanded(value);
-  }
-
-  TickerFuture _animateExpand({
-    Duration duration = AppDurations.homeSheetExpandDuration,
-  }) {
-    return _expandController.animateTo(
-      1,
-      duration: duration,
-      curve: AppDurations.homeSheetExpandCurve,
-    );
-  }
-
-  TickerFuture _animateCollapse() {
-    return _expandController.animateBack(
-      0,
-      duration: AppDurations.homeSheetCollapseDuration,
-      curve: AppDurations.homeSheetCollapseCurve,
-    );
-  }
-
   Future<void> _expandFromPull() async {
-    if (_pullSpinning || _expanded) return;
+    if (_pullSpinning || _sheetOpen) return;
     setState(() => _pullSpinning = true);
     await Future<void>.delayed(AppDurations.pullToExpandSpinDuration);
     if (!mounted) return;
-    await _animateExpand();
-    if (!mounted) return;
-    _setExpandedFlag(true);
     setState(() {
       _pullSpinning = false;
       _pullDistance = 0;
       _peakPull = 0;
       _pullResolved = false;
     });
-    _syncHandlePlacement();
+    widget.expandController.animateTo(
+      1,
+      duration: AppDurations.homeSheetExpandDuration,
+      curve: AppDurations.homeSheetExpandCurve,
+    );
   }
 
   void _trackPullDistance(double next) {
@@ -155,7 +89,7 @@ class _HomeTaskAreaState extends State<HomeTaskArea>
   }
 
   void _resolvePullRelease() {
-    if (_pullResolved || _pullSpinning || _expanded) return;
+    if (_pullResolved || _pullSpinning || _sheetOpen) return;
     _pullResolved = true;
     final peak = _peakPull;
     _peakPull = 0;
@@ -164,50 +98,6 @@ class _HomeTaskAreaState extends State<HomeTaskArea>
     } else if (_pullDistance > 0) {
       setState(() => _pullDistance = 0);
     }
-  }
-
-  Future<void> _collapse() async {
-    final tick = _animateCollapse();
-    await tick;
-    if (!mounted) return;
-    _deferHandlePlacement = false;
-    _syncHandlePlacement();
-    _setExpandedFlag(false);
-  }
-
-  void _onHandleDragStart(DragStartDetails details) {
-    _deferHandlePlacement = true;
-    _dragStartValue = _expandController.value;
-  }
-
-  void _onHandleDragUpdate(DragUpdateDetails details, double maxExtent) {
-    if (maxExtent <= 0) return;
-    final delta = details.primaryDelta ?? 0;
-    final next = (_dragStartValue + delta / maxExtent).clamp(0.0, 1.0);
-    _expandController.value = next;
-    _dragStartValue = next;
-  }
-
-  void _onHandleDragEnd(DragEndDetails details) {
-    final velocity = details.primaryVelocity ?? 0;
-    final TickerFuture tick;
-    const snap = AppDurations.homeSheetDragSnapDuration;
-    if (velocity > 400) {
-      tick = _animateExpand(duration: snap);
-    } else if (velocity < -400) {
-      tick = _animateCollapse();
-    } else if (_expandController.value >= 0.5) {
-      tick = _animateExpand(duration: snap);
-    } else {
-      tick = _animateCollapse();
-    }
-
-    tick.whenComplete(() {
-      if (!mounted) return;
-      _deferHandlePlacement = false;
-      _syncHandlePlacement();
-      _setExpandedFlag(_expandController.isCompleted);
-    });
   }
 
   void _onPageSwipeStart() {
@@ -225,7 +115,7 @@ class _HomeTaskAreaState extends State<HomeTaskArea>
   }
 
   bool _onCollapsedScrollNotification(ScrollNotification notification) {
-    if (_expanded || _pullSpinning) return false;
+    if (_sheetOpen || _pullSpinning) return false;
     if (notification.metrics.axis != Axis.vertical) return false;
 
     if (notification is ScrollUpdateNotification) {
@@ -274,33 +164,15 @@ class _HomeTaskAreaState extends State<HomeTaskArea>
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final collapsedHeight = AppSpacing.collapsedTaskAreaHeight(
-          screenHeight,
-        ).clamp(0.0, constraints.maxHeight);
-        // Cyan: sheet bottom y=776, tab bar top y=805 → 29px gap above tab bar.
-        final sheetBottomInset = screenHeight *
-            (AppSpacing.expandedSheetBottomGap / AppSpacing.designHeight);
-        final expandedHeight = (constraints.maxHeight - sheetBottomInset)
+        final collapsedHeight = AppSpacing.collapsedTaskAreaHeight(screenHeight)
             .clamp(0.0, constraints.maxHeight);
-        final expandExtent = expandedHeight - collapsedHeight;
 
-        return AnimatedBuilder(
-          animation: _expandController,
-          builder: (context, _) {
-            final t = _expandController.value;
-            final heightValue = collapsedHeight + expandExtent * t;
-            final showExpanded = t > 0.15;
-
-            final handle = PanelHandle(
-              widthFactor: AppSpacing.handleExpandedWidthFactor,
-              onTap: _collapse,
-              onDragStart: _onHandleDragStart,
-              onDragUpdate: (details) =>
-                  _onHandleDragUpdate(details, expandExtent),
-              onDragEnd: _onHandleDragEnd,
-            );
-
-            final collapsedBody = _CollapsedBody(
+        return Align(
+          alignment: Alignment.topCenter,
+          child: SizedBox(
+            height: collapsedHeight,
+            width: double.infinity,
+            child: _CollapsedBody(
               pageController: _pageController,
               pageIndex: _pageIndex,
               pageCount: _pageCount,
@@ -315,90 +187,164 @@ class _HomeTaskAreaState extends State<HomeTaskArea>
               onPageSwipeStart: _onPageSwipeStart,
               onPageSwipeEnd: _onPageSwipeEnd,
               onScrollNotification: _onCollapsedScrollNotification,
-            );
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
 
-            final body = AnimatedSwitcher(
-              duration: AppDurations.homeSheetBodyFadeDuration,
-              switchInCurve: Curves.easeOut,
-              switchOutCurve: Curves.easeOut,
-              layoutBuilder: (currentChild, previousChildren) {
-                return Stack(
-                  fit: StackFit.expand,
-                  children: <Widget>[
-                    ...previousChildren,
-                    if (currentChild != null) currentChild,
-                  ],
-                );
-              },
-              child: showExpanded
-                  ? const ExpandedTasksBody(key: ValueKey<String>('expanded'))
-                  : KeyedSubtree(
-                      key: const ValueKey<String>('collapsed'),
-                      child: collapsedBody,
-                    ),
-            );
+/// Fullscreen task sheet that drops from the screen top like a notification
+/// shade. Its top edge stays at y=0; only the bottom edge travels
+/// ([fullHeight] × controller value). Content is laid out at full size and
+/// clipped, so it is revealed like a curtain.
+class HomeTaskSheet extends StatefulWidget {
+  const HomeTaskSheet({
+    super.key,
+    required this.controller,
+    required this.fullHeight,
+    required this.topInset,
+  });
 
-            final column = Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Expanded(child: body),
-                if (t > 0 || _handleAtBottom)
-                  Opacity(
-                    opacity: t.clamp(0.0, 1.0),
+  final AnimationController controller;
+
+  /// Sheet height when fully expanded (from y=0).
+  final double fullHeight;
+
+  /// Status-bar height kept as inner padding so content is not covered.
+  final double topInset;
+
+  @override
+  State<HomeTaskSheet> createState() => _HomeTaskSheetState();
+}
+
+class _HomeTaskSheetState extends State<HomeTaskSheet> {
+  /// Keeps the sheet (and its handle detector) mounted while a drag is active
+  /// even if the value touches 0.
+  bool _dragging = false;
+
+  void _collapse() {
+    widget.controller.animateBack(
+      0,
+      duration: AppDurations.homeSheetCollapseDuration,
+      curve: AppDurations.homeSheetCollapseCurve,
+    );
+  }
+
+  void _onDragStart(DragStartDetails details) {
+    widget.controller.stop();
+    setState(() => _dragging = true);
+  }
+
+  void _onDragUpdate(DragUpdateDetails details) {
+    if (widget.fullHeight <= 0) return;
+    final delta = details.primaryDelta ?? 0;
+    widget.controller.value =
+        (widget.controller.value + delta / widget.fullHeight).clamp(0.0, 1.0);
+  }
+
+  void _onDragEnd(DragEndDetails details) {
+    setState(() => _dragging = false);
+    final velocity = details.primaryVelocity ?? 0;
+    final bool open;
+    if (velocity > 400) {
+      open = true;
+    } else if (velocity < -400) {
+      open = false;
+    } else {
+      open = widget.controller.value >= 0.5;
+    }
+    if (open) {
+      widget.controller.animateTo(
+        1,
+        duration: AppDurations.homeSheetDragSnapDuration,
+        curve: AppDurations.homeSheetExpandCurve,
+      );
+    } else {
+      _collapse();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    const handleBlockHeight =
+        AppSpacing.handleHeight + AppSpacing.handleHitPadding * 2;
+    const radius = BorderRadius.vertical(
+      bottom: Radius.circular(AppSpacing.radiusSheetBottom),
+    );
+    final contentHeight =
+        (widget.fullHeight - widget.topInset - handleBlockHeight).clamp(
+          0.0,
+          widget.fullHeight,
+        );
+
+    final content = Padding(
+      padding: EdgeInsets.only(top: widget.topInset),
+      child: SizedBox(
+        height: contentHeight,
+        child: MediaQuery.removePadding(
+          context: context,
+          removeTop: true,
+          child: const ExpandedTasksBody(),
+        ),
+      ),
+    );
+
+    return AnimatedBuilder(
+      animation: widget.controller,
+      child: content,
+      builder: (context, child) {
+        final t = widget.controller.value;
+        if (t <= 0 && !_dragging) return const SizedBox.shrink();
+
+        return Align(
+          alignment: Alignment.topCenter,
+          child: SizedBox(
+            width: double.infinity,
+            height: widget.fullHeight * t,
+            child: ClipRRect(
+              borderRadius: radius,
+              child: Stack(
+                clipBehavior: Clip.hardEdge,
+                children: [
+                  Positioned.fill(
                     child: IgnorePointer(
-                      ignoring: t < 0.15 && !_handleAtBottom,
-                      child: handle,
+                      child: GlassCard(
+                        color: AppColors.sheetFill,
+                        blurSigma: AppSpacing.sheetBlurSigma,
+                        borderRadius: radius,
+                        border: Border.all(
+                          color: AppColors.sheetStroke,
+                          width: 1,
+                        ),
+                        child: const SizedBox.expand(),
+                      ),
                     ),
                   ),
-              ],
-            );
-
-            final sheetRadius = BorderRadius.vertical(
-              bottom: Radius.circular(
-                AppSpacing.radiusSheetBottom * t.clamp(0.0, 1.0),
-              ),
-            );
-
-            return Align(
-              alignment: Alignment.topCenter,
-              child: SizedBox(
-                height: heightValue,
-                width: double.infinity,
-                child: ClipRRect(
-                  borderRadius: sheetRadius,
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      Positioned.fill(
-                        child: IgnorePointer(
-                          child: AnimatedOpacity(
-                            opacity: showExpanded ? 1 : 0,
-                            duration: AppDurations.homeSheetBodyFadeDuration,
-                            curve: Curves.easeOut,
-                            child: GlassCard(
-                              color: AppColors.sheetFill,
-                              blurSigma: AppSpacing.sheetBlurSigma,
-                              borderRadius: const BorderRadius.vertical(
-                                bottom: Radius.circular(
-                                  AppSpacing.radiusSheetBottom,
-                                ),
-                              ),
-                              border: Border.all(
-                                color: AppColors.sheetStroke,
-                                width: 1,
-                              ),
-                              child: const SizedBox.expand(),
-                            ),
-                          ),
-                        ),
-                      ),
-                      column,
-                    ],
+                  Positioned(
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    height: widget.topInset + contentHeight,
+                    child: child!,
                   ),
-                ),
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    child: PanelHandle(
+                      widthFactor: AppSpacing.handleExpandedWidthFactor,
+                      onTap: _collapse,
+                      onDragStart: _onDragStart,
+                      onDragUpdate: _onDragUpdate,
+                      onDragEnd: _onDragEnd,
+                    ),
+                  ),
+                ],
               ),
-            );
-          },
+            ),
+          ),
         );
       },
     );
@@ -536,16 +482,17 @@ class _PullPencilState extends State<_PullPencil>
 
   static final double _scribbleShare =
       AppDurations.pullPencilScribbleDuration.inMilliseconds /
-          (AppDurations.pullPencilScribbleDuration +
-                  AppDurations.pullPencilFadeDuration)
-              .inMilliseconds;
+      (AppDurations.pullPencilScribbleDuration +
+              AppDurations.pullPencilFadeDuration)
+          .inMilliseconds;
 
   @override
   void initState() {
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: AppDurations.pullPencilScribbleDuration +
+      duration:
+          AppDurations.pullPencilScribbleDuration +
           AppDurations.pullPencilFadeDuration,
       animationBehavior: AnimationBehavior.preserve,
     );
@@ -581,8 +528,8 @@ class _PullPencilState extends State<_PullPencil>
     if (!widget.scribbling) {
       final p = widget.progress.clamp(0.0, 1.0);
       if (p <= 0) return const SizedBox.shrink();
-      final scale = AppSpacing.pullIconMinScale +
-          (1 - AppSpacing.pullIconMinScale) * p;
+      final scale =
+          AppSpacing.pullIconMinScale + (1 - AppSpacing.pullIconMinScale) * p;
       return Opacity(
         opacity: p,
         child: Transform.scale(scale: scale, child: icon),

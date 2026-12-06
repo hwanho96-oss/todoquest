@@ -18,7 +18,9 @@ abstract final class AppDurations {
   static const Duration homeSheetExpandDuration = Duration(milliseconds: 2000);
 
   /// Snap after releasing a handle drag (finger-follow part is not animated).
-  static const Duration homeSheetDragSnapDuration = Duration(milliseconds: 1040);
+  static const Duration homeSheetDragSnapDuration = Duration(
+    milliseconds: 1040,
+  );
 
   /// Home task sheet collapse animation.
   static const Duration homeSheetCollapseDuration = Duration(milliseconds: 420);
@@ -28,9 +30,6 @@ abstract final class AppDurations {
 
   /// Curve applied while the home task sheet collapses.
   static const Curve homeSheetCollapseCurve = Curves.easeInOutCubic;
-
-  /// Crossfade when swapping collapsed ↔ expanded sheet body / chrome.
-  static const Duration homeSheetBodyFadeDuration = Duration(milliseconds: 220);
 
   /// How long the page label stays visible after the last horizontal swipe.
   static const Duration pageLabelHideDelay = Duration(seconds: 2);
@@ -60,7 +59,9 @@ abstract final class AppDurations {
   static const Duration speechBubbleFadeDuration = Duration(milliseconds: 500);
 
   /// Fade-in duration for speech bubbles.
-  static const Duration speechBubbleAppearDuration = Duration(milliseconds: 150);
+  static const Duration speechBubbleAppearDuration = Duration(
+    milliseconds: 150,
+  );
 
   /// Party bounce jump (decaying ball bounces), one set.
   static const Duration partyBounceDuration = Duration(milliseconds: 1500);
