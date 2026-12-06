@@ -103,19 +103,19 @@ abstract final class AppSpacing {
 
   static const double _cardMaxHeightFactor =
       cardCompletedHeightFactor > cardHeightFactor
-          ? cardCompletedHeightFactor
-          : cardHeightFactor;
+      ? cardCompletedHeightFactor
+      : cardHeightFactor;
   static const double _cardMinHeightFactor =
       cardCompletedHeightFactor < cardHeightFactor
-          ? cardCompletedHeightFactor
-          : cardHeightFactor;
+      ? cardCompletedHeightFactor
+      : cardHeightFactor;
 
   /// Collapsed revolver viewport: tallest card pair + 1 gap + bottom slack,
   /// so any snap position shows two whole cards.
   static const double collapsedTaskListHeightFactor =
       2 * _cardMaxHeightFactor +
-          cardGapCollapsedFactor +
-          revolverBottomSlackFactor;
+      cardGapCollapsedFactor +
+      revolverBottomSlackFactor;
 
   /// Normalized |d| of the two fully-visible rest cards in the collapsed band.
   ///
@@ -123,7 +123,7 @@ abstract final class AppSpacing {
   /// 1 − card / viewport. Both rest cards stay flat (no tilt / fade).
   static const double revolverRestDistance =
       (collapsedTaskListHeightFactor - _cardMinHeightFactor) /
-          collapsedTaskListHeightFactor;
+      collapsedTaskListHeightFactor;
 
   /// Max vertical scale drop at the viewport edge (e = 1).
   static const double revolverMaxScaleDrop = 0.28;
@@ -241,8 +241,7 @@ abstract final class AppSpacing {
       (346 - statusBarDesignHeight) / safeCanvasDesignHeight;
   static const double chapterWidthFactor = 154 / designWidth;
   static const double chapterHeightFactor = 30.75 / designHeight;
-  static const double chapterHeightSafeFactor =
-      30.75 / safeCanvasDesignHeight;
+  static const double chapterHeightSafeFactor = 30.75 / safeCanvasDesignHeight;
 
   /// Chapter pill padding [top, right, bottom, left].
   static const double chapterPaddingTop = 6;
@@ -326,8 +325,7 @@ abstract final class AppSpacing {
   /// Alpha bbox (250, 237)–(1299, 833); scale = min(122/1050, 134/597)
   /// so the visible trio matches cyan ~122×134, center x=193, feet y=584.
   static const double _partyFitScale = 122 / 1050;
-  static const double _partyBoxLeft =
-      193 - ((250 + 1299) / 2) * _partyFitScale;
+  static const double _partyBoxLeft = 193 - ((250 + 1299) / 2) * _partyFitScale;
   static const double _partyBoxTop = 584 - 833 * _partyFitScale;
   static const double _partyBoxWidth = 1535 * _partyFitScale;
   static const double _partyBoxHeight = 1024 * _partyFitScale;
@@ -366,13 +364,16 @@ abstract final class AppSpacing {
   static const double partyBeobaekAspect = 248 / 204;
   static const double partyHwanoAspect = 388 / 597;
 
-  static const double partySeonghiWidthFactor = partySeonghiHeightFactor *
+  static const double partySeonghiWidthFactor =
+      partySeonghiHeightFactor *
       partySeonghiAspect *
       (_partyBoxHeight / _partyBoxWidth);
-  static const double partyBeobaekWidthFactor = partyBeobaekHeightFactor *
+  static const double partyBeobaekWidthFactor =
+      partyBeobaekHeightFactor *
       partyBeobaekAspect *
       (_partyBoxHeight / _partyBoxWidth);
-  static const double partyHwanoWidthFactor = partyHwanoHeightFactor *
+  static const double partyHwanoWidthFactor =
+      partyHwanoHeightFactor *
       partyHwanoAspect *
       (_partyBoxHeight / _partyBoxWidth);
 
@@ -407,11 +408,17 @@ abstract final class AppSpacing {
   /// Local X of the bubble tail tip (pixel-art recipe).
   static const double speechBubbleTailTipX = 10;
 
-  /// Design height of a one-line bubble (26px box + 4px tail).
-  static const double speechBubbleDesignHeight = 30;
+  /// Design height of the bubble tail below the box.
+  static const double speechBubbleTailDesignHeight = 4;
 
-  /// Extra design height per additional bubble line.
-  static const double speechBubbleExtraLineDesignHeight = 14;
+  /// Design padding between box top and the first text line.
+  static const double speechBubblePadTopDesign = 4;
+
+  /// Design padding between the last text line and box bottom (tail excluded).
+  static const double speechBubblePadBottomDesign = 8;
+
+  /// Design horizontal padding inside the box.
+  static const double speechBubblePadHDesign = 10;
 
   /// Party jump amplitude as a fraction of party box height (design 10px).
   static const double partyJumpHeightFactor = 10 / _partyBoxHeight;
