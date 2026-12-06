@@ -98,6 +98,7 @@ class _PartyCharacterGroupState extends State<PartyCharacterGroup>
     return AnimationController(
       vsync: this,
       duration: AppDurations.partyBounceDuration,
+      animationBehavior: AnimationBehavior.preserve,
     );
   }
 
@@ -138,7 +139,8 @@ class _PartyCharacterGroupState extends State<PartyCharacterGroup>
   }) {
     _hideTimer?.cancel();
     final repeats = bounceRepeats < 1 ? 1 : bounceRepeats;
-    final jumpDuration = AppDurations.partyBounceDuration * repeats;
+    final jumpDuration = AppDurations.partyBounceDuration * repeats +
+        AppDurations.partyBounceRestDuration * (repeats - 1);
     setState(() {
       _humanLines = humanLines;
       _catLine = catLine ?? '';
@@ -169,15 +171,24 @@ class _PartyCharacterGroupState extends State<PartyCharacterGroup>
     });
   }
 
-  /// Maps controller 0…1 across [_bounceRepeats] sets onto one-set 0…1.
+  /// Maps controller 0…1 across [_bounceRepeats] sets (with landed rests
+  /// between them) onto one-set 0…1.
   ///
-  /// Set boundaries land at offset 0 ([partyBounceOffset] at 0 and 1).
+  /// Rests return 1.0, which lands at offset 0 ([partyBounceOffset] at 1).
   double _bounceSetT(double controllerValue) {
     final repeats = _bounceRepeats;
     if (repeats <= 1) return controllerValue;
-    final scaled = controllerValue.clamp(0.0, 1.0) * repeats;
-    if (scaled >= repeats) return 1.0;
-    return scaled - scaled.floorToDouble();
+    final setMs = AppDurations.partyBounceDuration.inMilliseconds;
+    final restMs = AppDurations.partyBounceRestDuration.inMilliseconds;
+    final totalMs = setMs * repeats + restMs * (repeats - 1);
+    if (setMs <= 0 || totalMs <= 0) return 1.0;
+    final elapsed = controllerValue.clamp(0.0, 1.0) * totalMs;
+    final cycleMs = setMs + restMs;
+    final index = (elapsed / cycleMs).floor();
+    if (index >= repeats) return 1.0;
+    final local = elapsed - index * cycleMs;
+    if (local >= setMs) return 1.0;
+    return local / setMs;
   }
 
   @override

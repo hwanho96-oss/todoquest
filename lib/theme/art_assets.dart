@@ -44,6 +44,9 @@ abstract final class ArtAssets {
   static const String iconBook = 'assets/icons/icon_book.png';
   static const String iconSparkleGold = 'assets/icons/icon_sparkle_gold.png';
 
+  /// Pull-to-expand indicator on the collapsed task list (80×80).
+  static const String iconPencil = 'assets/icons/icon_pencil.png';
+
   /// Header wordmark only (no check mark).
   static const String logoTodoquestWordmark =
       'assets/icons/logo_todoquest_wordmark.png';

@@ -1,4 +1,5 @@
-import 'package:flutter/cupertino.dart' show CupertinoActivityIndicator;
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -7,9 +8,11 @@ import '../state/app_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_durations.dart';
 import '../theme/app_spacing.dart';
+import '../theme/art_assets.dart';
 import 'glass_card.dart';
 import 'page_dots.dart';
 import 'panel_handle.dart';
+import 'safe_asset_image.dart';
 import 'task_pages/all_tasks_page.dart';
 import 'task_pages/analysis_page.dart';
 import 'task_pages/expanded_tasks_body.dart';
@@ -68,6 +71,7 @@ class _HomeTaskAreaState extends State<HomeTaskArea>
     _expandController = AnimationController(
       vsync: this,
       duration: AppDurations.homeSheetExpandDuration,
+      animationBehavior: AnimationBehavior.preserve,
     )
       ..addStatusListener(_onExpandStatus)
       ..addListener(_onExpandTick);
@@ -108,10 +112,12 @@ class _HomeTaskAreaState extends State<HomeTaskArea>
     context.read<AppState>().setHomeTasksExpanded(value);
   }
 
-  TickerFuture _animateExpand() {
+  TickerFuture _animateExpand({
+    Duration duration = AppDurations.homeSheetExpandDuration,
+  }) {
     return _expandController.animateTo(
       1,
-      duration: AppDurations.homeSheetExpandDuration,
+      duration: duration,
       curve: AppDurations.homeSheetExpandCurve,
     );
   }
@@ -185,12 +191,13 @@ class _HomeTaskAreaState extends State<HomeTaskArea>
   void _onHandleDragEnd(DragEndDetails details) {
     final velocity = details.primaryVelocity ?? 0;
     final TickerFuture tick;
+    const snap = AppDurations.homeSheetDragSnapDuration;
     if (velocity > 400) {
-      tick = _animateExpand();
+      tick = _animateExpand(duration: snap);
     } else if (velocity < -400) {
       tick = _animateCollapse();
     } else if (_expandController.value >= 0.5) {
-      tick = _animateExpand();
+      tick = _animateExpand(duration: snap);
     } else {
       tick = _animateCollapse();
     }
@@ -431,7 +438,9 @@ class _CollapsedBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final threshold = AppSpacing.pullToExpandThreshold;
     final pullProgress = (pullDistance / threshold).clamp(0.0, 1.0);
-    final showSpinner = pullSpinning || pullDistance > 0.5;
+    final showPencil = pullSpinning || pullDistance > 0;
+    final pencilSize =
+        MediaQuery.sizeOf(context).width * AppSpacing.pullIconSize;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -466,24 +475,24 @@ class _CollapsedBody extends StatelessWidget {
                     ],
                   ),
                 ),
-                if (showSpinner)
+                if (showPencil)
                   Positioned(
                     top: 0,
                     left: 0,
                     right: 0,
                     child: IgnorePointer(
                       child: SizedBox(
-                        // Keep full threshold height while spinning so the
+                        // Keep full threshold height while scribbling so the
                         // spring-back does not collapse the indicator.
                         height: pullSpinning
                             ? threshold
                             : threshold * pullProgress.clamp(0.35, 1.0),
                         child: Center(
-                          child: pullSpinning
-                              ? const CupertinoActivityIndicator()
-                              : CupertinoActivityIndicator.partiallyRevealed(
-                                  progress: pullProgress,
-                                ),
+                          child: _PullPencil(
+                            progress: pullProgress,
+                            scribbling: pullSpinning,
+                            size: pencilSize,
+                          ),
                         ),
                       ),
                     ),
@@ -500,6 +509,113 @@ class _CollapsedBody extends StatelessWidget {
           isSwiping: isPageSwiping,
         ),
       ],
+    );
+  }
+}
+
+/// Pull-to-expand pencil: fades / grows with [progress], then scribbles
+/// side to side and fades out once [scribbling] starts.
+class _PullPencil extends StatefulWidget {
+  const _PullPencil({
+    required this.progress,
+    required this.scribbling,
+    required this.size,
+  });
+
+  final double progress;
+  final bool scribbling;
+  final double size;
+
+  @override
+  State<_PullPencil> createState() => _PullPencilState();
+}
+
+class _PullPencilState extends State<_PullPencil>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+
+  static final double _scribbleShare =
+      AppDurations.pullPencilScribbleDuration.inMilliseconds /
+          (AppDurations.pullPencilScribbleDuration +
+                  AppDurations.pullPencilFadeDuration)
+              .inMilliseconds;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: AppDurations.pullPencilScribbleDuration +
+          AppDurations.pullPencilFadeDuration,
+      animationBehavior: AnimationBehavior.preserve,
+    );
+    if (widget.scribbling) _controller.forward();
+  }
+
+  @override
+  void didUpdateWidget(_PullPencil oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.scribbling && !oldWidget.scribbling) {
+      _controller.forward(from: 0);
+    } else if (!widget.scribbling && oldWidget.scribbling) {
+      _controller.reset();
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final icon = SafeAssetImage(
+      assetPath: ArtAssets.iconPencil,
+      label: 'pencil',
+      width: widget.size,
+      height: widget.size,
+      fit: BoxFit.contain,
+    );
+
+    if (!widget.scribbling) {
+      final p = widget.progress.clamp(0.0, 1.0);
+      if (p <= 0) return const SizedBox.shrink();
+      final scale = AppSpacing.pullIconMinScale +
+          (1 - AppSpacing.pullIconMinScale) * p;
+      return Opacity(
+        opacity: p,
+        child: Transform.scale(scale: scale, child: icon),
+      );
+    }
+
+    return AnimatedBuilder(
+      animation: _controller,
+      child: icon,
+      builder: (context, child) {
+        final v = _controller.value;
+        if (v >= 1) return const SizedBox.shrink();
+        final scribbleT = (v / _scribbleShare).clamp(0.0, 1.0);
+        final fadeT = _scribbleShare >= 1
+            ? 0.0
+            : ((v - _scribbleShare) / (1 - _scribbleShare)).clamp(0.0, 1.0);
+        final wave = math.sin(
+          scribbleT * math.pi * 2 * AppDurations.pullPencilScribbleCount,
+        );
+        return Opacity(
+          opacity: 1 - fadeT,
+          child: Transform.translate(
+            offset: Offset(
+              wave * widget.size * AppSpacing.pullPencilScribbleShiftFactor,
+              0,
+            ),
+            child: Transform.rotate(
+              angle: wave * AppSpacing.pullPencilScribbleAngle,
+              child: child,
+            ),
+          ),
+        );
+      },
     );
   }
 }

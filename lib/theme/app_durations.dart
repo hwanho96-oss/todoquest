@@ -2,11 +2,23 @@ import 'package:flutter/animation.dart';
 
 /// Duration and curve tokens used across motion in the app.
 abstract final class AppDurations {
-  /// How long the pull spinner keeps spinning before the sheet expands.
+  /// How long the pull pencil scribbles before the sheet expands.
   static const Duration pullToExpandSpinDuration = Duration(milliseconds: 400);
 
-  /// Home task sheet expand animation.
-  static const Duration homeSheetExpandDuration = Duration(milliseconds: 1040);
+  /// Pull pencil side-to-side scribble (runs during [pullToExpandSpinDuration]).
+  static const Duration pullPencilScribbleDuration = pullToExpandSpinDuration;
+
+  /// Pull pencil fade-out after the scribble.
+  static const Duration pullPencilFadeDuration = Duration(milliseconds: 160);
+
+  /// Number of left-right strokes in one pencil scribble.
+  static const int pullPencilScribbleCount = 3;
+
+  /// Home task sheet auto expand (tap / pull release).
+  static const Duration homeSheetExpandDuration = Duration(milliseconds: 3000);
+
+  /// Snap after releasing a handle drag (finger-follow part is not animated).
+  static const Duration homeSheetDragSnapDuration = Duration(milliseconds: 1040);
 
   /// Home task sheet collapse animation.
   static const Duration homeSheetCollapseDuration = Duration(milliseconds: 420);
@@ -51,7 +63,10 @@ abstract final class AppDurations {
   static const Duration speechBubbleAppearDuration = Duration(milliseconds: 150);
 
   /// Party bounce jump (decaying ball bounces), one set.
-  static const Duration partyBounceDuration = Duration(milliseconds: 1000);
+  static const Duration partyBounceDuration = Duration(milliseconds: 1500);
+
+  /// Landed pause between bounce sets (none after the last set).
+  static const Duration partyBounceRestDuration = Duration(milliseconds: 500);
 
   /// Number of decaying bounces in a party jump set.
   static const int partyBounceCount = 3;
@@ -102,7 +117,7 @@ abstract final class AppDurations {
   static const Duration dragonFlightDuration = Duration(seconds: 10);
 
   /// Curve for the flight progress along the arc.
-  static const Curve dragonFlightCurve = Curves.easeInOut;
+  static const Curve dragonFlightCurve = Curves.linear;
 
   /// Minimum idle time between flights.
   static const Duration dragonAppearMinInterval = Duration(seconds: 60);

@@ -141,6 +141,18 @@ abstract final class AppSpacing {
   /// (≈48 overscroll ≈ 140px of finger drag).
   static const double pullToExpandThreshold = 48;
 
+  /// Pull pencil icon size as a fraction of screen width (~28 / 402).
+  static const double pullIconSize = 28 / designWidth;
+
+  /// Pencil scale at the first pixel of pull (grows to 1 at the threshold).
+  static const double pullIconMinScale = 0.8;
+
+  /// Max pencil tilt while scribbling (radians).
+  static const double pullPencilScribbleAngle = 0.35;
+
+  /// Side-to-side scribble shift as a fraction of the icon size.
+  static const double pullPencilScribbleShiftFactor = 0.18;
+
   /// Sheet content left inset (29 / 402).
   static const double sheetContentLeftFactor = 29 / designWidth;
 
@@ -270,11 +282,13 @@ abstract final class AppSpacing {
   static const double dragonMaxTilt = 0.22;
 
   /// Quadratic flight path as fractions of the scene size.
-  static const double dragonPathStartXFactor = 0.06;
+  ///
+  /// Start / end X sit off-screen by [dragonPathOffscreenWidths] dragon
+  /// widths; peak X is the midpoint so horizontal speed stays constant.
+  static const double dragonPathOffscreenWidths = 1.0;
   static const double dragonPathStartYFactor = 0.36;
-  static const double dragonPathPeakXFactor = 0.40;
+  static const double dragonPathPeakXFactor = 0.5;
   static const double dragonPathPeakYFactor = 0.28;
-  static const double dragonPathEndXFactor = 0.82;
   static const double dragonPathEndYFactor = 0.38;
 
   /// Cloud puff burst around appear / disappear.
