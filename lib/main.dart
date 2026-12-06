@@ -32,5 +32,6 @@ Future<void> main() async {
     DeviceOrientation.portraitDown,
   ]);
 
-  runApp(TodoquestApp(appState: appState));
+  WidgetsBinding.instance.deferFirstFrame();
+  runApp(TodoquestApp(appState: appState, firstFrameDeferred: true));
 }

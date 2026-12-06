@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/physics.dart';
 
 import '../state/task_item.dart';
 import '../theme/app_spacing.dart';
@@ -129,7 +128,7 @@ class _RevolverListState extends State<RevolverList> {
             final matrix = Matrix4.identity()
               ..setEntry(3, 2, AppSpacing.revolverPerspective)
               ..rotateX(rotateX)
-              ..scale(scaleX, scaleY);
+              ..scaleByDouble(scaleX, scaleY, scaleX, 1.0);
 
             return Opacity(
               opacity: opacity.clamp(0.0, 1.0),

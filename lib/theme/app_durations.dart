@@ -156,4 +156,7 @@ abstract final class AppDurations {
 
   /// Repaint interval of a running goal stopwatch label.
   static const Duration goalTimerTick = Duration(seconds: 1);
+
+  /// Max wait for startup image precache before the first frame is shown.
+  static const Duration startupPrecacheTimeout = Duration(seconds: 3);
 }

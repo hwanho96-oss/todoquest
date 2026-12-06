@@ -128,6 +128,21 @@ abstract final class ArtAssets {
     return _characters[id] ?? 'assets/characters/$id.png';
   }
 
+  /// Images visible on the first home frame; precached before it is drawn.
+  static List<String> startupImages(String backgroundId, String islandId) {
+    return [
+      background(backgroundId),
+      cloudLayerPath,
+      island(islandId),
+      ..._characters.values,
+      tabHome,
+      tabCharacter,
+      tabAnalysis,
+      tabSettings,
+      iconPlusWood,
+    ];
+  }
+
   /// Character foot / anchor on the island, as fractions of island size (0–1).
   ///
   /// `(0, 0)` is the island's top-left; `(1, 1)` is bottom-right.

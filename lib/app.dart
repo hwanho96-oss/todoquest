@@ -15,6 +15,8 @@ import 'screens/settings/settings_screen.dart';
 import 'screens/stats/stats_screen.dart';
 import 'state/app_state.dart';
 import 'theme/app_colors.dart';
+import 'theme/app_durations.dart';
+import 'theme/art_assets.dart';
 import 'theme/background_palette.dart';
 import 'widgets/main_shell.dart';
 import 'widgets/mobile_frame.dart';
@@ -117,9 +119,17 @@ TimePickerThemeData _timePickerTheme(BackgroundPalette palette) {
 }
 
 class TodoquestApp extends StatefulWidget {
-  const TodoquestApp({super.key, required this.appState});
+  const TodoquestApp({
+    super.key,
+    required this.appState,
+    this.firstFrameDeferred = false,
+  });
 
   final AppState appState;
+
+  /// True when the caller ran `deferFirstFrame()`; the app then releases the
+  /// first frame after startup images are precached (or time out).
+  final bool firstFrameDeferred;
 
   @override
   State<TodoquestApp> createState() => _TodoquestAppState();
@@ -127,6 +137,43 @@ class TodoquestApp extends StatefulWidget {
 
 class _TodoquestAppState extends State<TodoquestApp> {
   late final GoRouter _router = createRouter();
+  bool _precacheStarted = false;
+  bool _firstFrameAllowed = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_precacheStarted || !widget.firstFrameDeferred) return;
+    _precacheStarted = true;
+    _precacheStartupImages();
+  }
+
+  Future<void> _precacheStartupImages() async {
+    final paletteId = widget.appState.palette.id;
+    final paths = ArtAssets.startupImages(
+      paletteId.isEmpty ? ArtAssets.defaultBackgroundId : paletteId,
+      widget.appState.islandId,
+    );
+    final loads = paths.map(
+      (path) => precacheImage(
+        AssetImage(path),
+        context,
+        onError: (error, stackTrace) {},
+      ),
+    );
+    try {
+      await Future.wait(loads).timeout(AppDurations.startupPrecacheTimeout);
+    } catch (_) {
+      // Timeout: show whatever has loaded rather than block startup.
+    }
+    _allowFirstFrame();
+  }
+
+  void _allowFirstFrame() {
+    if (_firstFrameAllowed) return;
+    _firstFrameAllowed = true;
+    WidgetsBinding.instance.allowFirstFrame();
+  }
 
   @override
   Widget build(BuildContext context) {
