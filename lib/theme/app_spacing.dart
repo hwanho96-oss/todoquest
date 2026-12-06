@@ -641,6 +641,12 @@ abstract final class AppSpacing {
   /// Gap between a form row and the small hint text under it (repeat rule).
   static const double formHintGap = 6;
 
+  /// Weekly repeat weekday chip height.
+  static const double formWeekdayChipHeight = 36;
+
+  /// Gap between weekday chips (and above the chip row).
+  static const double formWeekdayChipGap = 4;
+
   /// Primary button height.
   static const double formButtonHeight = 56;
 

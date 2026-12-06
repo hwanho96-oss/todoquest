@@ -11,6 +11,7 @@ class TaskDraft {
     required this.date,
     this.time,
     this.repeatKind = TaskRepeatKind.none,
+    this.weekDays = const [],
     this.tag,
   });
 
@@ -24,5 +25,8 @@ class TaskDraft {
   final TimeOfDay? time;
 
   final TaskRepeatKind repeatKind;
+
+  /// Weekly repeat days, [DateTime.weekday] values (1=Mon … 7=Sun).
+  final List<int> weekDays;
   final TaskTag? tag;
 }

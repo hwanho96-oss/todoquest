@@ -35,6 +35,7 @@ void main() {
     TaskRepeatKind kind = TaskRepeatKind.none,
     TimeOfDay? time,
     List<String> checklist = const [],
+    List<int> weekDays = const [],
   }) {
     state.addTask(
       TaskDraft(
@@ -43,6 +44,7 @@ void main() {
         date: date,
         time: time,
         repeatKind: kind,
+        weekDays: weekDays,
       ),
     );
   }
@@ -75,6 +77,26 @@ void main() {
     add('D', DateTime(2026, 12, 3), kind: TaskRepeatKind.weekly);
     expect(visibleOn('D', DateTime(2026, 12, 10)), isTrue);
     expect(visibleOn('D', DateTime(2026, 12, 4)), isFalse);
+  });
+
+  test('weekly Tue/Thu/Sat from Tue 12/1', () {
+    add(
+      'W',
+      DateTime(2026, 12, 1),
+      kind: TaskRepeatKind.weekly,
+      weekDays: [6, 2, 4, 4],
+    );
+    expect(visibleOn('W', DateTime(2026, 12, 3)), isTrue);
+    expect(visibleOn('W', DateTime(2026, 12, 4)), isFalse);
+    expect(visibleOn('W', DateTime(2026, 12, 5)), isTrue);
+    expect(visibleOn('W', DateTime(2026, 12, 8)), isTrue);
+    expect(visibleOn('W', DateTime(2026, 11, 28)), isFalse);
+  });
+
+  test('weekly Tue only from Thu 12/3 starts on the next Tuesday', () {
+    add('T', DateTime(2026, 12, 3), kind: TaskRepeatKind.weekly, weekDays: [2]);
+    expect(visibleOn('T', DateTime(2026, 12, 3)), isFalse);
+    expect(visibleOn('T', DateTime(2026, 12, 8)), isTrue);
   });
 
   test('(e) monthly from 12/6: 1/6 yes, 1/7 no', () {

@@ -3,7 +3,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/app_rules.dart';
 import '../core/day_clock.dart';
-import '../core/task_recurrence.dart';
 import '../models/task_draft.dart';
 import '../models/task_repeat.dart';
 import '../theme/art_assets.dart';
@@ -95,9 +94,7 @@ class AppState extends ChangeNotifier {
   List<TaskItem> _todayTasks() {
     final today = dayClock.today();
     _rolloverIfNeeded(today);
-    return _tasks
-        .where((t) => occursOn(t.repeatKind, t.date, today, dayClock))
-        .toList();
+    return _tasks.where((t) => t.isDueOn(today, dayClock)).toList();
   }
 
   /// Resets repeating tasks when the quest-day changes. No notify (getter).
@@ -162,6 +159,7 @@ class AppState extends ChangeNotifier {
         hasTime: time != null,
         date: date,
         repeatKind: draft.repeatKind,
+        weekDays: List.unmodifiable(draft.weekDays),
         checklist: List.unmodifiable(draft.checklist),
         tagId: draft.tag?.id,
         goldReward: AppRules.defaultTaskGold,

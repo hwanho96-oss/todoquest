@@ -34,6 +34,7 @@ class _CreateScreenState extends State<CreateScreen> {
   late DateTime _date;
   TimeOfDay? _time;
   TaskRepeatKind _repeatKind = TaskRepeatKind.none;
+  List<int> _weekDays = const [];
   TaskTag? _tag;
 
   @override
@@ -97,6 +98,7 @@ class _CreateScreenState extends State<CreateScreen> {
       date: _date,
       time: _time,
       repeatKind: _repeatKind,
+      weekDays: _repeatKind == TaskRepeatKind.weekly ? _weekDays : const [],
       tag: _tag,
     );
     context.read<AppState>().addTask(draft);
@@ -197,7 +199,9 @@ class _CreateScreenState extends State<CreateScreen> {
           child: RepeatSelectField(
             kind: _repeatKind,
             date: _date,
+            weekDays: _weekDays,
             onChanged: (kind) => setState(() => _repeatKind = kind),
+            onWeekDaysChanged: (days) => setState(() => _weekDays = days),
           ),
         ),
         FormSection(

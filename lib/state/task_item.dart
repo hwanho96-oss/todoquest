@@ -1,3 +1,5 @@
+import '../core/day_clock.dart';
+import '../core/task_recurrence.dart';
 import '../models/task_repeat.dart';
 
 /// A single todo / routine entry shown on the home task panel.
@@ -13,6 +15,7 @@ class TaskItem {
     this.hasTime = true,
     DateTime? date,
     this.repeatKind = TaskRepeatKind.none,
+    this.weekDays = const [],
     this.checklist = const [],
     this.tagId,
   }) : date = DateTime(
@@ -34,6 +37,9 @@ class TaskItem {
   final DateTime date;
 
   final TaskRepeatKind repeatKind;
+
+  /// Weekly repeat days (1=Mon … 7=Sun). Empty means [date]'s weekday only.
+  final List<int> weekDays;
   final List<String> checklist;
 
   /// Persisted [TaskTag.id], or null when untagged.
@@ -48,4 +54,8 @@ class TaskItem {
 
   /// Display-only subtitle under the time. Not persisted; no editor yet.
   final String? memo;
+
+  /// Whether this task is scheduled on [day] per its repeat rule.
+  bool isDueOn(DateTime day, DayClock clock) =>
+      occursOn(repeatKind, date, day, clock, weekDays: weekDays);
 }
