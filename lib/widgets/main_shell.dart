@@ -7,7 +7,6 @@ import '../state/app_state.dart';
 import '../theme/app_spacing.dart';
 import '../theme/art_assets.dart';
 import 'app_tab_bar.dart';
-import 'island_select_dim.dart';
 import 'safe_asset_image.dart';
 
 /// Bottom-tab shell: Home, Character, Stats, Settings.
@@ -51,10 +50,7 @@ class MainShell extends StatelessWidget {
       padding: media.padding.copyWith(bottom: tabOccupied),
     );
 
-    Widget branch = MediaQuery(
-      data: branchMedia,
-      child: navigationShell,
-    );
+    Widget branch = MediaQuery(data: branchMedia, child: navigationShell);
 
     // Non-home branches don't draw a full-bleed scene; keep content above the pill.
     if (!isHome) {
@@ -89,10 +85,7 @@ class MainShell extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           // Pause home sky/island animations while another tab is selected.
-          TickerMode(
-            enabled: isHome,
-            child: branch,
-          ),
+          TickerMode(enabled: isHome, child: branch),
           Positioned(
             left: tabLeft,
             width: tabWidth,
@@ -113,10 +106,6 @@ class MainShell extends StatelessWidget {
                       l10n.tabSettings,
                     ],
                   ),
-                ),
-                IslandSelectDim(
-                  visible: selecting,
-                  absorbPointers: true,
                 ),
               ],
             ),

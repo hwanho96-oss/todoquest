@@ -9,12 +9,16 @@ class IslandSelectDim extends StatelessWidget {
     super.key,
     required this.visible,
     this.absorbPointers = false,
+    this.onEnd,
   });
 
   final bool visible;
 
-  /// When true, blocks hits while [visible] (e.g. over the tab bar).
+  /// When true, blocks hits while [visible].
   final bool absorbPointers;
+
+  /// Called when a fade in / out finishes.
+  final VoidCallback? onEnd;
 
   @override
   Widget build(BuildContext context) {
@@ -23,6 +27,7 @@ class IslandSelectDim extends StatelessWidget {
       child: AnimatedOpacity(
         opacity: visible ? 1 : 0,
         duration: AppDurations.islandSelectDimDuration,
+        onEnd: onEnd,
         child: const ColoredBox(color: AppColors.islandSelectDim),
       ),
     );
