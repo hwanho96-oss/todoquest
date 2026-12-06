@@ -754,4 +754,30 @@ abstract final class AppSpacing {
 
   /// Date picker overlay scale at the start of its entrance.
   static const double appDatePickerStartScale = 0.95;
+
+  // --- Stats tab ---
+
+  /// Gap below SafeArea before the stats calendar card.
+  static const double statsTopGap = 12;
+
+  /// Gap between the calendar, the results title and result cards.
+  static const double statsSectionGap = 12;
+
+  /// Gap between rows inside a goal result card.
+  static const double statsCardRowGap = 8;
+
+  /// "Achieved!" pill height.
+  static const double statsAchievedPillHeight = 24;
+
+  /// Start / stop stopwatch button height (matches round buttons).
+  static const double statsTimerButtonHeight = 36;
+
+  /// Start / stop stopwatch button horizontal padding.
+  static const double statsTimerButtonPaddingH = 12;
+
+  /// Gap between − / + / stopwatch controls.
+  static const double statsControlGap = 8;
+
+  /// Bundle picker sheet row height (name + count / tag line).
+  static const double statsBundleRowHeight = 60;
 }

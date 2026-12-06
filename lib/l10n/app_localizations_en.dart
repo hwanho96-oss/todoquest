@@ -292,4 +292,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bundleMinutes => 'min';
+
+  @override
+  String get statsSelectBundle => 'Choose bundle';
+
+  @override
+  String get statsPickBundleHint => 'Pick a goal bundle';
+
+  @override
+  String get statsPickBundleBody => 'Choose one from \'Choose bundle\' above';
+
+  @override
+  String get statsResultsTitle => 'Results';
+
+  @override
+  String get statsNoBundles =>
+      'Goal bundles you create with + will show up here';
+
+  @override
+  String get statsThisWeek => 'This week';
+
+  @override
+  String get statsThisMonth => 'This month';
+
+  @override
+  String get statsAchieved => 'Achieved!';
+
+  @override
+  String statsItemCount(int count) {
+    return '$count items';
+  }
+
+  @override
+  String get statsTimerStart => 'Start';
+
+  @override
+  String get statsTimerStop => 'Stop';
+
+  @override
+  String get a11yDecrease => 'Decrease';
+
+  @override
+  String get a11yIncrease => 'Increase';
 }

@@ -292,4 +292,45 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get bundleMinutes => '分';
+
+  @override
+  String get statsSelectBundle => '目標セットを選択';
+
+  @override
+  String get statsPickBundleHint => '目標セットを選んでください';
+
+  @override
+  String get statsPickBundleBody => '上の「目標セットを選択」から選んでください';
+
+  @override
+  String get statsResultsTitle => '結果';
+
+  @override
+  String get statsNoBundles => '+ で作った目標セットがここに表示されます';
+
+  @override
+  String get statsThisWeek => '今週';
+
+  @override
+  String get statsThisMonth => '今月';
+
+  @override
+  String get statsAchieved => '達成！';
+
+  @override
+  String statsItemCount(int count) {
+    return '$count項目';
+  }
+
+  @override
+  String get statsTimerStart => '開始';
+
+  @override
+  String get statsTimerStop => '停止';
+
+  @override
+  String get a11yDecrease => '減らす';
+
+  @override
+  String get a11yIncrease => '増やす';
 }

@@ -8,6 +8,7 @@ import '../models/task_repeat.dart';
 import '../theme/art_assets.dart';
 import '../theme/background_palette.dart';
 import 'goal_bundle_store.dart';
+import 'goal_record_store.dart';
 import 'sample_tasks.dart';
 import 'task_item.dart';
 
@@ -19,10 +20,11 @@ const _prefFirstLaunchDay = 'first_launch_day';
 const _prefGoldGoal = 'gold_goal';
 
 /// Root app state. Screens read the current [BackgroundPalette] from here.
-class AppState extends ChangeNotifier with GoalBundleStore {
+class AppState extends ChangeNotifier with GoalBundleStore, GoalRecordStore {
   AppState({this._prefs, this.dayClock = const DayClock()});
 
   SharedPreferences? _prefs;
+  @override
   final DayClock dayClock;
 
   String _backgroundId = BackgroundPalettes.defaultId;

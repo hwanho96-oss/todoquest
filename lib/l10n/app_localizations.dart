@@ -629,6 +629,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'min'**
   String get bundleMinutes;
+
+  /// Stats tab: calendar header pill that opens the goal bundle picker
+  ///
+  /// In en, this message translates to:
+  /// **'Choose bundle'**
+  String get statsSelectBundle;
+
+  /// Stats tab: calendar hint when no bundle is selected
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a goal bundle'**
+  String get statsPickBundleHint;
+
+  /// Stats tab: results area message when no bundle is selected
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one from \'Choose bundle\' above'**
+  String get statsPickBundleBody;
+
+  /// Stats tab: results section title
+  ///
+  /// In en, this message translates to:
+  /// **'Results'**
+  String get statsResultsTitle;
+
+  /// Stats tab: empty state when no goal bundles exist
+  ///
+  /// In en, this message translates to:
+  /// **'Goal bundles you create with + will show up here'**
+  String get statsNoBundles;
+
+  /// Stats tab: weekly goal period label
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get statsThisWeek;
+
+  /// Stats tab: monthly goal period label
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get statsThisMonth;
+
+  /// Stats tab: pill shown when a goal reaches 100%
+  ///
+  /// In en, this message translates to:
+  /// **'Achieved!'**
+  String get statsAchieved;
+
+  /// Stats tab bundle picker: number of goal items in a bundle
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items'**
+  String statsItemCount(int count);
+
+  /// Stats tab: start a time goal stopwatch
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get statsTimerStart;
+
+  /// Stats tab: stop a running time goal stopwatch
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get statsTimerStop;
+
+  /// Accessibility: subtract one step from a goal record
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease'**
+  String get a11yDecrease;
+
+  /// Accessibility: add one step to a goal record
+  ///
+  /// In en, this message translates to:
+  /// **'Increase'**
+  String get a11yIncrease;
 }
 
 class _AppLocalizationsDelegate

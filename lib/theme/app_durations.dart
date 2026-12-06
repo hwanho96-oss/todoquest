@@ -149,4 +149,7 @@ abstract final class AppDurations {
 
   /// Curve for [formScrollToItemDuration].
   static const Curve formScrollToItemCurve = Curves.easeOut;
+
+  /// Repaint interval of a running goal stopwatch label.
+  static const Duration goalTimerTick = Duration(seconds: 1);
 }

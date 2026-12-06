@@ -423,5 +423,63 @@
   "bundleMinutes": "min",
   "@bundleMinutes": {
     "description": "Unit suffix for time-type goal values (minutes)"
+  },
+  "statsSelectBundle": "Choose bundle",
+  "@statsSelectBundle": {
+    "description": "Stats tab: calendar header pill that opens the goal bundle picker"
+  },
+  "statsPickBundleHint": "Pick a goal bundle",
+  "@statsPickBundleHint": {
+    "description": "Stats tab: calendar hint when no bundle is selected"
+  },
+  "statsPickBundleBody": "Choose one from 'Choose bundle' above",
+  "@statsPickBundleBody": {
+    "description": "Stats tab: results area message when no bundle is selected"
+  },
+  "statsResultsTitle": "Results",
+  "@statsResultsTitle": {
+    "description": "Stats tab: results section title"
+  },
+  "statsNoBundles": "Goal bundles you create with + will show up here",
+  "@statsNoBundles": {
+    "description": "Stats tab: empty state when no goal bundles exist"
+  },
+  "statsThisWeek": "This week",
+  "@statsThisWeek": {
+    "description": "Stats tab: weekly goal period label"
+  },
+  "statsThisMonth": "This month",
+  "@statsThisMonth": {
+    "description": "Stats tab: monthly goal period label"
+  },
+  "statsAchieved": "Achieved!",
+  "@statsAchieved": {
+    "description": "Stats tab: pill shown when a goal reaches 100%"
+  },
+  "statsItemCount": "{count} items",
+  "@statsItemCount": {
+    "description": "Stats tab bundle picker: number of goal items in a bundle",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "statsTimerStart": "Start",
+  "@statsTimerStart": {
+    "description": "Stats tab: start a time goal stopwatch"
+  },
+  "statsTimerStop": "Stop",
+  "@statsTimerStop": {
+    "description": "Stats tab: stop a running time goal stopwatch"
+  },
+  "a11yDecrease": "Decrease",
+  "@a11yDecrease": {
+    "description": "Accessibility: subtract one step from a goal record"
+  },
+  "a11yIncrease": "Increase",
+  "@a11yIncrease": {
+    "description": "Accessibility: add one step to a goal record"
   }
 }

@@ -292,4 +292,45 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get bundleMinutes => '分钟';
+
+  @override
+  String get statsSelectBundle => '选择目标组';
+
+  @override
+  String get statsPickBundleHint => '请选择一个目标组';
+
+  @override
+  String get statsPickBundleBody => '请在上方的“选择目标组”中选择';
+
+  @override
+  String get statsResultsTitle => '结果';
+
+  @override
+  String get statsNoBundles => '用 + 创建的目标组会显示在这里';
+
+  @override
+  String get statsThisWeek => '本周';
+
+  @override
+  String get statsThisMonth => '本月';
+
+  @override
+  String get statsAchieved => '已达成！';
+
+  @override
+  String statsItemCount(int count) {
+    return '$count 个项目';
+  }
+
+  @override
+  String get statsTimerStart => '开始';
+
+  @override
+  String get statsTimerStop => '停止';
+
+  @override
+  String get a11yDecrease => '减少';
+
+  @override
+  String get a11yIncrease => '增加';
 }

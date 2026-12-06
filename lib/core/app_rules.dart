@@ -14,4 +14,10 @@ abstract final class AppRules {
 
   /// Max digits for goal target / step inputs (keeps values in int range).
   static const int maxGoalDigits = 9;
+
+  /// First day of a goal week (weekly totals run this day … 6 days later).
+  static const int weekStartsOn = DateTime.monday;
+
+  /// Months before / after today the stats calendar can browse.
+  static const int statsMonthRange = 24;
 }

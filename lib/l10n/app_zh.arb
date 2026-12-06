@@ -87,5 +87,18 @@
   "bundleStepHint": "例：100",
   "bundleAddItem": "添加项目",
   "bundleSubmit": "创建",
-  "bundleMinutes": "分钟"
+  "bundleMinutes": "分钟",
+  "statsSelectBundle": "选择目标组",
+  "statsPickBundleHint": "请选择一个目标组",
+  "statsPickBundleBody": "请在上方的“选择目标组”中选择",
+  "statsResultsTitle": "结果",
+  "statsNoBundles": "用 + 创建的目标组会显示在这里",
+  "statsThisWeek": "本周",
+  "statsThisMonth": "本月",
+  "statsAchieved": "已达成！",
+  "statsItemCount": "{count} 个项目",
+  "statsTimerStart": "开始",
+  "statsTimerStop": "停止",
+  "a11yDecrease": "减少",
+  "a11yIncrease": "增加"
 }

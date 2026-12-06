@@ -87,5 +87,18 @@
   "bundleStepHint": "예: 100",
   "bundleAddItem": "항목 추가",
   "bundleSubmit": "만들기",
-  "bundleMinutes": "분"
+  "bundleMinutes": "분",
+  "statsSelectBundle": "목표 묶음 선택",
+  "statsPickBundleHint": "목표 묶음을 골라 보세요",
+  "statsPickBundleBody": "위의 '목표 묶음 선택'에서 골라 보세요",
+  "statsResultsTitle": "결과표",
+  "statsNoBundles": "+ 에서 만든 목표 묶음이 여기에 표시됩니다",
+  "statsThisWeek": "이번 주",
+  "statsThisMonth": "이번 달",
+  "statsAchieved": "달성!",
+  "statsItemCount": "항목 {count}개",
+  "statsTimerStart": "시작",
+  "statsTimerStop": "정지",
+  "a11yDecrease": "줄이기",
+  "a11yIncrease": "늘리기"
 }

@@ -292,4 +292,45 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get bundleMinutes => '분';
+
+  @override
+  String get statsSelectBundle => '목표 묶음 선택';
+
+  @override
+  String get statsPickBundleHint => '목표 묶음을 골라 보세요';
+
+  @override
+  String get statsPickBundleBody => '위의 \'목표 묶음 선택\'에서 골라 보세요';
+
+  @override
+  String get statsResultsTitle => '결과표';
+
+  @override
+  String get statsNoBundles => '+ 에서 만든 목표 묶음이 여기에 표시됩니다';
+
+  @override
+  String get statsThisWeek => '이번 주';
+
+  @override
+  String get statsThisMonth => '이번 달';
+
+  @override
+  String get statsAchieved => '달성!';
+
+  @override
+  String statsItemCount(int count) {
+    return '항목 $count개';
+  }
+
+  @override
+  String get statsTimerStart => '시작';
+
+  @override
+  String get statsTimerStop => '정지';
+
+  @override
+  String get a11yDecrease => '줄이기';
+
+  @override
+  String get a11yIncrease => '늘리기';
 }

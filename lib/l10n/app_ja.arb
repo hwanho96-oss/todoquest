@@ -87,5 +87,18 @@
   "bundleStepHint": "例: 100",
   "bundleAddItem": "項目を追加",
   "bundleSubmit": "作成",
-  "bundleMinutes": "分"
+  "bundleMinutes": "分",
+  "statsSelectBundle": "目標セットを選択",
+  "statsPickBundleHint": "目標セットを選んでください",
+  "statsPickBundleBody": "上の「目標セットを選択」から選んでください",
+  "statsResultsTitle": "結果",
+  "statsNoBundles": "+ で作った目標セットがここに表示されます",
+  "statsThisWeek": "今週",
+  "statsThisMonth": "今月",
+  "statsAchieved": "達成！",
+  "statsItemCount": "{count}項目",
+  "statsTimerStart": "開始",
+  "statsTimerStop": "停止",
+  "a11yDecrease": "減らす",
+  "a11yIncrease": "増やす"
 }
