@@ -15,7 +15,7 @@ abstract final class AppDurations {
   static const int pullPencilScribbleCount = 3;
 
   /// Home task sheet auto expand (tap / pull release).
-  static const Duration homeSheetExpandDuration = Duration(milliseconds: 3000);
+  static const Duration homeSheetExpandDuration = Duration(milliseconds: 2000);
 
   /// Snap after releasing a handle drag (finger-follow part is not animated).
   static const Duration homeSheetDragSnapDuration = Duration(milliseconds: 1040);
