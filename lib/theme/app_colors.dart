@@ -124,9 +124,6 @@ abstract final class AppColors {
   /// Panel handle bar (black 50%).
   static const Color handle = Color(0x80000000);
 
-  /// Plus-button drop shadow (black 25%).
-  static const Color plusShadow = Color(0x40000000);
-
   /// Light field fill for bright backgrounds (~12% black).
   static const Color black12 = Color(0x1F000000);
 

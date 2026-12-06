@@ -48,7 +48,6 @@ abstract final class AppSpacing {
   static const double headerIconSize = 20;
   static const double headerLogoHeight = 28;
   static const double checkIconSize = 22;
-  static const double fabSize = 56;
 
   /// Page indicator diameter in logical px (spec 8).
   static const double pageDotSize = 8;
@@ -452,10 +451,6 @@ abstract final class AppSpacing {
 
   /// Plus height as a fraction of the home body (above tab bar).
   static const double plusHeightInHomeFactor = 60 / homeBodyDesignHeight;
-
-  /// Plus drop shadow (cyan: offset 0,4 blur 4).
-  static const double plusShadowOffsetY = 4;
-  static const double plusShadowBlur = 4;
 
   static const double memoryLeftFactor = 23 / designWidth;
   static const double memoryTopFactor = 692 / designHeight;

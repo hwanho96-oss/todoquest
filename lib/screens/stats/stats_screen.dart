@@ -12,6 +12,7 @@ import '../../widgets/calendar/app_calendar.dart';
 import '../../widgets/safe_asset_image.dart';
 import '../../widgets/stats/bundle_picker.dart';
 import '../../widgets/stats/goal_result_card.dart';
+import '../../widgets/wood_plus_layout.dart';
 
 /// Stats tab: calendar to pick a day, results of the chosen goal bundle.
 ///
@@ -102,7 +103,12 @@ class _StatsScreenState extends State<StatsScreen>
               MediaQuery.sizeOf(context).width * AppSpacing.calendarSideFactor,
               AppSpacing.statsTopGap,
               MediaQuery.sizeOf(context).width * AppSpacing.calendarSideFactor,
-              AppSpacing.md,
+              AppSpacing.md +
+                  woodPlusClearance(
+                    screen: MediaQuery.sizeOf(context),
+                    topInset: MediaQuery.paddingOf(context).top,
+                    tabOccupied: MediaQuery.paddingOf(context).bottom,
+                  ),
             ),
             children: [
               AppCalendar(

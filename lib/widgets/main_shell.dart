@@ -5,10 +5,10 @@ import 'package:provider/provider.dart';
 import '../l10n/app_localizations.dart';
 import '../state/app_state.dart';
 import '../theme/app_spacing.dart';
-import '../theme/art_assets.dart';
 import 'app_tab_bar.dart';
 import 'create/create_menu_sheet.dart';
-import 'safe_asset_image.dart';
+import 'wood_plus_button.dart';
+import 'wood_plus_layout.dart';
 
 /// Bottom-tab shell: Home, Character, Stats, Settings.
 class MainShell extends StatelessWidget {
@@ -64,29 +64,23 @@ class MainShell extends StatelessWidget {
     return Scaffold(
       backgroundColor: palette.screenBg,
       extendBody: true,
-      floatingActionButton: showShellFab
-          ? Padding(
-              padding: EdgeInsets.only(bottom: tabOccupied),
-              child: FloatingActionButton(
-                onPressed: () => showCreateMenuSheet(context),
-                backgroundColor: palette.fieldBg,
-                elevation: 2,
-                tooltip: l10n.createQuest,
-                child: SafeAssetImage(
-                  assetPath: ArtAssets.iconPlusWood,
-                  label: l10n.createQuest,
-                  width: AppSpacing.navIconSizeSelected,
-                  height: AppSpacing.navIconSizeSelected,
-                  fit: BoxFit.contain,
-                ),
-              ),
-            )
-          : null,
       body: Stack(
         fit: StackFit.expand,
         children: [
           // Pause home sky/island animations while another tab is selected.
           TickerMode(enabled: isHome, child: branch),
+          if (showShellFab)
+            Positioned.fromRect(
+              rect: woodPlusRect(
+                screen: size,
+                topInset: media.padding.top,
+                tabOccupied: tabOccupied,
+              ),
+              child: WoodPlusButton(
+                tooltip: l10n.createQuest,
+                onPressed: () => showCreateMenuSheet(context),
+              ),
+            ),
           Positioned(
             left: tabLeft,
             width: tabWidth,

@@ -14,6 +14,7 @@ import '../../widgets/home_scene.dart';
 import '../../widgets/home_task_area.dart';
 import '../../widgets/memory_card.dart';
 import '../../widgets/wood_plus_button.dart';
+import '../../widgets/wood_plus_layout.dart';
 
 /// Home layout: scene backdrop + header + collapsed task band, with the
 /// fullscreen task sheet dropping from the screen top above everything.
@@ -137,7 +138,13 @@ class _HomeScreenState extends State<HomeScreen>
     // Injected by MainShell: floating tab bar + bottom gap (+ device safe).
     final tabOccupied = MediaQuery.paddingOf(context).bottom;
     final statusBarHeight = MediaQuery.paddingOf(context).top;
-    final screenHeight = MediaQuery.sizeOf(context).height;
+    final screenSize = MediaQuery.sizeOf(context);
+    final screenHeight = screenSize.height;
+    final plusRect = woodPlusRect(
+      screen: screenSize,
+      topInset: statusBarHeight,
+      tabOccupied: tabOccupied,
+    );
 
     return ColoredBox(
       color: palette.screenBg,
@@ -236,16 +243,8 @@ class _HomeScreenState extends State<HomeScreen>
                           valueListenable: _expandController,
                           builder: (context, t, _) {
                             final visible = (1 - t).clamp(0.0, 1.0);
-                            return Positioned(
-                              left: w * AppSpacing.plusLeftFactor,
-                              bottom:
-                                  tabOccupied +
-                                  bodyHeight *
-                                      AppSpacing.plusBottomFromTabFactor,
-                              width: w * AppSpacing.plusWidthFactor,
-                              height:
-                                  bodyHeight *
-                                  AppSpacing.plusHeightInHomeFactor,
+                            return Positioned.fromRect(
+                              rect: plusRect.shift(Offset(0, -statusBarHeight)),
                               child: IgnorePointer(
                                 ignoring: t > 0 || selecting,
                                 child: Opacity(
