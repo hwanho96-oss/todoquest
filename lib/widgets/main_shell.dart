@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../analytics/analytics_events.dart';
+import '../analytics/analytics_service.dart';
 import '../l10n/app_localizations.dart';
 import '../state/app_state.dart';
 import '../theme/app_spacing.dart';
@@ -16,7 +18,12 @@ class MainShell extends StatelessWidget {
 
   final StatefulNavigationShell navigationShell;
 
-  void _onTap(int index) {
+  void _onTap(BuildContext context, int index) {
+    if (index != navigationShell.currentIndex) {
+      context.read<AnalyticsService>().logScreenView(
+        AnalyticsValues.tabScreens[index],
+      );
+    }
     navigationShell.goBranch(
       index,
       initialLocation: index == navigationShell.currentIndex,
@@ -93,7 +100,7 @@ class MainShell extends StatelessWidget {
                   ignoring: selecting,
                   child: AppTabBar(
                     selectedIndex: selected,
-                    onDestinationSelected: _onTap,
+                    onDestinationSelected: (index) => _onTap(context, index),
                     labels: [
                       l10n.tabHome,
                       l10n.tabCharacter,

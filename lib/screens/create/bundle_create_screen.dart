@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../../analytics/analytics_events.dart';
+import '../../analytics/analytics_service.dart';
 import '../../core/app_rules.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/goal_bundle.dart';
@@ -38,6 +40,9 @@ class _BundleCreateScreenState extends State<BundleCreateScreen> {
   void initState() {
     super.initState();
     _items.add(_newItem());
+    context.read<AnalyticsService>().logScreenView(
+      AnalyticsValues.screenCreateBundle,
+    );
   }
 
   @override

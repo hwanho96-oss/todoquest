@@ -44,7 +44,7 @@ class GoalResultCard extends StatelessWidget {
     final isToday = day == today;
 
     void add(int delta) =>
-        context.read<AppState>().addGoalRecord(item, day, delta);
+        context.read<AppState>().addGoalRecord(item, day, delta, kind: kind);
 
     return GlassCard(
       color: palette.groupBg,

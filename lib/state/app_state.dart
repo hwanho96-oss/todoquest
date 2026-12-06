@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../analytics/analytics_service.dart';
 import '../core/day_clock.dart';
 import '../theme/art_assets.dart';
 import '../theme/background_palette.dart';
@@ -18,11 +19,19 @@ const _prefGoldGoal = 'gold_goal';
 /// Root app state. Screens read the current [BackgroundPalette] from here.
 class AppState extends ChangeNotifier
     with TaskStore, GoalBundleStore, GoalRecordStore {
-  AppState({this._prefs, this.dayClock = const DayClock()});
+  AppState({
+    this._prefs,
+    this.dayClock = const DayClock(),
+    this.analytics = const NoopAnalyticsService(),
+  });
 
   SharedPreferences? _prefs;
   @override
   final DayClock dayClock;
+
+  /// Event sink for core actions; Noop unless main wires Firebase in.
+  @override
+  final AnalyticsService analytics;
 
   /// Null until [init] has loaded data, so saves never overwrite unread storage.
   @override

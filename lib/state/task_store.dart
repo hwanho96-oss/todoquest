@@ -4,6 +4,8 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../analytics/analytics_events.dart';
+import '../analytics/analytics_service.dart';
 import '../core/app_rules.dart';
 import '../core/date_key.dart';
 import '../core/day_clock.dart';
@@ -16,6 +18,8 @@ import 'task_item.dart';
 /// Tasks, repeat rollover and first-completion flag, persisted to prefs.
 mixin TaskStore on ChangeNotifier {
   DayClock get dayClock;
+
+  AnalyticsService get analytics;
 
   /// Null until [AppState.init]; saves are skipped before that.
   SharedPreferences? get storagePrefs;
@@ -122,6 +126,13 @@ mixin TaskStore on ChangeNotifier {
         memo: draft.checklist.isEmpty ? null : draft.checklist.join(', '),
       ),
     );
+    analytics.logEvent(AnalyticsEvents.taskCreated, {
+      AnalyticsParams.repeatKind: draft.repeatKind.name,
+      AnalyticsParams.weekDayCount: draft.weekDays.length,
+      AnalyticsParams.hasTime: AnalyticsValues.flag(time != null),
+      AnalyticsParams.checklistCount: draft.checklist.length,
+      AnalyticsParams.hasTag: AnalyticsValues.flag(draft.tag != null),
+    });
     unawaited(_saveTasks());
     notifyListeners();
   }
@@ -140,12 +151,16 @@ mixin TaskStore on ChangeNotifier {
 
     task.isCompleted = true;
     _taskCompletedTick++;
+    analytics.logEvent(AnalyticsEvents.taskCompleted, {
+      AnalyticsParams.repeatKind: task.repeatKind.name,
+    });
     if (!task.goldAwarded) {
       task.goldAwarded = true;
       await awardGold(task.goldReward);
     }
     if (!_firstTaskCompleted) {
       _firstTaskCompleted = true;
+      analytics.logEvent(AnalyticsEvents.firstTaskCompleted);
       await storagePrefs?.setBool(StorageKeys.firstTaskCompleted, true);
     }
     notifyListeners();

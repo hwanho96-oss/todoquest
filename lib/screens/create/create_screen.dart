@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../../analytics/analytics_events.dart';
+import '../../analytics/analytics_service.dart';
 import '../../core/app_rules.dart';
 import '../../core/route_origin.dart';
 import '../../l10n/app_localizations.dart';
@@ -42,6 +44,9 @@ class _CreateScreenState extends State<CreateScreen> {
   void initState() {
     super.initState();
     _date = context.read<AppState>().dayClock.today();
+    context.read<AnalyticsService>().logScreenView(
+      AnalyticsValues.screenCreateTask,
+    );
   }
 
   @override

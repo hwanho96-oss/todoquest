@@ -4,6 +4,8 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../analytics/analytics_events.dart';
+import '../analytics/analytics_service.dart';
 import '../core/app_rules.dart';
 import '../core/date_key.dart';
 import '../core/day_clock.dart';
@@ -14,6 +16,8 @@ import 'storage_keys.dart';
 /// app restart resets running timers).
 mixin GoalRecordStore on ChangeNotifier {
   DayClock get dayClock;
+
+  AnalyticsService get analytics;
 
   /// Null until [AppState.init]; saves are skipped before that.
   SharedPreferences? get storagePrefs;
@@ -97,7 +101,28 @@ mixin GoalRecordStore on ChangeNotifier {
   }
 
   /// Adds [delta] to [day]'s record (floored at 0). Days after today are ignored.
-  void addGoalRecord(GoalItem item, DateTime day, int delta) {
+  void addGoalRecord(
+    GoalItem item,
+    DateTime day,
+    int delta, {
+    GoalKind kind = GoalKind.amount,
+  }) => _applyGoalRecord(
+    item,
+    day,
+    delta,
+    kind: kind,
+    direction: delta < 0
+        ? AnalyticsValues.directionMinus
+        : AnalyticsValues.directionPlus,
+  );
+
+  void _applyGoalRecord(
+    GoalItem item,
+    DateTime day,
+    int delta, {
+    required GoalKind kind,
+    required String direction,
+  }) {
     final date = _dateOnly(day);
     if (date.isAfter(dayClock.today())) return;
     final records = _goalRecords.putIfAbsent(item.id, () => {});
@@ -106,6 +131,10 @@ mixin GoalRecordStore on ChangeNotifier {
     final next = current + delta < 0 ? 0 : current + delta;
     if (next == current) return;
     records[key] = next;
+    analytics.logEvent(AnalyticsEvents.goalRecordAdded, {
+      AnalyticsParams.goalKind: kind.name,
+      AnalyticsParams.direction: direction,
+    });
     unawaited(_saveGoalRecords());
     notifyListeners();
   }
@@ -129,7 +158,13 @@ mixin GoalRecordStore on ChangeNotifier {
     _goalTimerRemainSeconds[item.id] = total % 60;
     final minutes = total ~/ 60;
     if (minutes > 0) {
-      addGoalRecord(item, dayClock.today(), minutes);
+      _applyGoalRecord(
+        item,
+        dayClock.today(),
+        minutes,
+        kind: GoalKind.time,
+        direction: AnalyticsValues.directionTimer,
+      );
     } else {
       notifyListeners();
     }

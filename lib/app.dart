@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
+import 'analytics/analytics_service.dart';
 import 'core/app_scroll_behavior.dart';
 import 'l10n/app_localizations.dart';
 import 'screens/character/character_screen.dart';
@@ -129,69 +130,73 @@ class _TodoquestAppState extends State<TodoquestApp> {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider<AppState>.value(
-      value: widget.appState,
-      child: Consumer<AppState>(
-        builder: (context, state, _) {
-          final palette = state.palette;
+    return Provider<AnalyticsService>.value(
+      value: widget.appState.analytics,
+      child: ChangeNotifierProvider<AppState>.value(
+        value: widget.appState,
+        child: Consumer<AppState>(
+          builder: (context, state, _) {
+            final palette = state.palette;
 
-          final brightness = palette.isLight
-              ? Brightness.light
-              : Brightness.dark;
-          final baseTextTheme = ThemeData(
-            brightness: brightness,
-            useMaterial3: true,
-          ).textTheme;
-
-          return MaterialApp.router(
-            onGenerateTitle: (context) => AppLocalizations.of(context).appName,
-            scrollBehavior: const AppScrollBehavior(),
-            theme: ThemeData(
-              useMaterial3: true,
+            final brightness = palette.isLight
+                ? Brightness.light
+                : Brightness.dark;
+            final baseTextTheme = ThemeData(
               brightness: brightness,
-              scaffoldBackgroundColor: palette.screenBg,
-              textTheme: GoogleFonts.notoSansKrTextTheme(baseTextTheme),
-              fontFamily: GoogleFonts.notoSansKr().fontFamily,
-              colorScheme: ColorScheme(
+              useMaterial3: true,
+            ).textTheme;
+
+            return MaterialApp.router(
+              onGenerateTitle: (context) =>
+                  AppLocalizations.of(context).appName,
+              scrollBehavior: const AppScrollBehavior(),
+              theme: ThemeData(
+                useMaterial3: true,
                 brightness: brightness,
-                primary: palette.buttonBg,
-                onPrimary: palette.buttonText,
-                secondary: palette.fieldBg,
-                onSecondary: palette.textPrimary,
-                surface: palette.screenBg,
-                onSurface: palette.textPrimary,
-                error: AppColors.ink,
-                onError: AppColors.white,
+                scaffoldBackgroundColor: palette.screenBg,
+                textTheme: GoogleFonts.notoSansKrTextTheme(baseTextTheme),
+                fontFamily: GoogleFonts.notoSansKr().fontFamily,
+                colorScheme: ColorScheme(
+                  brightness: brightness,
+                  primary: palette.buttonBg,
+                  onPrimary: palette.buttonText,
+                  secondary: palette.fieldBg,
+                  onSecondary: palette.textPrimary,
+                  surface: palette.screenBg,
+                  onSurface: palette.textPrimary,
+                  error: AppColors.ink,
+                  onError: AppColors.white,
+                ),
+                navigationBarTheme: NavigationBarThemeData(
+                  backgroundColor: palette.screenBg,
+                  indicatorColor: palette.fieldBg,
+                  labelTextStyle: WidgetStateProperty.resolveWith((states) {
+                    final selected = states.contains(WidgetState.selected);
+                    return GoogleFonts.notoSansKr(
+                      color: selected
+                          ? palette.textPrimary
+                          : palette.textSecondary,
+                      fontSize: 12,
+                      fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+                    );
+                  }),
+                ),
+                timePickerTheme: _timePickerTheme(palette),
               ),
-              navigationBarTheme: NavigationBarThemeData(
-                backgroundColor: palette.screenBg,
-                indicatorColor: palette.fieldBg,
-                labelTextStyle: WidgetStateProperty.resolveWith((states) {
-                  final selected = states.contains(WidgetState.selected);
-                  return GoogleFonts.notoSansKr(
-                    color: selected
-                        ? palette.textPrimary
-                        : palette.textSecondary,
-                    fontSize: 12,
-                    fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
-                  );
-                }),
-              ),
-              timePickerTheme: _timePickerTheme(palette),
-            ),
-            supportedLocales: AppLocalizations.supportedLocales,
-            localizationsDelegates: const [
-              AppLocalizations.delegate,
-              GlobalMaterialLocalizations.delegate,
-              GlobalWidgetsLocalizations.delegate,
-              GlobalCupertinoLocalizations.delegate,
-            ],
-            builder: (context, child) {
-              return MobileFrame(child: child ?? const SizedBox.shrink());
-            },
-            routerConfig: _router,
-          );
-        },
+              supportedLocales: AppLocalizations.supportedLocales,
+              localizationsDelegates: const [
+                AppLocalizations.delegate,
+                GlobalMaterialLocalizations.delegate,
+                GlobalWidgetsLocalizations.delegate,
+                GlobalCupertinoLocalizations.delegate,
+              ],
+              builder: (context, child) {
+                return MobileFrame(child: child ?? const SizedBox.shrink());
+              },
+              routerConfig: _router,
+            );
+          },
+        ),
       ),
     );
   }

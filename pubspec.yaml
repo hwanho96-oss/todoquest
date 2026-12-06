@@ -20,6 +20,8 @@ dependencies:
   intl: ^0.20.3
   google_fonts: ^6.2.1
   rrule: ^0.2.18
+  firebase_core: ^5.2.0
+  firebase_analytics: ^13.1.0
 
 dev_dependencies:
   flutter_test:
