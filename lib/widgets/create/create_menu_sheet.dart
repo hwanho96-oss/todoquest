@@ -7,6 +7,7 @@ import '../../theme/app_durations.dart';
 import '../../theme/app_spacing.dart';
 import '../../theme/app_text_styles.dart';
 import '../../theme/art_assets.dart';
+import '../glass_card.dart';
 import '../safe_asset_image.dart';
 
 enum _CreateMenuChoice { task, bundle }
@@ -46,48 +47,51 @@ class _CreateMenuSheet extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final bottomSafe = MediaQuery.paddingOf(context).bottom;
 
-    return Material(
-      color: AppColors.createMenuSheetBg,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(AppSpacing.radiusSheetTop),
-        ),
+    return GlassCard(
+      color: AppColors.cardTeal20,
+      borderRadius: const BorderRadius.vertical(
+        top: Radius.circular(AppSpacing.radiusSheetTop),
       ),
-      clipBehavior: Clip.antiAlias,
-      child: Padding(
-        padding: EdgeInsets.only(
-          left: AppSpacing.createMenuPaddingH,
-          right: AppSpacing.createMenuPaddingH,
-          top: AppSpacing.createMenuPaddingTop,
-          bottom: AppSpacing.createMenuPaddingBottom + bottomSafe,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Center(
-              child: Container(
-                width: AppSpacing.createMenuHandleWidth,
-                height: AppSpacing.handleHeight,
-                decoration: BoxDecoration(
-                  color: AppColors.white50,
-                  borderRadius: BorderRadius.circular(AppSpacing.radiusHandle),
+      child: Material(
+        type: MaterialType.transparency,
+        child: Padding(
+          padding: EdgeInsets.only(
+            left: AppSpacing.createMenuPaddingH,
+            right: AppSpacing.createMenuPaddingH,
+            top: AppSpacing.createMenuPaddingTop,
+            bottom: AppSpacing.createMenuPaddingBottom + bottomSafe,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Center(
+                child: Container(
+                  width: AppSpacing.createMenuHandleWidth,
+                  height: AppSpacing.handleHeight,
+                  decoration: BoxDecoration(
+                    color: AppColors.white50,
+                    borderRadius: BorderRadius.circular(
+                      AppSpacing.radiusHandle,
+                    ),
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(height: AppSpacing.createMenuGap),
-            _CreateMenuRow(
-              iconAsset: ArtAssets.iconCheckOn,
-              label: l10n.createMenuTask,
-              onTap: () => Navigator.of(context).pop(_CreateMenuChoice.task),
-            ),
-            const SizedBox(height: AppSpacing.createMenuGap),
-            _CreateMenuRow(
-              iconAsset: ArtAssets.tabAnalysis,
-              label: l10n.createMenuBundle,
-              onTap: () => Navigator.of(context).pop(_CreateMenuChoice.bundle),
-            ),
-          ],
+              const SizedBox(height: AppSpacing.createMenuGap),
+              _CreateMenuRow(
+                iconAsset: ArtAssets.iconCheckOn,
+                label: l10n.createMenuTask,
+                onTap: () => Navigator.of(context).pop(_CreateMenuChoice.task),
+              ),
+              const SizedBox(height: AppSpacing.createMenuGap),
+              _CreateMenuRow(
+                iconAsset: ArtAssets.tabAnalysis,
+                label: l10n.createMenuBundle,
+                onTap: () =>
+                    Navigator.of(context).pop(_CreateMenuChoice.bundle),
+              ),
+            ],
+          ),
         ),
       ),
     );

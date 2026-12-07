@@ -139,9 +139,6 @@ abstract final class AppColors {
   /// White at 50% — plus-menu sheet handle bar.
   static const Color white50 = Color(0x80FFFFFF);
 
-  /// Plus-menu bottom sheet fill (#21533A).
-  static const Color createMenuSheetBg = Color(0xFF21533A);
-
   /// Fill for missing art placeholders.
   static const Color placeholderFill = Color(0xFFBDBDBD);
 
