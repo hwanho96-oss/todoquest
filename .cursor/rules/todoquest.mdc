@@ -11,3 +11,4 @@ alwaysApply: true
 6. 파일 하나 300줄 이내. 지시에 없는 파일(특히 home_screen.dart, home_task_area.dart, main_shell.dart)은 건드리지 않는다.
 7. 패키지 추가는 flutter pub add 로 하고 pubspec 변경도 커밋.
 8. 끝낼 때: flutter analyze 에러·경고 0, flutter test 통과, 지시된 커밋 메시지로 커밋·푸시, 커밋 해시·임시 대체·막힌 점을 짧게 보고.
+- 브라우저·에뮬레이터를 직접 띄워서 확인하지 않는다. [체크] 항목은 보고서에 목록으로만 적고, 확인은 사용자가 직접 한다.
