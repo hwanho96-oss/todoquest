@@ -333,4 +333,22 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get a11yIncrease => '增加';
+
+  @override
+  String get shopTitle => '商店';
+
+  @override
+  String get shopCurrency => '光之力';
+
+  @override
+  String get shopTabTop => '上衣';
+
+  @override
+  String get shopTabBottom => '下装';
+
+  @override
+  String get shopTabWeapon => '武器';
+
+  @override
+  String get shopTabBackground => '背景';
 }

@@ -481,5 +481,29 @@
   "a11yIncrease": "Increase",
   "@a11yIncrease": {
     "description": "Accessibility: add one step to a goal record"
+  },
+  "shopTitle": "Shop",
+  "@shopTitle": {
+    "description": "Shop screen title pill on the character tab"
+  },
+  "shopCurrency": "Light",
+  "@shopCurrency": {
+    "description": "Shop currency unit label (light power); never say gold"
+  },
+  "shopTabTop": "Tops",
+  "@shopTabTop": {
+    "description": "Shop category tab: tops / upper wear"
+  },
+  "shopTabBottom": "Bottoms",
+  "@shopTabBottom": {
+    "description": "Shop category tab: bottoms / lower wear"
+  },
+  "shopTabWeapon": "Weapons",
+  "@shopTabWeapon": {
+    "description": "Shop category tab: weapons"
+  },
+  "shopTabBackground": "Backgrounds",
+  "@shopTabBackground": {
+    "description": "Shop category tab: backgrounds"
   }
 }

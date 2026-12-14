@@ -333,4 +333,22 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get a11yIncrease => '増やす';
+
+  @override
+  String get shopTitle => 'ショップ';
+
+  @override
+  String get shopCurrency => '光の力';
+
+  @override
+  String get shopTabTop => 'トップス';
+
+  @override
+  String get shopTabBottom => 'ボトムス';
+
+  @override
+  String get shopTabWeapon => '武器';
+
+  @override
+  String get shopTabBackground => '背景';
 }

@@ -707,6 +707,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Increase'**
   String get a11yIncrease;
+
+  /// Shop screen title pill on the character tab
+  ///
+  /// In en, this message translates to:
+  /// **'Shop'**
+  String get shopTitle;
+
+  /// Shop currency unit label (light power); never say gold
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get shopCurrency;
+
+  /// Shop category tab: tops / upper wear
+  ///
+  /// In en, this message translates to:
+  /// **'Tops'**
+  String get shopTabTop;
+
+  /// Shop category tab: bottoms / lower wear
+  ///
+  /// In en, this message translates to:
+  /// **'Bottoms'**
+  String get shopTabBottom;
+
+  /// Shop category tab: weapons
+  ///
+  /// In en, this message translates to:
+  /// **'Weapons'**
+  String get shopTabWeapon;
+
+  /// Shop category tab: backgrounds
+  ///
+  /// In en, this message translates to:
+  /// **'Backgrounds'**
+  String get shopTabBackground;
 }
 
 class _AppLocalizationsDelegate

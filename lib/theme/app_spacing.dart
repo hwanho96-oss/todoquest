@@ -775,4 +775,89 @@ abstract final class AppSpacing {
 
   /// Bundle picker sheet row height (name + count / tag line).
   static const double statsBundleRowHeight = 60;
+
+  // --- Shop (character tab, Figma 402×874) ---
+
+  /// Shop content Y → factor within MainShell body (status bar → tab bar).
+  static double shopBodyTopFactor(double cyanY) =>
+      (cyanY - statusBarDesignHeight) / homeBodyDesignHeight;
+
+  /// Shop content height → factor within MainShell body.
+  static double shopBodyHeightFactor(double cyanH) =>
+      cyanH / homeBodyDesignHeight;
+
+  /// Shop side inset (29 / 402). Same as [formSideFactor].
+  static const double shopSideFactor = 29 / designWidth;
+
+  /// Top row height (title pill + currency pill).
+  static const double shopTopRowHeight = 40;
+
+  /// Title pill width / design width (72 / 402).
+  static const double shopTitlePillWidthFactor = 72 / designWidth;
+
+  /// Title pill horizontal padding.
+  static const double shopTitlePillPaddingH = 22;
+
+  /// Currency pill left padding.
+  static const double shopCurrencyPillPaddingLeft = 14;
+
+  /// Currency pill right padding.
+  static const double shopCurrencyPillPaddingRight = 16;
+
+  /// Gap between coin icon, value, and unit in the currency pill.
+  static const double shopCurrencyPillGap = 6;
+
+  /// Coin icon size inside the currency pill (20×20).
+  static const double shopCoinSize = 20;
+
+  /// Currency / title pill border width.
+  static const double shopCurrencyPillBorderWidth = 1;
+
+  /// Character preview slot left (127 / 402).
+  static const double shopCharacterLeftFactor = 127 / designWidth;
+
+  /// Character preview slot width (149 / 402).
+  static const double shopCharacterWidthFactor = 149 / designWidth;
+
+  /// Character preview slot height (216 design px).
+  static const double shopCharacterHeight = 216;
+
+  /// Category tabs width (345 / 402). Same as [cardWidthFactor].
+  static const double shopCategoryWidthFactor = 345 / designWidth;
+
+  /// Category tabs row height (label + underline + divider).
+  static const double shopCategoryHeight = 37;
+
+  /// Top padding above each category tab label.
+  static const double shopCategoryTabPaddingTop = 8;
+
+  /// Gap between category label and underline.
+  static const double shopCategoryUnderlineGap = 6;
+
+  /// Selected category underline width.
+  static const double shopCategoryUnderlineWidth = 30;
+
+  /// Selected category underline height.
+  static const double shopCategoryUnderlineHeight = 3;
+
+  /// Selected category underline corner radius.
+  static const double shopCategoryUnderlineRadius = 2;
+
+  /// Category tabs bottom divider thickness.
+  static const double shopCategoryDividerHeight = 1;
+
+  /// Item grid area width (345 / 402).
+  static const double shopItemsWidthFactor = 345 / designWidth;
+
+  /// Design Y of the shop top row (includes status bar).
+  static const double shopTopRowDesignY = 86;
+
+  /// Design Y of the character preview slot (includes status bar).
+  static const double shopCharacterDesignY = 215;
+
+  /// Design Y of the category tabs (includes status bar).
+  static const double shopCategoryDesignY = 454;
+
+  /// Design Y of the item grid area (includes status bar).
+  static const double shopItemsDesignY = 520;
 }

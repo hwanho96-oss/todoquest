@@ -1,25 +1,71 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
-import '../../l10n/app_localizations.dart';
-import '../../state/app_state.dart';
-import '../../theme/app_text_styles.dart';
+import '../../theme/app_colors.dart';
+import '../../theme/app_spacing.dart';
+import '../../widgets/shop/shop_category_tabs.dart';
+import '../../widgets/shop/shop_character_slot.dart';
+import '../../widgets/shop/shop_item_area.dart';
+import '../../widgets/shop/shop_top_row.dart';
 
-/// Character tab placeholder — UI will be added later.
+/// Character tab shop layout (UI shell only; purchase logic comes later).
 class CharacterScreen extends StatelessWidget {
   const CharacterScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final palette = context.watch<AppState>().palette;
-
     return ColoredBox(
-      color: palette.screenBg,
-      child: Center(
-        child: Text(
-          l10n.tabCharacter,
-          style: AppTextStyles.title.copyWith(color: palette.textPrimary),
+      color: AppColors.shopBackground,
+      child: SafeArea(
+        bottom: false,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final width = constraints.maxWidth;
+            final height = constraints.maxHeight;
+            final side = width * AppSpacing.shopSideFactor;
+
+            return Stack(
+              children: [
+                Positioned(
+                  left: side,
+                  right: side,
+                  top: height *
+                      AppSpacing.shopBodyTopFactor(
+                        AppSpacing.shopTopRowDesignY,
+                      ),
+                  height: AppSpacing.shopTopRowHeight,
+                  child: const ShopTopRow(),
+                ),
+                Positioned(
+                  left: width * AppSpacing.shopCharacterLeftFactor,
+                  top: height *
+                      AppSpacing.shopBodyTopFactor(
+                        AppSpacing.shopCharacterDesignY,
+                      ),
+                  width: width * AppSpacing.shopCharacterWidthFactor,
+                  height: AppSpacing.shopCharacterHeight,
+                  child: const ShopCharacterSlot(),
+                ),
+                Positioned(
+                  left: side,
+                  top: height *
+                      AppSpacing.shopBodyTopFactor(
+                        AppSpacing.shopCategoryDesignY,
+                      ),
+                  width: width * AppSpacing.shopCategoryWidthFactor,
+                  height: AppSpacing.shopCategoryHeight,
+                  child: const ShopCategoryTabs(),
+                ),
+                Positioned(
+                  left: side,
+                  top: height *
+                      AppSpacing.shopBodyTopFactor(AppSpacing.shopItemsDesignY),
+                  width: width * AppSpacing.shopItemsWidthFactor,
+                  bottom: 0,
+                  child: const ShopItemArea(),
+                ),
+              ],
+            );
+          },
         ),
       ),
     );

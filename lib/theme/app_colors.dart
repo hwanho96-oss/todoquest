@@ -139,6 +139,15 @@ abstract final class AppColors {
   /// White at 50% — plus-menu sheet handle bar.
   static const Color white50 = Color(0x80FFFFFF);
 
+  /// White at 55% — shop category tab unselected label.
+  static const Color white55 = Color(0x8CFFFFFF);
+
+  /// White at 18% — shop category tab bottom divider.
+  static const Color white18 = Color(0x2EFFFFFF);
+
+  /// Shop screen solid background (#50C9F4). Same value as [skyFallback].
+  static const Color shopBackground = skyFallback;
+
   /// Fill for missing art placeholders.
   static const Color placeholderFill = Color(0xFFBDBDBD);
 

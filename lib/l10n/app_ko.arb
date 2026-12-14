@@ -100,5 +100,11 @@
   "statsTimerStart": "시작",
   "statsTimerStop": "정지",
   "a11yDecrease": "줄이기",
-  "a11yIncrease": "늘리기"
+  "a11yIncrease": "늘리기",
+  "shopTitle": "상점",
+  "shopCurrency": "빛의 힘",
+  "shopTabTop": "상의",
+  "shopTabBottom": "하의",
+  "shopTabWeapon": "무기",
+  "shopTabBackground": "배경"
 }

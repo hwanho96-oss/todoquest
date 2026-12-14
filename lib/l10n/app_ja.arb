@@ -100,5 +100,11 @@
   "statsTimerStart": "開始",
   "statsTimerStop": "停止",
   "a11yDecrease": "減らす",
-  "a11yIncrease": "増やす"
+  "a11yIncrease": "増やす",
+  "shopTitle": "ショップ",
+  "shopCurrency": "光の力",
+  "shopTabTop": "トップス",
+  "shopTabBottom": "ボトムス",
+  "shopTabWeapon": "武器",
+  "shopTabBackground": "背景"
 }

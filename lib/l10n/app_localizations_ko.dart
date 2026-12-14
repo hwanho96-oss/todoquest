@@ -333,4 +333,22 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get a11yIncrease => '늘리기';
+
+  @override
+  String get shopTitle => '상점';
+
+  @override
+  String get shopCurrency => '빛의 힘';
+
+  @override
+  String get shopTabTop => '상의';
+
+  @override
+  String get shopTabBottom => '하의';
+
+  @override
+  String get shopTabWeapon => '무기';
+
+  @override
+  String get shopTabBackground => '배경';
 }

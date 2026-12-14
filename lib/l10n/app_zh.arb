@@ -100,5 +100,11 @@
   "statsTimerStart": "开始",
   "statsTimerStop": "停止",
   "a11yDecrease": "减少",
-  "a11yIncrease": "增加"
+  "a11yIncrease": "增加",
+  "shopTitle": "商店",
+  "shopCurrency": "光之力",
+  "shopTabTop": "上衣",
+  "shopTabBottom": "下装",
+  "shopTabWeapon": "武器",
+  "shopTabBackground": "背景"
 }

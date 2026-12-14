@@ -334,4 +334,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get a11yIncrease => 'Increase';
+
+  @override
+  String get shopTitle => 'Shop';
+
+  @override
+  String get shopCurrency => 'Light';
+
+  @override
+  String get shopTabTop => 'Tops';
+
+  @override
+  String get shopTabBottom => 'Bottoms';
+
+  @override
+  String get shopTabWeapon => 'Weapons';
+
+  @override
+  String get shopTabBackground => 'Backgrounds';
 }

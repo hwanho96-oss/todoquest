@@ -9,3 +9,4 @@ Material 아이콘으로 임시 대체한 픽셀 아이콘 목록.
 - 필요한 아이콘: 시계 (icon_clock), 할 일 작성하기 시간 줄
 - 필요한 아이콘: 아래 화살표 (icon_chevron_down), 할 일 작성하기 태그 선택 칸
 - 필요한 아이콘: 원형 버튼 안 좌·우 화살표 (icon_chevron_left / icon_chevron_right), 공용 달력 이전 달·다음 달 버튼
+- 필요한 아이콘: 코인 (icon_coin), 상점 재화 알약

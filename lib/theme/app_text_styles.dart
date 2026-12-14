@@ -179,4 +179,36 @@ abstract final class AppTextStyles {
         fontSize: 13,
         fontWeight: FontWeight.w700,
       );
+
+  /// Shop title pill label (Figma 15 Bold).
+  static TextStyle get shopTitle => GoogleFonts.notoSansKr(
+        fontSize: 15,
+        fontWeight: FontWeight.w700,
+      );
+
+  /// Shop currency value (Figma 16 Bold).
+  static TextStyle get shopCurrencyValue => GoogleFonts.notoSansKr(
+        fontSize: 16,
+        fontWeight: FontWeight.w700,
+      );
+
+  /// Shop currency unit (Figma 14 Medium).
+  static TextStyle get shopCurrencyUnit => GoogleFonts.notoSansKr(
+        fontSize: 14,
+        fontWeight: FontWeight.w500,
+      );
+
+  /// Shop category tab selected (Figma 16 Bold; height 1 for 37px row).
+  static TextStyle get shopTabSelected => GoogleFonts.notoSansKr(
+        fontSize: 16,
+        fontWeight: FontWeight.w700,
+        height: 1,
+      );
+
+  /// Shop category tab unselected (Figma 16 Medium; height 1 for 37px row).
+  static TextStyle get shopTabUnselected => GoogleFonts.notoSansKr(
+        fontSize: 16,
+        fontWeight: FontWeight.w500,
+        height: 1,
+      );
 }
