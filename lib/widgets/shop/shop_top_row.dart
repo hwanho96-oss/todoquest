@@ -6,6 +6,8 @@ import '../../state/app_state.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
 import '../../theme/app_text_styles.dart';
+import '../../theme/art_assets.dart';
+import '../safe_asset_image.dart';
 
 /// Shop header: title pill on the left, light-power currency pill on the right.
 class ShopTopRow extends StatelessWidget {
@@ -72,11 +74,12 @@ class ShopTopRow extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    // icon_coin.png missing — Material stand-in until art lands.
-                    const Icon(
-                      Icons.monetization_on,
-                      size: AppSpacing.shopCoinSize,
-                      color: AppColors.rewardGold,
+                    const SafeAssetImage(
+                      assetPath: ArtAssets.iconSparkleGold,
+                      label: 'sparkle',
+                      width: AppSpacing.shopCoinSize,
+                      height: AppSpacing.shopCoinSize,
+                      filterQuality: FilterQuality.none,
                     ),
                     const SizedBox(width: AppSpacing.shopCurrencyPillGap),
                     Text(

@@ -807,7 +807,7 @@ abstract final class AppSpacing {
   /// Gap between coin icon, value, and unit in the currency pill.
   static const double shopCurrencyPillGap = 6;
 
-  /// Coin icon size inside the currency pill (20×20).
+  /// Light-power sparkle icon size inside the currency pill (20×20).
   static const double shopCoinSize = 20;
 
   /// Currency / title pill border width.
