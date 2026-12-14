@@ -743,6 +743,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Backgrounds'**
   String get shopTabBackground;
+
+  /// Shop item name: white tee
+  ///
+  /// In en, this message translates to:
+  /// **'White Tee'**
+  String get shopItemTopWhiteTee;
+
+  /// Shop item name: hoodie
+  ///
+  /// In en, this message translates to:
+  /// **'Hoodie'**
+  String get shopItemTopHoodie;
+
+  /// Shop item name: armor top
+  ///
+  /// In en, this message translates to:
+  /// **'Armor Top'**
+  String get shopItemTopArmor;
+
+  /// Shop item name: jeans
+  ///
+  /// In en, this message translates to:
+  /// **'Jeans'**
+  String get shopItemBottomJeans;
+
+  /// Shop item name: skirt
+  ///
+  /// In en, this message translates to:
+  /// **'Skirt'**
+  String get shopItemBottomSkirt;
+
+  /// Shop item name: armor bottoms
+  ///
+  /// In en, this message translates to:
+  /// **'Armor Bottoms'**
+  String get shopItemBottomArmor;
+
+  /// Shop item name: wooden sword
+  ///
+  /// In en, this message translates to:
+  /// **'Wooden Sword'**
+  String get shopItemWeaponWoodSword;
+
+  /// Shop item name: bow
+  ///
+  /// In en, this message translates to:
+  /// **'Bow'**
+  String get shopItemWeaponBow;
+
+  /// Shop item name: knight's sword
+  ///
+  /// In en, this message translates to:
+  /// **'Knight\'s Sword'**
+  String get shopItemWeaponKnightSword;
+
+  /// Shop item name: basic sky background
+  ///
+  /// In en, this message translates to:
+  /// **'Basic Sky'**
+  String get shopItemBgDefaultSky;
+
+  /// Shop item name: clear sky background
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Sky'**
+  String get shopItemBgClearSky;
+
+  /// Shop item name: snowfield island background
+  ///
+  /// In en, this message translates to:
+  /// **'Snowfield Island'**
+  String get shopItemBgSnowIsland;
+
+  /// Shop item name: jungle island background
+  ///
+  /// In en, this message translates to:
+  /// **'Jungle Island'**
+  String get shopItemBgJungleIsland;
+
+  /// Shop item name: autumn island background
+  ///
+  /// In en, this message translates to:
+  /// **'Autumn Island'**
+  String get shopItemBgAutumnIsland;
 }
 
 class _AppLocalizationsDelegate

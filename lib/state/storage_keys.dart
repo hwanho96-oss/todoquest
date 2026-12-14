@@ -9,6 +9,8 @@ abstract final class StorageKeys {
   static const String goalRecords = 'goal_records_v1';
   static const String lastRolloverDay = 'last_rollover_day_v1';
   static const String firstTaskCompleted = 'first_task_completed_v1';
+  static const String shopOwned = 'shop_owned_v1';
+  static const String shopEquipped = 'shop_equipped_v1';
 }
 
 /// Decodes a JSON list of objects; broken data yields an empty list.

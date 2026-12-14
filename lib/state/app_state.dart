@@ -7,6 +7,7 @@ import '../theme/art_assets.dart';
 import '../theme/background_palette.dart';
 import 'goal_bundle_store.dart';
 import 'goal_record_store.dart';
+import 'shop_store.dart';
 import 'task_store.dart';
 
 const _prefBackgroundId = 'background_id';
@@ -18,7 +19,7 @@ const _prefGoldGoal = 'gold_goal';
 
 /// Root app state. Screens read the current [BackgroundPalette] from here.
 class AppState extends ChangeNotifier
-    with TaskStore, GoalBundleStore, GoalRecordStore {
+    with TaskStore, GoalBundleStore, GoalRecordStore, ShopStore {
   AppState({
     this._prefs,
     this.dayClock = const DayClock(),
@@ -86,6 +87,7 @@ class AppState extends ChangeNotifier
     return name;
   }
 
+  @override
   int get gold => _gold;
   int get goldGoal => _goldGoal;
 
@@ -125,6 +127,7 @@ class AppState extends ChangeNotifier
     loadTasks(prefs);
     loadBundles(prefs);
     loadGoalRecords(prefs);
+    loadShop(prefs);
     _loaded = true;
 
     notifyListeners();
@@ -133,6 +136,14 @@ class AppState extends ChangeNotifier
   @override
   Future<void> awardGold(int amount) async {
     _gold += amount;
+    _prefs ??= await SharedPreferences.getInstance();
+    await _prefs!.setInt(_prefGold, _gold);
+  }
+
+  /// Subtracts [amount] light power and persists. Caller must check the balance.
+  @override
+  Future<void> spendGold(int amount) async {
+    _gold -= amount;
     _prefs ??= await SharedPreferences.getInstance();
     await _prefs!.setInt(_prefGold, _gold);
   }

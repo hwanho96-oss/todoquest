@@ -106,5 +106,19 @@
   "shopTabTop": "上衣",
   "shopTabBottom": "下装",
   "shopTabWeapon": "武器",
-  "shopTabBackground": "背景"
+  "shopTabBackground": "背景",
+  "shopItemTopWhiteTee": "白T恤",
+  "shopItemTopHoodie": "连帽衫",
+  "shopItemTopArmor": "铠甲上衣",
+  "shopItemBottomJeans": "牛仔裤",
+  "shopItemBottomSkirt": "裙子",
+  "shopItemBottomArmor": "铠甲下装",
+  "shopItemWeaponWoodSword": "木剑",
+  "shopItemWeaponBow": "弓",
+  "shopItemWeaponKnightSword": "骑士之剑",
+  "shopItemBgDefaultSky": "基本天空",
+  "shopItemBgClearSky": "晴朗天空",
+  "shopItemBgSnowIsland": "雪原岛",
+  "shopItemBgJungleIsland": "丛林岛",
+  "shopItemBgAutumnIsland": "枫叶岛"
 }

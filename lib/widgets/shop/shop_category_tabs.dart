@@ -1,17 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../../models/shop_category.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
 import '../../theme/app_text_styles.dart';
-
-/// Shop item categories shown as underlining tabs.
-enum ShopCategory {
-  top,
-  bottom,
-  weapon,
-  background,
-}
 
 /// Four shop category tabs; selection is local UI state only.
 class ShopCategoryTabs extends StatefulWidget {

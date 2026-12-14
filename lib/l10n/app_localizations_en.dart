@@ -352,4 +352,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shopTabBackground => 'Backgrounds';
+
+  @override
+  String get shopItemTopWhiteTee => 'White Tee';
+
+  @override
+  String get shopItemTopHoodie => 'Hoodie';
+
+  @override
+  String get shopItemTopArmor => 'Armor Top';
+
+  @override
+  String get shopItemBottomJeans => 'Jeans';
+
+  @override
+  String get shopItemBottomSkirt => 'Skirt';
+
+  @override
+  String get shopItemBottomArmor => 'Armor Bottoms';
+
+  @override
+  String get shopItemWeaponWoodSword => 'Wooden Sword';
+
+  @override
+  String get shopItemWeaponBow => 'Bow';
+
+  @override
+  String get shopItemWeaponKnightSword => 'Knight\'s Sword';
+
+  @override
+  String get shopItemBgDefaultSky => 'Basic Sky';
+
+  @override
+  String get shopItemBgClearSky => 'Clear Sky';
+
+  @override
+  String get shopItemBgSnowIsland => 'Snowfield Island';
+
+  @override
+  String get shopItemBgJungleIsland => 'Jungle Island';
+
+  @override
+  String get shopItemBgAutumnIsland => 'Autumn Island';
 }

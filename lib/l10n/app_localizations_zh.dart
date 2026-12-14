@@ -351,4 +351,46 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get shopTabBackground => '背景';
+
+  @override
+  String get shopItemTopWhiteTee => '白T恤';
+
+  @override
+  String get shopItemTopHoodie => '连帽衫';
+
+  @override
+  String get shopItemTopArmor => '铠甲上衣';
+
+  @override
+  String get shopItemBottomJeans => '牛仔裤';
+
+  @override
+  String get shopItemBottomSkirt => '裙子';
+
+  @override
+  String get shopItemBottomArmor => '铠甲下装';
+
+  @override
+  String get shopItemWeaponWoodSword => '木剑';
+
+  @override
+  String get shopItemWeaponBow => '弓';
+
+  @override
+  String get shopItemWeaponKnightSword => '骑士之剑';
+
+  @override
+  String get shopItemBgDefaultSky => '基本天空';
+
+  @override
+  String get shopItemBgClearSky => '晴朗天空';
+
+  @override
+  String get shopItemBgSnowIsland => '雪原岛';
+
+  @override
+  String get shopItemBgJungleIsland => '丛林岛';
+
+  @override
+  String get shopItemBgAutumnIsland => '枫叶岛';
 }
