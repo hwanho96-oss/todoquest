@@ -350,9 +350,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get shopTabWeapon => '武器';
 
   @override
-  String get shopTabBackground => '背景';
-
-  @override
   String get shopItemTopWhiteTee => '白T恤';
 
   @override
@@ -378,21 +375,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get shopItemWeaponKnightSword => '骑士之剑';
-
-  @override
-  String get shopItemBgDefaultSky => '基本天空';
-
-  @override
-  String get shopItemBgClearSky => '晴朗天空';
-
-  @override
-  String get shopItemBgSnowIsland => '雪原岛';
-
-  @override
-  String get shopItemBgJungleIsland => '丛林岛';
-
-  @override
-  String get shopItemBgAutumnIsland => '枫叶岛';
 
   @override
   String get shopDetailTitle => '物品信息';

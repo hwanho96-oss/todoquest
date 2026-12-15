@@ -118,6 +118,9 @@ abstract final class AppDurations {
   /// One wing-flap sprite frame.
   static const Duration dragonFrameDuration = Duration(milliseconds: 120);
 
+  /// One blink frame of the hero idle sheet (10 frames per loop).
+  static const Duration heroIdleFrame = Duration(milliseconds: 180);
+
   /// One parabolic flight across the sky.
   static const Duration dragonFlightDuration = Duration(seconds: 10);
 

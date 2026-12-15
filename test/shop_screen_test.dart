@@ -4,6 +4,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:todoquest/app.dart';
 import 'package:todoquest/state/app_state.dart';
 import 'package:todoquest/theme/app_colors.dart';
+import 'package:todoquest/theme/art_assets.dart';
+import 'package:todoquest/widgets/character/layered_character.dart';
 import 'package:todoquest/widgets/shop/shop_category_tabs.dart';
 import 'package:todoquest/widgets/shop/shop_item_card.dart';
 
@@ -28,8 +30,9 @@ void main() {
     expect(find.text('Tops'), findsOneWidget);
     expect(find.text('Bottoms'), findsOneWidget);
     expect(find.text('Weapons'), findsOneWidget);
-    expect(find.text('Backgrounds'), findsOneWidget);
+    expect(find.text('Backgrounds'), findsNothing);
     expect(find.text('Gold'), findsNothing);
+    expect(find.byType(ShopItemCard), findsNWidgets(3));
 
     expect(
       find.byWidgetPredicate(
@@ -45,8 +48,9 @@ void main() {
     expect(find.text('Weapons'), findsOneWidget);
   });
 
-  testWidgets('item card opens detail popup with Buy and closes on X',
-      (tester) async {
+  testWidgets('item card opens detail popup with Buy and closes on X', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(402, 874);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -71,4 +75,50 @@ void main() {
     expect(find.text('Buy'), findsNothing);
     expect(find.text('Item details'), findsNothing);
   });
+
+  testWidgets('buying and equipping a sword does not throw', (tester) async {
+    tester.view.physicalSize = const Size(402, 874);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({});
+    final appState = AppState();
+    await appState.init();
+    await appState.awardGold(200);
+    await tester.pumpWidget(TodoquestApp(appState: appState));
+    await pumpFrames(tester);
+
+    await tester.tap(find.byTooltip('Character'));
+    await pumpFrames(tester);
+
+    expect(_layerPaths(tester), [
+      ArtAssets.heroShadowPath,
+      ArtAssets.heroMaleIdlePath,
+    ]);
+
+    await tester.tap(find.text('Weapons'));
+    await pumpFrames(tester);
+    await tester.tap(find.byType(ShopItemCard).first);
+    await pumpFrames(tester);
+    expect(find.text('Wooden Sword'), findsWidgets);
+
+    await tester.tap(find.text('Buy'));
+    await pumpFrames(tester);
+    await tester.tap(find.text('Equip'));
+    await pumpFrames(tester);
+
+    expect(_layerPaths(tester), [
+      ArtAssets.heroShadowPath,
+      ArtAssets.heroMaleIdlePath,
+      ArtAssets.heroWeaponSwordPath,
+      ArtAssets.heroFistSwordMalePath,
+    ]);
+    expect(tester.takeException(), isNull);
+  });
+}
+
+List<String> _layerPaths(WidgetTester tester) {
+  final layered = tester.widget<LayeredCharacter>(
+    find.byType(LayeredCharacter),
+  );
+  return [for (final layer in layered.layers) layer.assetPath];
 }

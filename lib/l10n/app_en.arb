@@ -502,10 +502,6 @@
   "@shopTabWeapon": {
     "description": "Shop category tab: weapons"
   },
-  "shopTabBackground": "Backgrounds",
-  "@shopTabBackground": {
-    "description": "Shop category tab: backgrounds"
-  },
   "shopItemTopWhiteTee": "White Tee",
   "@shopItemTopWhiteTee": {
     "description": "Shop item name: white tee"
@@ -541,26 +537,6 @@
   "shopItemWeaponKnightSword": "Knight's Sword",
   "@shopItemWeaponKnightSword": {
     "description": "Shop item name: knight's sword"
-  },
-  "shopItemBgDefaultSky": "Basic Sky",
-  "@shopItemBgDefaultSky": {
-    "description": "Shop item name: basic sky background"
-  },
-  "shopItemBgClearSky": "Clear Sky",
-  "@shopItemBgClearSky": {
-    "description": "Shop item name: clear sky background"
-  },
-  "shopItemBgSnowIsland": "Snowfield Island",
-  "@shopItemBgSnowIsland": {
-    "description": "Shop item name: snowfield island background"
-  },
-  "shopItemBgJungleIsland": "Jungle Island",
-  "@shopItemBgJungleIsland": {
-    "description": "Shop item name: jungle island background"
-  },
-  "shopItemBgAutumnIsland": "Autumn Island",
-  "@shopItemBgAutumnIsland": {
-    "description": "Shop item name: autumn island background"
   },
   "shopDetailTitle": "Item details",
   "@shopDetailTitle": {

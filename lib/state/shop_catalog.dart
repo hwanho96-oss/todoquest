@@ -1,7 +1,8 @@
 import '../models/shop_category.dart';
 import '../models/shop_item.dart';
+import '../theme/art_assets.dart';
 
-/// Fixed shop inventory for the character tab (14 items).
+/// Fixed shop inventory for the character tab (9 items).
 abstract final class ShopCatalog {
   static const List<ShopItem> items = [
     ShopItem(
@@ -45,48 +46,24 @@ abstract final class ShopCatalog {
       category: ShopCategory.weapon,
       nameKey: 'shopItemWeaponWoodSword',
       price: 30,
+      wearSheetPath: ArtAssets.heroWeaponSwordPath,
+      fistSheetPath: ArtAssets.heroFistSwordMalePath,
     ),
     ShopItem(
       id: 'weapon_bow',
       category: ShopCategory.weapon,
       nameKey: 'shopItemWeaponBow',
       price: 80,
+      wearSheetPath: ArtAssets.heroWeaponBowPath,
+      fistSheetPath: ArtAssets.heroFistBowMalePath,
     ),
     ShopItem(
       id: 'weapon_knight_sword',
       category: ShopCategory.weapon,
       nameKey: 'shopItemWeaponKnightSword',
       price: 150,
-    ),
-    ShopItem(
-      id: 'bg_default_sky',
-      category: ShopCategory.background,
-      nameKey: 'shopItemBgDefaultSky',
-      price: 30,
-    ),
-    ShopItem(
-      id: 'bg_clear_sky',
-      category: ShopCategory.background,
-      nameKey: 'shopItemBgClearSky',
-      price: 80,
-    ),
-    ShopItem(
-      id: 'bg_snow_island',
-      category: ShopCategory.background,
-      nameKey: 'shopItemBgSnowIsland',
-      price: 150,
-    ),
-    ShopItem(
-      id: 'bg_jungle_island',
-      category: ShopCategory.background,
-      nameKey: 'shopItemBgJungleIsland',
-      price: 200,
-    ),
-    ShopItem(
-      id: 'bg_autumn_island',
-      category: ShopCategory.background,
-      nameKey: 'shopItemBgAutumnIsland',
-      price: 250,
+      wearSheetPath: ArtAssets.heroWeaponSwordPath,
+      fistSheetPath: ArtAssets.heroFistSwordMalePath,
     ),
   ];
 

@@ -11,8 +11,10 @@ abstract final class ArtAssets {
 
   // Const path tokens (safe to reference from other const constructors).
   /// Portrait home sky (768×1376).
-  static const String skyBackgroundPath = 'assets/backgrounds/bg_sky_portrait.png';
+  static const String skyBackgroundPath =
+      'assets/backgrounds/bg_sky_portrait.png';
   static const String cloudLayerPath = 'assets/backgrounds/cloud_layer.png';
+
   /// Flying dragon sprite strip (4 frames × 48×45 = 192×45).
   static const String dragonSilhouettePath =
       'assets/decorations/dragon_silhouette.png';
@@ -29,6 +31,49 @@ abstract final class ArtAssets {
   static const String hwanoCharacterPath = 'assets/characters/char_hwano.png';
   static const String catBeobaekCharacterPath =
       'assets/characters/char_cat_beobaek.png';
+
+  /// Male idle body (640×64, 10 blink frames). No gender setting yet.
+  static const String heroMaleIdlePath =
+      'assets/characters/hero/hero_m_idle_10f.png';
+
+  /// Female idle body. Ready, but unused until a gender setting exists.
+  static const String heroFemaleIdlePath =
+      'assets/characters/hero/hero_f_idle_10f.png';
+
+  /// Ground shadow (64×7). Its top edge sits at y=52 of the 64 canvas.
+  static const String heroShadowPath = 'assets/characters/hero/shadow_64.png';
+
+  /// Raised-arm body with the staff already painted. No staff item yet.
+  static const String heroMaleIdleStaffPath =
+      'assets/characters/hero/hero_m_idle_staff_10f_g45.png';
+
+  /// Female raised-arm staff body. Ready, unused until a staff item exists.
+  static const String heroFemaleIdleStaffPath =
+      'assets/characters/hero/hero_f_idle_staff_10f_g45.png';
+
+  /// Sword layer, already positioned on the 64 canvas.
+  static const String heroWeaponSwordPath =
+      'assets/characters/hero/weapon_sword_64.png';
+
+  /// Bow layer, already positioned on the 64 canvas.
+  static const String heroWeaponBowPath =
+      'assets/characters/hero/weapon_bow_64.png';
+
+  /// Male fist wrapped over the sword grip.
+  static const String heroFistSwordMalePath =
+      'assets/characters/hero/fist_sword_m_64.png';
+
+  /// Female sword fist. Ready, unused until a gender setting exists.
+  static const String heroFistSwordFemalePath =
+      'assets/characters/hero/fist_sword_f_64.png';
+
+  /// Male fist wrapped over the bow grip.
+  static const String heroFistBowMalePath =
+      'assets/characters/hero/fist_bow_m_64.png';
+
+  /// Female bow fist. Ready, unused until a gender setting exists.
+  static const String heroFistBowFemalePath =
+      'assets/characters/hero/fist_bow_f_64.png';
 
   // Icons
   static const String iconPlusWood = 'assets/icons/icon_plus_wood.png';
@@ -51,9 +96,7 @@ abstract final class ArtAssets {
   static const String logoTodoquestWordmark =
       'assets/icons/logo_todoquest_wordmark.png';
 
-  static const Map<String, String> _backgrounds = {
-    'sky': skyBackgroundPath,
-  };
+  static const Map<String, String> _backgrounds = {'sky': skyBackgroundPath};
 
   static const Map<String, String> _islands = {
     'desert': desertIslandPath,
@@ -63,12 +106,7 @@ abstract final class ArtAssets {
   };
 
   /// Island order (= chapter 1…n). Append here when a 5th island ships.
-  static const List<String> islandIds = [
-    'desert',
-    'jungle',
-    'forest',
-    'snow',
-  ];
+  static const List<String> islandIds = ['desert', 'jungle', 'forest', 'snow'];
 
   /// Episodes shown per chapter (progress UI only for now).
   static const int episodesPerChapter = 5;
@@ -165,8 +203,8 @@ abstract final class ArtAssets {
 /// Relative position on another art piece (typically the island).
 class ArtAnchor {
   const ArtAnchor({required this.x, required this.y})
-      : assert(x >= 0 && x <= 1),
-        assert(y >= 0 && y <= 1);
+    : assert(x >= 0 && x <= 1),
+      assert(y >= 0 && y <= 1);
 
   /// Horizontal fraction of the parent width (0–1).
   final double x;

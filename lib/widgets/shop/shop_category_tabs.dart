@@ -6,7 +6,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
 import '../../theme/app_text_styles.dart';
 
-/// Four shop category tabs; selection is owned by the parent.
+/// Three shop category tabs; selection is owned by the parent.
 class ShopCategoryTabs extends StatelessWidget {
   const ShopCategoryTabs({
     super.key,
@@ -24,7 +24,6 @@ class ShopCategoryTabs extends StatelessWidget {
       ShopCategory.top: l10n.shopTabTop,
       ShopCategory.bottom: l10n.shopTabBottom,
       ShopCategory.weapon: l10n.shopTabWeapon,
-      ShopCategory.background: l10n.shopTabBackground,
     };
 
     return SizedBox(
@@ -46,8 +45,8 @@ class ShopCategoryTabs extends StatelessWidget {
                       onTap: () => onChanged(category),
                       align: switch (category) {
                         ShopCategory.top => CrossAxisAlignment.start,
-                        ShopCategory.background => CrossAxisAlignment.end,
-                        _ => CrossAxisAlignment.center,
+                        ShopCategory.bottom => CrossAxisAlignment.center,
+                        ShopCategory.weapon => CrossAxisAlignment.end,
                       },
                     ),
                   ),

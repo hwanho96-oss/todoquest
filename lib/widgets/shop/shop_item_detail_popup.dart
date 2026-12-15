@@ -53,14 +53,10 @@ class _ShopItemDetailPopupState extends State<ShopItemDetailPopup> {
       ShopCategory.top => l10n.shopTabTop,
       ShopCategory.bottom => l10n.shopTabBottom,
       ShopCategory.weapon => l10n.shopTabWeapon,
-      ShopCategory.background => l10n.shopTabBackground,
     };
   }
 
-  Future<void> _onAction({
-    required bool owned,
-    required bool equipped,
-  }) async {
+  Future<void> _onAction({required bool owned, required bool equipped}) async {
     if (_busy) return;
     setState(() {
       _busy = true;

@@ -80,8 +80,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -89,9 +88,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -738,12 +735,6 @@ abstract class AppLocalizations {
   /// **'Weapons'**
   String get shopTabWeapon;
 
-  /// Shop category tab: backgrounds
-  ///
-  /// In en, this message translates to:
-  /// **'Backgrounds'**
-  String get shopTabBackground;
-
   /// Shop item name: white tee
   ///
   /// In en, this message translates to:
@@ -797,36 +788,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Knight\'s Sword'**
   String get shopItemWeaponKnightSword;
-
-  /// Shop item name: basic sky background
-  ///
-  /// In en, this message translates to:
-  /// **'Basic Sky'**
-  String get shopItemBgDefaultSky;
-
-  /// Shop item name: clear sky background
-  ///
-  /// In en, this message translates to:
-  /// **'Clear Sky'**
-  String get shopItemBgClearSky;
-
-  /// Shop item name: snowfield island background
-  ///
-  /// In en, this message translates to:
-  /// **'Snowfield Island'**
-  String get shopItemBgSnowIsland;
-
-  /// Shop item name: jungle island background
-  ///
-  /// In en, this message translates to:
-  /// **'Jungle Island'**
-  String get shopItemBgJungleIsland;
-
-  /// Shop item name: autumn island background
-  ///
-  /// In en, this message translates to:
-  /// **'Autumn Island'**
-  String get shopItemBgAutumnIsland;
 
   /// Shop item detail popup title
   ///

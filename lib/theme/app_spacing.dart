@@ -822,6 +822,18 @@ abstract final class AppSpacing {
   /// Character preview slot height (216 design px).
   static const double shopCharacterHeight = 216;
 
+  /// One hero frame's canvas edge. Sheets are this wide per frame.
+  static const int heroFrameSize = 64;
+
+  /// Blink frames in the idle body sheet (sheet width is 10 × [heroFrameSize]).
+  static const int heroIdleFrameCount = 10;
+
+  /// Integer shop preview scale (64 → 128). Never fractional.
+  static const int heroPreviewScale = 2;
+
+  /// Shadow sprite top edge on the 64 canvas (the image itself is 64×7).
+  static const int heroShadowSourceTop = 52;
+
   /// Category tabs width (345 / 402). Same as [cardWidthFactor].
   static const double shopCategoryWidthFactor = 345 / designWidth;
 
