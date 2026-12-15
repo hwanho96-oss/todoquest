@@ -393,4 +393,37 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get shopItemBgAutumnIsland => '단풍 섬';
+
+  @override
+  String get shopDetailTitle => '아이템 정보';
+
+  @override
+  String get shopBuy => '구매하기';
+
+  @override
+  String get shopEquip => '착용하기';
+
+  @override
+  String get shopUnequip => '착용 해제';
+
+  @override
+  String get shopBadgeOwned => '보유 중';
+
+  @override
+  String get shopBadgeEquipped => '장착 중';
+
+  @override
+  String get shopInfoCategory => '종류';
+
+  @override
+  String get shopInfoPrice => '가격';
+
+  @override
+  String get shopNotEnoughLight => '빛의 힘이 부족해요';
+
+  @override
+  String get shopPopupBack => '뒤로';
+
+  @override
+  String get shopPopupClose => '닫기';
 }

@@ -561,5 +561,49 @@
   "shopItemBgAutumnIsland": "Autumn Island",
   "@shopItemBgAutumnIsland": {
     "description": "Shop item name: autumn island background"
+  },
+  "shopDetailTitle": "Item details",
+  "@shopDetailTitle": {
+    "description": "Shop item detail popup title"
+  },
+  "shopBuy": "Buy",
+  "@shopBuy": {
+    "description": "Shop detail action: buy item"
+  },
+  "shopEquip": "Equip",
+  "@shopEquip": {
+    "description": "Shop detail action: equip owned item"
+  },
+  "shopUnequip": "Unequip",
+  "@shopUnequip": {
+    "description": "Shop detail action: unequip equipped item"
+  },
+  "shopBadgeOwned": "Owned",
+  "@shopBadgeOwned": {
+    "description": "Shop badge / card label when item is owned"
+  },
+  "shopBadgeEquipped": "Equipped",
+  "@shopBadgeEquipped": {
+    "description": "Shop badge / card label when item is equipped"
+  },
+  "shopInfoCategory": "Type",
+  "@shopInfoCategory": {
+    "description": "Shop detail info row: category"
+  },
+  "shopInfoPrice": "Price",
+  "@shopInfoPrice": {
+    "description": "Shop detail info row: price"
+  },
+  "shopNotEnoughLight": "Not enough Light",
+  "@shopNotEnoughLight": {
+    "description": "Shop detail message when light power is too low to buy"
+  },
+  "shopPopupBack": "Back",
+  "@shopPopupBack": {
+    "description": "Accessibility tooltip for detail popup back button"
+  },
+  "shopPopupClose": "Close",
+  "@shopPopupClose": {
+    "description": "Accessibility tooltip for detail popup close button"
   }
 }

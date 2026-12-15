@@ -393,4 +393,37 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get shopItemBgAutumnIsland => '枫叶岛';
+
+  @override
+  String get shopDetailTitle => '物品信息';
+
+  @override
+  String get shopBuy => '购买';
+
+  @override
+  String get shopEquip => '装备';
+
+  @override
+  String get shopUnequip => '取消装备';
+
+  @override
+  String get shopBadgeOwned => '已拥有';
+
+  @override
+  String get shopBadgeEquipped => '装备中';
+
+  @override
+  String get shopInfoCategory => '类型';
+
+  @override
+  String get shopInfoPrice => '价格';
+
+  @override
+  String get shopNotEnoughLight => '光之力不足';
+
+  @override
+  String get shopPopupBack => '返回';
+
+  @override
+  String get shopPopupClose => '关闭';
 }

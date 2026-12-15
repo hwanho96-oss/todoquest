@@ -120,5 +120,16 @@
   "shopItemBgClearSky": "晴朗天空",
   "shopItemBgSnowIsland": "雪原岛",
   "shopItemBgJungleIsland": "丛林岛",
-  "shopItemBgAutumnIsland": "枫叶岛"
+  "shopItemBgAutumnIsland": "枫叶岛",
+  "shopDetailTitle": "物品信息",
+  "shopBuy": "购买",
+  "shopEquip": "装备",
+  "shopUnequip": "取消装备",
+  "shopBadgeOwned": "已拥有",
+  "shopBadgeEquipped": "装备中",
+  "shopInfoCategory": "类型",
+  "shopInfoPrice": "价格",
+  "shopNotEnoughLight": "光之力不足",
+  "shopPopupBack": "返回",
+  "shopPopupClose": "关闭"
 }

@@ -148,6 +148,15 @@ abstract final class AppColors {
   /// Shop screen solid background (#50C9F4). Same value as [skyFallback].
   static const Color shopBackground = skyFallback;
 
+  /// Detail popup panel fill (#2A5B6B) — Frame 10 / shop item detail.
+  static const Color popupBackground = Color(0xFF2A5B6B);
+
+  /// Detail popup chip / button / badge fill (#25363C at 40%).
+  static const Color popupFill = Color(0x6625363C);
+
+  /// Detail popup info panel fill (#25363C at 30%).
+  static const Color popupPanelFill = Color(0x4D25363C);
+
   /// Fill for missing art placeholders.
   static const Color placeholderFill = Color(0xFFBDBDBD);
 

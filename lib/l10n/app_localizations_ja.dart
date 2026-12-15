@@ -393,4 +393,37 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get shopItemBgAutumnIsland => '紅葉の島';
+
+  @override
+  String get shopDetailTitle => 'アイテム情報';
+
+  @override
+  String get shopBuy => '購入する';
+
+  @override
+  String get shopEquip => '装備する';
+
+  @override
+  String get shopUnequip => '装備を外す';
+
+  @override
+  String get shopBadgeOwned => '所持中';
+
+  @override
+  String get shopBadgeEquipped => '装備中';
+
+  @override
+  String get shopInfoCategory => '種類';
+
+  @override
+  String get shopInfoPrice => '価格';
+
+  @override
+  String get shopNotEnoughLight => '光の力が足りません';
+
+  @override
+  String get shopPopupBack => '戻る';
+
+  @override
+  String get shopPopupClose => '閉じる';
 }

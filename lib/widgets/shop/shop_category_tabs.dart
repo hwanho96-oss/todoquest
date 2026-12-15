@@ -6,16 +6,16 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
 import '../../theme/app_text_styles.dart';
 
-/// Four shop category tabs; selection is local UI state only.
-class ShopCategoryTabs extends StatefulWidget {
-  const ShopCategoryTabs({super.key});
+/// Four shop category tabs; selection is owned by the parent.
+class ShopCategoryTabs extends StatelessWidget {
+  const ShopCategoryTabs({
+    super.key,
+    required this.selected,
+    required this.onChanged,
+  });
 
-  @override
-  State<ShopCategoryTabs> createState() => _ShopCategoryTabsState();
-}
-
-class _ShopCategoryTabsState extends State<ShopCategoryTabs> {
-  ShopCategory _selected = ShopCategory.top;
+  final ShopCategory selected;
+  final ValueChanged<ShopCategory> onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -42,8 +42,8 @@ class _ShopCategoryTabsState extends State<ShopCategoryTabs> {
                   Expanded(
                     child: _ShopCategoryTab(
                       label: labels[category]!,
-                      selected: category == _selected,
-                      onTap: () => setState(() => _selected = category),
+                      selected: category == selected,
+                      onTap: () => onChanged(category),
                       align: switch (category) {
                         ShopCategory.top => CrossAxisAlignment.start,
                         ShopCategory.background => CrossAxisAlignment.end,

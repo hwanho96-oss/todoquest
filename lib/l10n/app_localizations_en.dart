@@ -394,4 +394,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shopItemBgAutumnIsland => 'Autumn Island';
+
+  @override
+  String get shopDetailTitle => 'Item details';
+
+  @override
+  String get shopBuy => 'Buy';
+
+  @override
+  String get shopEquip => 'Equip';
+
+  @override
+  String get shopUnequip => 'Unequip';
+
+  @override
+  String get shopBadgeOwned => 'Owned';
+
+  @override
+  String get shopBadgeEquipped => 'Equipped';
+
+  @override
+  String get shopInfoCategory => 'Type';
+
+  @override
+  String get shopInfoPrice => 'Price';
+
+  @override
+  String get shopNotEnoughLight => 'Not enough Light';
+
+  @override
+  String get shopPopupBack => 'Back';
+
+  @override
+  String get shopPopupClose => 'Close';
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../models/shop_category.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
 import '../../widgets/shop/shop_category_tabs.dart';
@@ -7,9 +8,16 @@ import '../../widgets/shop/shop_character_slot.dart';
 import '../../widgets/shop/shop_item_area.dart';
 import '../../widgets/shop/shop_top_row.dart';
 
-/// Character tab shop layout (UI shell only; purchase logic comes later).
-class CharacterScreen extends StatelessWidget {
+/// Character tab shop layout (UI shell + category-driven item grid).
+class CharacterScreen extends StatefulWidget {
   const CharacterScreen({super.key});
+
+  @override
+  State<CharacterScreen> createState() => _CharacterScreenState();
+}
+
+class _CharacterScreenState extends State<CharacterScreen> {
+  ShopCategory _category = ShopCategory.top;
 
   @override
   Widget build(BuildContext context) {
@@ -53,7 +61,11 @@ class CharacterScreen extends StatelessWidget {
                       ),
                   width: width * AppSpacing.shopCategoryWidthFactor,
                   height: AppSpacing.shopCategoryHeight,
-                  child: const ShopCategoryTabs(),
+                  child: ShopCategoryTabs(
+                    selected: _category,
+                    onChanged: (category) =>
+                        setState(() => _category = category),
+                  ),
                 ),
                 Positioned(
                   left: side,
@@ -61,7 +73,7 @@ class CharacterScreen extends StatelessWidget {
                       AppSpacing.shopBodyTopFactor(AppSpacing.shopItemsDesignY),
                   width: width * AppSpacing.shopItemsWidthFactor,
                   bottom: 0,
-                  child: const ShopItemArea(),
+                  child: ShopItemArea(category: _category),
                 ),
               ],
             );

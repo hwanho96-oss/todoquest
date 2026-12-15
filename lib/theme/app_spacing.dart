@@ -860,4 +860,147 @@ abstract final class AppSpacing {
 
   /// Design Y of the item grid area (includes status bar).
   static const double shopItemsDesignY = 520;
+
+  /// Shop item grid cross-axis / main-axis gap (3-column cards).
+  static const double shopItemGridGap = 12;
+
+  /// Bottom padding under the item grid so floating tab bar does not cover cards.
+  static const double shopItemAreaBottomPadding = 100;
+
+  /// Temporary shop item card corner radius.
+  static const double shopItemCardRadius = 12;
+
+  /// Sparkle icon size on shop item cards.
+  static const double shopItemCardIconSize = 16;
+
+  /// Gap between sparkle and price / status on shop item cards.
+  static const double shopItemCardPriceGap = 4;
+
+  /// Shop item card border width when equipped.
+  static const double shopItemCardBorderWidth = 1.5;
+
+  // --- Detail popup (Figma Frame 10, design width 360) ---
+
+  /// Popup width / design width (360 / 402).
+  static const double detailPopupWidthFactor = 360 / designWidth;
+
+  /// Vertical screen margin outside the popup (max-height = screen − 2× this).
+  static const double detailPopupScreenMarginV = 40;
+
+  /// Popup corner radius.
+  static const double detailPopupRadius = 28;
+
+  /// Popup horizontal padding.
+  static const double detailPopupPaddingH = 34;
+
+  /// Popup top padding.
+  static const double detailPopupPaddingTop = 30;
+
+  /// Popup bottom padding.
+  static const double detailPopupPaddingBottom = 30;
+
+  /// Header circular back / close button diameter.
+  static const double detailPopupHeaderButtonSize = 33;
+
+  /// Header button border width.
+  static const double detailPopupHeaderButtonBorderWidth = 1;
+
+  /// Gap between back button and title.
+  static const double detailPopupHeaderTitleGap = 10;
+
+  /// Gap below the header before the art area.
+  static const double detailPopupArtTopGap = 30;
+
+  /// Art area height (design 281).
+  static const double detailPopupArtHeight = 281;
+
+  /// Art area corner radius.
+  static const double detailPopupArtRadius = 26;
+
+  /// Art area border width.
+  static const double detailPopupArtBorderWidth = 1;
+
+  /// Placeholder icon size when art is missing.
+  static const double detailPopupArtPlaceholderIconSize = 48;
+
+  /// Badge (number / status) height.
+  static const double detailPopupBadgeHeight = 20;
+
+  /// Badge corner radius.
+  static const double detailPopupBadgeRadius = 10;
+
+  /// Badge horizontal padding.
+  static const double detailPopupBadgePaddingH = 8;
+
+  /// Badge inset from art corners.
+  static const double detailPopupBadgeInset = 9;
+
+  /// Badge border width.
+  static const double detailPopupBadgeBorderWidth = 1;
+
+  /// Gap below art before the name.
+  static const double detailPopupNameTopGap = 12;
+
+  /// Gap below name before chips.
+  static const double detailPopupChipTopGap = 6;
+
+  /// Chip height.
+  static const double detailPopupChipHeight = 25;
+
+  /// Chip corner radius.
+  static const double detailPopupChipRadius = 12;
+
+  /// Chip horizontal padding.
+  static const double detailPopupChipPaddingH = 12;
+
+  /// Gap between chips.
+  static const double detailPopupChipGap = 7;
+
+  /// Gap below chips (or name) before description / info panel.
+  static const double detailPopupBodyTopGap = 12;
+
+  /// Info panel top gap (after description or name/chips).
+  static const double detailPopupInfoTopGap = 12;
+
+  /// Info panel corner radius.
+  static const double detailPopupInfoRadius = 20;
+
+  /// Info panel horizontal padding.
+  static const double detailPopupInfoPaddingH = 16;
+
+  /// Info panel vertical padding.
+  static const double detailPopupInfoPaddingV = 13;
+
+  /// Gap between info rows.
+  static const double detailPopupInfoRowGap = 8;
+
+  /// Info panel border width.
+  static const double detailPopupInfoBorderWidth = 1;
+
+  /// Gap above the primary action button.
+  static const double detailPopupActionTopGap = 23;
+
+  /// Action button width / content width (228 / 292).
+  static const double detailPopupActionWidthFactor = 228 / 292;
+
+  /// Action button height.
+  static const double detailPopupActionHeight = 42;
+
+  /// Action button corner radius.
+  static const double detailPopupActionRadius = 21;
+
+  /// Sparkle icon size in the buy action leading.
+  static const double detailPopupActionIconSize = 20;
+
+  /// Gap between sparkle and price in the buy action.
+  static const double detailPopupActionIconGap = 6;
+
+  /// Gap above the action button for the message line.
+  static const double detailPopupMessageBottomGap = 8;
+
+  /// Info-row value leading icon size (price sparkle).
+  static const double detailPopupInfoIconSize = 16;
+
+  /// Gap between info-row leading icon and value text.
+  static const double detailPopupInfoIconGap = 4;
 }

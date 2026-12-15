@@ -211,4 +211,85 @@ abstract final class AppTextStyles {
         fontWeight: FontWeight.w500,
         height: 1,
       );
+
+  /// Temporary shop item card name.
+  static TextStyle get shopItemCardName => GoogleFonts.notoSansKr(
+        fontSize: 12,
+        fontWeight: FontWeight.w500,
+        height: 1.2,
+      );
+
+  /// Temporary shop item card price / status.
+  static TextStyle get shopItemCardPrice => GoogleFonts.notoSansKr(
+        fontSize: 11,
+        fontWeight: FontWeight.w700,
+        height: 1.2,
+      );
+
+  /// Detail popup header title (Figma 15 Bold).
+  static TextStyle get detailPopupTitle => GoogleFonts.notoSansKr(
+        fontSize: 15,
+        fontWeight: FontWeight.w700,
+      );
+
+  /// Detail popup number badge (Figma 9 Bold).
+  static TextStyle get detailPopupNumber => GoogleFonts.notoSansKr(
+        fontSize: 9,
+        fontWeight: FontWeight.w700,
+      );
+
+  /// Detail popup status badge (Figma 10 Bold).
+  static TextStyle get detailPopupStatus => GoogleFonts.notoSansKr(
+        fontSize: 10,
+        fontWeight: FontWeight.w700,
+      );
+
+  /// Detail popup item / pet name (Figma 26 Bold).
+  static TextStyle get detailPopupName => GoogleFonts.notoSansKr(
+        fontSize: 26,
+        fontWeight: FontWeight.w700,
+      );
+
+  /// Detail popup first chip (Figma 11 Bold).
+  static TextStyle get detailPopupChipPrimary => GoogleFonts.notoSansKr(
+        fontSize: 11,
+        fontWeight: FontWeight.w700,
+      );
+
+  /// Detail popup secondary chips (Figma 11 Medium).
+  static TextStyle get detailPopupChip => GoogleFonts.notoSansKr(
+        fontSize: 11,
+        fontWeight: FontWeight.w500,
+      );
+
+  /// Detail popup description (Figma 12 Medium, line height 20).
+  static TextStyle get detailPopupDescription => GoogleFonts.notoSansKr(
+        fontSize: 12,
+        fontWeight: FontWeight.w500,
+        height: 20 / 12,
+      );
+
+  /// Detail popup info row label (Figma 12 Medium).
+  static TextStyle get detailPopupInfoLabel => GoogleFonts.notoSansKr(
+        fontSize: 12,
+        fontWeight: FontWeight.w500,
+      );
+
+  /// Detail popup info row value (Figma 13 Bold).
+  static TextStyle get detailPopupInfoValue => GoogleFonts.notoSansKr(
+        fontSize: 13,
+        fontWeight: FontWeight.w700,
+      );
+
+  /// Detail popup primary / secondary action (Figma 15 Bold).
+  static TextStyle get detailPopupAction => GoogleFonts.notoSansKr(
+        fontSize: 15,
+        fontWeight: FontWeight.w700,
+      );
+
+  /// Detail popup message above the action (Figma 12 Bold).
+  static TextStyle get detailPopupMessage => GoogleFonts.notoSansKr(
+        fontSize: 12,
+        fontWeight: FontWeight.w700,
+      );
 }

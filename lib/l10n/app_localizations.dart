@@ -827,6 +827,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Autumn Island'**
   String get shopItemBgAutumnIsland;
+
+  /// Shop item detail popup title
+  ///
+  /// In en, this message translates to:
+  /// **'Item details'**
+  String get shopDetailTitle;
+
+  /// Shop detail action: buy item
+  ///
+  /// In en, this message translates to:
+  /// **'Buy'**
+  String get shopBuy;
+
+  /// Shop detail action: equip owned item
+  ///
+  /// In en, this message translates to:
+  /// **'Equip'**
+  String get shopEquip;
+
+  /// Shop detail action: unequip equipped item
+  ///
+  /// In en, this message translates to:
+  /// **'Unequip'**
+  String get shopUnequip;
+
+  /// Shop badge / card label when item is owned
+  ///
+  /// In en, this message translates to:
+  /// **'Owned'**
+  String get shopBadgeOwned;
+
+  /// Shop badge / card label when item is equipped
+  ///
+  /// In en, this message translates to:
+  /// **'Equipped'**
+  String get shopBadgeEquipped;
+
+  /// Shop detail info row: category
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get shopInfoCategory;
+
+  /// Shop detail info row: price
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get shopInfoPrice;
+
+  /// Shop detail message when light power is too low to buy
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough Light'**
+  String get shopNotEnoughLight;
+
+  /// Accessibility tooltip for detail popup back button
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get shopPopupBack;
+
+  /// Accessibility tooltip for detail popup close button
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get shopPopupClose;
 }
 
 class _AppLocalizationsDelegate

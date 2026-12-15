@@ -120,5 +120,16 @@
   "shopItemBgClearSky": "晴れた空",
   "shopItemBgSnowIsland": "雪原の島",
   "shopItemBgJungleIsland": "ジャングルの島",
-  "shopItemBgAutumnIsland": "紅葉の島"
+  "shopItemBgAutumnIsland": "紅葉の島",
+  "shopDetailTitle": "アイテム情報",
+  "shopBuy": "購入する",
+  "shopEquip": "装備する",
+  "shopUnequip": "装備を外す",
+  "shopBadgeOwned": "所持中",
+  "shopBadgeEquipped": "装備中",
+  "shopInfoCategory": "種類",
+  "shopInfoPrice": "価格",
+  "shopNotEnoughLight": "光の力が足りません",
+  "shopPopupBack": "戻る",
+  "shopPopupClose": "閉じる"
 }
