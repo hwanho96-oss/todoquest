@@ -1,7 +1,2 @@
-/// Shop item categories (tops / bottoms / weapons / backgrounds).
-enum ShopCategory {
-  top,
-  bottom,
-  weapon,
-  background,
-}
+/// Shop item categories (tops / bottoms / weapons).
+enum ShopCategory { top, bottom, weapon }

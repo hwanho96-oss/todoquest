@@ -350,9 +350,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get shopTabWeapon => '武器';
 
   @override
-  String get shopTabBackground => '背景';
-
-  @override
   String get shopItemTopWhiteTee => '白Tシャツ';
 
   @override
@@ -378,21 +375,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get shopItemWeaponKnightSword => '騎士の剣';
-
-  @override
-  String get shopItemBgDefaultSky => '基本の空';
-
-  @override
-  String get shopItemBgClearSky => '晴れた空';
-
-  @override
-  String get shopItemBgSnowIsland => '雪原の島';
-
-  @override
-  String get shopItemBgJungleIsland => 'ジャングルの島';
-
-  @override
-  String get shopItemBgAutumnIsland => '紅葉の島';
 
   @override
   String get shopDetailTitle => 'アイテム情報';

@@ -21,16 +21,6 @@ String shopItemName(AppLocalizations l10n, String nameKey) {
       return l10n.shopItemWeaponBow;
     case 'shopItemWeaponKnightSword':
       return l10n.shopItemWeaponKnightSword;
-    case 'shopItemBgDefaultSky':
-      return l10n.shopItemBgDefaultSky;
-    case 'shopItemBgClearSky':
-      return l10n.shopItemBgClearSky;
-    case 'shopItemBgSnowIsland':
-      return l10n.shopItemBgSnowIsland;
-    case 'shopItemBgJungleIsland':
-      return l10n.shopItemBgJungleIsland;
-    case 'shopItemBgAutumnIsland':
-      return l10n.shopItemBgAutumnIsland;
     default:
       return nameKey;
   }

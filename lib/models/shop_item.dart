@@ -8,6 +8,9 @@ class ShopItem {
     required this.nameKey,
     required this.price,
     this.imagePath,
+    this.wearSheetPath,
+    this.fistSheetPath,
+    this.bodySheetOverridePath,
   });
 
   final String id;
@@ -19,13 +22,20 @@ class ShopItem {
   /// Price in light power ([AppState.gold]).
   final int price;
 
-  /// Optional art path; null until assets are wired.
+  /// Optional card art path; null until a shop illustration is wired.
   final String? imagePath;
+
+  /// This item's own preview layer (top, bottom, or weapon). Null skips it.
+  final String? wearSheetPath;
+
+  /// Weapon grip drawn above [wearSheetPath]. Null on clothes.
+  final String? fistSheetPath;
+
+  /// Replaces the hero body sheet while this weapon is equipped.
+  ///
+  /// Used later for a raised-arm staff body. Null keeps the default body.
+  final String? bodySheetOverridePath;
 }
 
 /// Result of [ShopStore.buyItem].
-enum ShopBuyResult {
-  success,
-  alreadyOwned,
-  notEnoughLight,
-}
+enum ShopBuyResult { success, alreadyOwned, notEnoughLight }

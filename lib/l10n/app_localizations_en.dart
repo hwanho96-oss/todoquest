@@ -351,9 +351,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shopTabWeapon => 'Weapons';
 
   @override
-  String get shopTabBackground => 'Backgrounds';
-
-  @override
   String get shopItemTopWhiteTee => 'White Tee';
 
   @override
@@ -379,21 +376,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shopItemWeaponKnightSword => 'Knight\'s Sword';
-
-  @override
-  String get shopItemBgDefaultSky => 'Basic Sky';
-
-  @override
-  String get shopItemBgClearSky => 'Clear Sky';
-
-  @override
-  String get shopItemBgSnowIsland => 'Snowfield Island';
-
-  @override
-  String get shopItemBgJungleIsland => 'Jungle Island';
-
-  @override
-  String get shopItemBgAutumnIsland => 'Autumn Island';
 
   @override
   String get shopDetailTitle => 'Item details';

@@ -67,7 +67,10 @@ mixin ShopStore on ChangeNotifier {
     await _saveShop();
   }
 
-  /// Loads owned / equipped lists from [prefs]. Unknown or broken ids are ignored.
+  /// Loads owned / equipped lists from [prefs].
+  ///
+  /// Unknown ids, retired `bg_*` ids, and unknown keys such as `background`
+  /// are ignored.
   void loadShop(SharedPreferences prefs) {
     _ownedIds
       ..clear()

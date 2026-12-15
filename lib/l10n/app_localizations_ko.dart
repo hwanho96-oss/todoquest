@@ -350,9 +350,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shopTabWeapon => '무기';
 
   @override
-  String get shopTabBackground => '배경';
-
-  @override
   String get shopItemTopWhiteTee => '흰 티';
 
   @override
@@ -378,21 +375,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get shopItemWeaponKnightSword => '기사의 검';
-
-  @override
-  String get shopItemBgDefaultSky => '기본 하늘';
-
-  @override
-  String get shopItemBgClearSky => '맑은 하늘';
-
-  @override
-  String get shopItemBgSnowIsland => '설원 섬';
-
-  @override
-  String get shopItemBgJungleIsland => '정글 섬';
-
-  @override
-  String get shopItemBgAutumnIsland => '단풍 섬';
 
   @override
   String get shopDetailTitle => '아이템 정보';
