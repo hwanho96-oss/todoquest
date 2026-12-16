@@ -2,12 +2,14 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../analytics/analytics_service.dart';
+import '../core/date_key.dart';
 import '../core/day_clock.dart';
 import '../theme/art_assets.dart';
 import '../theme/background_palette.dart';
 import 'goal_bundle_store.dart';
 import 'goal_record_store.dart';
 import 'shop_store.dart';
+import 'storage_keys.dart';
 import 'task_store.dart';
 
 const _prefBackgroundId = 'background_id';
@@ -47,6 +49,12 @@ class AppState extends ChangeNotifier
   String? _islandName;
   int _gold = 0;
   int _goldGoal = 200;
+
+  /// Light power already granted on [_goldEarnedDay] toward [_goldGoal].
+  int _goldEarnedToday = 0;
+
+  /// `dateKey` of the day [_goldEarnedToday] belongs to.
+  String? _goldEarnedDay;
   DateTime? _firstLaunchDay;
 
   /// Ephemeral UI flag: home task sheet is expanded. Not persisted.
@@ -103,16 +111,20 @@ class AppState extends ChangeNotifier
   Future<void> init() async {
     final prefs = _prefs ??= await SharedPreferences.getInstance();
     _backgroundId =
-        prefs.getString(_prefBackgroundId) ?? BackgroundPalettes.defaultId;
-    _islandId = ArtAssets.normalizeIslandId(prefs.getString(_prefIslandId));
-    final storedName = prefs.getString(_prefIslandName);
+        readString(prefs, _prefBackgroundId) ?? BackgroundPalettes.defaultId;
+    _islandId = ArtAssets.normalizeIslandId(readString(prefs, _prefIslandId));
+    final storedName = readString(prefs, _prefIslandName);
     _islandName = (storedName == null || storedName.isEmpty)
         ? null
         : storedName;
-    _gold = prefs.getInt(_prefGold) ?? 0;
-    _goldGoal = prefs.getInt(_prefGoldGoal) ?? 200;
+    final storedGold = readInt(prefs, _prefGold) ?? 0;
+    _gold = storedGold < 0 ? 0 : storedGold;
+    _goldGoal = readInt(prefs, _prefGoldGoal) ?? 200;
+    final storedEarned = readInt(prefs, StorageKeys.goldEarnedToday) ?? 0;
+    _goldEarnedToday = storedEarned < 0 ? 0 : storedEarned;
+    _goldEarnedDay = readString(prefs, StorageKeys.goldEarnedDay);
 
-    final stored = prefs.getString(_prefFirstLaunchDay);
+    final stored = readString(prefs, _prefFirstLaunchDay);
     if (stored != null) {
       _firstLaunchDay = DateTime.tryParse(stored);
     }
@@ -135,9 +147,19 @@ class AppState extends ChangeNotifier
 
   @override
   Future<void> awardGold(int amount) async {
-    _gold += amount;
+    if (amount <= 0) return;
+    final todayKey = dateKey(dayClock.today());
+    if (_goldEarnedDay != todayKey) {
+      _goldEarnedToday = 0;
+      _goldEarnedDay = todayKey;
+    }
+    final granted = (_goldGoal - _goldEarnedToday).clamp(0, amount);
+    _gold += granted;
+    _goldEarnedToday += granted;
     _prefs ??= await SharedPreferences.getInstance();
     await _prefs!.setInt(_prefGold, _gold);
+    await _prefs!.setInt(StorageKeys.goldEarnedToday, _goldEarnedToday);
+    await _prefs!.setString(StorageKeys.goldEarnedDay, todayKey);
   }
 
   /// Subtracts [amount] light power and persists. Caller must check the balance.

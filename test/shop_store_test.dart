@@ -81,10 +81,10 @@ void main() {
     await first.buyItem('top_hoodie');
     await first.equipItem('weapon_bow');
     await first.equipItem('top_hoodie');
-    expect(first.gold, 140);
+    expect(first.gold, 40);
 
     final second = await _freshState();
-    expect(second.gold, 140);
+    expect(second.gold, 40);
     expect(second.isOwned('weapon_bow'), isTrue);
     expect(second.isOwned('top_hoodie'), isTrue);
     expect(second.equippedId(ShopCategory.weapon), 'weapon_bow');

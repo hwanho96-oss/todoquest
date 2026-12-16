@@ -170,17 +170,21 @@ mixin TaskStore on ChangeNotifier {
   /// Restores tasks; keeps the sample seed only when the key never existed.
   @protected
   void loadTasks(SharedPreferences prefs) {
-    final raw = prefs.getString(StorageKeys.tasks);
-    if (raw != null) {
+    if (prefs.containsKey(StorageKeys.tasks)) {
+      final raw = readString(prefs, StorageKeys.tasks);
       _tasks
         ..clear()
-        ..addAll(decodeJsonList(raw, TaskItem.fromJson, StorageKeys.tasks));
+        ..addAll(
+          raw == null
+              ? const <TaskItem>[]
+              : decodeJsonList(raw, TaskItem.fromJson, StorageKeys.tasks),
+        );
     }
     _lastRolloverDay = parseDateKey(
-      prefs.getString(StorageKeys.lastRolloverDay),
+      readString(prefs, StorageKeys.lastRolloverDay),
     );
     _firstTaskCompleted =
-        prefs.getBool(StorageKeys.firstTaskCompleted) ?? false;
+        readBool(prefs, StorageKeys.firstTaskCompleted) ?? false;
   }
 
   Future<void> _saveTasks() async {

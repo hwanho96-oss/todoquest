@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// SharedPreferences keys for persisted user data.
 abstract final class StorageKeys {
@@ -11,6 +12,30 @@ abstract final class StorageKeys {
   static const String firstTaskCompleted = 'first_task_completed_v1';
   static const String shopOwned = 'shop_owned_v1';
   static const String shopEquipped = 'shop_equipped_v1';
+
+  /// Light power earned on [goldEarnedDay] (daily cap bookkeeping).
+  static const String goldEarnedToday = 'gold_earned_today_v1';
+
+  /// `dateKey` of the day [goldEarnedToday] belongs to.
+  static const String goldEarnedDay = 'gold_earned_day_v1';
+}
+
+/// Stored string for [key]; null when missing or stored as another type.
+String? readString(SharedPreferences p, String key) {
+  final value = p.get(key);
+  return value is String ? value : null;
+}
+
+/// Stored int for [key]; null when missing or stored as another type.
+int? readInt(SharedPreferences p, String key) {
+  final value = p.get(key);
+  return value is int ? value : null;
+}
+
+/// Stored bool for [key]; null when missing or stored as another type.
+bool? readBool(SharedPreferences p, String key) {
+  final value = p.get(key);
+  return value is bool ? value : null;
 }
 
 /// Decodes a JSON list of objects; broken data yields an empty list.

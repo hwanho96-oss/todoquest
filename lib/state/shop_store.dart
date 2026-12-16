@@ -40,8 +40,8 @@ mixin ShopStore on ChangeNotifier {
     if (_ownedIds.contains(id)) return ShopBuyResult.alreadyOwned;
     if (gold < item.price) return ShopBuyResult.notEnoughLight;
 
-    await spendGold(item.price);
     _ownedIds.add(id);
+    await spendGold(item.price);
     notifyListeners();
     await _saveShop();
     return ShopBuyResult.success;
@@ -74,11 +74,11 @@ mixin ShopStore on ChangeNotifier {
   void loadShop(SharedPreferences prefs) {
     _ownedIds
       ..clear()
-      ..addAll(_decodeOwned(prefs.getString(StorageKeys.shopOwned)));
+      ..addAll(_decodeOwned(readString(prefs, StorageKeys.shopOwned)));
 
     _equippedIds
       ..clear()
-      ..addAll(_decodeEquipped(prefs.getString(StorageKeys.shopEquipped)));
+      ..addAll(_decodeEquipped(readString(prefs, StorageKeys.shopEquipped)));
   }
 
   Future<void> _saveShop() async {

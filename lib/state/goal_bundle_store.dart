@@ -32,7 +32,7 @@ mixin GoalBundleStore on ChangeNotifier {
 
   @protected
   void loadBundles(SharedPreferences prefs) {
-    final raw = prefs.getString(StorageKeys.bundles);
+    final raw = readString(prefs, StorageKeys.bundles);
     _bundles
       ..clear()
       ..addAll(

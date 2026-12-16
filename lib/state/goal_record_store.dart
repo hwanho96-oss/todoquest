@@ -37,7 +37,7 @@ mixin GoalRecordStore on ChangeNotifier {
   @protected
   void loadGoalRecords(SharedPreferences prefs) {
     _goalRecords.clear();
-    final raw = prefs.getString(StorageKeys.goalRecords);
+    final raw = readString(prefs, StorageKeys.goalRecords);
     if (raw == null) return;
     try {
       final decoded = jsonDecode(raw) as Map<String, dynamic>;
