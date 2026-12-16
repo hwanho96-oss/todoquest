@@ -142,8 +142,8 @@ class IslandEvents {
   void _scheduleCoconuts() {
     _after(
       _between(
-        AppDurations.islandRareEventMinInterval,
-        AppDurations.islandRareEventMaxInterval,
+        AppDurations.islandCoconutMinInterval,
+        AppDurations.islandCoconutMaxInterval,
       ),
       _dropCoconuts,
     );

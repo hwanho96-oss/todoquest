@@ -118,9 +118,15 @@ abstract final class AppDurations {
   /// One island sheet frame (loops and one-shot events alike).
   static const Duration islandFrameDuration = Duration(milliseconds: 100);
 
-  /// Gap range between rare events (coconut drop, penguin peek).
+  /// Gap range between penguin peek events.
   static const Duration islandRareEventMinInterval = Duration(seconds: 120);
   static const Duration islandRareEventMaxInterval = Duration(seconds: 180);
+
+  /// Minimum gap between beach coconut drops.
+  static const Duration islandCoconutMinInterval = Duration(seconds: 30);
+
+  /// Maximum gap between beach coconut drops.
+  static const Duration islandCoconutMaxInterval = Duration(seconds: 60);
 
   /// Chance that a coconut event drops one coconut (otherwise two).
   static const double islandCoconutSingleChance = 0.65;
