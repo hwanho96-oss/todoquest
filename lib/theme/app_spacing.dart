@@ -1,3 +1,5 @@
+import 'dart:ui' show Offset;
+
 /// Spacing and sizing tokens used across the app shell.
 ///
 /// Home layout factors are relative to the Figma frame (402 × 874).
@@ -251,14 +253,34 @@ abstract final class AppSpacing {
   static const double chapterIconWidthFactor = 18 / designWidth;
   static const double chapterIconHeightFactor = 18.75 / designHeight;
 
-  static const double islandGroupLeftFactor = 13 / designWidth;
-  static const double islandGroupTopFactor = 377 / designHeight;
-  static const double islandGroupTopSafeFactor =
-      (377 - statusBarDesignHeight) / safeCanvasDesignHeight;
-  static const double islandGroupWidthFactor = 376 / designWidth;
-  static const double islandGroupHeightFactor = 310 / designHeight;
-  static const double islandGroupHeightSafeFactor =
-      310 / safeCanvasDesignHeight;
+  /// Island sheet cell edge in source px (every island layer is 200×200).
+  static const int islandFramePx = 200;
+
+  /// Integer upscale of island sheets (pixel art stays sharp).
+  static const int islandPixelScale = 2;
+
+  /// Island stage edge on screen: [islandFramePx] × [islandPixelScale].
+  static const double islandStageSize = islandFramePx * islandPixelScale * 1.0;
+
+  /// Stage top in design y (402×874 frame, status bar included) = 332.
+  static const double islandStageTopSafeFactor =
+      (332 - statusBarDesignHeight) / safeCanvasDesignHeight;
+
+  /// Side gap of the select-mode chevron row (design 13px).
+  static const double islandChevronEdgeFactor = 13 / designWidth;
+
+  /// Hero 64 canvas origin = foot − (34, 55) in source px.
+  static const int islandHeroFootInCanvasX = 34;
+  static const int islandHeroFootInCanvasY = 55;
+
+  /// Hero foot point per island, in the 200×200 source frame (designer's
+  /// proposal; may change). Keys are the new island ids.
+  static const Map<String, Offset> islandHeroFeet = {
+    'beach': Offset(105, 141),
+    'green': Offset(108, 141),
+    'volcano': Offset(112, 126),
+    'snow': Offset(110, 133),
+  };
 
   /// Island scale while selection mode is active.
   static const double islandSelectedScale = 0.94;

@@ -35,6 +35,10 @@ flutter:
   assets:
     - assets/backgrounds/
     - assets/islands/
+    - assets/islands/beach/
+    - assets/islands/green/
+    - assets/islands/volcano/
+    - assets/islands/snow/
     - assets/characters/
     - assets/characters/hero/
     - assets/icons/

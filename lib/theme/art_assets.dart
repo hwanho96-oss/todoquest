@@ -3,7 +3,7 @@
 /// Widgets must never hard-code `assets/...` strings — always go through here.
 abstract final class ArtAssets {
   static const String defaultBackgroundId = 'sky';
-  static const String defaultIslandId = 'desert';
+  static const String defaultIslandId = 'beach';
 
   /// Logical party-group id (anchor / state). Individual sprites are
   /// [seonghiCharacterPath], [hwanoCharacterPath], [catBeobaekCharacterPath].
@@ -22,10 +22,32 @@ abstract final class ArtAssets {
   static const String chapterIcon2Path = 'assets/icons/chapter_icon_2.png';
   static const String chapterIcon3Path = 'assets/icons/chapter_icon_3.png';
   static const String chapterIcon4Path = 'assets/icons/chapter_icon_4.png';
-  static const String desertIslandPath = 'assets/islands/island_desert.png';
-  static const String jungleIslandPath = 'assets/islands/island_jungle.png';
-  static const String forestIslandPath = 'assets/islands/island_forest.png';
-  static const String snowIslandPath = 'assets/islands/island_snow.png';
+
+  // Island sheets: horizontal strips, one cell = 200×200, all layers share it.
+  static const String beachIslandPath =
+      'assets/islands/beach/beach_loop_24f.png';
+  static const String beachCoconutL1Path =
+      'assets/islands/beach/coconut_L1_38f.png';
+  static const String beachCoconutL2Path =
+      'assets/islands/beach/coconut_L2_38f.png';
+  static const String beachCoconutR1Path =
+      'assets/islands/beach/coconut_R1_38f.png';
+  static const String beachCoconutR2Path =
+      'assets/islands/beach/coconut_R2_38f.png';
+  static const String greenIslandPath =
+      'assets/islands/green/green_loop_24f.png';
+  static const String greenWoodpeckerPath =
+      'assets/islands/green/woodpecker_8f.png';
+  static const String volcanoIslandPath =
+      'assets/islands/volcano/volcano_loop_24f.png';
+  static const String snowIslandPath =
+      'assets/islands/snow/snow_island_baked_24f.png';
+  static const String snowClimberPath =
+      'assets/islands/snow/snow_climber_loop_48f.png';
+
+  /// Snow penguin peek (30 frames). Registered, not drawn until step 1-2.
+  static const String snowPenguinPeekPath =
+      'assets/islands/snow/penguin_peek_30f_fullsize.png';
   static const String seonghiCharacterPath =
       'assets/characters/char_seonghi.png';
   static const String hwanoCharacterPath = 'assets/characters/char_hwano.png';
@@ -98,15 +120,42 @@ abstract final class ArtAssets {
 
   static const Map<String, String> _backgrounds = {'sky': skyBackgroundPath};
 
+  /// Island loop sheet per id (frame 0 is the still island).
   static const Map<String, String> _islands = {
-    'desert': desertIslandPath,
-    'jungle': jungleIslandPath,
-    'forest': forestIslandPath,
+    'beach': beachIslandPath,
+    'green': greenIslandPath,
+    'volcano': volcanoIslandPath,
     'snow': snowIslandPath,
   };
 
+  /// Animated layers drawn over the island loop, back-to-front. Step 1-1 draws
+  /// only frame 0 of each. Volcano has none; the snow penguin is not drawn yet.
+  static const Map<String, List<String>> _islandLayers = {
+    'beach': [
+      beachCoconutL1Path,
+      beachCoconutL2Path,
+      beachCoconutR1Path,
+      beachCoconutR2Path,
+    ],
+    'green': [greenWoodpeckerPath],
+    'snow': [snowClimberPath],
+  };
+
   /// Island order (= chapter 1…n). Append here when a 5th island ships.
-  static const List<String> islandIds = ['desert', 'jungle', 'forest', 'snow'];
+  static const List<String> islandIds = ['beach', 'green', 'volcano', 'snow'];
+
+  /// Old saved island ids → new ids (snow kept its name).
+  static const Map<String, String> _legacyIslandIds = {
+    'desert': 'beach',
+    'jungle': 'green',
+    'forest': 'volcano',
+  };
+
+  /// Maps a saved or legacy island id to a current one. Unknown → beach.
+  static String normalizeIslandId(String? id) {
+    final mapped = _legacyIslandIds[id] ?? id;
+    return islandIds.contains(mapped) ? mapped! : defaultIslandId;
+  }
 
   /// Episodes shown per chapter (progress UI only for now).
   static const int episodesPerChapter = 5;
@@ -116,7 +165,7 @@ abstract final class ArtAssets {
 
   /// 1-based chapter number for [islandId] (unknown → 1).
   static int chapterNumberForIsland(String islandId) {
-    final index = islandIds.indexOf(islandId);
+    final index = islandIds.indexOf(normalizeIslandId(islandId));
     return index < 0 ? 1 : index + 1;
   }
 
@@ -134,9 +183,9 @@ abstract final class ArtAssets {
   }
 
   static const Map<int, String> _chapterIcons = {
-    1: chapterIcon1Path, // desert
-    2: chapterIcon2Path, // jungle
-    3: chapterIcon3Path, // forest
+    1: chapterIcon1Path, // beach
+    2: chapterIcon2Path, // green
+    3: chapterIcon3Path, // volcano
     4: chapterIcon4Path, // snow
   };
 
@@ -156,9 +205,15 @@ abstract final class ArtAssets {
     return _backgrounds[id] ?? 'assets/backgrounds/$id.png';
   }
 
-  /// Island / stage sprite for [id].
+  /// Island loop sheet for [id] (legacy / unknown ids are normalized).
   static String island(String id) {
-    return _islands[id] ?? 'assets/islands/island_$id.png';
+    return _islands[normalizeIslandId(id)]!;
+  }
+
+  /// Sheets to draw for [id], back-to-front: island loop, then its layers.
+  static List<String> islandFramePaths(String id) {
+    final normalized = normalizeIslandId(id);
+    return [island(normalized), ...?_islandLayers[normalized]];
   }
 
   /// Character sprite for [id].

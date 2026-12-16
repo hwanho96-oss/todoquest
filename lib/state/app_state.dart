@@ -104,7 +104,7 @@ class AppState extends ChangeNotifier
     final prefs = _prefs ??= await SharedPreferences.getInstance();
     _backgroundId =
         prefs.getString(_prefBackgroundId) ?? BackgroundPalettes.defaultId;
-    _islandId = prefs.getString(_prefIslandId) ?? ArtAssets.defaultIslandId;
+    _islandId = ArtAssets.normalizeIslandId(prefs.getString(_prefIslandId));
     final storedName = prefs.getString(_prefIslandName);
     _islandName = (storedName == null || storedName.isEmpty)
         ? null

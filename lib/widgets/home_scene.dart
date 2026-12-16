@@ -1,22 +1,20 @@
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../l10n/app_localizations.dart';
 import '../state/app_state.dart';
-import '../theme/app_colors.dart';
 import '../theme/app_durations.dart';
 import '../theme/app_spacing.dart';
-import '../theme/app_text_styles.dart';
 import '../theme/art_assets.dart';
 import '../theme/background_palette.dart';
 import 'chapter_pill.dart';
 import 'cloud_layer.dart';
 import 'home_decoration_layer.dart';
+import 'island/island_select_controls.dart';
+import 'island/island_stage.dart';
 import 'island_layer.dart';
 import 'island_select_dim.dart';
-import 'party_character_group.dart';
 import 'safe_asset_image.dart';
 
 /// Middle home scene: sky + clouds + island stage + chapter pill.
@@ -36,7 +34,7 @@ class HomeScene extends StatefulWidget {
   final String backgroundId;
   final String islandId;
 
-  /// Kept for API compatibility; home scene always draws the party sprites.
+  /// Kept for API compatibility; the home scene now draws the hero instead.
   final String characterId;
 
   @override
@@ -55,7 +53,7 @@ class _HomeSceneState extends State<HomeScene> {
   /// Ties the lifted stage to its in-scene slot.
   final LayerLink _stageLink = LayerLink();
 
-  /// Keeps island / party / chevron state when moving into the overlay.
+  /// Keeps island / hero / chevron state when moving into the overlay.
   final GlobalKey _stageKey = GlobalKey();
 
   /// Stage stays lifted until the dim has fully faded out.
@@ -88,7 +86,9 @@ class _HomeSceneState extends State<HomeScene> {
   }
 
   void _enterSelection(AppState state) {
-    final index = ArtAssets.islandIds.indexOf(state.islandId);
+    final index = ArtAssets.islandIds.indexOf(
+      ArtAssets.normalizeIslandId(state.islandId),
+    );
     _previewIndex = index < 0 ? 0 : index;
     _pageController?.dispose();
     _pageController = PageController(initialPage: _previewIndex);
@@ -124,9 +124,6 @@ class _HomeSceneState extends State<HomeScene> {
     final chapterNumber = ArtAssets.chapterNumberForIsland(displayIslandId);
     final backgroundPath =
         widget.palette.imageAsset ?? ArtAssets.background(widget.backgroundId);
-    final taskCompletedTick = context.select<AppState, int>(
-      (s) => s.taskCompletedTick,
-    );
 
     return ColoredBox(
       color: widget.palette.screenBg,
@@ -140,30 +137,12 @@ class _HomeSceneState extends State<HomeScene> {
           double lw(double factor) => w * factor;
           double lh(double safeHeightFactor) => h * safeHeightFactor;
 
-          final partyPosition = Offset(
-            lx(AppSpacing.partyLeftFactor),
-            ly(AppSpacing.partyTopSafeFactor),
-          );
-          final partyWidth = lw(AppSpacing.partyWidthFactor);
-          final partyHeight = lh(AppSpacing.partyHeightSafeFactor);
-          final islandW = lw(AppSpacing.islandGroupWidthFactor);
-          final islandH = lh(AppSpacing.islandGroupHeightSafeFactor);
           final chevronSize = lw(AppSpacing.islandChevronSizeFactor);
-          final islandLeft = lx(AppSpacing.islandGroupLeftFactor);
-          final islandTop = ly(AppSpacing.islandGroupTopSafeFactor);
-          // Keep scale origin on the island center when PageView is full-bleed.
-          final selectAlignX = ((islandLeft + islandW / 2) / w) * 2 - 1;
+          final chevronEdge = lx(AppSpacing.islandChevronEdgeFactor);
+          final stageTop = ly(AppSpacing.islandStageTopSafeFactor);
 
-          Widget islandImage(String id) {
-            return SafeAssetImage(
-              assetPath: ArtAssets.island(id),
-              label: id,
-              fit: BoxFit.contain,
-              width: islandW,
-              height: islandH,
-            );
-          }
-
+          // Full-width row; the 400×400 stage sits at its horizontal center,
+          // so the scale origin stays on the island while selecting.
           Widget islandSprite() {
             if (selecting) {
               return PageView.builder(
@@ -171,25 +150,12 @@ class _HomeSceneState extends State<HomeScene> {
                 clipBehavior: Clip.none,
                 itemCount: ArtAssets.islandIds.length,
                 onPageChanged: (i) => _onPageChanged(state, i),
-                itemBuilder: (context, index) {
-                  final id = ArtAssets.islandIds[index];
-                  return Stack(
-                    fit: StackFit.expand,
-                    clipBehavior: Clip.none,
-                    children: [
-                      Positioned(
-                        left: islandLeft,
-                        top: 0,
-                        width: islandW,
-                        height: islandH,
-                        child: islandImage(id),
-                      ),
-                    ],
-                  );
-                },
+                itemBuilder: (context, index) => Center(
+                  child: IslandStage(islandId: ArtAssets.islandIds[index]),
+                ),
               );
             }
-            return islandImage(displayIslandId);
+            return Center(child: IslandStage(islandId: displayIslandId));
           }
 
           final stage = KeyedSubtree(
@@ -198,67 +164,43 @@ class _HomeSceneState extends State<HomeScene> {
               fit: StackFit.expand,
               clipBehavior: Clip.none,
               children: [
-                // e. Island + party (bob together)
+                // e. Island + hero (bob together)
                 IslandLayer(
                   child: Stack(
                     fit: StackFit.expand,
                     clipBehavior: Clip.none,
                     children: [
                       Positioned(
-                        left: selecting ? 0 : islandLeft,
-                        top: islandTop,
-                        width: selecting ? w : islandW,
-                        height: islandH,
+                        left: 0,
+                        top: stageTop,
+                        width: w,
+                        height: AppSpacing.islandStageSize,
                         child: AnimatedScale(
                           scale: selecting ? AppSpacing.islandSelectedScale : 1,
                           duration: AppDurations.islandSelectScaleDuration,
                           curve: Curves.easeOutCubic,
-                          alignment: selecting
-                              ? Alignment(selectAlignX, 0)
-                              : Alignment.center,
                           child: islandSprite(),
                         ),
-                      ),
-                      PartyCharacterGroup(
-                        position: partyPosition,
-                        width: partyWidth,
-                        height: partyHeight,
-                        nameSeonghi: l10n.characterTagSeonghi,
-                        nameHwano: l10n.characterTagHwano,
-                        nameBeobaek: l10n.characterTagBeobaek,
-                        taskCompletedTick: taskCompletedTick,
-                        ignorePointers: selecting,
                       ),
                     ],
                   ),
                 ),
                 // Selection chevrons stay fixed (outside bob)
-                if (selecting) ...[
+                if (selecting)
                   Positioned(
-                    left: islandLeft,
-                    top: islandTop,
-                    width: chevronSize,
-                    height: islandH,
-                    child: _IslandChevron(
-                      icon: Icons.chevron_left,
+                    left: chevronEdge,
+                    right: chevronEdge,
+                    top: stageTop,
+                    height: AppSpacing.islandStageSize,
+                    child: IslandChevronRow(
                       size: chevronSize,
-                      enabled: _previewIndex > 0,
-                      onTap: () => _animateTo(state, _previewIndex - 1),
+                      canGoBack: _previewIndex > 0,
+                      canGoForward:
+                          _previewIndex < ArtAssets.islandIds.length - 1,
+                      onBack: () => _animateTo(state, _previewIndex - 1),
+                      onForward: () => _animateTo(state, _previewIndex + 1),
                     ),
                   ),
-                  Positioned(
-                    left: islandLeft + islandW - chevronSize,
-                    top: islandTop,
-                    width: chevronSize,
-                    height: islandH,
-                    child: _IslandChevron(
-                      icon: Icons.chevron_right,
-                      size: chevronSize,
-                      enabled: _previewIndex < ArtAssets.islandIds.length - 1,
-                      onTap: () => _animateTo(state, _previewIndex + 1),
-                    ),
-                  ),
-                ],
               ],
             ),
           );
@@ -287,7 +229,7 @@ class _HomeSceneState extends State<HomeScene> {
                       child: stage,
                     ),
                   ),
-                _IslandSelectDoneButton(
+                IslandSelectDoneButton(
                   visible: selecting,
                   onPressed: state.confirmIslandSelection,
                 ),
@@ -297,20 +239,7 @@ class _HomeSceneState extends State<HomeScene> {
               behavior: HitTestBehavior.translucent,
               gestures: selecting
                   ? const <Type, GestureRecognizerFactory>{}
-                  : <Type, GestureRecognizerFactory>{
-                      LongPressGestureRecognizer:
-                          GestureRecognizerFactoryWithHandlers<
-                            LongPressGestureRecognizer
-                          >(
-                            () => LongPressGestureRecognizer(
-                              duration: AppDurations.islandSelectHoldDuration,
-                            ),
-                            (instance) {
-                              instance.onLongPress = () =>
-                                  _enterSelection(state);
-                            },
-                          ),
-                    },
+                  : islandLongPressGestures(() => _enterSelection(state)),
               child: Stack(
                 fit: StackFit.expand,
                 clipBehavior: Clip.none,
@@ -359,105 +288,6 @@ class _HomeSceneState extends State<HomeScene> {
             ),
           );
         },
-      ),
-    );
-  }
-}
-
-class _IslandSelectDoneButton extends StatelessWidget {
-  const _IslandSelectDoneButton({
-    required this.visible,
-    required this.onPressed,
-  });
-
-  final bool visible;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    // Injected by MainShell: floating tab bar + bottom gap (+ device safe).
-    final tabOccupied = MediaQuery.paddingOf(context).bottom;
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        Positioned(
-          left: 0,
-          right: 0,
-          bottom: tabOccupied + AppSpacing.islandSelectDoneBottomGap,
-          child: IgnorePointer(
-            ignoring: !visible,
-            child: AnimatedSlide(
-              offset: visible ? Offset.zero : const Offset(0, 1.4),
-              duration: visible
-                  ? AppDurations.islandDoneBounceDuration
-                  : AppDurations.islandDoneHideDuration,
-              curve: visible
-                  ? AppDurations.islandDoneBounceCurve
-                  : Curves.easeIn,
-              child: AnimatedOpacity(
-                opacity: visible ? 1 : 0,
-                duration: visible
-                    ? AppDurations.islandDoneBounceDuration
-                    : AppDurations.islandDoneHideDuration,
-                child: Center(
-                  child: Material(
-                    color: AppColors.toastBg,
-                    borderRadius: BorderRadius.circular(AppSpacing.radiusCard),
-                    child: InkWell(
-                      onTap: visible ? onPressed : null,
-                      borderRadius: BorderRadius.circular(
-                        AppSpacing.radiusCard,
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: AppSpacing.islandSelectDonePaddingH,
-                          vertical: AppSpacing.islandSelectDonePaddingV,
-                        ),
-                        child: Text(
-                          l10n.islandSelectDone,
-                          style: AppTextStyles.chapterTitle.copyWith(
-                            color: AppColors.goldHi,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _IslandChevron extends StatelessWidget {
-  const _IslandChevron({
-    required this.icon,
-    required this.size,
-    required this.enabled,
-    required this.onTap,
-  });
-
-  final IconData icon;
-  final double size;
-  final bool enabled;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Opacity(
-        opacity: enabled ? 1 : AppSpacing.islandChevronDisabledOpacity,
-        child: IconButton(
-          onPressed: enabled ? onTap : null,
-          iconSize: size,
-          padding: EdgeInsets.zero,
-          constraints: BoxConstraints.tightFor(width: size, height: size),
-          icon: Icon(icon, color: AppColors.white),
-        ),
       ),
     );
   }
