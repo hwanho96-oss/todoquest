@@ -24,6 +24,7 @@ Future<AppState> _init([DayClock? clock]) async {
 }
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   test('wrong stored types load defaults without throwing', () async {

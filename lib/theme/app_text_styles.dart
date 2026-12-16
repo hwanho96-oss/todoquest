@@ -8,6 +8,9 @@ import 'package:google_fonts/google_fonts.dart';
 abstract final class AppTextStyles {
   static const String pretendardFamily = 'Pretendard';
 
+  /// Bottom navigation bar label size.
+  static const double navBarLabelFontSize = 12;
+
   static TextStyle get title => GoogleFonts.notoSansKr(
         fontSize: 20,
         fontWeight: FontWeight.w600,

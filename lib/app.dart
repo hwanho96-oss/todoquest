@@ -18,6 +18,7 @@ import 'screens/stats/stats_screen.dart';
 import 'state/app_state.dart';
 import 'theme/app_colors.dart';
 import 'theme/app_durations.dart';
+import 'theme/app_text_styles.dart';
 import 'theme/art_assets.dart';
 import 'theme/background_palette.dart';
 import 'widgets/main_shell.dart';
@@ -234,7 +235,7 @@ class _TodoquestAppState extends State<TodoquestApp> {
                       color: selected
                           ? palette.textPrimary
                           : palette.textSecondary,
-                      fontSize: 12,
+                      fontSize: AppTextStyles.navBarLabelFontSize,
                       fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
                     );
                   }),

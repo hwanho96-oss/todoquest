@@ -15,6 +15,7 @@ Future<AppState> _freshState() async {
 }
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   test('starts with no owned or equipped items', () async {

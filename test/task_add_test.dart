@@ -20,6 +20,8 @@ class _FixedClock extends DayClock {
 final _today = DateTime(2026, 12, 6, 10);
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   late _FixedClock clock;
   late AppState state;
 

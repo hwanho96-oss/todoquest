@@ -80,7 +80,8 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -88,7 +89,9 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -165,12 +168,6 @@ abstract class AppLocalizations {
   /// **'{current}/{goal}'**
   String goldProgress(int current, int goal);
 
-  /// Section header for finished tasks
-  ///
-  /// In en, this message translates to:
-  /// **'Completed'**
-  String get completedSection;
-
   /// Expanded sheet divider label with completed count
   ///
   /// In en, this message translates to:
@@ -188,6 +185,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Todoquest'**
   String get defaultIslandName;
+
+  /// Starter daily task title seeded on first launch
+  ///
+  /// In en, this message translates to:
+  /// **'Wake up at 7 AM'**
+  String get sampleTaskWakeUp;
 
   /// Chapter pill title on the home island scene
   ///

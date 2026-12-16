@@ -120,6 +120,14 @@ void main() {
 
   test('first_task_completed fires once, even after undo', () async {
     final state = await _initState(clock, analytics);
+    state.addTask(
+      TaskDraft(
+        title: 'Second',
+        checklist: const [],
+        date: DateTime(2026, 12, 6),
+        repeatKind: TaskRepeatKind.none,
+      ),
+    );
     final first = state.incompleteTasks.first;
     final second = state.incompleteTasks[1];
 

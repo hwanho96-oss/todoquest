@@ -49,9 +49,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get completedSection => 'Completed';
-
-  @override
   String completedSectionCount(int count) {
     return 'Completed · $count';
   }
@@ -61,6 +58,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get defaultIslandName => 'Todoquest';
+
+  @override
+  String get sampleTaskWakeUp => 'Wake up at 7 AM';
 
   @override
   String chapterTitle(int number) {

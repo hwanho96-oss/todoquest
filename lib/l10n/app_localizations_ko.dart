@@ -49,9 +49,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get completedSection => '완료';
-
-  @override
   String completedSectionCount(int count) {
     return '완료 · $count';
   }
@@ -61,6 +58,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get defaultIslandName => 'Todoquest';
+
+  @override
+  String get sampleTaskWakeUp => '오전 7시 기상';
 
   @override
   String chapterTitle(int number) {

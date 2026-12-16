@@ -96,7 +96,11 @@ class _BundleCreateScreenState extends State<BundleCreateScreen> {
     final bundle = _buildBundle();
     if (!bundle.isValid) return;
     context.read<AppState>().addBundle(bundle);
-    context.pop();
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go('/home');
+    }
   }
 
   @override

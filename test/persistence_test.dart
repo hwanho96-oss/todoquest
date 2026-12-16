@@ -37,6 +37,7 @@ Future<AppState> _reload(DateTime now) async {
 }
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   test(

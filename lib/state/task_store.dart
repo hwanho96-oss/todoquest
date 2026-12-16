@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../analytics/analytics_events.dart';
@@ -9,6 +9,7 @@ import '../analytics/analytics_service.dart';
 import '../core/app_rules.dart';
 import '../core/date_key.dart';
 import '../core/day_clock.dart';
+import '../l10n/app_localizations.dart';
 import '../models/task_draft.dart';
 import '../models/task_repeat.dart';
 import 'sample_tasks.dart';
@@ -28,12 +29,20 @@ mixin TaskStore on ChangeNotifier {
   @protected
   Future<void> awardGold(int amount);
 
-  /// Seeds dev dummy tasks only when no task list was ever saved.
+  /// Seeds the localized starter task only when no task list was ever saved.
   static const bool _seedSampleTasks = true;
 
   late final List<TaskItem> _tasks = _seedSampleTasks
-      ? buildSampleTasks(dayClock.today())
+      ? buildSampleTasks(dayClock.today(), _sampleTaskTitle())
       : <TaskItem>[];
+
+  /// Device language title for the starter task; unsupported codes fall back to en.
+  static String _sampleTaskTitle() {
+    final code = WidgetsBinding.instance.platformDispatcher.locale.languageCode;
+    const supported = {'en', 'ja', 'ko', 'zh'};
+    final resolved = supported.contains(code) ? code : 'en';
+    return lookupAppLocalizations(Locale(resolved)).sampleTaskWakeUp;
+  }
 
   /// Quest-day when repeating tasks were last reset to incomplete.
   DateTime? _lastRolloverDay;

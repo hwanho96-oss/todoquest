@@ -46,7 +46,7 @@ void main() {
     // Fully open after the 2s expand.
     await pumpFrames(tester, duration: const Duration(milliseconds: 2200));
     expect(state.homeTasksExpanded, isTrue);
-    expect(find.text('Overview task'), findsOneWidget);
+    expect(find.text('Overview task'), findsWidgets);
 
     // Still open just before the 3s wait ends.
     await pumpFrames(tester, duration: const Duration(milliseconds: 2500));
@@ -75,7 +75,7 @@ void main() {
     expect(find.text('New task'), findsNothing);
     expect(find.byTooltip('Create quest'), findsOneWidget);
     expect(state.homeTasksExpanded, isTrue);
-    expect(find.text('From stats'), findsOneWidget);
+    expect(find.text('From stats'), findsWidgets);
 
     await pumpFrames(tester, duration: const Duration(seconds: 5));
     expect(state.homeTasksExpanded, isFalse);

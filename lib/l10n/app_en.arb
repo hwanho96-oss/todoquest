@@ -66,10 +66,6 @@
       }
     }
   },
-  "completedSection": "Completed",
-  "@completedSection": {
-    "description": "Section header for finished tasks"
-  },
   "completedSectionCount": "Completed · {count}",
   "@completedSectionCount": {
     "description": "Expanded sheet divider label with completed count",
@@ -87,6 +83,10 @@
   "defaultIslandName": "Todoquest",
   "@defaultIslandName": {
     "description": "Default island name shown in the home header before onboarding"
+  },
+  "sampleTaskWakeUp": "Wake up at 7 AM",
+  "@sampleTaskWakeUp": {
+    "description": "Starter daily task title seeded on first launch"
   },
   "chapterTitle": "Chapter {number}",
   "@chapterTitle": {
