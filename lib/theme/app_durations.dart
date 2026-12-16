@@ -115,6 +115,44 @@ abstract final class AppDurations {
   /// Island + party vertical bob period.
   static const Duration islandBobDuration = Duration(milliseconds: 3000);
 
+  /// One island sheet frame (loops and one-shot events alike).
+  static const Duration islandFrameDuration = Duration(milliseconds: 100);
+
+  /// Gap range between rare events (coconut drop, penguin peek).
+  static const Duration islandRareEventMinInterval = Duration(seconds: 120);
+  static const Duration islandRareEventMaxInterval = Duration(seconds: 180);
+
+  /// Chance that a coconut event drops one coconut (otherwise two).
+  static const double islandCoconutSingleChance = 0.65;
+
+  /// Coconut fall plays frames first…last of its 38-frame sheet, once.
+  static const int islandCoconutFirstFrame = 1;
+  static const int islandCoconutLastFrame = 37;
+
+  /// The second coconut starts 0…this many frames after the first.
+  static const int islandCoconutMaxExtraDelayFrames = 4;
+
+  /// Gap range between woodpecker pecks.
+  static const Duration islandPeckMinInterval = Duration(seconds: 2);
+  static const Duration islandPeckMaxInterval = Duration(seconds: 5);
+
+  /// Woodpecker peck frame sequences (8-frame sheet), 100ms per entry.
+  static const List<int> islandPeck3Sequence = [0, 1, 2, 1, 2, 3, 4, 5, 6];
+  static const List<int> islandPeck2Sequence = [0, 1, 2, 3, 4, 5, 6];
+
+  /// Chance that a peck uses [islandPeck3Sequence] (else the 2-peck one).
+  static const double islandPeck3Chance = 0.6;
+
+  /// While not pecking, roll for a blink this often…
+  static const Duration islandBlinkCheckInterval = Duration(seconds: 1);
+
+  /// …with this chance, showing [islandBlinkFrame] for one frame.
+  static const double islandBlinkChance = 0.3;
+  static const int islandBlinkFrame = 7;
+
+  /// Penguin peek plays frames 0…this of its 30-frame sheet, once.
+  static const int islandPenguinLastFrame = 29;
+
   /// One wing-flap sprite frame.
   static const Duration dragonFrameDuration = Duration(milliseconds: 120);
 

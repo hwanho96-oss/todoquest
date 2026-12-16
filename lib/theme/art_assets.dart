@@ -45,9 +45,10 @@ abstract final class ArtAssets {
   static const String snowClimberPath =
       'assets/islands/snow/snow_climber_loop_48f.png';
 
-  /// Snow penguin peek (30 frames). Registered, not drawn until step 1-2.
+  /// Snow penguin peek (30 frames). Drawn only while its event plays.
   static const String snowPenguinPeekPath =
       'assets/islands/snow/penguin_peek_30f_fullsize.png';
+
   static const String seonghiCharacterPath =
       'assets/characters/char_seonghi.png';
   static const String hwanoCharacterPath = 'assets/characters/char_hwano.png';
@@ -128,8 +129,9 @@ abstract final class ArtAssets {
     'snow': snowIslandPath,
   };
 
-  /// Animated layers drawn over the island loop, back-to-front. Step 1-1 draws
-  /// only frame 0 of each. Volcano has none; the snow penguin is not drawn yet.
+  /// Layers always drawn over the island loop, back-to-front (looping or
+  /// event-driven, see island_events.dart). Volcano has none. The snow penguin
+  /// is not here: it is an event-only layer, see [islandPeekLayerPath].
   static const Map<String, List<String>> _islandLayers = {
     'beach': [
       beachCoconutL1Path,
@@ -214,6 +216,11 @@ abstract final class ArtAssets {
   static List<String> islandFramePaths(String id) {
     final normalized = normalizeIslandId(id);
     return [island(normalized), ...?_islandLayers[normalized]];
+  }
+
+  /// Event-only layer drawn above [islandFramePaths] (snow penguin), or null.
+  static String? islandPeekLayerPath(String id) {
+    return normalizeIslandId(id) == 'snow' ? snowPenguinPeekPath : null;
   }
 
   /// Character sprite for [id].
