@@ -21,6 +21,15 @@ class ShopCharacterSlot extends StatelessWidget {
     return ShopCatalog.byId(id);
   }
 
+  /// Unequipped heroes still hold the wooden sword while idle.
+  /// This display fallback does not write the saved equipment.
+  ShopItem? _idleWeapon(AppState appState) {
+    if (appState.equippedId(ShopCategory.weapon) == null) {
+      return ShopCatalog.byId('weapon_wood_sword');
+    }
+    return _equipped(appState, ShopCategory.weapon);
+  }
+
   @override
   Widget build(BuildContext context) {
     final appState = context.watch<AppState>();
@@ -29,7 +38,7 @@ class ShopCharacterSlot extends StatelessWidget {
       bodySheetPath: ArtAssets.heroMaleIdlePath,
       bottom: _equipped(appState, ShopCategory.bottom),
       top: _equipped(appState, ShopCategory.top),
-      weapon: _equipped(appState, ShopCategory.weapon),
+      weapon: _idleWeapon(appState),
     );
     return LayeredCharacter(layers: layers);
   }

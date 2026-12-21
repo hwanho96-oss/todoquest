@@ -18,7 +18,7 @@ import 'hero_attack_hero.dart';
 /// the body and fists use the male sheets. Fills its parent, which should be
 /// the 64 canvas at the island scale.
 ///
-/// When [AppState.taskCompletedTick] grows, the hero plays one attack with the
+/// When [AppState.battleAttackTick] grows, the hero plays one attack with the
 /// equipped weapon and then returns to the idle layers.
 class HomeHero extends StatefulWidget {
   const HomeHero({super.key, required this.scale, this.onImpact});
@@ -54,7 +54,7 @@ class _HomeHeroState extends State<HomeHero>
     if (identical(state, _appState)) return;
     _appState?.removeListener(_onAppState);
     _appState = state;
-    _seenTick = state.taskCompletedTick;
+    _seenTick = state.battleAttackTick;
     state.addListener(_onAppState);
     if (!_registered) {
       _registered = true;
@@ -96,7 +96,7 @@ class _HomeHeroState extends State<HomeHero>
   void _onAppState() {
     final state = _appState;
     if (state == null || !mounted) return;
-    final tick = state.taskCompletedTick;
+    final tick = state.battleAttackTick;
     if (tick <= _seenTick) {
       _seenTick = tick;
       return;
@@ -112,6 +112,15 @@ class _HomeHeroState extends State<HomeHero>
     return ShopCatalog.byId(id);
   }
 
+  /// Unequipped heroes still hold the wooden sword while idle.
+  /// This display fallback does not write the saved equipment.
+  ShopItem? _idleWeapon(AppState appState) {
+    if (appState.equippedId(ShopCategory.weapon) == null) {
+      return ShopCatalog.byId('weapon_wood_sword');
+    }
+    return _equipped(appState, ShopCategory.weapon);
+  }
+
   @override
   Widget build(BuildContext context) {
     final appState = context.watch<AppState>();
@@ -120,7 +129,7 @@ class _HomeHeroState extends State<HomeHero>
       bodySheetPath: ArtAssets.heroMaleIdlePath,
       bottom: _equipped(appState, ShopCategory.bottom),
       top: _equipped(appState, ShopCategory.top),
-      weapon: _equipped(appState, ShopCategory.weapon),
+      weapon: _idleWeapon(appState),
     );
     return ListenableBuilder(
       listenable: _attack,

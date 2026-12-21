@@ -10,15 +10,15 @@ import 'storage_keys.dart';
 
 /// Beach battle progress: wave, HP, and how often the boss was purified.
 ///
-/// Each task completion reserves [AppRules.battleDamagePerTask]. The reserved
+/// Each first completion of a task reserves [AppRules.battleDamagePerTask]. The reserved
 /// damage lands when the hero attack reaches its impact. If another completion
 /// restarts the attack first, the earlier reservation is applied right away.
 mixin BattleStore on ChangeNotifier {
   /// Null until [AppState.init]; saves are skipped before that.
   SharedPreferences? get storagePrefs;
 
-  /// Bumped only when a task flips incomplete → complete.
-  int get taskCompletedTick;
+  /// Bumped only when a completion happens before [TaskItem.goldAwarded] is set.
+  int get battleAttackTick;
 
   int _wave = 0;
   int _hp = AppRules.beachWaveHp.first;
@@ -69,7 +69,7 @@ mixin BattleStore on ChangeNotifier {
     _wave = 0;
     _hp = AppRules.beachWaveHp.first;
     _bossClears = 0;
-    _seenTick = taskCompletedTick;
+    _seenTick = battleAttackTick;
     _tickBound = true;
     final raw = readString(prefs, StorageKeys.battleState);
     if (raw == null) return;
@@ -100,7 +100,7 @@ mixin BattleStore on ChangeNotifier {
   }
 
   void _observeCompletions() {
-    final tick = taskCompletedTick;
+    final tick = battleAttackTick;
     if (tick <= _seenTick) {
       _seenTick = tick;
       return;

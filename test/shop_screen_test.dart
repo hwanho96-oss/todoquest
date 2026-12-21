@@ -93,6 +93,8 @@ void main() {
     expect(_layerPaths(tester), [
       ArtAssets.heroShadowPath,
       ArtAssets.heroMaleIdlePath,
+      ArtAssets.heroWeaponSwordPath,
+      ArtAssets.heroFistSwordMalePath,
     ]);
 
     await tester.tap(find.text('Weapons'));

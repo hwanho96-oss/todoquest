@@ -61,6 +61,13 @@ mixin TaskStore on ChangeNotifier {
   /// Bumped only when a task flips incomplete → complete (not on undo).
   int get taskCompletedTick => _taskCompletedTick;
 
+  /// Session-only counter: completions whose [TaskItem.goldAwarded] was false.
+  int _battleAttackTick = 0;
+
+  /// Bumped only on the first completion that can award light power.
+  /// Rechecking a task that already awarded light power leaves this unchanged.
+  int get battleAttackTick => _battleAttackTick;
+
   /// True once any task was ever completed (kept after undo).
   bool get hasCompletedFirstTask => _firstTaskCompleted;
 
@@ -198,6 +205,7 @@ mixin TaskStore on ChangeNotifier {
       AnalyticsParams.repeatKind: task.repeatKind.name,
     });
     if (!task.goldAwarded) {
+      _battleAttackTick++;
       task.goldAwarded = true;
       await awardGold(task.goldReward);
     }
