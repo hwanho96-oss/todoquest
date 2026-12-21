@@ -324,6 +324,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get statsWeeklyPerformance => 'Weekly results';
+
+  @override
+  String get statsMonthlyPerformance => 'Monthly results';
+
+  @override
+  String get statsPickPerformanceHint => 'Tap weekly or monthly results';
+
+  @override
   String get homeBundleSection => 'Goal bundles';
 
   @override

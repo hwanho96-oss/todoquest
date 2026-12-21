@@ -10,13 +10,15 @@ import '../../theme/app_text_styles.dart';
 import '../../theme/art_assets.dart';
 import '../../widgets/calendar/app_calendar.dart';
 import '../../widgets/safe_asset_image.dart';
-import '../../widgets/stats/bundle_picker.dart';
-import '../../widgets/stats/goal_result_card.dart';
+import '../../widgets/stats/goal_performance_results.dart';
+import '../../widgets/stats/performance_period_buttons.dart';
 import '../../widgets/wood_plus_layout.dart';
 
-/// Stats tab: calendar to pick a day, results of the chosen goal bundle.
+/// Stats tab: calendar to pick a day, weekly or monthly performance of all
+/// goal bundles.
 ///
-/// Selected bundle / day / month are session-only and survive tab switches.
+/// Selected performance period / day / month are session-only and survive tab
+/// switches.
 class StatsScreen extends StatefulWidget {
   const StatsScreen({super.key});
 
@@ -26,7 +28,7 @@ class StatsScreen extends StatefulWidget {
 
 class _StatsScreenState extends State<StatsScreen>
     with AutomaticKeepAliveClientMixin {
-  String? _bundleId;
+  GoalPeriod? _period;
   late DateTime _selectedDay;
   late DateTime _focusedMonth;
 
@@ -41,24 +43,6 @@ class _StatsScreenState extends State<StatsScreen>
     _focusedMonth = today;
   }
 
-  Future<void> _pickBundle(List<GoalBundle> bundles) async {
-    if (bundles.isEmpty) {
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(content: Text(AppLocalizations.of(context).statsNoBundles)),
-        );
-      return;
-    }
-    final picked = await showBundlePickerSheet(
-      context: context,
-      bundles: bundles,
-      selectedId: _bundleId,
-    );
-    if (picked == null || !mounted) return;
-    setState(() => _bundleId = picked.id == _bundleId ? null : picked.id);
-  }
-
   @override
   Widget build(BuildContext context) {
     super.build(context);
@@ -67,16 +51,16 @@ class _StatsScreenState extends State<StatsScreen>
     final palette = appState.palette;
     final today = appState.dayClock.today();
     final bundles = appState.bundles;
-    final bundle = bundles.where((b) => b.id == _bundleId).firstOrNull;
+    final period = _period;
     const range = AppRules.statsMonthRange;
 
-    final String message;
+    final String? message;
     if (bundles.isEmpty) {
       message = l10n.statsNoBundles;
-    } else if (bundle == null) {
-      message = l10n.statsPickBundleBody;
+    } else if (period == null) {
+      message = l10n.statsPickPerformanceHint;
     } else {
-      message = bundle.name;
+      message = null;
     }
 
     return Stack(
@@ -119,10 +103,12 @@ class _StatsScreenState extends State<StatsScreen>
                 onDateSelected: (day) => setState(() => _selectedDay = day),
                 firstDate: DateTime(today.year, today.month - range),
                 lastDate: DateTime(today.year, today.month + range + 1, 0),
-                headerTrailing: BundleSelectPill(
-                  onPressed: () => _pickBundle(bundles),
-                ),
-                hint: bundle?.name ?? l10n.statsPickBundleHint,
+                hint: l10n.statsPickPerformanceHint,
+              ),
+              const SizedBox(height: AppSpacing.statsSectionGap),
+              PerformancePeriodButtons(
+                selected: period,
+                onSelected: (value) => setState(() => _period = value),
               ),
               const SizedBox(height: AppSpacing.statsSectionGap),
               Text(
@@ -133,25 +119,19 @@ class _StatsScreenState extends State<StatsScreen>
                   color: palette.textPrimary,
                 ),
               ),
-              const SizedBox(height: AppSpacing.formLabelGap),
-              Text(
-                message,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: AppTextStyles.formInput.copyWith(
-                  color: palette.textSecondary,
-                ),
-              ),
-              if (bundle != null)
-                for (final item in bundle.items) ...[
-                  const SizedBox(height: AppSpacing.statsSectionGap),
-                  GoalResultCard(
-                    key: ValueKey(item.id),
-                    item: item,
-                    kind: bundle.kind,
-                    day: _selectedDay,
+              if (message != null) ...[
+                const SizedBox(height: AppSpacing.formLabelGap),
+                Text(
+                  message,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTextStyles.formInput.copyWith(
+                    color: palette.textSecondary,
                   ),
-                ],
+                ),
+              ],
+              if (bundles.isNotEmpty && period != null)
+                GoalPerformanceResults(period: period, day: _selectedDay),
             ],
           ),
         ),

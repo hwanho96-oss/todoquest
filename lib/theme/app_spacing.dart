@@ -798,6 +798,12 @@ abstract final class AppSpacing {
   /// Bundle picker sheet row height (name + count / tag line).
   static const double statsBundleRowHeight = 60;
 
+  /// Gap between the weekly and monthly performance buttons.
+  static const double statsPerformanceButtonGap = 8;
+
+  /// Border width that marks the selected performance button.
+  static const double statsPerformanceSelectedBorderWidth = 2;
+
   // --- Shop (character tab, Figma 402×874) ---
 
   /// Shop content Y → factor within MainShell body (status bar → tab bar).

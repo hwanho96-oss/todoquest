@@ -457,6 +457,18 @@
     "description": "Stats tab: pill shown when a goal reaches 100%"
   },
   "statsItemCount": "{count} items",
+  "statsWeeklyPerformance": "Weekly results",
+  "@statsWeeklyPerformance": {
+    "description": "Stats tab: button that shows weekly performance of all goal bundles"
+  },
+  "statsMonthlyPerformance": "Monthly results",
+  "@statsMonthlyPerformance": {
+    "description": "Stats tab: button that shows monthly performance of all goal bundles"
+  },
+  "statsPickPerformanceHint": "Tap weekly or monthly results",
+  "@statsPickPerformanceHint": {
+    "description": "Stats tab: calendar hint before a performance period is chosen"
+  },
   "homeBundleSection": "Goal bundles",
   "@homeBundleSection": {
     "description": "Expanded task sheet: header of the goal bundle section"

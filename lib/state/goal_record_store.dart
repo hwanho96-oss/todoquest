@@ -85,10 +85,14 @@ mixin GoalRecordStore on ChangeNotifier {
       _goalRecords[itemId]?[dayKey(day)] ?? 0;
 
   /// Sum of records over the week / month of [item.period] around [anchorDay].
-  int periodTotal(GoalItem item, DateTime anchorDay) {
-    final records = _goalRecords[item.id];
+  int periodTotal(GoalItem item, DateTime anchorDay) =>
+      totalForPeriod(item.id, item.period, anchorDay);
+
+  /// Sum of [itemId]'s records over the [period] containing [anchorDay].
+  int totalForPeriod(String itemId, GoalPeriod period, DateTime anchorDay) {
+    final records = _goalRecords[itemId];
     if (records == null) return 0;
-    final (start, end) = periodRange(item.period, anchorDay);
+    final (start, end) = periodRange(period, anchorDay);
     var total = 0;
     for (
       var d = start;

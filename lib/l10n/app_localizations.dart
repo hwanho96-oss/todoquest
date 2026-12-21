@@ -684,6 +684,24 @@ abstract class AppLocalizations {
   /// **'{count} items'**
   String statsItemCount(int count);
 
+  /// Stats tab: button that shows weekly performance of all goal bundles
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly results'**
+  String get statsWeeklyPerformance;
+
+  /// Stats tab: button that shows monthly performance of all goal bundles
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly results'**
+  String get statsMonthlyPerformance;
+
+  /// Stats tab: calendar hint before a performance period is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Tap weekly or monthly results'**
+  String get statsPickPerformanceHint;
+
   /// Expanded task sheet: header of the goal bundle section
   ///
   /// In en, this message translates to:

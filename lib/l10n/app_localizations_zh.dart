@@ -323,6 +323,15 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get statsWeeklyPerformance => '查看每周成果';
+
+  @override
+  String get statsMonthlyPerformance => '查看每月成果';
+
+  @override
+  String get statsPickPerformanceHint => '请点按每周或每月成果';
+
+  @override
   String get homeBundleSection => '目标组';
 
   @override

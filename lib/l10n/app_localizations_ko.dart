@@ -323,6 +323,15 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get statsWeeklyPerformance => '주간 성과 보기';
+
+  @override
+  String get statsMonthlyPerformance => '월간 성과 보기';
+
+  @override
+  String get statsPickPerformanceHint => '주간 또는 월간 성과를 눌러 보세요';
+
+  @override
   String get homeBundleSection => '목표 묶음';
 
   @override

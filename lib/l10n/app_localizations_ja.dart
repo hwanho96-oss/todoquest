@@ -323,6 +323,15 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get statsWeeklyPerformance => '週間の成果を見る';
+
+  @override
+  String get statsMonthlyPerformance => '月間の成果を見る';
+
+  @override
+  String get statsPickPerformanceHint => '週間または月間の成果をタップしてください';
+
+  @override
   String get homeBundleSection => '目標セット';
 
   @override
