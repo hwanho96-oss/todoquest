@@ -1037,4 +1037,17 @@ abstract final class AppSpacing {
 
   /// Gap between info-row leading icon and value text.
   static const double detailPopupInfoIconGap = 4;
+
+  /// Swipe distance / card width that arms deletion in the expanded task sheet.
+  /// Larger values require a longer pull.
+  static const double swipeDeleteThresholdRatio = 0.45;
+
+  /// Maximum left swipe distance as a fraction of the card width.
+  static const double swipeDeleteMaxRatio = 0.7;
+
+  /// Peak scale of the delete X during its one-shot pop.
+  static const double swipeDeletePopScale = 1.35;
+
+  /// Delete X icon size in the expanded task sheet swipe action.
+  static const double swipeDeleteIconSize = 28.0;
 }

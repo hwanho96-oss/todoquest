@@ -176,6 +176,17 @@ mixin TaskStore on ChangeNotifier {
     await _saveTasks();
   }
 
+  /// Removes the task with [taskId] entirely, including repeating tasks.
+  ///
+  /// Gold and today's earned light power stay unchanged. Unknown ids do nothing.
+  Future<void> deleteTask(String taskId) async {
+    final index = _tasks.indexWhere((task) => task.id == taskId);
+    if (index < 0) return;
+    _tasks.removeAt(index);
+    await _saveTasks();
+    notifyListeners();
+  }
+
   /// Restores tasks; keeps the sample seed only when the key never existed.
   @protected
   void loadTasks(SharedPreferences prefs) {

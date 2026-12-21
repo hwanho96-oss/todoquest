@@ -8,6 +8,7 @@ import '../../theme/app_spacing.dart';
 import '../../theme/app_text_styles.dart';
 import '../../theme/art_assets.dart';
 import '../safe_asset_image.dart';
+import '../swipe_delete_task.dart';
 import '../task_card.dart';
 import 'task_progress_bar.dart';
 
@@ -101,9 +102,13 @@ class ExpandedTasksBody extends StatelessWidget {
                 ),
                 children: [
                   ...pending.map(
-                    (task) => TaskCard(
+                    (task) => SwipeDeleteTask(
+                      key: ValueKey<String>('swipe_${task.id}'),
                       task: task,
-                      gapFactor: AppSpacing.cardGapExpandedFactor,
+                      child: TaskCard(
+                        task: task,
+                        gapFactor: AppSpacing.cardGapExpandedFactor,
+                      ),
                     ),
                   ),
                   if (done.isNotEmpty) ...[
@@ -128,9 +133,13 @@ class ExpandedTasksBody extends StatelessWidget {
                       ),
                     ),
                     ...done.map(
-                      (task) => TaskCard(
+                      (task) => SwipeDeleteTask(
+                        key: ValueKey<String>('swipe_${task.id}'),
                         task: task,
-                        gapFactor: AppSpacing.cardGapExpandedFactor,
+                        child: TaskCard(
+                          task: task,
+                          gapFactor: AppSpacing.cardGapExpandedFactor,
+                        ),
                       ),
                     ),
                   ],

@@ -157,6 +157,12 @@ abstract final class AppColors {
   /// Detail popup info panel fill (#25363C at 30%).
   static const Color popupPanelFill = Color(0x4D25363C);
 
+  /// Swipe-delete X before the deletion threshold is reached.
+  static const Color swipeDeleteIdle = AppColors.white70;
+
+  /// Swipe-delete X after the deletion threshold is reached.
+  static const Color swipeDeleteArmed = AppColors.gold;
+
   /// Fill for missing art placeholders.
   static const Color placeholderFill = Color(0xFFBDBDBD);
 
