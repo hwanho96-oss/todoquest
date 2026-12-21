@@ -201,6 +201,17 @@ abstract final class AppDurations {
   /// Beach skeleton idle frame time (2 frames).
   static const Duration beachSkeletonIdleFrame = Duration(milliseconds: 400);
 
+  /// Ground minion idle frame time (2 frames).
+  static const Duration minionGroundIdleFrame = Duration(milliseconds: 420);
+  /// Flying minion idle frame time (4 frames).
+  static const Duration minionFlyingIdleFrame = Duration(milliseconds: 210);
+  /// Leader and sidekick idle frame time (8 frames).
+  static const Duration leaderIdleFrame = Duration(milliseconds: 200);
+  /// Monkey boss idle frame time (5 frames).
+  static const Duration monkeyBossIdleFrame = Duration(milliseconds: 260);
+  /// Crocodile, snake, and ice king boss idle frame time (10 frames).
+  static const Duration longBossIdleFrame = Duration(milliseconds: 160);
+
   /// Beach monkey sidekick idle frame time (8 frames).
   static const Duration beachSidekickIdleFrame = Duration(milliseconds: 140);
 

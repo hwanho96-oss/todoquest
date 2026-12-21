@@ -48,7 +48,15 @@ Widget _stage(AppState state, String islandId) {
   );
 }
 
-Finder _monster(String sheet) => find.byKey(ValueKey('beach-monster:$sheet'));
+Finder _monster(String island, int episode, int slot) =>
+    find.byKey(ValueKey('monster:$island:$episode:$slot'));
+
+String _sheetOf(WidgetTester tester, Finder monster) {
+  final image = tester.widget<Image>(
+    find.descendant(of: monster, matching: find.byType(Image)).first,
+  );
+  return (image.image as AssetImage).assetName;
+}
 
 Future<Map<String, dynamic>> _saved() async {
   final prefs = await SharedPreferences.getInstance();
@@ -217,19 +225,37 @@ void main() {
     invalid.dispose();
   });
 
-  testWidgets('monster shows on the beach and not on other islands', (
-    tester,
-  ) async {
+  testWidgets('monsters show on all four islands', (tester) async {
     final state = await _state(0);
+    const firstSheets = {
+      'beach': 'assets/monsters/beach/island1_bat_idle_4f.png',
+      'green': 'assets/monsters/green/island2_spirit_idle_4f.png',
+      'volcano': 'assets/monsters/volcano/island3_tribal_idle_2f.png',
+      'snow': 'assets/monsters/snow/island4_iceimp_idle_2f.png',
+    };
+    for (final entry in firstSheets.entries) {
+      await tester.pumpWidget(_stage(state, entry.key));
+      await tester.pump();
+      for (var slot = 0; slot < 5; slot++) {
+        expect(_monster(entry.key, 0, slot), findsOneWidget);
+      }
+      expect(_sheetOf(tester, _monster(entry.key, 0, 0)), entry.value);
+    }
     await tester.pumpWidget(_stage(state, 'beach'));
     await tester.pump();
-    expect(_monster(ArtAssets.beachSkeletonIdle), findsOneWidget);
+    expect(
+      _sheetOf(tester, _monster('beach', 0, 4)),
+      endsWith('i1_bat_idle_8f.png'),
+    );
+    expect(
+      ArtAssets.beachSkeletonIdle,
+      'assets/monsters/beach/island1_skeleton_idle_2f.png',
+    );
     expect(find.text('해골'), findsOneWidget);
 
     for (final id in ['green', 'volcano', 'snow']) {
       await tester.pumpWidget(_stage(state, id));
       await tester.pump();
-      expect(_monster(ArtAssets.beachSkeletonIdle), findsNothing);
       expect(find.byKey(const ValueKey('monster-hp-bar')), findsNothing);
     }
     await tester.pumpWidget(const SizedBox.shrink());

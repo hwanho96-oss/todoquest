@@ -113,12 +113,12 @@ abstract final class ArtAssets {
   static const String vfxBowHitSheet = 'assets/vfx/vfx_bow_hit_sheet.png';
 
   // Beach monsters: skeleton 16×16 ×2, sidekick 32×32 ×8, boss 88×88 ×5, plus shadows.
-  static const String beachSkeletonIdle = 'assets/monsters/beach/beach_skeleton_idle_2f.png';
-  static const String beachMonkeySidekickIdle = 'assets/monsters/beach/beach_monkey_sidekick_idle_8f.png';
-  static const String beachMonkeyBossIdle = 'assets/monsters/beach/beach_monkey_boss_idle_5f.png';
-  static const String monsterShadow16 = 'assets/monsters/beach/shadow_16.png';
-  static const String monsterShadow32 = 'assets/monsters/beach/shadow_32.png';
-  static const String monsterShadow88 = 'assets/monsters/beach/shadow_88.png';
+  static const String beachSkeletonIdle = 'assets/monsters/beach/island1_skeleton_idle_2f.png';
+  static const String beachMonkeySidekickIdle = 'assets/monsters/beach/monkey_sidekick_idle_8f.png';
+  static const String beachMonkeyBossIdle = 'assets/monsters/beach/monkey_idle_5f.png';
+  static const String monsterShadow16 = 'assets/monsters/shadows/shadow_16.png';
+  static const String monsterShadow32 = 'assets/monsters/shadows/shadow_32.png';
+  static const String monsterShadow88 = 'assets/monsters/shadows/shadow_88.png';
   // dart format on
 
   // Icons

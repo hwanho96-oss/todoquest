@@ -276,10 +276,10 @@ abstract final class AppSpacing {
   /// Hero foot point per island, in the 200×200 source frame (designer's
   /// proposal; may change). Keys are the new island ids.
   static const Map<String, Offset> islandHeroFeet = {
-    'beach': Offset(105, 141),
-    'green': Offset(108, 141),
-    'volcano': Offset(112, 126),
-    'snow': Offset(110, 133),
+    'beach': Offset(66, 142),
+    'green': Offset(68, 143),
+    'volcano': Offset(84, 140),
+    'snow': Offset(83, 136),
   };
 
   /// Island scale while selection mode is active.

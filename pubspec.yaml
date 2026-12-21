@@ -43,6 +43,10 @@ flutter:
     - assets/characters/hero/attack/
     - assets/vfx/
     - assets/monsters/beach/
+    - assets/monsters/green/
+    - assets/monsters/volcano/
+    - assets/monsters/snow/
+    - assets/monsters/shadows/
     - assets/icons/
     - assets/decorations/
 

@@ -35,6 +35,18 @@ mixin BattleStore on ChangeNotifier {
   Timer? _purifyTimer;
   Timer? _noticeTimer;
   bool _bossNoticeVisible = false;
+  final Map<String, int> _islandEpisodes = {};
+
+  /// Current episode index of [islandId], from 0 to 4. Defaults to 0.
+  int islandEpisode(String islandId) => _islandEpisodes[islandId] ?? 0;
+
+  /// Selects the episode group shown on [islandId]. Not saved.
+  void setIslandEpisode(String islandId, int index) {
+    final next = index.clamp(0, 4);
+    if (islandEpisode(islandId) == next) return;
+    _islandEpisodes[islandId] = next;
+    super.notifyListeners();
+  }
 
   /// Beach wave index, 0 skeleton, 1 monkey sidekick, 2 monkey boss.
   int get beachWave => _wave;

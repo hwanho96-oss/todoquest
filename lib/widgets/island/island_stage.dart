@@ -3,14 +3,14 @@ import 'package:flutter/material.dart';
 import '../../theme/app_spacing.dart';
 import '../../theme/art_assets.dart';
 import 'battle/battle_stage_shake.dart';
-import 'battle/beach_monster.dart';
 import 'battle/boss_clear_notice.dart';
-import 'home_hero.dart';
+import 'battle/island_monster_layer.dart';
 import 'island_art.dart';
 
 /// One island at 2× (400×400) with the hero standing on its foot point.
 ///
-/// Draw order: island loop, island layers, event layer, beach monster, hero.
+/// Draw order: island loop, island layers, event layer, monster shadows, then
+/// monster bodies and the hero sorted by foot height.
 class IslandStage extends StatefulWidget {
   const IslandStage({super.key, required this.islandId});
 
@@ -37,11 +37,8 @@ class _IslandStageState extends State<IslandStage> {
   @override
   Widget build(BuildContext context) {
     final id = ArtAssets.normalizeIslandId(widget.islandId);
-    final foot = AppSpacing.islandHeroFeet[id]!;
     const scale = AppSpacing.islandPixelScale;
     final beach = id == ArtAssets.defaultIslandId;
-    // Hero is a 64 canvas whose bottom-center area holds the feet.
-    const heroSize = (AppSpacing.heroFrameSize * scale) * 1.0;
     return SizedBox(
       width: AppSpacing.islandStageSize,
       height: AppSpacing.islandStageSize,
@@ -54,13 +51,8 @@ class _IslandStageState extends State<IslandStage> {
             Positioned.fill(
               child: IslandArt(key: _artKey, islandId: id),
             ),
-            if (beach) const Positioned.fill(child: BeachMonster(scale: scale)),
-            Positioned(
-              left: (foot.dx - AppSpacing.islandHeroFootInCanvasX) * scale,
-              top: (foot.dy - AppSpacing.islandHeroFootInCanvasY) * scale,
-              width: heroSize,
-              height: heroSize,
-              child: const HomeHero(scale: scale),
+            Positioned.fill(
+              child: IslandMonsterLayer(islandId: id, scale: scale),
             ),
             if (beach) const BossClearNotice(),
           ],
