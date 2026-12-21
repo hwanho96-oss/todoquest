@@ -12,7 +12,7 @@ List<TaskItem> buildSampleTasks(DateTime today, String title) {
       hasTime: true,
       date: today,
       repeatKind: TaskRepeatKind.daily,
-      goldReward: AppRules.defaultTaskGold,
+      goldReward: AppRules.pickTaskReward(),
     ),
   ];
 }

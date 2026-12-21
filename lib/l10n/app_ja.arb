@@ -129,5 +129,8 @@
   "shopInfoPrice": "価格",
   "shopNotEnoughLight": "光の力が足りません",
   "shopPopupBack": "戻る",
-  "shopPopupClose": "閉じる"
+  "shopPopupClose": "閉じる",
+  "lightCapReachedNotice": "今日の上限に達しています。新しいタスクを作っても光の力はもらえません。",
+  "freeTaskLimitNotice": "無料プランではタスクを10個まで作れます。プレミアムで制限を解除できます。",
+  "freeBundleLimitNotice": "無料プランでは目標セットを3個まで作れます。プレミアムで制限を解除できます。"
 }

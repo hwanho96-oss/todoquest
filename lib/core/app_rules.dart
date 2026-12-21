@@ -1,3 +1,5 @@
+import 'dart:math';
+
 /// Product limits shared by forms and state.
 abstract final class AppRules {
   /// Max checklist items per task.
@@ -6,8 +8,23 @@ abstract final class AppRules {
   /// How many years ahead a task can be scheduled.
   static const int maxScheduleYears = 5;
 
-  /// Gold granted when a user-created task is completed.
-  static const int defaultTaskGold = 10;
+  /// Max light power that can be earned in one quest-day.
+  static const int dailyGoldCap = 200;
+
+  /// Light power amounts a task can be assigned when it is created.
+  static const List<int> taskRewardOptions = [5, 10, 15, 20];
+
+  /// Max tasks on today's list for the free plan.
+  static const int freeTaskLimit = 10;
+
+  /// Max goal bundles for the free plan.
+  static const int freeBundleLimit = 3;
+
+  /// Picks one of [taskRewardOptions] for a task's stored reward.
+  static int pickTaskReward() {
+    final index = Random().nextInt(taskRewardOptions.length);
+    return taskRewardOptions[index];
+  }
 
   /// Max goal items per goal bundle.
   static const int maxBundleItems = 8;

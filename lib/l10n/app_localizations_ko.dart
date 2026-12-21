@@ -420,4 +420,16 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get shopPopupClose => '닫기';
+
+  @override
+  String get lightCapReachedNotice =>
+      '이미 하루 제한을 넘겼어요. 새로운 업무를 만들어도 빛의 힘은 받을 수 없어요.';
+
+  @override
+  String get freeTaskLimitNotice =>
+      '무료 플랜은 할 일을 10개까지 만들 수 있어요. 프리미엄으로 제한을 해제할 수 있어요.';
+
+  @override
+  String get freeBundleLimitNotice =>
+      '무료 플랜은 목표 묶음을 3개까지 만들 수 있어요. 프리미엄으로 제한을 해제할 수 있어요.';
 }

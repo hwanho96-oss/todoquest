@@ -19,6 +19,7 @@ import '../../widgets/create/form_primary_button.dart';
 import '../../widgets/create/form_section.dart';
 import '../../widgets/create/form_text_field.dart';
 import '../../widgets/create/form_value_row.dart';
+import '../../widgets/create/light_cap_notice.dart';
 import '../../widgets/create/repeat_select_field.dart';
 import '../../widgets/create/tag_select_field.dart';
 
@@ -108,6 +109,14 @@ class _CreateScreenState extends State<CreateScreen> {
       tag: _tag,
     );
     final state = context.read<AppState>();
+    if (state.hasReachedFreeTaskLimit) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.of(context).freeTaskLimitNotice),
+        ),
+      );
+      return;
+    }
     state.addTask(draft);
     // Capture before leaving: this context is gone after pop/go.
     if (isPreviousRouteHome(context)) {
@@ -134,7 +143,8 @@ class _CreateScreenState extends State<CreateScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final palette = context.watch<AppState>().palette;
+    final state = context.watch<AppState>();
+    final palette = state.palette;
     final time = _time;
 
     return CreateFormScaffold(
@@ -150,6 +160,8 @@ class _CreateScreenState extends State<CreateScreen> {
         },
       ),
       children: [
+        if (state.isLightCapReached)
+          LightCapNotice(message: l10n.lightCapReachedNotice),
         FormSection(
           label: l10n.formTitleLabel,
           child: FormTextField(

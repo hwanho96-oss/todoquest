@@ -129,5 +129,8 @@
   "shopInfoPrice": "价格",
   "shopNotEnoughLight": "光之力不足",
   "shopPopupBack": "返回",
-  "shopPopupClose": "关闭"
+  "shopPopupClose": "关闭",
+  "lightCapReachedNotice": "已达到今日上限。即使创建新任务也无法获得光之力量。",
+  "freeTaskLimitNotice": "免费版最多可创建10个待办。升级高级版可解除限制。",
+  "freeBundleLimitNotice": "免费版最多可创建3个目标组。升级高级版可解除限制。"
 }

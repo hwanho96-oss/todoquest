@@ -18,6 +18,9 @@ abstract final class StorageKeys {
 
   /// `dateKey` of the day [goldEarnedToday] belongs to.
   static const String goldEarnedDay = 'gold_earned_day_v1';
+
+  /// Whether the premium plan is unlocked (no payment integration yet).
+  static const String isPremium = 'is_premium_v1';
 }
 
 /// Stored string for [key]; null when missing or stored as another type.

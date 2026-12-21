@@ -420,4 +420,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get shopPopupClose => '关闭';
+
+  @override
+  String get lightCapReachedNotice => '已达到今日上限。即使创建新任务也无法获得光之力量。';
+
+  @override
+  String get freeTaskLimitNotice => '免费版最多可创建10个待办。升级高级版可解除限制。';
+
+  @override
+  String get freeBundleLimitNotice => '免费版最多可创建3个目标组。升级高级版可解除限制。';
 }

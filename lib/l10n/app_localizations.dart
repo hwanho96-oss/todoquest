@@ -881,6 +881,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Close'**
   String get shopPopupClose;
+
+  /// Create-task notice when today's light power limit is reached
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve already reached today\'s limit. New tasks won\'t earn Light Power.'**
+  String get lightCapReachedNotice;
+
+  /// Snack bar when the free plan task limit blocks adding a task
+  ///
+  /// In en, this message translates to:
+  /// **'Free plan: up to 10 tasks. Upgrade to Premium to remove the limit.'**
+  String get freeTaskLimitNotice;
+
+  /// Snack bar when the free plan goal bundle limit blocks adding a bundle
+  ///
+  /// In en, this message translates to:
+  /// **'Free plan: up to 3 goal bundles. Upgrade to Premium to remove the limit.'**
+  String get freeBundleLimitNotice;
 }
 
 class _AppLocalizationsDelegate

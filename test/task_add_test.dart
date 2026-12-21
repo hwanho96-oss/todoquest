@@ -60,7 +60,7 @@ void main() {
     add('A', DateTime(2026, 12, 6));
     final added = state.incompleteTasks.where((t) => t.title == 'A').single;
     expect(added.id, startsWith('task_'));
-    expect(added.goldReward, 10);
+    expect([5, 10, 15, 20], contains(added.goldReward));
     expect(added.memo, isNull);
   });
 

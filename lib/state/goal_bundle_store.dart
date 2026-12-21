@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../analytics/analytics_events.dart';
 import '../analytics/analytics_service.dart';
+import '../core/app_rules.dart';
 import '../models/goal_bundle.dart';
 import 'storage_keys.dart';
 
@@ -16,11 +17,19 @@ mixin GoalBundleStore on ChangeNotifier {
 
   AnalyticsService get analytics;
 
+  /// True when premium lifts the free-plan bundle count limit.
+  bool get isPremium;
+
   final List<GoalBundle> _bundles = [];
 
   List<GoalBundle> get bundles => List.unmodifiable(_bundles);
 
+  /// Free plan cannot add once there are [AppRules.freeBundleLimit] bundles.
+  bool get hasReachedFreeBundleLimit =>
+      !isPremium && _bundles.length >= AppRules.freeBundleLimit;
+
   void addBundle(GoalBundle bundle) {
+    if (hasReachedFreeBundleLimit) return;
     _bundles.add(bundle);
     analytics.logEvent(AnalyticsEvents.bundleCreated, {
       AnalyticsParams.goalKind: bundle.kind.name,

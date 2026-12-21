@@ -420,4 +420,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get shopPopupClose => '閉じる';
+
+  @override
+  String get lightCapReachedNotice => '今日の上限に達しています。新しいタスクを作っても光の力はもらえません。';
+
+  @override
+  String get freeTaskLimitNotice => '無料プランではタスクを10個まで作れます。プレミアムで制限を解除できます。';
+
+  @override
+  String get freeBundleLimitNotice => '無料プランでは目標セットを3個まで作れます。プレミアムで制限を解除できます。';
 }

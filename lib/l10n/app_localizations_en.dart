@@ -421,4 +421,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shopPopupClose => 'Close';
+
+  @override
+  String get lightCapReachedNotice =>
+      'You\'ve already reached today\'s limit. New tasks won\'t earn Light Power.';
+
+  @override
+  String get freeTaskLimitNotice =>
+      'Free plan: up to 10 tasks. Upgrade to Premium to remove the limit.';
+
+  @override
+  String get freeBundleLimitNotice =>
+      'Free plan: up to 3 goal bundles. Upgrade to Premium to remove the limit.';
 }

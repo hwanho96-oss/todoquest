@@ -29,6 +29,9 @@ mixin TaskStore on ChangeNotifier {
   @protected
   Future<void> awardGold(int amount);
 
+  /// True when premium lifts the free-plan task count limit.
+  bool get isPremium;
+
   /// Seeds the localized starter task only when no task list was ever saved.
   static const bool _seedSampleTasks = true;
 
@@ -78,6 +81,7 @@ mixin TaskStore on ChangeNotifier {
         if (task.repeatKind == TaskRepeatKind.none) continue;
         task.isCompleted = false;
         task.goldAwarded = false;
+        task.goldReward = AppRules.pickTaskReward();
       }
       unawaited(_saveTasks());
     }
@@ -95,6 +99,19 @@ mixin TaskStore on ChangeNotifier {
   int get completedCount => completedTasks.length;
 
   int get totalCount => _todayTasks().length;
+
+  /// Light power still unclaimed on today's list (`goldAwarded == false`).
+  int get unawardedLightPowerToday {
+    var sum = 0;
+    for (final task in _todayTasks()) {
+      if (!task.goldAwarded) sum += task.goldReward;
+    }
+    return sum;
+  }
+
+  /// Free plan cannot add once today's list has [AppRules.freeTaskLimit] tasks.
+  bool get hasReachedFreeTaskLimit =>
+      !isPremium && tasks.length >= AppRules.freeTaskLimit;
 
   /// Incomplete tasks sorted by nearest scheduled time-of-day to [now].
   ///
@@ -114,6 +131,7 @@ mixin TaskStore on ChangeNotifier {
 
   /// Adds a user-created task from the create form.
   void addTask(TaskDraft draft) {
+    if (hasReachedFreeTaskLimit) return;
     final date = DateTime(draft.date.year, draft.date.month, draft.date.day);
     final time = draft.time;
     final now = DateTime.now().microsecondsSinceEpoch;
@@ -131,7 +149,7 @@ mixin TaskStore on ChangeNotifier {
         weekDays: List.unmodifiable(draft.weekDays),
         checklist: List.unmodifiable(draft.checklist),
         tagId: draft.tag?.id,
-        goldReward: AppRules.defaultTaskGold,
+        goldReward: AppRules.pickTaskReward(),
         memo: draft.checklist.isEmpty ? null : draft.checklist.join(', '),
       ),
     );

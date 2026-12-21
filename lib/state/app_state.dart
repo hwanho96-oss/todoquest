@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../analytics/analytics_service.dart';
+import '../core/app_rules.dart';
 import '../core/date_key.dart';
 import '../core/day_clock.dart';
 import '../theme/art_assets.dart';
@@ -48,7 +49,10 @@ class AppState extends ChangeNotifier
   /// Custom island name from prefs; null/empty means use l10n [defaultIslandName].
   String? _islandName;
   int _gold = 0;
-  int _goldGoal = 200;
+  int _goldGoal = AppRules.dailyGoldCap;
+
+  /// Premium plan flag. Default is free; payment is not wired yet.
+  bool _isPremium = false;
 
   /// Light power already granted on [_goldEarnedDay] toward [_goldGoal].
   int _goldEarnedToday = 0;
@@ -99,6 +103,22 @@ class AppState extends ChangeNotifier
   int get gold => _gold;
   int get goldGoal => _goldGoal;
 
+  @override
+  bool get isPremium => _isPremium;
+
+  /// Light power granted today; 0 when the stored day is not today.
+  int get lightPowerEarnedToday {
+    if (_goldEarnedDay != dateKey(dayClock.today())) return 0;
+    return _goldEarnedToday;
+  }
+
+  /// Today already reached the daily light power cap, including pending rewards.
+  bool get isLightCapReached {
+    final earned = lightPowerEarnedToday;
+    return earned >= AppRules.dailyGoldCap ||
+        earned + unawardedLightPowerToday >= AppRules.dailyGoldCap;
+  }
+
   BackgroundPalette get palette => BackgroundPalettes.resolve(_backgroundId);
 
   /// Adventure day number since first launch (1-based).
@@ -119,7 +139,8 @@ class AppState extends ChangeNotifier
         : storedName;
     final storedGold = readInt(prefs, _prefGold) ?? 0;
     _gold = storedGold < 0 ? 0 : storedGold;
-    _goldGoal = readInt(prefs, _prefGoldGoal) ?? 200;
+    _goldGoal = readInt(prefs, _prefGoldGoal) ?? AppRules.dailyGoldCap;
+    _isPremium = readBool(prefs, StorageKeys.isPremium) ?? false;
     final storedEarned = readInt(prefs, StorageKeys.goldEarnedToday) ?? 0;
     _goldEarnedToday = storedEarned < 0 ? 0 : storedEarned;
     _goldEarnedDay = readString(prefs, StorageKeys.goldEarnedDay);
@@ -153,13 +174,23 @@ class AppState extends ChangeNotifier
       _goldEarnedToday = 0;
       _goldEarnedDay = todayKey;
     }
-    final granted = (_goldGoal - _goldEarnedToday).clamp(0, amount);
+    final granted = (AppRules.dailyGoldCap - _goldEarnedToday).clamp(0, amount);
     _gold += granted;
     _goldEarnedToday += granted;
     _prefs ??= await SharedPreferences.getInstance();
     await _prefs!.setInt(_prefGold, _gold);
     await _prefs!.setInt(StorageKeys.goldEarnedToday, _goldEarnedToday);
     await _prefs!.setString(StorageKeys.goldEarnedDay, todayKey);
+  }
+
+  /// Sets the premium flag and persists it under [StorageKeys.isPremium].
+  Future<void> setPremium(bool value) async {
+    if (_isPremium != value) {
+      _isPremium = value;
+      notifyListeners();
+    }
+    _prefs ??= await SharedPreferences.getInstance();
+    await _prefs!.setBool(StorageKeys.isPremium, value);
   }
 
   /// Subtracts [amount] light power and persists. Caller must check the balance.

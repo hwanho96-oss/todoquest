@@ -597,5 +597,17 @@
   "shopPopupClose": "Close",
   "@shopPopupClose": {
     "description": "Accessibility tooltip for detail popup close button"
+  },
+  "lightCapReachedNotice": "You've already reached today's limit. New tasks won't earn Light Power.",
+  "@lightCapReachedNotice": {
+    "description": "Create-task notice when today's light power limit is reached"
+  },
+  "freeTaskLimitNotice": "Free plan: up to 10 tasks. Upgrade to Premium to remove the limit.",
+  "@freeTaskLimitNotice": {
+    "description": "Snack bar when the free plan task limit blocks adding a task"
+  },
+  "freeBundleLimitNotice": "Free plan: up to 3 goal bundles. Upgrade to Premium to remove the limit.",
+  "@freeBundleLimitNotice": {
+    "description": "Snack bar when the free plan goal bundle limit blocks adding a bundle"
   }
 }

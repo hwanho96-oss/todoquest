@@ -95,7 +95,16 @@ class _BundleCreateScreenState extends State<BundleCreateScreen> {
   void _submit() {
     final bundle = _buildBundle();
     if (!bundle.isValid) return;
-    context.read<AppState>().addBundle(bundle);
+    final state = context.read<AppState>();
+    if (state.hasReachedFreeBundleLimit) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.of(context).freeBundleLimitNotice),
+        ),
+      );
+      return;
+    }
+    state.addBundle(bundle);
     if (context.canPop()) {
       context.pop();
     } else {

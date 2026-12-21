@@ -51,7 +51,8 @@ class TaskItem {
   /// Once true, un-completing must not reclaim gold.
   bool goldAwarded;
 
-  final int goldReward;
+  /// Stored light power for this task. Repeating tasks reroll it on a new day.
+  int goldReward;
 
   /// Display-only subtitle under the time; no editor yet.
   final String? memo;
