@@ -50,6 +50,12 @@ mixin GoalBundleStore on ChangeNotifier {
     notifyListeners();
   }
 
+  /// Item id changes made while loading: new id → original shared id.
+  final Map<String, String> _renamedItemIds = {};
+
+  /// Copies of shared records for item ids renamed during [loadBundles].
+  Map<String, String> get renamedItemIds => Map.unmodifiable(_renamedItemIds);
+
   @protected
   void loadBundles(SharedPreferences prefs) {
     final raw = readString(prefs, StorageKeys.bundles);
@@ -60,6 +66,70 @@ mixin GoalBundleStore on ChangeNotifier {
             ? const []
             : decodeJsonList(raw, GoalBundle.fromJson, StorageKeys.bundles),
       );
+    _renamedItemIds.clear();
+    if (_splitDuplicateItemIds()) {
+      unawaited(
+        prefs.setString(
+          StorageKeys.bundles,
+          jsonEncode([for (final b in _bundles) b.toJson()]),
+        ),
+      );
+    }
+  }
+
+  /// Later bundles that reuse an earlier bundle's item id get
+  /// `${bundle.id}_${existingId}`. Returns true when any id changed.
+  bool _splitDuplicateItemIds() {
+    final owners = <String, String>{};
+    final used = <String>{
+      for (final bundle in _bundles)
+        for (final item in bundle.items) item.id,
+    };
+    var changed = false;
+    for (var b = 0; b < _bundles.length; b++) {
+      final bundle = _bundles[b];
+      final items = <GoalItem>[];
+      var bundleChanged = false;
+      for (final item in bundle.items) {
+        final owner = owners[item.id];
+        if (owner == null || owner == bundle.id) {
+          owners[item.id] = bundle.id;
+          items.add(item);
+          continue;
+        }
+        var nextId = '${bundle.id}_${item.id}';
+        var suffix = 2;
+        while (used.contains(nextId)) {
+          nextId = '${bundle.id}_${item.id}_$suffix';
+          suffix++;
+        }
+        used.add(nextId);
+        owners[nextId] = bundle.id;
+        _renamedItemIds[nextId] = item.id;
+        items.add(
+          GoalItem(
+            id: nextId,
+            name: item.name,
+            period: item.period,
+            target: item.target,
+            unit: item.unit,
+            step: item.step,
+          ),
+        );
+        bundleChanged = true;
+      }
+      if (!bundleChanged) continue;
+      changed = true;
+      _bundles[b] = GoalBundle(
+        id: bundle.id,
+        name: bundle.name,
+        kind: bundle.kind,
+        tagId: bundle.tagId,
+        items: List.unmodifiable(items),
+        createdAt: bundle.createdAt,
+      );
+    }
+    return changed;
   }
 
   Future<void> _saveBundles() async {

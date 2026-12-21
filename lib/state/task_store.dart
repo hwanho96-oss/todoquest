@@ -109,9 +109,25 @@ mixin TaskStore on ChangeNotifier {
     return sum;
   }
 
-  /// Free plan cannot add once today's list has [AppRules.freeTaskLimit] tasks.
+  /// Stored tasks that still count toward the free-plan limit.
+  ///
+  /// Repeating tasks always count. One-off tasks count from today onward;
+  /// past one-off tasks are excluded whether or not they are completed.
+  int get activeTaskCount {
+    final today = dayClock.today();
+    final day = DateTime(today.year, today.month, today.day);
+    var count = 0;
+    for (final task in _tasks) {
+      if (task.repeatKind != TaskRepeatKind.none || !task.date.isBefore(day)) {
+        count++;
+      }
+    }
+    return count;
+  }
+
+  /// Free plan cannot add once [activeTaskCount] reaches [AppRules.freeTaskLimit].
   bool get hasReachedFreeTaskLimit =>
-      !isPremium && tasks.length >= AppRules.freeTaskLimit;
+      !isPremium && activeTaskCount >= AppRules.freeTaskLimit;
 
   /// Incomplete tasks sorted by nearest scheduled time-of-day to [now].
   ///

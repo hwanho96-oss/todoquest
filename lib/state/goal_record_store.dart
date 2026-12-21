@@ -53,6 +53,17 @@ mixin GoalRecordStore on ChangeNotifier {
     }
   }
 
+  /// Copies records of [sourceId] to [targetId] when [targetId] has none.
+  @protected
+  void copyGoalRecords(String sourceId, String targetId) {
+    final source = _goalRecords[sourceId];
+    if (source == null || _goalRecords.containsKey(targetId)) return;
+    _goalRecords[targetId] = Map<String, int>.of(source);
+  }
+
+  @protected
+  Future<void> saveGoalRecords() => _saveGoalRecords();
+
   Future<void> _saveGoalRecords() async {
     final prefs = storagePrefs;
     if (prefs == null) return;

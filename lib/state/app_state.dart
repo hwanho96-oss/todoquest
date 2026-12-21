@@ -162,6 +162,10 @@ class AppState extends ChangeNotifier
     loadGoalRecords(prefs);
     loadShop(prefs);
     _loaded = true;
+    if (renamedItemIds.isNotEmpty) {
+      renamedItemIds.forEach((next, old) => copyGoalRecords(old, next));
+      await saveGoalRecords();
+    }
 
     notifyListeners();
   }
@@ -208,7 +212,11 @@ class AppState extends ChangeNotifier
     if (matches.isEmpty) return;
     final itemIds = [for (final item in matches.first.items) item.id];
     await deleteBundle(bundleId);
-    await deleteGoalItemData(itemIds);
+    final stillUsed = {
+      for (final bundle in bundles)
+        for (final item in bundle.items) item.id,
+    };
+    await deleteGoalItemData(itemIds.where((id) => !stillUsed.contains(id)));
   }
 
   /// Shows or hides the fullscreen home task sheet. Not written to prefs.

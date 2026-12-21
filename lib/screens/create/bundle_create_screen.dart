@@ -33,8 +33,11 @@ class _BundleCreateScreenState extends State<BundleCreateScreen> {
   GoalKind _kind = GoalKind.amount;
   TaskTag? _tag;
 
-  /// Ids only need to be unique within one bundle.
+  /// Distinguishes items added on this screen; save time makes ids global.
   int _nextItemId = 0;
+
+  /// Timestamp fixed for this screen so item ids stay unique across bundles.
+  final int _itemIdStamp = DateTime.now().microsecondsSinceEpoch;
 
   @override
   void initState() {
@@ -54,7 +57,8 @@ class _BundleCreateScreenState extends State<BundleCreateScreen> {
     super.dispose();
   }
 
-  GoalItemFields _newItem() => GoalItemFields('item_${_nextItemId++}');
+  GoalItemFields _newItem() =>
+      GoalItemFields('item_${_itemIdStamp}_${_nextItemId++}');
 
   bool get _canAddItem => _items.length < AppRules.maxBundleItems;
 
