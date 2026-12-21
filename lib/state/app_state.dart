@@ -170,6 +170,16 @@ class AppState extends ChangeNotifier
     await _prefs!.setInt(_prefGold, _gold);
   }
 
+  /// Deletes the goal bundle [bundleId] together with its items' records and
+  /// stopwatch state. Gold stays unchanged. Unknown ids do nothing.
+  Future<void> deleteGoalBundle(String bundleId) async {
+    final matches = bundles.where((bundle) => bundle.id == bundleId);
+    if (matches.isEmpty) return;
+    final itemIds = [for (final item in matches.first.items) item.id];
+    await deleteBundle(bundleId);
+    await deleteGoalItemData(itemIds);
+  }
+
   /// Shows or hides the fullscreen home task sheet. Not written to prefs.
   void setHomeTasksExpanded(bool value) {
     if (_homeTasksExpanded == value) return;

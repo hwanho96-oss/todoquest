@@ -10,6 +10,7 @@ import '../../theme/art_assets.dart';
 import '../safe_asset_image.dart';
 import '../swipe_delete_task.dart';
 import '../task_card.dart';
+import 'expanded_goal_bundles.dart';
 import 'task_progress_bar.dart';
 
 /// Fullscreen task sheet body: progress header + incomplete / completed lists.
@@ -56,8 +57,9 @@ class ExpandedTasksBody extends StatelessWidget {
               DecoratedBox(
                 decoration: BoxDecoration(
                   color: AppColors.pillWhite,
-                  borderRadius:
-                      BorderRadius.circular(AppSpacing.radiusGoldPill),
+                  borderRadius: BorderRadius.circular(
+                    AppSpacing.radiusGoldPill,
+                  ),
                 ),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
@@ -143,6 +145,7 @@ class ExpandedTasksBody extends StatelessWidget {
                       ),
                     ),
                   ],
+                  const ExpandedGoalBundles(),
                 ],
               ),
             ),

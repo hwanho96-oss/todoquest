@@ -323,6 +323,9 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get homeBundleSection => '목표 묶음';
+
+  @override
   String get statsTimerStart => '시작';
 
   @override

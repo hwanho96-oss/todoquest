@@ -139,6 +139,17 @@ mixin GoalRecordStore on ChangeNotifier {
     notifyListeners();
   }
 
+  /// Removes stored records and stopwatch state for [itemIds], then saves.
+  Future<void> deleteGoalItemData(Iterable<String> itemIds) async {
+    for (final itemId in itemIds) {
+      _goalRecords.remove(itemId);
+      _goalTimerStarts.remove(itemId);
+      _goalTimerRemainSeconds.remove(itemId);
+    }
+    await _saveGoalRecords();
+    notifyListeners();
+  }
+
   DateTime? goalTimerStartedAt(String itemId) => _goalTimerStarts[itemId];
 
   /// Starts [itemId]'s stopwatch; no-op while it is already running.

@@ -323,6 +323,9 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get homeBundleSection => '目标组';
+
+  @override
   String get statsTimerStart => '开始';
 
   @override

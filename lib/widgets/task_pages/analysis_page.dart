@@ -3,12 +3,10 @@ import 'package:provider/provider.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../state/app_state.dart';
-import '../../theme/app_colors.dart';
-import '../../theme/app_spacing.dart';
-import '../../theme/app_text_styles.dart';
-import 'task_progress_bar.dart';
+import 'bundle_revolver_list.dart';
+import 'task_page_notice.dart';
 
-/// "Analysis" page: today's progress summary (unchanged content).
+/// "Analysis" page: goal items from every bundle, one card at a time.
 class AnalysisPage extends StatelessWidget {
   const AnalysisPage({super.key});
 
@@ -16,23 +14,15 @@ class AnalysisPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final state = context.watch<AppState>();
-    final progress = state.totalCount == 0
-        ? 0.0
-        : state.completedCount / state.totalCount;
+    final entries = [
+      for (final bundle in state.bundles)
+        for (final item in bundle.items)
+          BundleGoalEntry(bundle: bundle, item: item),
+    ];
 
-    return ListView(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-      physics: const AlwaysScrollableScrollPhysics(
-        parent: BouncingScrollPhysics(),
-      ),
-      children: [
-        Text(
-          l10n.todayProgress(state.completedCount, state.totalCount),
-          style: AppTextStyles.body.copyWith(color: AppColors.white),
-        ),
-        const SizedBox(height: AppSpacing.md),
-        TaskProgressBar(value: progress),
-      ],
-    );
+    if (state.bundles.isEmpty || entries.isEmpty) {
+      return TaskPageNotice(title: l10n.statsNoBundles);
+    }
+    return BundleRevolverList(entries: entries);
   }
 }

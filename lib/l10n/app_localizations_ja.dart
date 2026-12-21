@@ -323,6 +323,9 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get homeBundleSection => '目標セット';
+
+  @override
   String get statsTimerStart => '開始';
 
   @override

@@ -30,6 +30,17 @@ mixin GoalBundleStore on ChangeNotifier {
     notifyListeners();
   }
 
+  /// Removes the bundle with [bundleId] and persists the list.
+  ///
+  /// Unknown ids do nothing. Records of its items are removed separately.
+  Future<void> deleteBundle(String bundleId) async {
+    final index = _bundles.indexWhere((bundle) => bundle.id == bundleId);
+    if (index < 0) return;
+    _bundles.removeAt(index);
+    await _saveBundles();
+    notifyListeners();
+  }
+
   @protected
   void loadBundles(SharedPreferences prefs) {
     final raw = readString(prefs, StorageKeys.bundles);

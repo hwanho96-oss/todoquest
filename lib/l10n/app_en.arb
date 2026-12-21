@@ -457,6 +457,10 @@
     "description": "Stats tab: pill shown when a goal reaches 100%"
   },
   "statsItemCount": "{count} items",
+  "homeBundleSection": "Goal bundles",
+  "@homeBundleSection": {
+    "description": "Expanded task sheet: header of the goal bundle section"
+  },
   "@statsItemCount": {
     "description": "Stats tab bundle picker: number of goal items in a bundle",
     "placeholders": {

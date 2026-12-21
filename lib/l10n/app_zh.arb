@@ -97,6 +97,7 @@
   "statsThisMonth": "本月",
   "statsAchieved": "已达成！",
   "statsItemCount": "{count} 个项目",
+  "homeBundleSection": "目标组",
   "statsTimerStart": "开始",
   "statsTimerStop": "停止",
   "a11yDecrease": "减少",

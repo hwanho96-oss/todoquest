@@ -684,6 +684,12 @@ abstract class AppLocalizations {
   /// **'{count} items'**
   String statsItemCount(int count);
 
+  /// Expanded task sheet: header of the goal bundle section
+  ///
+  /// In en, this message translates to:
+  /// **'Goal bundles'**
+  String get homeBundleSection;
+
   /// Stats tab: start a time goal stopwatch
   ///
   /// In en, this message translates to:

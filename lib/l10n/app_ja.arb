@@ -97,6 +97,7 @@
   "statsThisMonth": "今月",
   "statsAchieved": "達成！",
   "statsItemCount": "{count}項目",
+  "homeBundleSection": "目標セット",
   "statsTimerStart": "開始",
   "statsTimerStop": "停止",
   "a11yDecrease": "減らす",

@@ -97,6 +97,7 @@
   "statsThisMonth": "이번 달",
   "statsAchieved": "달성!",
   "statsItemCount": "항목 {count}개",
+  "homeBundleSection": "목표 묶음",
   "statsTimerStart": "시작",
   "statsTimerStop": "정지",
   "a11yDecrease": "줄이기",

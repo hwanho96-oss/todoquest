@@ -324,6 +324,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get homeBundleSection => 'Goal bundles';
+
+  @override
   String get statsTimerStart => 'Start';
 
   @override
