@@ -2,7 +2,7 @@ import '../models/shop_category.dart';
 import '../models/shop_item.dart';
 import '../theme/art_assets.dart';
 
-/// Fixed shop inventory for the character tab (9 items).
+/// Fixed shop inventory for the character tab (10 items).
 abstract final class ShopCatalog {
   static const List<ShopItem> items = [
     ShopItem(
@@ -56,6 +56,13 @@ abstract final class ShopCatalog {
       price: 80,
       wearSheetPath: ArtAssets.heroWeaponBowPath,
       fistSheetPath: ArtAssets.heroFistBowMalePath,
+    ),
+    ShopItem(
+      id: 'weapon_staff',
+      category: ShopCategory.weapon,
+      nameKey: 'shopItemWeaponStaff',
+      price: 80,
+      bodySheetOverridePath: ArtAssets.heroMaleIdleStaffPath,
     ),
     ShopItem(
       id: 'weapon_knight_sword',

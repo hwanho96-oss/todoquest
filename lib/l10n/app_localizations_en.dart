@@ -390,6 +390,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shopItemWeaponKnightSword => 'Knight\'s Sword';
 
   @override
+  String get shopItemWeaponStaff => 'Staff';
+
+  @override
   String get shopDetailTitle => 'Item details';
 
   @override

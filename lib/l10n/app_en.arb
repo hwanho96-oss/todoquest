@@ -554,6 +554,10 @@
   "@shopItemWeaponKnightSword": {
     "description": "Shop item name: knight's sword"
   },
+  "shopItemWeaponStaff": "Staff",
+  "@shopItemWeaponStaff": {
+    "description": "Shop item name: staff"
+  },
   "shopDetailTitle": "Item details",
   "@shopDetailTitle": {
     "description": "Shop item detail popup title"

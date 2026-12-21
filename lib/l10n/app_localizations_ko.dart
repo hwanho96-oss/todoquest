@@ -389,6 +389,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shopItemWeaponKnightSword => '기사의 검';
 
   @override
+  String get shopItemWeaponStaff => '지팡이';
+
+  @override
   String get shopDetailTitle => '아이템 정보';
 
   @override

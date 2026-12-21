@@ -389,6 +389,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get shopItemWeaponKnightSword => '騎士の剣';
 
   @override
+  String get shopItemWeaponStaff => '杖';
+
+  @override
   String get shopDetailTitle => 'アイテム情報';
 
   @override

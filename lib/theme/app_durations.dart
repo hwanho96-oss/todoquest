@@ -165,6 +165,42 @@ abstract final class AppDurations {
   /// One blink frame of the hero idle sheet (10 frames per loop).
   static const Duration heroIdleFrame = Duration(milliseconds: 180);
 
+  /// Sword attack frame durations, F1 through F6.
+  static const List<Duration> heroAttackSwordFrames = [
+    Duration(milliseconds: 100),
+    Duration(milliseconds: 40),
+    Duration(milliseconds: 110),
+    Duration(milliseconds: 80),
+    Duration(milliseconds: 130),
+    Duration(milliseconds: 400),
+  ];
+
+  /// Staff attack frame durations, F1 through F6.
+  static const List<Duration> heroAttackStaffFrames = [
+    Duration(milliseconds: 120),
+    Duration(milliseconds: 40),
+    Duration(milliseconds: 130),
+    Duration(milliseconds: 80),
+    Duration(milliseconds: 120),
+    Duration(milliseconds: 400),
+  ];
+
+  /// Bow attack frame durations, F1 through F6.
+  static const List<Duration> heroAttackBowFrames = [
+    Duration(milliseconds: 90),
+    Duration(milliseconds: 70),
+    Duration(milliseconds: 240),
+    Duration(milliseconds: 110),
+    Duration(milliseconds: 110),
+    Duration(milliseconds: 400),
+  ];
+
+  /// One frame of a basic attack VFX sheet (f0 through f3).
+  static const Duration vfxFrameDuration = Duration(milliseconds: 60);
+
+  /// Time for the bow arrow to travel [AppSpacing.bowArrowFlightDistance].
+  static const Duration bowArrowFlightDuration = Duration(milliseconds: 180);
+
   /// One parabolic flight across the sky.
   static const Duration dragonFlightDuration = Duration(seconds: 10);
 

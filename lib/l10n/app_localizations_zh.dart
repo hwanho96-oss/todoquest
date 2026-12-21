@@ -389,6 +389,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get shopItemWeaponKnightSword => '骑士之剑';
 
   @override
+  String get shopItemWeaponStaff => '法杖';
+
+  @override
   String get shopDetailTitle => '物品信息';
 
   @override

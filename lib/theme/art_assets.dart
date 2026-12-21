@@ -98,6 +98,29 @@ abstract final class ArtAssets {
   static const String heroFistBowFemalePath =
       'assets/characters/hero/fist_bow_f_64.png';
 
+  // Attack sheets: 6 frames of 64×64. Male sheets are used; female sheets wait
+  // for a gender setting. VFX sheets have 5 cells of 32×32, last cell empty.
+  static const String heroAttackSwordMale =
+      'assets/characters/hero/attack/hero_m_attack_sword_6f.png';
+  static const String heroAttackSwordFemale =
+      'assets/characters/hero/attack/hero_f_attack_sword_6f.png';
+  static const String heroAttackStaffMale =
+      'assets/characters/hero/attack/hero_m_attack_staff_6f.png';
+  static const String heroAttackStaffFemale =
+      'assets/characters/hero/attack/hero_f_attack_staff_6f.png';
+  static const String heroAttackBowMale =
+      'assets/characters/hero/attack/hero_m_attack_bow_6f.png';
+  static const String heroAttackBowFemale =
+      'assets/characters/hero/attack/hero_f_attack_bow_6f.png';
+
+  /// Arrow fired to the right during the bow attack (27×7).
+  static const String arrowProjectile =
+      'assets/characters/hero/attack/arrow_projectile.png';
+  static const String vfxSwordSlashSheet =
+      'assets/vfx/vfx_sword_slash_sheet.png';
+  static const String vfxStaffSlamSheet = 'assets/vfx/vfx_staff_slam_sheet.png';
+  static const String vfxBowHitSheet = 'assets/vfx/vfx_bow_hit_sheet.png';
+
   // Icons
   static const String iconPlusWood = 'assets/icons/icon_plus_wood.png';
   static const String tabHome = 'assets/icons/tab_home.png';

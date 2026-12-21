@@ -21,6 +21,8 @@ String shopItemName(AppLocalizations l10n, String nameKey) {
       return l10n.shopItemWeaponBow;
     case 'shopItemWeaponKnightSword':
       return l10n.shopItemWeaponKnightSword;
+    case 'shopItemWeaponStaff':
+      return l10n.shopItemWeaponStaff;
     default:
       return nameKey;
   }

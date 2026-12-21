@@ -40,6 +40,8 @@ flutter:
     - assets/islands/snow/
     - assets/characters/
     - assets/characters/hero/
+    - assets/characters/hero/attack/
+    - assets/vfx/
     - assets/icons/
     - assets/decorations/
 

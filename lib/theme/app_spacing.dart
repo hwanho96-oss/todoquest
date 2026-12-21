@@ -862,6 +862,48 @@ abstract final class AppSpacing {
   /// Shadow sprite top edge on the 64 canvas (the image itself is 64×7).
   static const int heroShadowSourceTop = 52;
 
+  /// Frames in each hero attack composite sheet.
+  static const int heroAttackFrameCount = 6;
+
+  /// Played frames of each attack VFX sheet; the empty fifth cell is skipped.
+  static const int vfxFrameCount = 4;
+
+  /// Cells in an attack VFX sheet, including the empty last cell.
+  static const int vfxSheetCellCount = 5;
+
+  /// Edge of one attack VFX frame in source pixels.
+  static const int vfxFrameSize = 32;
+
+  /// Sword impact frame, 1-based (F3), when the slash VFX starts.
+  static const int swordImpactFrame = 3;
+
+  /// Staff impact frame, 1-based (F3), when the slam VFX starts.
+  static const int staffImpactFrame = 3;
+
+  /// Bow frame, 1-based (F4), when the arrow is released.
+  static const int bowImpactFrame = 4;
+
+  /// Sword slash VFX center on the hero's 64 canvas.
+  static const Offset swordVfxCenter = Offset(60, 36);
+
+  /// Staff slam VFX center on the hero's 64 canvas.
+  static const Offset staffVfxCenter = Offset(46, 56);
+
+  /// Arrow center at launch, on the hero's 64 canvas.
+  static const Offset bowArrowLaunchAnchor = Offset(39, 37);
+
+  /// Source pixels the arrow travels to the right before the bow hit VFX.
+  static const int bowArrowFlightDistance = 48;
+
+  /// Arrow sprite width in source pixels.
+  static const int bowArrowWidth = 27;
+
+  /// Arrow sprite height in source pixels.
+  static const int bowArrowHeight = 7;
+
+  /// Halves a sprite so its center can sit on an anchor point.
+  static const double spriteCenterDivisor = 2;
+
   /// Category tabs width (345 / 402). Same as [cardWidthFactor].
   static const double shopCategoryWidthFactor = 345 / designWidth;
 

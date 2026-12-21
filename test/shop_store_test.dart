@@ -93,15 +93,16 @@ void main() {
     expect(second.equippedId(ShopCategory.bottom), isNull);
   });
 
-  test('ShopCategory has exactly three values and nine items', () {
+  test('ShopCategory has exactly three values and ten items', () {
     expect(ShopCategory.values, [
       ShopCategory.top,
       ShopCategory.bottom,
       ShopCategory.weapon,
     ]);
-    expect(ShopCatalog.items, hasLength(9));
+    expect(ShopCatalog.items, hasLength(10));
     for (final category in ShopCategory.values) {
-      expect(ShopCatalog.byCategory(category), hasLength(3));
+      final expected = category == ShopCategory.weapon ? 4 : 3;
+      expect(ShopCatalog.byCategory(category), hasLength(expected));
     }
     expect(ShopCatalog.contains('bg_clear_sky'), isFalse);
   });

@@ -816,6 +816,12 @@ abstract class AppLocalizations {
   /// **'Knight\'s Sword'**
   String get shopItemWeaponKnightSword;
 
+  /// Shop item name: staff
+  ///
+  /// In en, this message translates to:
+  /// **'Staff'**
+  String get shopItemWeaponStaff;
+
   /// Shop item detail popup title
   ///
   /// In en, this message translates to:
