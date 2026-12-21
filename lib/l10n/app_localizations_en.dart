@@ -393,6 +393,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shopItemWeaponStaff => 'Staff';
 
   @override
+  String get battleSkeletonName => 'Skeleton';
+
+  @override
+  String get battleMonkeySidekickName => 'Monkey sidekick';
+
+  @override
+  String get battleMonkeyBossName => 'Monkey boss';
+
+  @override
+  String get battleBossBadge => 'BOSS';
+
+  @override
+  String get battleBeachBossCleared =>
+      'The beach island\'s monkey boss has calmed down!';
+
+  @override
   String get shopDetailTitle => 'Item details';
 
   @override

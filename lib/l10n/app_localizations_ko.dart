@@ -392,6 +392,21 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shopItemWeaponStaff => '지팡이';
 
   @override
+  String get battleSkeletonName => '해골';
+
+  @override
+  String get battleMonkeySidekickName => '원숭이 부하';
+
+  @override
+  String get battleMonkeyBossName => '원숭이 보스';
+
+  @override
+  String get battleBossBadge => 'BOSS';
+
+  @override
+  String get battleBeachBossCleared => '해변 섬의 원숭이 보스가 잠잠해졌어요!';
+
+  @override
   String get shopDetailTitle => '아이템 정보';
 
   @override

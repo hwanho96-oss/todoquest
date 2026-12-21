@@ -42,6 +42,7 @@ flutter:
     - assets/characters/hero/
     - assets/characters/hero/attack/
     - assets/vfx/
+    - assets/monsters/beach/
     - assets/icons/
     - assets/decorations/
 

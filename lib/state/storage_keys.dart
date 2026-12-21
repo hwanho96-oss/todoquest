@@ -13,6 +13,9 @@ abstract final class StorageKeys {
   static const String shopOwned = 'shop_owned_v1';
   static const String shopEquipped = 'shop_equipped_v1';
 
+  /// Beach battle: wave index, current HP, boss purification count.
+  static const String battleState = 'battle_state_v1';
+
   /// Light power earned on [goldEarnedDay] (daily cap bookkeeping).
   static const String goldEarnedToday = 'gold_earned_today_v1';
 

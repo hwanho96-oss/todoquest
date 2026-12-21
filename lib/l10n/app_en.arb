@@ -555,6 +555,11 @@
     "description": "Shop item name: knight's sword"
   },
   "shopItemWeaponStaff": "Staff",
+  "battleSkeletonName": "Skeleton",
+  "battleMonkeySidekickName": "Monkey sidekick",
+  "battleMonkeyBossName": "Monkey boss",
+  "battleBossBadge": "BOSS",
+  "battleBeachBossCleared": "The beach island's monkey boss has calmed down!",
   "@shopItemWeaponStaff": {
     "description": "Shop item name: staff"
   },

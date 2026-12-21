@@ -392,6 +392,21 @@ class AppLocalizationsJa extends AppLocalizations {
   String get shopItemWeaponStaff => '杖';
 
   @override
+  String get battleSkeletonName => 'スケルトン';
+
+  @override
+  String get battleMonkeySidekickName => 'サルの手下';
+
+  @override
+  String get battleMonkeyBossName => 'サルのボス';
+
+  @override
+  String get battleBossBadge => 'BOSS';
+
+  @override
+  String get battleBeachBossCleared => 'ビーチ島のサルのボスがおとなしくなりました！';
+
+  @override
   String get shopDetailTitle => 'アイテム情報';
 
   @override

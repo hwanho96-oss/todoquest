@@ -98,28 +98,28 @@ abstract final class ArtAssets {
   static const String heroFistBowFemalePath =
       'assets/characters/hero/fist_bow_f_64.png';
 
+  // dart format off
   // Attack sheets: 6 frames of 64×64. Male sheets are used; female sheets wait
   // for a gender setting. VFX sheets have 5 cells of 32×32, last cell empty.
-  static const String heroAttackSwordMale =
-      'assets/characters/hero/attack/hero_m_attack_sword_6f.png';
-  static const String heroAttackSwordFemale =
-      'assets/characters/hero/attack/hero_f_attack_sword_6f.png';
-  static const String heroAttackStaffMale =
-      'assets/characters/hero/attack/hero_m_attack_staff_6f.png';
-  static const String heroAttackStaffFemale =
-      'assets/characters/hero/attack/hero_f_attack_staff_6f.png';
-  static const String heroAttackBowMale =
-      'assets/characters/hero/attack/hero_m_attack_bow_6f.png';
-  static const String heroAttackBowFemale =
-      'assets/characters/hero/attack/hero_f_attack_bow_6f.png';
-
-  /// Arrow fired to the right during the bow attack (27×7).
-  static const String arrowProjectile =
-      'assets/characters/hero/attack/arrow_projectile.png';
-  static const String vfxSwordSlashSheet =
-      'assets/vfx/vfx_sword_slash_sheet.png';
+  static const String heroAttackSwordMale = 'assets/characters/hero/attack/hero_m_attack_sword_6f.png';
+  static const String heroAttackSwordFemale = 'assets/characters/hero/attack/hero_f_attack_sword_6f.png';
+  static const String heroAttackStaffMale = 'assets/characters/hero/attack/hero_m_attack_staff_6f.png';
+  static const String heroAttackStaffFemale = 'assets/characters/hero/attack/hero_f_attack_staff_6f.png';
+  static const String heroAttackBowMale = 'assets/characters/hero/attack/hero_m_attack_bow_6f.png';
+  static const String heroAttackBowFemale = 'assets/characters/hero/attack/hero_f_attack_bow_6f.png';
+  static const String arrowProjectile = 'assets/characters/hero/attack/arrow_projectile.png';
+  static const String vfxSwordSlashSheet = 'assets/vfx/vfx_sword_slash_sheet.png';
   static const String vfxStaffSlamSheet = 'assets/vfx/vfx_staff_slam_sheet.png';
   static const String vfxBowHitSheet = 'assets/vfx/vfx_bow_hit_sheet.png';
+
+  // Beach monsters: skeleton 16×16 ×2, sidekick 32×32 ×8, boss 88×88 ×5, plus shadows.
+  static const String beachSkeletonIdle = 'assets/monsters/beach/beach_skeleton_idle_2f.png';
+  static const String beachMonkeySidekickIdle = 'assets/monsters/beach/beach_monkey_sidekick_idle_8f.png';
+  static const String beachMonkeyBossIdle = 'assets/monsters/beach/beach_monkey_boss_idle_5f.png';
+  static const String monsterShadow16 = 'assets/monsters/beach/shadow_16.png';
+  static const String monsterShadow32 = 'assets/monsters/beach/shadow_32.png';
+  static const String monsterShadow88 = 'assets/monsters/beach/shadow_88.png';
+  // dart format on
 
   // Icons
   static const String iconPlusWood = 'assets/icons/icon_plus_wood.png';

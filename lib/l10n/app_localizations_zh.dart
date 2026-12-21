@@ -392,6 +392,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get shopItemWeaponStaff => '法杖';
 
   @override
+  String get battleSkeletonName => '骷髅';
+
+  @override
+  String get battleMonkeySidekickName => '猴子手下';
+
+  @override
+  String get battleMonkeyBossName => '猴子首领';
+
+  @override
+  String get battleBossBadge => 'BOSS';
+
+  @override
+  String get battleBeachBossCleared => '海滩岛的猴子首领平静下来了！';
+
+  @override
   String get shopDetailTitle => '物品信息';
 
   @override

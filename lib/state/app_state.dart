@@ -10,6 +10,7 @@ import '../theme/background_palette.dart';
 import 'goal_bundle_store.dart';
 import 'goal_record_store.dart';
 import 'shop_store.dart';
+import 'battle_store.dart';
 import 'storage_keys.dart';
 import 'task_store.dart';
 
@@ -22,7 +23,7 @@ const _prefGoldGoal = 'gold_goal';
 
 /// Root app state. Screens read the current [BackgroundPalette] from here.
 class AppState extends ChangeNotifier
-    with TaskStore, GoalBundleStore, GoalRecordStore, ShopStore {
+    with TaskStore, GoalBundleStore, GoalRecordStore, ShopStore, BattleStore {
   AppState({
     this._prefs,
     this.dayClock = const DayClock(),
@@ -161,6 +162,7 @@ class AppState extends ChangeNotifier
     loadBundles(prefs);
     loadGoalRecords(prefs);
     loadShop(prefs);
+    loadBattle(prefs);
     _loaded = true;
     if (renamedItemIds.isNotEmpty) {
       renamedItemIds.forEach((next, old) => copyGoalRecords(old, next));

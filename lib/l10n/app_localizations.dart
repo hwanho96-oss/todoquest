@@ -822,6 +822,36 @@ abstract class AppLocalizations {
   /// **'Staff'**
   String get shopItemWeaponStaff;
 
+  /// No description provided for @battleSkeletonName.
+  ///
+  /// In en, this message translates to:
+  /// **'Skeleton'**
+  String get battleSkeletonName;
+
+  /// No description provided for @battleMonkeySidekickName.
+  ///
+  /// In en, this message translates to:
+  /// **'Monkey sidekick'**
+  String get battleMonkeySidekickName;
+
+  /// No description provided for @battleMonkeyBossName.
+  ///
+  /// In en, this message translates to:
+  /// **'Monkey boss'**
+  String get battleMonkeyBossName;
+
+  /// No description provided for @battleBossBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'BOSS'**
+  String get battleBossBadge;
+
+  /// No description provided for @battleBeachBossCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'The beach island\'s monkey boss has calmed down!'**
+  String get battleBeachBossCleared;
+
   /// Shop item detail popup title
   ///
   /// In en, this message translates to:

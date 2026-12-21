@@ -45,6 +45,8 @@ class _HomeHeroState extends State<HomeHero>
     _attack = HeroAttackController(vsync: this, onImpact: _handleImpact);
   }
 
+  bool _registered = false;
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -54,6 +56,10 @@ class _HomeHeroState extends State<HomeHero>
     _appState = state;
     _seenTick = state.taskCompletedTick;
     state.addListener(_onAppState);
+    if (!_registered) {
+      _registered = true;
+      state.registerBattleHero();
+    }
     for (final path in [
       ArtAssets.heroAttackSwordMale,
       ArtAssets.heroAttackStaffMale,
@@ -77,11 +83,15 @@ class _HomeHeroState extends State<HomeHero>
   @override
   void dispose() {
     _appState?.removeListener(_onAppState);
+    if (_registered) _appState?.unregisterBattleHero();
     _attack.dispose();
     super.dispose();
   }
 
-  void _handleImpact() => widget.onImpact?.call();
+  void _handleImpact() {
+    _appState?.applyBattleImpact();
+    widget.onImpact?.call();
+  }
 
   void _onAppState() {
     final state = _appState;

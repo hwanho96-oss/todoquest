@@ -26,6 +26,12 @@ abstract final class AppRules {
     return taskRewardOptions[index];
   }
 
+  /// Full HP of beach waves 0, 1, and 2 (skeleton, sidekick, monkey boss).
+  static const List<int> beachWaveHp = [3, 5, 8];
+
+  /// HP removed from the current monster for each completed task.
+  static const int battleDamagePerTask = 1;
+
   /// Max goal items per goal bundle.
   static const int maxBundleItems = 8;
 

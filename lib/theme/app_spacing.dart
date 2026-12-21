@@ -904,6 +904,91 @@ abstract final class AppSpacing {
   /// Halves a sprite so its center can sit on an anchor point.
   static const double spriteCenterDivisor = 2;
 
+  /// Beach monster foot points on the 200×200 island, waves 0, 1, 2.
+  static const List<Offset> beachMonsterFeet = [
+    Offset(142, 141),
+    Offset(140, 141),
+    Offset(150, 141),
+  ];
+
+  /// Foot row inside each monster frame, waves 0, 1, 2.
+  static const List<int> beachMonsterFootRows = [14, 24, 80];
+
+  /// Horizontal center of each monster frame, waves 0, 1, 2.
+  static const List<int> beachMonsterCenters = [8, 14, 44];
+
+  /// Monster frame width in source pixels, waves 0, 1, 2.
+  static const List<int> beachMonsterFrameWidths = [16, 32, 88];
+
+  /// Monster frame height in source pixels, waves 0, 1, 2.
+  static const List<int> beachMonsterFrameHeights = [16, 32, 88];
+
+  /// Idle frame count of each monster sheet, waves 0, 1, 2.
+  static const List<int> beachMonsterFrameCounts = [2, 8, 5];
+
+  /// Top row of visible pixels in each monster frame, waves 0, 1, 2.
+  static const List<int> beachMonsterTopRows = [1, 6, 9];
+
+  /// Shadow width in source pixels, waves 0, 1, 2.
+  static const List<int> beachMonsterShadowWidths = [16, 32, 88];
+
+  /// Shadow height in source pixels, waves 0, 1, 2.
+  static const List<int> beachMonsterShadowHeights = [3, 5, 14];
+
+  /// Source pixels the monster is pushed right on a hit.
+  static const int monsterKnockbackDistance = 2;
+
+  /// Source pixels the island stage moves during a hit shake.
+  static const int battleStageShakeDistance = 2;
+
+  /// Width of one HP cell in source pixels.
+  static const int monsterHpCellWidth = 3;
+
+  /// Height of the HP bar in source pixels.
+  static const int monsterHpBarHeight = 3;
+
+  /// Gap between HP cells in source pixels.
+  static const int monsterHpCellGap = 1;
+
+  /// Border around the HP bar in source pixels.
+  static const int monsterHpBarBorder = 1;
+
+  /// Gap between the monster's head and the HP bar, source pixels.
+  static const int monsterHpBarGap = 3;
+
+  /// Gap between the monster name and the HP bar, source pixels.
+  static const int monsterNameGap = 1;
+
+  /// Width reserved for the name and HP bar, source pixels.
+  static const int monsterLabelWidth = 96;
+
+  /// Height of the name line in source pixels.
+  static const int monsterNameHeight = 10;
+
+  /// Number of light pieces scattered when a monster is purified.
+  static const int purifyParticleCount = 14;
+
+  /// Smallest light piece edge in source pixels.
+  static const int purifyParticleMinSize = 2;
+
+  /// Largest light piece edge in source pixels.
+  static const int purifyParticleMaxSize = 4;
+
+  /// How far light pieces rise, source pixels.
+  static const int purifyParticleRise = 28;
+
+  /// How far light pieces spread sideways, source pixels.
+  static const int purifyParticleSpread = 22;
+
+  /// Boss notice width as a fraction of the island stage.
+  static const double bossNoticeWidthFactor = 0.86;
+
+  /// Boss notice height in logical pixels.
+  static const double bossNoticeHeight = 44;
+
+  /// Boss notice distance from the top of the island stage, logical pixels.
+  static const double bossNoticeTop = 8;
+
   /// Category tabs width (345 / 402). Same as [cardWidthFactor].
   static const double shopCategoryWidthFactor = 345 / designWidth;
 

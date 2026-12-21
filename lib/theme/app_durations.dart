@@ -198,6 +198,33 @@ abstract final class AppDurations {
   /// One frame of a basic attack VFX sheet (f0 through f3).
   static const Duration vfxFrameDuration = Duration(milliseconds: 60);
 
+  /// Beach skeleton idle frame time (2 frames).
+  static const Duration beachSkeletonIdleFrame = Duration(milliseconds: 400);
+
+  /// Beach monkey sidekick idle frame time (8 frames).
+  static const Duration beachSidekickIdleFrame = Duration(milliseconds: 140);
+
+  /// Beach monkey boss idle frame time (5 frames).
+  static const Duration beachBossIdleFrame = Duration(milliseconds: 180);
+
+  /// Monster turns white on a hit for about two short frames.
+  static const Duration monsterHitFlash = Duration(milliseconds: 120);
+
+  /// Monster idle animation pauses on a hit.
+  static const Duration monsterHitStop = Duration(milliseconds: 60);
+
+  /// Monster is pushed right and returns to its place.
+  static const Duration monsterKnockback = Duration(milliseconds: 160);
+
+  /// Whole island stage shakes and returns.
+  static const Duration battleStageShake = Duration(milliseconds: 180);
+
+  /// Defeated monster brightens, fades, and scatters light pieces.
+  static const Duration monsterPurify = Duration(milliseconds: 900);
+
+  /// Boss-cleared notice stays visible above the island.
+  static const Duration bossClearedNotice = Duration(milliseconds: 2400);
+
   /// Time for the bow arrow to travel [AppSpacing.bowArrowFlightDistance].
   static const Duration bowArrowFlightDuration = Duration(milliseconds: 180);
 
