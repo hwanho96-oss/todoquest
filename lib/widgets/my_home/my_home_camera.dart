@@ -92,6 +92,7 @@ class MyHomeCameraState extends State<MyHomeCamera>
   late Offset _offset;
   Duration _lastTick = Duration.zero;
   bool _initialized = false;
+  bool _manualPan = false;
 
   @override
   void initState() {
@@ -113,12 +114,13 @@ class MyHomeCameraState extends State<MyHomeCamera>
   /// Current camera offset inside the world.
   Offset get offset => _offset;
 
-  /// Moves the camera by the finger [delta] while it is not following.
+  /// Moves the camera by the finger [delta], including the first slide that
+  /// switches the character into auto mode.
   ///
   /// Dragging the finger moves the room with it, and the result stays inside
   /// the world bounds.
   void panBy(Offset delta) {
-    if (widget.followCharacter) return;
+    _manualPan = true;
     final next = MyHomeCameraFollow.clampOffset(
       _offset - delta,
       widget.worldSize,
@@ -131,7 +133,7 @@ class MyHomeCameraState extends State<MyHomeCamera>
   void _onTick(Duration elapsed) {
     final dt = elapsed - _lastTick;
     _lastTick = elapsed;
-    if (!widget.followCharacter) {
+    if (!widget.followCharacter || _manualPan) {
       final clamped = MyHomeCameraFollow.clampOffset(
         _offset,
         widget.worldSize,
@@ -159,6 +161,9 @@ class MyHomeCameraState extends State<MyHomeCamera>
   @override
   void didUpdateWidget(MyHomeCamera oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (!oldWidget.followCharacter && widget.followCharacter) {
+      _manualPan = false;
+    }
     if (!_initialized ||
         oldWidget.viewportSize != widget.viewportSize ||
         oldWidget.worldSize != widget.worldSize) {

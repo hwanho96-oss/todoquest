@@ -65,6 +65,17 @@ class MyHomeCharacterController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Enters auto mode immediately, unless the character is carried or the
+  /// drawer is open.
+  void enterAutoMode() {
+    if (_disposed || _paused || isCarried || isAutoMode) return;
+    _idleTimer?.cancel();
+    _idleTimer = null;
+    isAutoMode = true;
+    notifyListeners();
+    _scheduleAutoAction();
+  }
+
   /// Stops movement and auto mode while the drawer is open. Closing it starts
   /// the idle timer again from the beginning.
   void setDrawerOpen(bool open) {

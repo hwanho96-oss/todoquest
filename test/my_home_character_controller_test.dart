@@ -199,6 +199,31 @@ void main() {
     controller.dispose();
   });
 
+  testWidgets('enterAutoMode switches to auto mode immediately', (
+    tester,
+  ) async {
+    final controller = MyHomeCharacterController();
+    expect(controller.isAutoMode, isFalse);
+
+    controller.enterAutoMode();
+    expect(controller.isAutoMode, isTrue);
+
+    controller.setDrawerOpen(true);
+    expect(controller.isAutoMode, isFalse);
+    controller.enterAutoMode();
+    expect(controller.isAutoMode, isFalse);
+    controller.setDrawerOpen(false);
+
+    controller.startCarry();
+    controller.enterAutoMode();
+    expect(controller.isAutoMode, isFalse);
+    controller.endCarry();
+
+    controller.enterAutoMode();
+    expect(controller.isAutoMode, isTrue);
+    controller.dispose();
+  });
+
   testWidgets('dispose cancels timers without later notifications', (
     tester,
   ) async {

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -30,6 +32,8 @@ class MyHomeScreen extends StatefulWidget {
 
 class _MyHomeScreenState extends State<MyHomeScreen> {
   bool _drawerOpen = false;
+  bool _wardrobeDoorOpen = false;
+  Timer? _wardrobeDrawerTimer;
   MyHomeDrawerTab _tab = MyHomeDrawerTab.furniture;
   late final MyHomeCharacterController _character;
   List<MyHomeFurniture> _placed = const [];
@@ -45,6 +49,7 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
 
   @override
   void dispose() {
+    _wardrobeDrawerTimer?.cancel();
     _character.dispose();
     super.dispose();
   }
@@ -52,15 +57,42 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
   void _openDrawer(MyHomeDrawerTab tab) {
     setState(() {
       _drawerOpen = true;
+      _wardrobeDoorOpen = true;
       _tab = tab;
     });
     _character.setDrawerOpen(true);
   }
 
+  /// Starts the wardrobe door animation, then opens the wardrobe drawer.
+  void _openWardrobe() {
+    if (_drawerOpen || _wardrobeDrawerTimer != null) return;
+    setState(() => _wardrobeDoorOpen = true);
+    _wardrobeDrawerTimer = Timer(AppDurations.myHomeWardrobeDrawerDelay, () {
+      _wardrobeDrawerTimer = null;
+      if (!mounted) return;
+      _openDrawer(MyHomeDrawerTab.wardrobe);
+    });
+  }
+
   void _closeDrawer() {
-    if (!_drawerOpen) return;
-    setState(() => _drawerOpen = false);
+    _wardrobeDrawerTimer?.cancel();
+    _wardrobeDrawerTimer = null;
+    if (!_drawerOpen && !_wardrobeDoorOpen) return;
+    setState(() {
+      _drawerOpen = false;
+      _wardrobeDoorOpen = false;
+    });
     _character.setDrawerOpen(false);
+  }
+
+  bool _canPanRoom() {
+    final dragging = _furnitureDrag?.dragging == true || _character.isCarried;
+    return !dragging && !_drawerOpen && !_wardrobeDoorOpen;
+  }
+
+  void _startRoomPan() {
+    if (!_canPanRoom()) return;
+    _character.enterAutoMode();
   }
 
   void _onFloorTap(Offset position, MyHomeRoomGeometry room) {
@@ -119,9 +151,9 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
                         onDragStateChanged: (value) =>
                             setState(() => _furnitureDrag = value),
                         onTap: item.id == MyHomeFurniture.wardrobeId
-                            ? () => _openDrawer(MyHomeDrawerTab.wardrobe)
+                            ? _openWardrobe
                             : null,
-                        wardrobeOpen: _drawerOpen,
+                        wardrobeOpen: _wardrobeDoorOpen,
                       ),
                     ),
                   (
@@ -165,15 +197,10 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
                           behavior: HitTestBehavior.opaque,
                           onTapUp: (details) =>
                               _onFloorTap(details.localPosition, room),
+                          onPanStart: (_) => _startRoomPan(),
                           onPanUpdate: (details) {
-                            final dragging =
-                                _furnitureDrag?.dragging == true ||
-                                _character.isCarried;
-                            if (!_character.isAutoMode ||
-                                dragging ||
-                                _drawerOpen) {
-                              return;
-                            }
+                            if (!_canPanRoom()) return;
+                            _character.enterAutoMode();
                             _cameraKey.currentState?.panBy(details.delta);
                           },
                         ),

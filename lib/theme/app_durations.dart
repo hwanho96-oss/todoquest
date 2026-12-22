@@ -342,5 +342,8 @@ abstract final class AppDurations {
   static const Duration myHomeCarryLanding = Duration(milliseconds: 180);
 
   /// Duration of the My Home wardrobe door opening or closing animation.
-  static const Duration myHomeWardrobeDoor = Duration(milliseconds: 320);
+  static const Duration myHomeWardrobeDoor = Duration(milliseconds: 450);
+
+  /// Delay between starting the wardrobe door animation and opening the drawer.
+  static const Duration myHomeWardrobeDrawerDelay = Duration(milliseconds: 250);
 }

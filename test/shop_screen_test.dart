@@ -78,6 +78,11 @@ void main() {
     expect(find.text('Tops'), findsNothing);
 
     await tester.tap(wardrobe);
+    await tester.pump();
+    expect(tester.widget<MyHomeFurnitureView>(wardrobe).wardrobeOpen, isTrue);
+    expect(find.text('Tops'), findsNothing);
+
+    await tester.pump(const Duration(milliseconds: 300));
     await pumpFrames(tester);
 
     expect(find.text('Tops'), findsOneWidget);
