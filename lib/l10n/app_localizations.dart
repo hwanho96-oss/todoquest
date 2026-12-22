@@ -1193,6 +1193,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Wardrobe'**
   String get myHomeWardrobe;
+
+  /// No description provided for @myHomeBubbleChair.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s take a break~ 🪑'**
+  String get myHomeBubbleChair;
+
+  /// No description provided for @myHomeBubbleSofa.
+  ///
+  /// In en, this message translates to:
+  /// **'So comfy~ 💤'**
+  String get myHomeBubbleSofa;
+
+  /// No description provided for @myHomeBubbleTv.
+  ///
+  /// In en, this message translates to:
+  /// **'This is fun! 📺'**
+  String get myHomeBubbleTv;
+
+  /// No description provided for @myHomeBubblePlant.
+  ///
+  /// In en, this message translates to:
+  /// **'Grow nice and tall 🌱'**
+  String get myHomeBubblePlant;
+
+  /// No description provided for @myHomeAutoBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'AUTO'**
+  String get myHomeAutoBadge;
 }
 
 class _AppLocalizationsDelegate

@@ -77,6 +77,7 @@ class _MyHomeFurnitureViewState extends State<MyHomeFurnitureView> {
       height: height,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
+        onTap: () {},
         onPanStart: (details) {
           _dragFoot = foot;
           setState(() {

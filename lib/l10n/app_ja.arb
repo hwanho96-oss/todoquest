@@ -181,5 +181,10 @@
   "myHomePlaced": "配置済み",
   "myHomeStored": "収納中",
   "myHomeCloseDrawer": "閉じる",
-  "myHomeWardrobe": "クローゼット"
+  "myHomeWardrobe": "クローゼット",
+  "myHomeBubbleChair": "ちょっと休もう~ 🪑",
+  "myHomeBubbleSofa": "ふかふかだ~ 💤",
+  "myHomeBubbleTv": "おもしろい！ 📺",
+  "myHomeBubblePlant": "すくすく育ってね 🌱",
+  "myHomeAutoBadge": "AUTO"
 }

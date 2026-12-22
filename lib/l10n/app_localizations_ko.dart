@@ -579,4 +579,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get myHomeWardrobe => '옷장';
+
+  @override
+  String get myHomeBubbleChair => '잠깐 쉬자~ 🪑';
+
+  @override
+  String get myHomeBubbleSofa => '푹신하다~ 💤';
+
+  @override
+  String get myHomeBubbleTv => '재밌다! 📺';
+
+  @override
+  String get myHomeBubblePlant => '쑥쑥 자라라 🌱';
+
+  @override
+  String get myHomeAutoBadge => 'AUTO';
 }

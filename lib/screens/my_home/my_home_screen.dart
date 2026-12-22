@@ -2,17 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../../models/my_home_furniture.dart';
 import '../../state/app_state.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_durations.dart';
 import '../../theme/app_spacing.dart';
+import '../../theme/app_text_styles.dart';
+import '../../widgets/my_home/my_home_character_actor.dart';
+import '../../widgets/my_home/my_home_character_controller.dart';
 import '../../widgets/my_home/my_home_drawer.dart';
 import '../../widgets/my_home/my_home_furniture_view.dart';
 import '../../widgets/my_home/my_home_names.dart';
 import '../../widgets/my_home/my_home_room_geometry.dart';
 import '../../widgets/my_home/my_home_room_painter.dart';
 import '../../widgets/my_home/my_home_top_bar.dart';
-import '../../widgets/shop/shop_character_slot.dart';
 
 /// Full-screen My Home diorama with draggable furniture and a shop drawer.
 class MyHomeScreen extends StatefulWidget {
@@ -25,23 +28,50 @@ class MyHomeScreen extends StatefulWidget {
 class _MyHomeScreenState extends State<MyHomeScreen> {
   bool _drawerOpen = false;
   MyHomeDrawerTab _tab = MyHomeDrawerTab.furniture;
+  late final MyHomeCharacterController _character;
+  List<MyHomeFurniture> _placed = const [];
+
+  @override
+  void initState() {
+    super.initState();
+    _character = MyHomeCharacterController(placedFurniture: () => _placed);
+  }
+
+  @override
+  void dispose() {
+    _character.dispose();
+    super.dispose();
+  }
 
   void _openDrawer(MyHomeDrawerTab tab) {
     setState(() {
       _drawerOpen = true;
       _tab = tab;
     });
+    _character.setDrawerOpen(true);
   }
 
   void _closeDrawer() {
     if (!_drawerOpen) return;
     setState(() => _drawerOpen = false);
+    _character.setDrawerOpen(false);
+  }
+
+  void _onFloorTap(Offset position, Size size, MyHomeRoomGeometry room) {
+    if (_drawerOpen) return;
+    if (position.dy <= room.floorBoundaryY(position.dx)) return;
+    if (position.dy >= size.height * MyHomeRoomGeometry.bottomBarTopFactor) {
+      return;
+    }
+    final coords = room.floorCoords(position);
+    _character.moveToUserTarget(coords.u, coords.v);
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final state = context.watch<AppState>();
+    _placed = state.placedFurniture;
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -49,35 +79,6 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
         final room = MyHomeRoomGeometry(size);
         final actorWidth = size.width * AppSpacing.myHomeActorWidthFactor;
         final actorHeight = size.height * AppSpacing.myHomeActorHeightFactor;
-        final characterFoot = room.floorPoint(
-          AppSpacing.myHomeCharacterU,
-          AppSpacing.myHomeCharacterV,
-        );
-
-        final actors = <({double footY, Widget child})>[
-          for (final item in state.placedFurniture)
-            (
-              footY: room.floorPoint(item.u, item.v).dy,
-              child: MyHomeFurnitureView(
-                key: ValueKey(item.id),
-                furniture: item,
-                label: myHomeFurnitureName(l10n, item.id),
-                room: room,
-                onMoved: state.moveFurniture,
-              ),
-            ),
-          (
-            footY: characterFoot.dy,
-            child: Positioned(
-              left: characterFoot.dx - actorWidth / 2,
-              top: characterFoot.dy - actorHeight,
-              width: actorWidth,
-              height: actorHeight,
-              child: const IgnorePointer(child: ShopCharacterSlot()),
-            ),
-          ),
-        ]..sort((a, b) => a.footY.compareTo(b.footY));
-
         final wardrobe = room.wardrobeRect;
 
         return Stack(
@@ -87,6 +88,13 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
               painter: MyHomeRoomPainter(
                 colors: MyHomeThemeColors.of(state.myHomeThemeId),
                 wardrobeOpen: _drawerOpen,
+              ),
+            ),
+            Positioned.fill(
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTapUp: (details) =>
+                    _onFloorTap(details.localPosition, size, room),
               ),
             ),
             Positioned.fromRect(
@@ -100,7 +108,43 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
                 ),
               ),
             ),
-            for (final actor in actors) actor.child,
+            ListenableBuilder(
+              listenable: _character,
+              builder: (context, _) {
+                final characterFoot = room.floorPoint(
+                  _character.u,
+                  _character.v,
+                );
+                final actors = <({double footY, Widget child})>[
+                  for (final item in state.placedFurniture)
+                    (
+                      footY: room.floorPoint(item.u, item.v).dy,
+                      child: MyHomeFurnitureView(
+                        key: ValueKey(item.id),
+                        furniture: item,
+                        label: myHomeFurnitureName(l10n, item.id),
+                        room: room,
+                        onMoved: state.moveFurniture,
+                      ),
+                    ),
+                  (
+                    footY: characterFoot.dy,
+                    child: Positioned(
+                      left: characterFoot.dx - actorWidth / 2,
+                      top: characterFoot.dy - actorHeight,
+                      width: actorWidth,
+                      height: actorHeight,
+                      child: MyHomeCharacterActor(controller: _character),
+                    ),
+                  ),
+                ]..sort((a, b) => a.footY.compareTo(b.footY));
+                return Stack(
+                  fit: StackFit.expand,
+                  clipBehavior: Clip.none,
+                  children: [for (final actor in actors) actor.child],
+                );
+              },
+            ),
             Positioned(
               top: 0,
               left: 0,
@@ -108,6 +152,53 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
               child: MyHomeTopBar(
                 onDecorate: () => _openDrawer(MyHomeDrawerTab.furniture),
               ),
+            ),
+            ListenableBuilder(
+              listenable: _character,
+              builder: (context, _) {
+                if (!_character.isAutoMode) return const SizedBox.shrink();
+                return Positioned(
+                  top: 0,
+                  right: 0,
+                  child: IgnorePointer(
+                    child: SafeArea(
+                      bottom: false,
+                      child: Padding(
+                        padding: const EdgeInsets.only(
+                          top: AppSpacing.myHomeTopButtonHeight + AppSpacing.lg,
+                          right: AppSpacing.md,
+                        ),
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: AppColors.myHomeOverlayButton,
+                            borderRadius: BorderRadius.circular(
+                              AppSpacing.radiusCard,
+                            ),
+                          ),
+                          child: SizedBox(
+                            height: AppSpacing.myHomeAutoBadgeHeight,
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: AppSpacing.sm,
+                              ),
+                              child: Center(
+                                child: Text(
+                                  l10n.myHomeAutoBadge,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: AppTextStyles.label.copyWith(
+                                    color: AppColors.inkPixel,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              },
             ),
             Positioned.fill(
               child: IgnorePointer(

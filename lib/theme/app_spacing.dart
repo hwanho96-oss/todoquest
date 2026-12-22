@@ -1243,4 +1243,25 @@ abstract final class AppSpacing {
 
   /// Character feet in the My Home floor: normalized v.
   static const double myHomeCharacterV = 0.5;
+
+  /// Lowest normalized coordinate chosen by My Home auto movement.
+  static const double myHomeAutoCoordMin = 0.14;
+
+  /// Highest normalized coordinate chosen by My Home auto movement.
+  static const double myHomeAutoCoordMax = 0.86;
+
+  /// Depth offset that places the character in front of furniture.
+  static const double myHomeFurnitureFrontOffset = 0.06;
+
+  /// Normalized diagonal distance that uses the longest walk duration.
+  static const double myHomeMoveDistanceSpan = 1.1;
+
+  /// Upward hop height of the My Home character step bounce.
+  static const double myHomeStepBounceHeight = 5;
+
+  /// Distance from the top of the character box to the interaction bubble top.
+  static const double myHomeBubbleLift = 28;
+
+  /// Height of the My Home auto mode badge.
+  static const double myHomeAutoBadgeHeight = 22;
 }

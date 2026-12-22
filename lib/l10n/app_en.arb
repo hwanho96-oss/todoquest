@@ -661,5 +661,10 @@
   "myHomePlaced": "Placed",
   "myHomeStored": "Stored",
   "myHomeCloseDrawer": "Close",
-  "myHomeWardrobe": "Wardrobe"
+  "myHomeWardrobe": "Wardrobe",
+  "myHomeBubbleChair": "Let's take a break~ 🪑",
+  "myHomeBubbleSofa": "So comfy~ 💤",
+  "myHomeBubbleTv": "This is fun! 📺",
+  "myHomeBubblePlant": "Grow nice and tall 🌱",
+  "myHomeAutoBadge": "AUTO"
 }

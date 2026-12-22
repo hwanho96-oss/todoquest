@@ -576,4 +576,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get myHomeWardrobe => 'クローゼット';
+
+  @override
+  String get myHomeBubbleChair => 'ちょっと休もう~ 🪑';
+
+  @override
+  String get myHomeBubbleSofa => 'ふかふかだ~ 💤';
+
+  @override
+  String get myHomeBubbleTv => 'おもしろい！ 📺';
+
+  @override
+  String get myHomeBubblePlant => 'すくすく育ってね 🌱';
+
+  @override
+  String get myHomeAutoBadge => 'AUTO';
 }

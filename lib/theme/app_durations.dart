@@ -4,8 +4,10 @@ import 'package:flutter/animation.dart';
 abstract final class AppDurations {
   /// How long the pull pencil scribbles before the sheet expands.
   static const Duration pullToExpandSpinDuration = Duration(milliseconds: 400);
+
   /// Pull pencil side-to-side scribble (runs during [pullToExpandSpinDuration]).
   static const Duration pullPencilScribbleDuration = pullToExpandSpinDuration;
+
   /// Pull pencil fade-out after the scribble.
   static const Duration pullPencilFadeDuration = Duration(milliseconds: 160);
 
@@ -201,12 +203,16 @@ abstract final class AppDurations {
 
   /// Ground minion idle frame time (2 frames).
   static const Duration minionGroundIdleFrame = Duration(milliseconds: 420);
+
   /// Flying minion idle frame time (4 frames).
   static const Duration minionFlyingIdleFrame = Duration(milliseconds: 210);
+
   /// Leader and sidekick idle frame time (8 frames).
   static const Duration leaderIdleFrame = Duration(milliseconds: 200);
+
   /// Monkey boss idle frame time (5 frames).
   static const Duration monkeyBossIdleFrame = Duration(milliseconds: 260);
+
   /// Crocodile, snake, and ice king boss idle frame time (10 frames).
   static const Duration longBossIdleFrame = Duration(milliseconds: 160);
 
@@ -292,8 +298,37 @@ abstract final class AppDurations {
 
   /// Max wait for startup image precache before the first frame is shown.
   static const Duration startupPrecacheTimeout = Duration(milliseconds: 800);
+
   /// My Home shop drawer slide up / down.
   static const Duration myHomeDrawerDuration = Duration(milliseconds: 280);
+
   /// Curve for the My Home shop drawer slide.
   static const Curve myHomeDrawerCurve = Curves.easeOutCubic;
+
+  /// Idle time before the My Home character enters auto mode.
+  static const Duration myHomeIdleAutoDelay = Duration(seconds: 5);
+
+  /// Shortest wait between My Home auto actions.
+  static const Duration myHomeAutoWaitMin = Duration(seconds: 2);
+
+  /// Longest wait between My Home auto actions.
+  static const Duration myHomeAutoWaitMax = Duration(seconds: 4);
+
+  /// How long a My Home furniture interaction bubble stays visible.
+  static const Duration myHomeInteractionBubble = Duration(seconds: 3);
+
+  /// Shortest My Home character walk.
+  static const Duration myHomeMoveMin = Duration(milliseconds: 350);
+
+  /// Longest My Home character walk.
+  static const Duration myHomeMoveMax = Duration(milliseconds: 1400);
+
+  /// Update interval for My Home character movement.
+  static const Duration myHomeMoveTick = Duration(milliseconds: 16);
+
+  /// One hop cycle of the My Home character step bounce.
+  static const Duration myHomeStepBounce = Duration(milliseconds: 280);
+
+  /// Fade and scale duration of the My Home interaction bubble.
+  static const Duration myHomeBubbleFade = Duration(milliseconds: 220);
 }

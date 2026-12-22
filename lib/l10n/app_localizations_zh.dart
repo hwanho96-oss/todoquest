@@ -576,4 +576,19 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get myHomeWardrobe => '衣柜';
+
+  @override
+  String get myHomeBubbleChair => '休息一下吧~ 🪑';
+
+  @override
+  String get myHomeBubbleSofa => '好软和~ 💤';
+
+  @override
+  String get myHomeBubbleTv => '真有趣！ 📺';
+
+  @override
+  String get myHomeBubblePlant => '快快长大 🌱';
+
+  @override
+  String get myHomeAutoBadge => 'AUTO';
 }
