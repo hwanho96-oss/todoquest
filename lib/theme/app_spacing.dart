@@ -1183,4 +1183,64 @@ abstract final class AppSpacing {
 
   /// Delete X icon size in the expanded task sheet swipe action.
   static const double swipeDeleteIconSize = 28.0;
+
+  /// Material fallback icon size relative to a bottom-tab icon slot.
+  static const double tabBarFallbackIconFactor = 0.72;
+
+  /// My Home floor back corner height / screen height.
+  static const double myHomeFloorBackFactor = 0.36;
+
+  /// My Home floor side corners height / screen height.
+  static const double myHomeFloorSideFactor = 0.62;
+
+  /// My Home floor front corner height / screen height.
+  static const double myHomeFloorFrontFactor = 1.0;
+
+  /// My Home outline stroke for room polygons.
+  static const double myHomeOutlineWidth = 2;
+
+  /// My Home character and furniture box width / screen width.
+  static const double myHomeActorWidthFactor = 0.22;
+
+  /// My Home character and furniture box height / screen height.
+  static const double myHomeActorHeightFactor = 0.16;
+
+  /// My Home furniture shape height / actor box height.
+  static const double myHomeFurnitureShapeFactor = 0.68;
+
+  /// My Home drawer height / screen height.
+  static const double myHomeDrawerHeightFactor = 0.45;
+
+  /// My Home top overlay button height.
+  static const double myHomeTopButtonHeight = 36;
+
+  /// My Home overlay icon size.
+  static const double myHomeOverlayIconSize = 20;
+
+  /// My Home drawer handle width / screen width.
+  static const double myHomeDrawerHandleWidthFactor = 0.14;
+
+  /// My Home drawer corner radius.
+  static const double myHomeDrawerRadius = 24;
+
+  /// My Home card corner radius.
+  static const double myHomeCardRadius = 14;
+
+  /// My Home selected card border width.
+  static const double myHomeSelectedBorderWidth = 3;
+
+  /// My Home furniture drag border width.
+  static const double myHomeDragBorderWidth = 3;
+
+  /// My Home wardrobe hit area width / screen width.
+  static const double myHomeWardrobeWidthFactor = 0.2;
+
+  /// My Home wardrobe hit area height / screen height.
+  static const double myHomeWardrobeHeightFactor = 0.22;
+
+  /// Character feet in the My Home floor: normalized u.
+  static const double myHomeCharacterU = 0.5;
+
+  /// Character feet in the My Home floor: normalized v.
+  static const double myHomeCharacterV = 0.5;
 }

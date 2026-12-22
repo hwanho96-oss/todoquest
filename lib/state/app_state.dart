@@ -9,6 +9,7 @@ import '../theme/art_assets.dart';
 import '../theme/background_palette.dart';
 import 'goal_bundle_store.dart';
 import 'goal_record_store.dart';
+import 'my_home_store.dart';
 import 'shop_store.dart';
 import 'battle_store.dart';
 import 'storage_keys.dart';
@@ -23,7 +24,13 @@ const _prefGoldGoal = 'gold_goal';
 
 /// Root app state. Screens read the current [BackgroundPalette] from here.
 class AppState extends ChangeNotifier
-    with TaskStore, GoalBundleStore, GoalRecordStore, ShopStore, BattleStore {
+    with
+        TaskStore,
+        GoalBundleStore,
+        GoalRecordStore,
+        ShopStore,
+        BattleStore,
+        MyHomeStore {
   AppState({
     this._prefs,
     this.dayClock = const DayClock(),
@@ -54,26 +61,19 @@ class AppState extends ChangeNotifier
 
   /// Premium plan flag. Default is free; payment is not wired yet.
   bool _isPremium = false;
-
   /// Light power already granted on [_goldEarnedDay] toward [_goldGoal].
   int _goldEarnedToday = 0;
-
   /// `dateKey` of the day [_goldEarnedToday] belongs to.
   String? _goldEarnedDay;
   DateTime? _firstLaunchDay;
-
   /// Ephemeral UI flag: home task sheet is expanded. Not persisted.
   bool _homeTasksExpanded = false;
-
   /// Session-only counter: bumped to ask home to briefly show the task sheet.
   int _taskOverviewTick = 0;
-
   /// Session-only: welcome speech bubble consumed after first home show.
   bool _welcomeBubbleConsumed = false;
-
   /// Session-only: home island long-press selection mode.
   bool _islandSelecting = false;
-
   /// Session-only preview island while [islandSelecting] is true.
   String _islandSelectPreviewId = ArtAssets.defaultIslandId;
 
@@ -84,13 +84,10 @@ class AppState extends ChangeNotifier
 
   /// Whether the home island is in swipe-to-preview selection mode.
   bool get islandSelecting => _islandSelecting;
-
   /// Island id shown while selecting (not persisted until confirmed).
   String get islandSelectPreviewId => _islandSelectPreviewId;
-
   /// Whether the home fullscreen task sheet is open (session-only).
   bool get homeTasksExpanded => _homeTasksExpanded;
-
   /// Bumped by [requestTaskOverview]; home opens the task sheet on change.
   int get taskOverviewTick => _taskOverviewTick;
 
@@ -163,6 +160,7 @@ class AppState extends ChangeNotifier
     loadGoalRecords(prefs);
     loadShop(prefs);
     loadBattle(prefs);
+    loadMyHome(prefs);
     _loaded = true;
     if (renamedItemIds.isNotEmpty) {
       renamedItemIds.forEach((next, old) => copyGoalRecords(old, next));

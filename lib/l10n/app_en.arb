@@ -639,5 +639,27 @@
   "freeBundleLimitNotice": "Free plan: up to 3 goal bundles. Upgrade to Premium to remove the limit.",
   "@freeBundleLimitNotice": {
     "description": "Snack bar when the free plan goal bundle limit blocks adding a bundle"
-  }
+  },
+  "tabSocial": "Social",
+  "tabCalendar": "Calendar",
+  "tabMyHome": "My Home",
+  "socialComingSoon": "Social features are coming soon",
+  "myHomeDecorate": "Decorate",
+  "myHomeSettings": "Settings",
+  "myHomeDrawerFurniture": "Furniture",
+  "myHomeDrawerWardrobe": "Wardrobe",
+  "myHomeDrawerBackground": "Background",
+  "myHomeDrawerPet": "Pet",
+  "myHomeFurnitureChair": "Chair",
+  "myHomeFurnitureSofa": "Sofa",
+  "myHomeFurnitureTv": "TV",
+  "myHomeFurniturePlant": "Plant",
+  "myHomeThemeWarmWood": "Warm Wood",
+  "myHomeThemeOceanBreeze": "Ocean Breeze",
+  "myHomeThemeForestCabin": "Forest Cabin",
+  "myHomePetComingSoon": "A cute pet will visit soon",
+  "myHomePlaced": "Placed",
+  "myHomeStored": "Stored",
+  "myHomeCloseDrawer": "Close",
+  "myHomeWardrobe": "Wardrobe"
 }

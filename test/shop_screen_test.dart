@@ -12,7 +12,7 @@ import 'package:todoquest/widgets/shop/shop_item_card.dart';
 import 'test_helpers.dart';
 
 void main() {
-  testWidgets('character tab shows shop layout shell', (tester) async {
+  testWidgets('my home wardrobe drawer shows shop layout', (tester) async {
     tester.view.physicalSize = const Size(402, 874);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -22,11 +22,9 @@ void main() {
     await tester.pumpWidget(TodoquestApp(appState: appState));
     await pumpFrames(tester);
 
-    await tester.tap(find.byTooltip('Character'));
-    await pumpFrames(tester);
+    await _openWardrobe(tester);
 
-    expect(find.text('Shop'), findsOneWidget);
-    expect(find.text('Light'), findsOneWidget);
+    expect(find.text('Wardrobe'), findsWidgets);
     expect(find.text('Tops'), findsOneWidget);
     expect(find.text('Bottoms'), findsOneWidget);
     expect(find.text('Weapons'), findsOneWidget);
@@ -37,7 +35,10 @@ void main() {
     expect(
       find.byWidgetPredicate(
         (widget) =>
-            widget is ColoredBox && widget.color == AppColors.shopBackground,
+            widget is DecoratedBox &&
+            widget.decoration is BoxDecoration &&
+            (widget.decoration as BoxDecoration).color ==
+                AppColors.myHomeDrawer,
       ),
       findsWidgets,
     );
@@ -60,8 +61,7 @@ void main() {
     await tester.pumpWidget(TodoquestApp(appState: appState));
     await pumpFrames(tester);
 
-    await tester.tap(find.byTooltip('Character'));
-    await pumpFrames(tester);
+    await _openWardrobe(tester);
 
     await tester.tap(find.byType(ShopItemCard).first);
     await pumpFrames(tester);
@@ -87,8 +87,7 @@ void main() {
     await tester.pumpWidget(TodoquestApp(appState: appState));
     await pumpFrames(tester);
 
-    await tester.tap(find.byTooltip('Character'));
-    await pumpFrames(tester);
+    await _openWardrobe(tester);
 
     expect(_layerPaths(tester), [
       ArtAssets.heroShadowPath,
@@ -116,6 +115,15 @@ void main() {
     ]);
     expect(tester.takeException(), isNull);
   });
+}
+
+Future<void> _openWardrobe(WidgetTester tester) async {
+  await tester.tap(find.byTooltip('My Home'));
+  await pumpFrames(tester);
+  await tester.tap(find.byTooltip('Decorate'));
+  await pumpFrames(tester);
+  await tester.tap(find.text('Wardrobe').last);
+  await pumpFrames(tester);
 }
 
 List<String> _layerPaths(WidgetTester tester) {

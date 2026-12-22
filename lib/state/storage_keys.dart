@@ -24,6 +24,9 @@ abstract final class StorageKeys {
 
   /// Whether the premium plan is unlocked (no payment integration yet).
   static const String isPremium = 'is_premium_v1';
+
+  /// My Home furniture placement and room background theme.
+  static const String myHomeState = 'my_home_state_v1';
 }
 
 /// Stored string for [key]; null when missing or stored as another type.

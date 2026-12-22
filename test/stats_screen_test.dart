@@ -76,7 +76,7 @@ Future<AppState> _pumpStats(WidgetTester tester, {bool bundles = true}) async {
   await tester.pumpWidget(TodoquestApp(appState: appState));
   await pumpFrames(tester);
 
-  await tester.tap(find.byTooltip('Stats'));
+  await tester.tap(find.byTooltip('Calendar'));
   await pumpFrames(tester);
   return appState;
 }
@@ -144,7 +144,7 @@ void main() {
 
     await tester.tap(find.byTooltip('Home'));
     await pumpFrames(tester);
-    await tester.tap(find.byTooltip('Stats'));
+    await tester.tap(find.byTooltip('Calendar'));
     await pumpFrames(tester);
 
     await _reveal(tester, find.text('Reading'));

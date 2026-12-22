@@ -13,7 +13,9 @@ import 'screens/character/character_screen.dart';
 import 'screens/create/bundle_create_screen.dart';
 import 'screens/create/create_screen.dart';
 import 'screens/home/home_screen.dart';
+import 'screens/my_home/my_home_screen.dart';
 import 'screens/settings/settings_screen.dart';
+import 'screens/social/social_screen.dart';
 import 'screens/stats/stats_screen.dart';
 import 'state/app_state.dart';
 import 'theme/app_colors.dart';
@@ -44,8 +46,8 @@ GoRouter createRouter() {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/character',
-                builder: (context, state) => const CharacterScreen(),
+                path: '/social',
+                builder: (context, state) => const SocialScreen(),
               ),
             ],
           ),
@@ -60,12 +62,20 @@ GoRouter createRouter() {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/settings',
-                builder: (context, state) => const SettingsScreen(),
+                path: '/my-home',
+                builder: (context, state) => const MyHomeScreen(),
               ),
             ],
           ),
         ],
+      ),
+      GoRoute(
+        path: '/settings',
+        builder: (context, state) => const SettingsScreen(),
+      ),
+      GoRoute(
+        path: '/character',
+        builder: (context, state) => const CharacterScreen(),
       ),
       GoRoute(
         path: '/create',

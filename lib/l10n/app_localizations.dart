@@ -1061,6 +1061,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Free plan: up to 3 goal bundles. Upgrade to Premium to remove the limit.'**
   String get freeBundleLimitNotice;
+
+  /// No description provided for @tabSocial.
+  ///
+  /// In en, this message translates to:
+  /// **'Social'**
+  String get tabSocial;
+
+  /// No description provided for @tabCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get tabCalendar;
+
+  /// No description provided for @tabMyHome.
+  ///
+  /// In en, this message translates to:
+  /// **'My Home'**
+  String get tabMyHome;
+
+  /// No description provided for @socialComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Social features are coming soon'**
+  String get socialComingSoon;
+
+  /// No description provided for @myHomeDecorate.
+  ///
+  /// In en, this message translates to:
+  /// **'Decorate'**
+  String get myHomeDecorate;
+
+  /// No description provided for @myHomeSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get myHomeSettings;
+
+  /// No description provided for @myHomeDrawerFurniture.
+  ///
+  /// In en, this message translates to:
+  /// **'Furniture'**
+  String get myHomeDrawerFurniture;
+
+  /// No description provided for @myHomeDrawerWardrobe.
+  ///
+  /// In en, this message translates to:
+  /// **'Wardrobe'**
+  String get myHomeDrawerWardrobe;
+
+  /// No description provided for @myHomeDrawerBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Background'**
+  String get myHomeDrawerBackground;
+
+  /// No description provided for @myHomeDrawerPet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pet'**
+  String get myHomeDrawerPet;
+
+  /// No description provided for @myHomeFurnitureChair.
+  ///
+  /// In en, this message translates to:
+  /// **'Chair'**
+  String get myHomeFurnitureChair;
+
+  /// No description provided for @myHomeFurnitureSofa.
+  ///
+  /// In en, this message translates to:
+  /// **'Sofa'**
+  String get myHomeFurnitureSofa;
+
+  /// No description provided for @myHomeFurnitureTv.
+  ///
+  /// In en, this message translates to:
+  /// **'TV'**
+  String get myHomeFurnitureTv;
+
+  /// No description provided for @myHomeFurniturePlant.
+  ///
+  /// In en, this message translates to:
+  /// **'Plant'**
+  String get myHomeFurniturePlant;
+
+  /// No description provided for @myHomeThemeWarmWood.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm Wood'**
+  String get myHomeThemeWarmWood;
+
+  /// No description provided for @myHomeThemeOceanBreeze.
+  ///
+  /// In en, this message translates to:
+  /// **'Ocean Breeze'**
+  String get myHomeThemeOceanBreeze;
+
+  /// No description provided for @myHomeThemeForestCabin.
+  ///
+  /// In en, this message translates to:
+  /// **'Forest Cabin'**
+  String get myHomeThemeForestCabin;
+
+  /// No description provided for @myHomePetComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'A cute pet will visit soon'**
+  String get myHomePetComingSoon;
+
+  /// No description provided for @myHomePlaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Placed'**
+  String get myHomePlaced;
+
+  /// No description provided for @myHomeStored.
+  ///
+  /// In en, this message translates to:
+  /// **'Stored'**
+  String get myHomeStored;
+
+  /// No description provided for @myHomeCloseDrawer.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get myHomeCloseDrawer;
+
+  /// No description provided for @myHomeWardrobe.
+  ///
+  /// In en, this message translates to:
+  /// **'Wardrobe'**
+  String get myHomeWardrobe;
 }
 
 class _AppLocalizationsDelegate

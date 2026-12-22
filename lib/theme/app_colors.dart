@@ -168,4 +168,91 @@ abstract final class AppColors {
 
   /// Border for missing art placeholders.
   static const Color placeholderBorder = Color(0xFF757575);
+
+  /// My Home outline shared by temporary room and furniture shapes.
+  static const Color myHomeOutline = Color(0xFF5A4334);
+
+  /// My Home window sky.
+  static const Color myHomeWindowSky = Color(0xFF8ED4F2);
+
+  /// My Home window cloud.
+  static const Color myHomeWindowCloud = Color(0xFFF7FBFF);
+
+  /// My Home window frame.
+  static const Color myHomeWindowFrame = Color(0xFFF3E2C4);
+
+  /// My Home wardrobe body.
+  static const Color myHomeWardrobe = Color(0xFF9A6A43);
+
+  /// My Home wardrobe darker edge and open interior.
+  static const Color myHomeWardrobeDark = Color(0xFF5E3B24);
+
+  /// My Home wardrobe open door.
+  static const Color myHomeWardrobeDoor = Color(0xFFB98255);
+
+  /// My Home chair fill.
+  static const Color myHomeChair = Color(0xFFD98B4A);
+
+  /// My Home sofa fill.
+  static const Color myHomeSofa = Color(0xFF6E9BC7);
+
+  /// My Home TV screen.
+  static const Color myHomeTvScreen = Color(0xFF2C3E50);
+
+  /// My Home TV frame and stand.
+  static const Color myHomeTvFrame = Color(0xFF4A4F57);
+
+  /// My Home plant leaves.
+  static const Color myHomePlantLeaf = Color(0xFF4F9A55);
+
+  /// My Home plant pot.
+  static const Color myHomePlantPot = Color(0xFFC86B4A);
+
+  /// Highlight border of furniture while it is dragged.
+  static const Color myHomeDragHighlight = Color(0xFFFFD54A);
+
+  /// Warm wood theme: left wall.
+  static const Color myHomeWarmLeftWall = Color(0xFFE8C9A0);
+
+  /// Warm wood theme: right wall.
+  static const Color myHomeWarmRightWall = Color(0xFFDDB78A);
+
+  /// Warm wood theme: floor.
+  static const Color myHomeWarmFloor = Color(0xFFC9955F);
+
+  /// Warm wood theme: floor front edge.
+  static const Color myHomeWarmFloorEdge = Color(0xFFA87445);
+
+  /// Ocean breeze theme: left wall.
+  static const Color myHomeOceanLeftWall = Color(0xFFB9DCEB);
+
+  /// Ocean breeze theme: right wall.
+  static const Color myHomeOceanRightWall = Color(0xFFA3CEE0);
+
+  /// Ocean breeze theme: floor.
+  static const Color myHomeOceanFloor = Color(0xFF7FB6CF);
+
+  /// Ocean breeze theme: floor front edge.
+  static const Color myHomeOceanFloorEdge = Color(0xFF5E97B2);
+
+  /// Forest cabin theme: left wall.
+  static const Color myHomeForestLeftWall = Color(0xFFB7C99A);
+
+  /// Forest cabin theme: right wall.
+  static const Color myHomeForestRightWall = Color(0xFFA3B786);
+
+  /// Forest cabin theme: floor.
+  static const Color myHomeForestFloor = Color(0xFF8A6B45);
+
+  /// Forest cabin theme: floor front edge.
+  static const Color myHomeForestFloorEdge = Color(0xFF6B5033);
+
+  /// My Home drawer panel.
+  static const Color myHomeDrawer = Color(0xFF50C9F4);
+
+  /// Scrim behind the open My Home drawer.
+  static const Color myHomeScrim = Color(0x33000000);
+
+  /// Overlay button fill on My Home.
+  static const Color myHomeOverlayButton = Color(0xE6FFF9EC);
 }

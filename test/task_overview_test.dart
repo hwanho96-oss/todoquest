@@ -60,7 +60,7 @@ void main() {
     tester,
   ) async {
     final state = await _pumpApp(tester);
-    await tester.tap(find.byTooltip('Stats'));
+    await tester.tap(find.byTooltip('Calendar'));
     await pumpFrames(tester);
 
     await tester.tap(find.byTooltip('Create quest'));

@@ -510,4 +510,70 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get freeBundleLimitNotice => '無料プランでは目標セットを3個まで作れます。プレミアムで制限を解除できます。';
+
+  @override
+  String get tabSocial => 'ソーシャル';
+
+  @override
+  String get tabCalendar => 'カレンダー';
+
+  @override
+  String get tabMyHome => 'マイホーム';
+
+  @override
+  String get socialComingSoon => 'ソーシャル機能は準備中です';
+
+  @override
+  String get myHomeDecorate => '模様替え';
+
+  @override
+  String get myHomeSettings => '設定';
+
+  @override
+  String get myHomeDrawerFurniture => '家具';
+
+  @override
+  String get myHomeDrawerWardrobe => 'クローゼット';
+
+  @override
+  String get myHomeDrawerBackground => '背景';
+
+  @override
+  String get myHomeDrawerPet => 'ペット';
+
+  @override
+  String get myHomeFurnitureChair => '椅子';
+
+  @override
+  String get myHomeFurnitureSofa => 'ソファ';
+
+  @override
+  String get myHomeFurnitureTv => 'テレビ';
+
+  @override
+  String get myHomeFurniturePlant => '植木鉢';
+
+  @override
+  String get myHomeThemeWarmWood => 'あたたかい木';
+
+  @override
+  String get myHomeThemeOceanBreeze => '海の色';
+
+  @override
+  String get myHomeThemeForestCabin => '森の小屋';
+
+  @override
+  String get myHomePetComingSoon => 'かわいいペットがもうすぐやってきます';
+
+  @override
+  String get myHomePlaced => '配置済み';
+
+  @override
+  String get myHomeStored => '収納中';
+
+  @override
+  String get myHomeCloseDrawer => '閉じる';
+
+  @override
+  String get myHomeWardrobe => 'クローゼット';
 }

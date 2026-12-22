@@ -12,7 +12,7 @@ import 'create/create_menu_sheet.dart';
 import 'wood_plus_button.dart';
 import 'wood_plus_layout.dart';
 
-/// Bottom-tab shell: Home, Character, Stats, Settings.
+/// Bottom-tab shell: Home, Social, Calendar, My Home.
 class MainShell extends StatelessWidget {
   const MainShell({super.key, required this.navigationShell});
 
@@ -48,9 +48,12 @@ class MainShell extends StatelessWidget {
       bottomSafeInset: bottomSafe,
     );
 
-    // Home hosts its own wood-plus; hide shell FAB on home and while expanded.
-    final showShellFab = selected != 0 && !state.homeTasksExpanded;
+    // Home hosts its own wood-plus; hide shell FAB on home, My Home,
+    // and while the task sheet is expanded.
     final isHome = selected == 0;
+    final isMyHome = selected == 3;
+    final showShellFab = !isHome && !isMyHome && !state.homeTasksExpanded;
+    final fullScreen = isHome || isMyHome;
     final selecting = state.islandSelecting;
 
     final media = MediaQuery.of(context);
@@ -60,8 +63,8 @@ class MainShell extends StatelessWidget {
 
     Widget branch = MediaQuery(data: branchMedia, child: navigationShell);
 
-    // Non-home branches don't draw a full-bleed scene; keep content above the pill.
-    if (!isHome) {
+    // Social and calendar don't draw a full-bleed scene; keep them above the pill.
+    if (!fullScreen) {
       branch = Padding(
         padding: EdgeInsets.only(bottom: tabOccupied),
         child: branch,
@@ -74,8 +77,8 @@ class MainShell extends StatelessWidget {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          // Pause home sky/island animations while another tab is selected.
-          TickerMode(enabled: isHome, child: branch),
+          // Keep animations running on the full-screen home and My Home tabs.
+          TickerMode(enabled: fullScreen, child: branch),
           if (showShellFab)
             Positioned.fromRect(
               rect: woodPlusRect(
@@ -103,9 +106,9 @@ class MainShell extends StatelessWidget {
                     onDestinationSelected: (index) => _onTap(context, index),
                     labels: [
                       l10n.tabHome,
-                      l10n.tabCharacter,
-                      l10n.tabStats,
-                      l10n.tabSettings,
+                      l10n.tabSocial,
+                      l10n.tabCalendar,
+                      l10n.tabMyHome,
                     ],
                   ),
                 ),

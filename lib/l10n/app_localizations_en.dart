@@ -518,4 +518,70 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get freeBundleLimitNotice =>
       'Free plan: up to 3 goal bundles. Upgrade to Premium to remove the limit.';
+
+  @override
+  String get tabSocial => 'Social';
+
+  @override
+  String get tabCalendar => 'Calendar';
+
+  @override
+  String get tabMyHome => 'My Home';
+
+  @override
+  String get socialComingSoon => 'Social features are coming soon';
+
+  @override
+  String get myHomeDecorate => 'Decorate';
+
+  @override
+  String get myHomeSettings => 'Settings';
+
+  @override
+  String get myHomeDrawerFurniture => 'Furniture';
+
+  @override
+  String get myHomeDrawerWardrobe => 'Wardrobe';
+
+  @override
+  String get myHomeDrawerBackground => 'Background';
+
+  @override
+  String get myHomeDrawerPet => 'Pet';
+
+  @override
+  String get myHomeFurnitureChair => 'Chair';
+
+  @override
+  String get myHomeFurnitureSofa => 'Sofa';
+
+  @override
+  String get myHomeFurnitureTv => 'TV';
+
+  @override
+  String get myHomeFurniturePlant => 'Plant';
+
+  @override
+  String get myHomeThemeWarmWood => 'Warm Wood';
+
+  @override
+  String get myHomeThemeOceanBreeze => 'Ocean Breeze';
+
+  @override
+  String get myHomeThemeForestCabin => 'Forest Cabin';
+
+  @override
+  String get myHomePetComingSoon => 'A cute pet will visit soon';
+
+  @override
+  String get myHomePlaced => 'Placed';
+
+  @override
+  String get myHomeStored => 'Stored';
+
+  @override
+  String get myHomeCloseDrawer => 'Close';
+
+  @override
+  String get myHomeWardrobe => 'Wardrobe';
 }

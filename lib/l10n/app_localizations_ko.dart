@@ -513,4 +513,70 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get freeBundleLimitNotice =>
       '무료 플랜은 목표 묶음을 3개까지 만들 수 있어요. 프리미엄으로 제한을 해제할 수 있어요.';
+
+  @override
+  String get tabSocial => '소셜';
+
+  @override
+  String get tabCalendar => '캘린더';
+
+  @override
+  String get tabMyHome => '마이홈';
+
+  @override
+  String get socialComingSoon => '소셜 기능 준비 중이에요';
+
+  @override
+  String get myHomeDecorate => '꾸미기';
+
+  @override
+  String get myHomeSettings => '설정';
+
+  @override
+  String get myHomeDrawerFurniture => '가구';
+
+  @override
+  String get myHomeDrawerWardrobe => '옷장';
+
+  @override
+  String get myHomeDrawerBackground => '배경';
+
+  @override
+  String get myHomeDrawerPet => '펫';
+
+  @override
+  String get myHomeFurnitureChair => '의자';
+
+  @override
+  String get myHomeFurnitureSofa => '소파';
+
+  @override
+  String get myHomeFurnitureTv => 'TV';
+
+  @override
+  String get myHomeFurniturePlant => '화분';
+
+  @override
+  String get myHomeThemeWarmWood => '따뜻한 나무';
+
+  @override
+  String get myHomeThemeOceanBreeze => '바다빛';
+
+  @override
+  String get myHomeThemeForestCabin => '숲속 오두막';
+
+  @override
+  String get myHomePetComingSoon => '귀여운 펫이 곧 찾아올 거예요';
+
+  @override
+  String get myHomePlaced => '배치됨';
+
+  @override
+  String get myHomeStored => '보관 중';
+
+  @override
+  String get myHomeCloseDrawer => '닫기';
+
+  @override
+  String get myHomeWardrobe => '옷장';
 }

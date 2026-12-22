@@ -23,11 +23,20 @@ class AppTabBar extends StatelessWidget {
   /// Localized tab names for semantics / tooltips (not painted).
   final List<String> labels;
 
-  static const List<String> _assets = [
+  /// Pixel icons in tab order. Null entries use [fallbackIcons].
+  static const List<String?> _assets = [
     ArtAssets.tabHome,
-    ArtAssets.tabCharacter,
+    null, // Social pixel icon is not in assets yet.
     ArtAssets.tabAnalysis,
-    ArtAssets.tabSettings,
+    null, // My Home pixel icon is not in assets yet.
+  ];
+
+  /// Temporary Material icons for tabs without pixel art.
+  static const List<IconData?> fallbackIcons = [
+    null,
+    Icons.groups,
+    null,
+    Icons.cottage,
   ];
 
   @override
@@ -56,6 +65,7 @@ class AppTabBar extends StatelessWidget {
             if (i > 0) SizedBox(width: gap),
             _TabBarIcon(
               assetPath: _assets[i],
+              fallbackIcon: fallbackIcons[i],
               label: labels[i],
               size: iconSize,
               selected: i == selectedIndex,
@@ -71,13 +81,15 @@ class AppTabBar extends StatelessWidget {
 class _TabBarIcon extends StatelessWidget {
   const _TabBarIcon({
     required this.assetPath,
+    required this.fallbackIcon,
     required this.label,
     required this.size,
     required this.selected,
     required this.onTap,
   });
 
-  final String assetPath;
+  final String? assetPath;
+  final IconData? fallbackIcon;
   final String label;
   final double size;
   final bool selected;
@@ -85,6 +97,28 @@ class _TabBarIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final path = assetPath;
+    final Widget icon;
+    if (path != null) {
+      icon = SafeAssetImage(
+        assetPath: path,
+        label: label,
+        width: size,
+        height: size,
+        fit: BoxFit.contain,
+      );
+    } else {
+      icon = SizedBox(
+        width: size,
+        height: size,
+        child: Icon(
+          fallbackIcon ?? Icons.circle_outlined,
+          size: size * AppSpacing.tabBarFallbackIconFactor,
+          color: AppColors.inkPixel,
+        ),
+      );
+    }
+
     return Semantics(
       button: true,
       selected: selected,
@@ -94,13 +128,7 @@ class _TabBarIcon extends StatelessWidget {
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: onTap,
-          child: SafeAssetImage(
-            assetPath: assetPath,
-            label: label,
-            width: size,
-            height: size,
-            fit: BoxFit.contain,
-          ),
+          child: icon,
         ),
       ),
     );

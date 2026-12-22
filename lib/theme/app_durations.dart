@@ -4,10 +4,8 @@ import 'package:flutter/animation.dart';
 abstract final class AppDurations {
   /// How long the pull pencil scribbles before the sheet expands.
   static const Duration pullToExpandSpinDuration = Duration(milliseconds: 400);
-
   /// Pull pencil side-to-side scribble (runs during [pullToExpandSpinDuration]).
   static const Duration pullPencilScribbleDuration = pullToExpandSpinDuration;
-
   /// Pull pencil fade-out after the scribble.
   static const Duration pullPencilFadeDuration = Duration(milliseconds: 160);
 
@@ -294,4 +292,8 @@ abstract final class AppDurations {
 
   /// Max wait for startup image precache before the first frame is shown.
   static const Duration startupPrecacheTimeout = Duration(milliseconds: 800);
+  /// My Home shop drawer slide up / down.
+  static const Duration myHomeDrawerDuration = Duration(milliseconds: 280);
+  /// Curve for the My Home shop drawer slide.
+  static const Curve myHomeDrawerCurve = Curves.easeOutCubic;
 }

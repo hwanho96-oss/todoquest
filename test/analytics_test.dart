@@ -268,7 +268,7 @@ void main() {
     await tester.pumpWidget(TodoquestApp(appState: state));
     await pumpFrames(tester);
 
-    await tester.tap(find.byTooltip('Stats'));
+    await tester.tap(find.byTooltip('Calendar'));
     await pumpFrames(tester);
     await tester.tap(find.byTooltip('Home'));
     await pumpFrames(tester);

@@ -510,4 +510,70 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get freeBundleLimitNotice => '免费版最多可创建3个目标组。升级高级版可解除限制。';
+
+  @override
+  String get tabSocial => '社交';
+
+  @override
+  String get tabCalendar => '日历';
+
+  @override
+  String get tabMyHome => '我的家';
+
+  @override
+  String get socialComingSoon => '社交功能正在准备中';
+
+  @override
+  String get myHomeDecorate => '装扮';
+
+  @override
+  String get myHomeSettings => '设置';
+
+  @override
+  String get myHomeDrawerFurniture => '家具';
+
+  @override
+  String get myHomeDrawerWardrobe => '衣柜';
+
+  @override
+  String get myHomeDrawerBackground => '背景';
+
+  @override
+  String get myHomeDrawerPet => '宠物';
+
+  @override
+  String get myHomeFurnitureChair => '椅子';
+
+  @override
+  String get myHomeFurnitureSofa => '沙发';
+
+  @override
+  String get myHomeFurnitureTv => '电视';
+
+  @override
+  String get myHomeFurniturePlant => '盆栽';
+
+  @override
+  String get myHomeThemeWarmWood => '温暖木色';
+
+  @override
+  String get myHomeThemeOceanBreeze => '海洋色';
+
+  @override
+  String get myHomeThemeForestCabin => '森林小屋';
+
+  @override
+  String get myHomePetComingSoon => '可爱的宠物很快就会来了';
+
+  @override
+  String get myHomePlaced => '已摆放';
+
+  @override
+  String get myHomeStored => '收纳中';
+
+  @override
+  String get myHomeCloseDrawer => '关闭';
+
+  @override
+  String get myHomeWardrobe => '衣柜';
 }

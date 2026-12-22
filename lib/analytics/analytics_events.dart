@@ -27,6 +27,8 @@ abstract final class AnalyticsValues {
 
   static const String screenHome = 'home';
   static const String screenCharacter = 'character';
+  static const String screenSocial = 'social';
+  static const String screenMyHome = 'my_home';
   static const String screenStats = 'stats';
   static const String screenSettings = 'settings';
   static const String screenCreateTask = 'create_task';
@@ -35,9 +37,9 @@ abstract final class AnalyticsValues {
   /// Screen name per bottom-tab index (same order as the shell branches).
   static const List<String> tabScreens = [
     screenHome,
-    screenCharacter,
+    screenSocial,
     screenStats,
-    screenSettings,
+    screenMyHome,
   ];
 
   /// Boolean as 0 / 1, since Firebase parameters take numbers or strings.
