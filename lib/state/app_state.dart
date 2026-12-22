@@ -12,8 +12,11 @@ import 'goal_record_store.dart';
 import 'my_home_store.dart';
 import 'shop_store.dart';
 import 'battle_store.dart';
+import 'settings_store.dart';
 import 'storage_keys.dart';
 import 'task_store.dart';
+
+part 'app_state_reset.dart';
 
 const _prefBackgroundId = 'background_id';
 const _prefIslandId = 'island_id';
@@ -30,7 +33,8 @@ class AppState extends ChangeNotifier
         GoalRecordStore,
         ShopStore,
         BattleStore,
-        MyHomeStore {
+        MyHomeStore,
+        SettingsStore {
   AppState({
     this._prefs,
     this.dayClock = const DayClock(),
@@ -63,18 +67,13 @@ class AppState extends ChangeNotifier
   bool _isPremium = false;
   /// Light power already granted on [_goldEarnedDay] toward [_goldGoal].
   int _goldEarnedToday = 0;
-  /// `dateKey` of the day [_goldEarnedToday] belongs to.
   String? _goldEarnedDay;
   DateTime? _firstLaunchDay;
   /// Ephemeral UI flag: home task sheet is expanded. Not persisted.
   bool _homeTasksExpanded = false;
-  /// Session-only counter: bumped to ask home to briefly show the task sheet.
   int _taskOverviewTick = 0;
-  /// Session-only: welcome speech bubble consumed after first home show.
   bool _welcomeBubbleConsumed = false;
-  /// Session-only: home island long-press selection mode.
   bool _islandSelecting = false;
-  /// Session-only preview island while [islandSelecting] is true.
   String _islandSelectPreviewId = ArtAssets.defaultIslandId;
 
   String get backgroundId => _backgroundId;
@@ -161,6 +160,7 @@ class AppState extends ChangeNotifier
     loadShop(prefs);
     loadBattle(prefs);
     loadMyHome(prefs);
+    loadSettings(prefs);
     _loaded = true;
     if (renamedItemIds.isNotEmpty) {
       renamedItemIds.forEach((next, old) => copyGoalRecords(old, next));

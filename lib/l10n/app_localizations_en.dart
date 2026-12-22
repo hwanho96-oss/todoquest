@@ -756,4 +756,90 @@ class AppLocalizationsEn extends AppLocalizations {
   String myHomeWeaponShopLocked(int level) {
     return 'This weapon unlocks at Lv.$level';
   }
+
+  @override
+  String get settingsSectionGeneral => 'General';
+
+  @override
+  String get settingsSectionNotifications => 'Notifications & Sound';
+
+  @override
+  String get settingsSectionData => 'Data';
+
+  @override
+  String get settingsSectionAbout => 'About';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsLanguageSystem => 'System default';
+
+  @override
+  String get settingsLanguageKorean => '한국어';
+
+  @override
+  String get settingsLanguageEnglish => 'English';
+
+  @override
+  String get settingsLanguageJapanese => '日本語';
+
+  @override
+  String get settingsLanguageChinese => '中文';
+
+  @override
+  String get settingsIslandName => 'Change island name';
+
+  @override
+  String get settingsDailyReminder => 'Daily reminder';
+
+  @override
+  String get settingsReminderTime => 'Reminder time';
+
+  @override
+  String get settingsSoundEffects => 'Sound effects';
+
+  @override
+  String get settingsResetAll => 'Reset all data';
+
+  @override
+  String get settingsResetFirstMessage => 'Do you want to reset all data?';
+
+  @override
+  String get settingsResetContinue => 'Continue';
+
+  @override
+  String get settingsResetWarningMessage =>
+      'All tasks, island progress, light power, and items will be reset';
+
+  @override
+  String get settingsResetConfirm => 'Reset';
+
+  @override
+  String get settingsResetDone => 'All data has been reset';
+
+  @override
+  String get settingsAppDisplayName => '컴플힛 (Complehit)';
+
+  @override
+  String get settingsVersion => 'v1.0.0';
+
+  @override
+  String get settingsPrivacyPolicy => 'Privacy policy';
+
+  @override
+  String get settingsPrivacyBody =>
+      'Complehit stores data such as tasks, goals, island progress, and settings only on this device. It does not collect personal information or send it to an external server. Resetting all data deletes the data stored on this device.';
+
+  @override
+  String get settingsCancel => 'Cancel';
+
+  @override
+  String get settingsSave => 'Save';
+
+  @override
+  String get settingsClose => 'Close';
+
+  @override
+  String get settingsBack => 'Back';
 }

@@ -56,7 +56,6 @@ mixin GoalBundleStore on ChangeNotifier {
   /// Copies of shared records for item ids renamed during [loadBundles].
   Map<String, String> get renamedItemIds => Map.unmodifiable(_renamedItemIds);
 
-  @protected
   void loadBundles(SharedPreferences prefs) {
     final raw = readString(prefs, StorageKeys.bundles);
     _bundles

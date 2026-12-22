@@ -232,6 +232,17 @@ mixin TaskStore on ChangeNotifier {
     notifyListeners();
   }
 
+  /// Restores the first-launch task list and completion flags.
+  void resetTasksToInitial() {
+    _tasks
+      ..clear()
+      ..addAll(buildSampleTasks(dayClock.today(), _sampleTaskTitle()));
+    _lastRolloverDay = null;
+    _firstTaskCompleted = false;
+    _taskCompletedTick = 0;
+    _battleAttackTick = 0;
+  }
+
   /// Restores tasks; keeps the sample seed only when the key never existed.
   @protected
   void loadTasks(SharedPreferences prefs) {

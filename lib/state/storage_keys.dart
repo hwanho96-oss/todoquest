@@ -30,6 +30,21 @@ abstract final class StorageKeys {
 
   /// My Home furniture placement and room background theme.
   static const String myHomeState = 'my_home_state_v1';
+
+  /// Selected app language code; missing means follow the system language.
+  static const String localeCode = 'locale_code_v1';
+
+  /// Whether the daily reminder is enabled.
+  static const String reminderEnabled = 'reminder_enabled_v1';
+
+  /// Hour of the daily reminder, 0–23.
+  static const String reminderHour = 'reminder_hour_v1';
+
+  /// Minute of the daily reminder, 0–59.
+  static const String reminderMinute = 'reminder_minute_v1';
+
+  /// Whether sound effects are enabled.
+  static const String sfxEnabled = 'sfx_enabled_v1';
 }
 
 /// Stored string for [key]; null when missing or stored as another type.

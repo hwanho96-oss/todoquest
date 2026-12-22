@@ -132,6 +132,25 @@ mixin BattleStore on ChangeNotifier {
   int get pendingBattleDamage =>
       _pendingHits.fold(0, (sum, hit) => sum + hit.damage);
 
+  /// Returns every island battle to its first-launch progress.
+  void resetBattleToInitial() {
+    for (final progress in _islands.values) {
+      progress.purifyTimer?.cancel();
+      progress.purifyTimer = null;
+      progress.purifying = false;
+      progress.deferredDamage = 0;
+      progress.hitSerial = 0;
+      progress.purifySerial = 0;
+      progress.reset();
+    }
+    _pendingHits.clear();
+    _noticeTimer?.cancel();
+    _bossNoticeVisible = false;
+    _bossNoticeIslandId = null;
+    _pendingStoryFromIslandId = null;
+    _seenTick = battleAttackTick;
+  }
+
   void loadBattle(SharedPreferences prefs) {
     _seenTick = battleAttackTick;
     _tickBound = true;

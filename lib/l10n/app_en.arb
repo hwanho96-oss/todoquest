@@ -756,5 +756,33 @@
     "placeholders": {
       "level": {"type": "int"}
     }
-  }
+  },
+  "settingsSectionGeneral": "General",
+  "settingsSectionNotifications": "Notifications & Sound",
+  "settingsSectionData": "Data",
+  "settingsSectionAbout": "About",
+  "settingsLanguage": "Language",
+  "settingsLanguageSystem": "System default",
+  "settingsLanguageKorean": "한국어",
+  "settingsLanguageEnglish": "English",
+  "settingsLanguageJapanese": "日本語",
+  "settingsLanguageChinese": "中文",
+  "settingsIslandName": "Change island name",
+  "settingsDailyReminder": "Daily reminder",
+  "settingsReminderTime": "Reminder time",
+  "settingsSoundEffects": "Sound effects",
+  "settingsResetAll": "Reset all data",
+  "settingsResetFirstMessage": "Do you want to reset all data?",
+  "settingsResetContinue": "Continue",
+  "settingsResetWarningMessage": "All tasks, island progress, light power, and items will be reset",
+  "settingsResetConfirm": "Reset",
+  "settingsResetDone": "All data has been reset",
+  "settingsAppDisplayName": "컴플힛 (Complehit)",
+  "settingsVersion": "v1.0.0",
+  "settingsPrivacyPolicy": "Privacy policy",
+  "settingsPrivacyBody": "Complehit stores data such as tasks, goals, island progress, and settings only on this device. It does not collect personal information or send it to an external server. Resetting all data deletes the data stored on this device.",
+  "settingsCancel": "Cancel",
+  "settingsSave": "Save",
+  "settingsClose": "Close",
+  "settingsBack": "Back"
 }

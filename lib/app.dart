@@ -252,6 +252,9 @@ class _TodoquestAppState extends State<TodoquestApp> {
                 ),
                 timePickerTheme: _timePickerTheme(palette),
               ),
+              locale: state.localeCode == null
+                  ? null
+                  : Locale(state.localeCode!),
               supportedLocales: AppLocalizations.supportedLocales,
               localizationsDelegates: const [
                 AppLocalizations.delegate,

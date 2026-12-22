@@ -34,6 +34,13 @@ mixin GoalRecordStore on ChangeNotifier {
   /// Record map key for a calendar [day].
   static String dayKey(DateTime day) => dateKey(day);
 
+  /// Clears saved goal records and any running stopwatch state.
+  void resetGoalRecordsToInitial() {
+    _goalRecords.clear();
+    _goalTimerStarts.clear();
+    _goalTimerRemainSeconds.clear();
+  }
+
   @protected
   void loadGoalRecords(SharedPreferences prefs) {
     _goalRecords.clear();

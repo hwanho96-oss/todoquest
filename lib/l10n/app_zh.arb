@@ -270,5 +270,33 @@
     "placeholders": {
       "level": {"type": "int"}
     }
-  }
+  },
+  "settingsSectionGeneral": "通用",
+  "settingsSectionNotifications": "通知和声音",
+  "settingsSectionData": "数据",
+  "settingsSectionAbout": "应用信息",
+  "settingsLanguage": "语言",
+  "settingsLanguageSystem": "跟随系统",
+  "settingsLanguageKorean": "한국어",
+  "settingsLanguageEnglish": "English",
+  "settingsLanguageJapanese": "日本語",
+  "settingsLanguageChinese": "中文",
+  "settingsIslandName": "更改岛屿名称",
+  "settingsDailyReminder": "每日提醒",
+  "settingsReminderTime": "提醒时间",
+  "settingsSoundEffects": "音效",
+  "settingsResetAll": "重置所有数据",
+  "settingsResetFirstMessage": "要重置所有数据吗？",
+  "settingsResetContinue": "继续",
+  "settingsResetWarningMessage": "所有待办、岛屿进度、光之力和物品都将被重置",
+  "settingsResetConfirm": "重置",
+  "settingsResetDone": "所有数据已重置",
+  "settingsAppDisplayName": "컴플힛 (Complehit)",
+  "settingsVersion": "v1.0.0",
+  "settingsPrivacyPolicy": "隐私政策",
+  "settingsPrivacyBody": "Complehit 仅在本设备上保存待办、目标、岛屿进度和设置等数据，不会收集个人信息，也不会将其发送到外部服务器。重置所有数据会删除保存在本设备上的数据。",
+  "settingsCancel": "取消",
+  "settingsSave": "保存",
+  "settingsClose": "关闭",
+  "settingsBack": "返回"
 }

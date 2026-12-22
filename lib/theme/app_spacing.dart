@@ -1438,4 +1438,25 @@ abstract final class AppSpacing {
 
   /// Height of the main level-up button.
   static const double myHomeWeaponLevelUpButtonHeight = 48;
+
+  /// Settings list side inset as a fraction of screen width (29 / 402).
+  static const double settingsSideFactor = 29 / designWidth;
+
+  /// Settings row minimum height.
+  static const double settingsRowHeight = 52;
+
+  /// Settings row horizontal padding.
+  static const double settingsRowPaddingH = 16;
+
+  /// Settings trailing chevron and back icon size.
+  static const double settingsIconSize = 20;
+
+  /// Divider thickness between rows in a settings card.
+  static const double settingsDividerHeight = 1;
+
+  /// Bottom padding under the settings list so the floating tab bar area stays clear.
+  static const double settingsBottomPadding = 100;
+
+  /// Maximum characters allowed in the island name input.
+  static const int settingsIslandNameMaxLength = 20;
 }

@@ -748,4 +748,89 @@ class AppLocalizationsZh extends AppLocalizations {
   String myHomeWeaponShopLocked(int level) {
     return '该武器将在 Lv.$level 解锁';
   }
+
+  @override
+  String get settingsSectionGeneral => '通用';
+
+  @override
+  String get settingsSectionNotifications => '通知和声音';
+
+  @override
+  String get settingsSectionData => '数据';
+
+  @override
+  String get settingsSectionAbout => '应用信息';
+
+  @override
+  String get settingsLanguage => '语言';
+
+  @override
+  String get settingsLanguageSystem => '跟随系统';
+
+  @override
+  String get settingsLanguageKorean => '한국어';
+
+  @override
+  String get settingsLanguageEnglish => 'English';
+
+  @override
+  String get settingsLanguageJapanese => '日本語';
+
+  @override
+  String get settingsLanguageChinese => '中文';
+
+  @override
+  String get settingsIslandName => '更改岛屿名称';
+
+  @override
+  String get settingsDailyReminder => '每日提醒';
+
+  @override
+  String get settingsReminderTime => '提醒时间';
+
+  @override
+  String get settingsSoundEffects => '音效';
+
+  @override
+  String get settingsResetAll => '重置所有数据';
+
+  @override
+  String get settingsResetFirstMessage => '要重置所有数据吗？';
+
+  @override
+  String get settingsResetContinue => '继续';
+
+  @override
+  String get settingsResetWarningMessage => '所有待办、岛屿进度、光之力和物品都将被重置';
+
+  @override
+  String get settingsResetConfirm => '重置';
+
+  @override
+  String get settingsResetDone => '所有数据已重置';
+
+  @override
+  String get settingsAppDisplayName => '컴플힛 (Complehit)';
+
+  @override
+  String get settingsVersion => 'v1.0.0';
+
+  @override
+  String get settingsPrivacyPolicy => '隐私政策';
+
+  @override
+  String get settingsPrivacyBody =>
+      'Complehit 仅在本设备上保存待办、目标、岛屿进度和设置等数据，不会收集个人信息，也不会将其发送到外部服务器。重置所有数据会删除保存在本设备上的数据。';
+
+  @override
+  String get settingsCancel => '取消';
+
+  @override
+  String get settingsSave => '保存';
+
+  @override
+  String get settingsClose => '关闭';
+
+  @override
+  String get settingsBack => '返回';
 }

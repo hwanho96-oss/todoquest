@@ -748,4 +748,89 @@ class AppLocalizationsJa extends AppLocalizations {
   String myHomeWeaponShopLocked(int level) {
     return 'Lv.$levelで解放される武器です';
   }
+
+  @override
+  String get settingsSectionGeneral => '一般';
+
+  @override
+  String get settingsSectionNotifications => '通知とサウンド';
+
+  @override
+  String get settingsSectionData => 'データ';
+
+  @override
+  String get settingsSectionAbout => 'アプリ情報';
+
+  @override
+  String get settingsLanguage => '言語';
+
+  @override
+  String get settingsLanguageSystem => 'システムのデフォルト';
+
+  @override
+  String get settingsLanguageKorean => '한국어';
+
+  @override
+  String get settingsLanguageEnglish => 'English';
+
+  @override
+  String get settingsLanguageJapanese => '日本語';
+
+  @override
+  String get settingsLanguageChinese => '中文';
+
+  @override
+  String get settingsIslandName => '島の名前を変更';
+
+  @override
+  String get settingsDailyReminder => '毎日のリマインダー';
+
+  @override
+  String get settingsReminderTime => 'リマインダーの時刻';
+
+  @override
+  String get settingsSoundEffects => '効果音';
+
+  @override
+  String get settingsResetAll => 'すべてのデータを初期化';
+
+  @override
+  String get settingsResetFirstMessage => 'すべてのデータを初期化しますか？';
+
+  @override
+  String get settingsResetContinue => '続ける';
+
+  @override
+  String get settingsResetWarningMessage => 'すべてのタスク、島の進行状況、光の力、アイテムが初期化されます';
+
+  @override
+  String get settingsResetConfirm => '初期化';
+
+  @override
+  String get settingsResetDone => 'すべてのデータを初期化しました';
+
+  @override
+  String get settingsAppDisplayName => '컴플힛 (Complehit)';
+
+  @override
+  String get settingsVersion => 'v1.0.0';
+
+  @override
+  String get settingsPrivacyPolicy => 'プライバシーポリシー';
+
+  @override
+  String get settingsPrivacyBody =>
+      'Complehitは、タスク、目標、島の進行状況、設定などのデータをこの端末にのみ保存します。個人情報を収集したり、外部サーバーに送信したりすることはありません。すべてのデータを初期化すると、端末に保存されたデータが削除されます。';
+
+  @override
+  String get settingsCancel => 'キャンセル';
+
+  @override
+  String get settingsSave => '保存';
+
+  @override
+  String get settingsClose => '閉じる';
+
+  @override
+  String get settingsBack => '戻る';
 }

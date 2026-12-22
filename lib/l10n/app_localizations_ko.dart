@@ -751,4 +751,89 @@ class AppLocalizationsKo extends AppLocalizations {
   String myHomeWeaponShopLocked(int level) {
     return 'Lv.$level에 해금되는 무기예요';
   }
+
+  @override
+  String get settingsSectionGeneral => '일반';
+
+  @override
+  String get settingsSectionNotifications => '알림 및 사운드';
+
+  @override
+  String get settingsSectionData => '데이터';
+
+  @override
+  String get settingsSectionAbout => '앱 정보';
+
+  @override
+  String get settingsLanguage => '언어';
+
+  @override
+  String get settingsLanguageSystem => '시스템 기본';
+
+  @override
+  String get settingsLanguageKorean => '한국어';
+
+  @override
+  String get settingsLanguageEnglish => 'English';
+
+  @override
+  String get settingsLanguageJapanese => '日本語';
+
+  @override
+  String get settingsLanguageChinese => '中文';
+
+  @override
+  String get settingsIslandName => '섬 이름 변경';
+
+  @override
+  String get settingsDailyReminder => '매일 리마인더';
+
+  @override
+  String get settingsReminderTime => '리마인더 시간';
+
+  @override
+  String get settingsSoundEffects => '효과음';
+
+  @override
+  String get settingsResetAll => '모든 데이터 초기화';
+
+  @override
+  String get settingsResetFirstMessage => '모든 데이터를 초기화할까요?';
+
+  @override
+  String get settingsResetContinue => '계속';
+
+  @override
+  String get settingsResetWarningMessage => '모든 할일, 섬 진행도, 빛의 힘, 아이템이 초기화돼요';
+
+  @override
+  String get settingsResetConfirm => '초기화';
+
+  @override
+  String get settingsResetDone => '모든 데이터를 초기화했어요';
+
+  @override
+  String get settingsAppDisplayName => '컴플힛 (Complehit)';
+
+  @override
+  String get settingsVersion => 'v1.0.0';
+
+  @override
+  String get settingsPrivacyPolicy => '개인정보 처리방침';
+
+  @override
+  String get settingsPrivacyBody =>
+      '컴플힛은 할일, 목표, 섬 진행도와 설정 같은 데이터를 이 기기에만 저장해요. 개인정보를 수집하거나 외부 서버로 전송하지 않아요. 모든 데이터 초기화를 누르면 기기에 저장된 데이터가 삭제돼요.';
+
+  @override
+  String get settingsCancel => '취소';
+
+  @override
+  String get settingsSave => '저장';
+
+  @override
+  String get settingsClose => '닫기';
+
+  @override
+  String get settingsBack => '뒤로';
 }

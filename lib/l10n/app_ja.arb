@@ -270,5 +270,33 @@
     "placeholders": {
       "level": {"type": "int"}
     }
-  }
+  },
+  "settingsSectionGeneral": "一般",
+  "settingsSectionNotifications": "通知とサウンド",
+  "settingsSectionData": "データ",
+  "settingsSectionAbout": "アプリ情報",
+  "settingsLanguage": "言語",
+  "settingsLanguageSystem": "システムのデフォルト",
+  "settingsLanguageKorean": "한국어",
+  "settingsLanguageEnglish": "English",
+  "settingsLanguageJapanese": "日本語",
+  "settingsLanguageChinese": "中文",
+  "settingsIslandName": "島の名前を変更",
+  "settingsDailyReminder": "毎日のリマインダー",
+  "settingsReminderTime": "リマインダーの時刻",
+  "settingsSoundEffects": "効果音",
+  "settingsResetAll": "すべてのデータを初期化",
+  "settingsResetFirstMessage": "すべてのデータを初期化しますか？",
+  "settingsResetContinue": "続ける",
+  "settingsResetWarningMessage": "すべてのタスク、島の進行状況、光の力、アイテムが初期化されます",
+  "settingsResetConfirm": "初期化",
+  "settingsResetDone": "すべてのデータを初期化しました",
+  "settingsAppDisplayName": "컴플힛 (Complehit)",
+  "settingsVersion": "v1.0.0",
+  "settingsPrivacyPolicy": "プライバシーポリシー",
+  "settingsPrivacyBody": "Complehitは、タスク、目標、島の進行状況、設定などのデータをこの端末にのみ保存します。個人情報を収集したり、外部サーバーに送信したりすることはありません。すべてのデータを初期化すると、端末に保存されたデータが削除されます。",
+  "settingsCancel": "キャンセル",
+  "settingsSave": "保存",
+  "settingsClose": "閉じる",
+  "settingsBack": "戻る"
 }
