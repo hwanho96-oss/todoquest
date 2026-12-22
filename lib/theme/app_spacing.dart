@@ -262,9 +262,9 @@ abstract final class AppSpacing {
   /// Island stage edge on screen: [islandFramePx] × [islandPixelScale].
   static const double islandStageSize = islandFramePx * islandPixelScale * 1.0;
 
-  /// Stage top in design y (402×874 frame, status bar included) = 308.
+  /// Stage top in design y (402×874 frame, status bar included) = 296.
   static const double islandStageTopSafeFactor =
-      (332 - 24 - statusBarDesignHeight) / safeCanvasDesignHeight;
+      (296 - statusBarDesignHeight) / safeCanvasDesignHeight;
 
   /// Side gap of the select-mode chevron row (design 13px).
   static const double islandChevronEdgeFactor = 13 / designWidth;

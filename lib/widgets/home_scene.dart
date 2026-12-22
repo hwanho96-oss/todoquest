@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -18,9 +20,6 @@ import 'island_select_dim.dart';
 import 'safe_asset_image.dart';
 
 /// Middle home scene: sky + clouds + island stage + chapter pill.
-///
-/// Cyan frame Y includes a 54px status bar; this widget lives inside
-/// [SafeArea], so vertical placement uses (cyanY − 54) / 820 factors.
 class HomeScene extends StatefulWidget {
   const HomeScene({
     super.key,
@@ -34,7 +33,6 @@ class HomeScene extends StatefulWidget {
   final String backgroundId;
   final String islandId;
 
-  /// Kept for API compatibility; the home scene now draws the hero instead.
   final String characterId;
 
   @override
@@ -46,14 +44,9 @@ class _HomeSceneState extends State<HomeScene> {
   int _previewIndex = 0;
   late AppState _appState;
 
-  /// Root-overlay layer: the single full-screen dim plus the lit stage.
   final OverlayPortalController _spotlightController =
       OverlayPortalController();
-
-  /// Ties the lifted stage to its in-scene slot.
   final LayerLink _stageLink = LayerLink();
-
-  /// Keeps island / hero / chevron state when moving into the overlay.
   final GlobalKey _stageKey = GlobalKey();
 
   /// Stage stays lifted until the dim has fully faded out.
@@ -140,9 +133,13 @@ class _HomeSceneState extends State<HomeScene> {
           final chevronSize = lw(AppSpacing.islandChevronSizeFactor);
           final chevronEdge = lx(AppSpacing.islandChevronEdgeFactor);
           final stageTop = ly(AppSpacing.islandStageTopSafeFactor);
+          final bottomLimit = ly(AppSpacing.plusTopSafeFactor);
+          final stageHeight = math.min(
+            AppSpacing.islandStageSize,
+            math.max(220.0, bottomLimit - stageTop),
+          );
 
-          // Full-width row; the 400×400 stage sits at its horizontal center,
-          // so the scale origin stays on the island while selecting.
+          // Full-width row keeps the scale origin on the centered island.
           Widget islandSprite() {
             if (selecting) {
               return PageView.builder(
@@ -151,11 +148,19 @@ class _HomeSceneState extends State<HomeScene> {
                 itemCount: ArtAssets.islandIds.length,
                 onPageChanged: (i) => _onPageChanged(state, i),
                 itemBuilder: (context, index) => Center(
-                  child: IslandStage(islandId: ArtAssets.islandIds[index]),
+                  child: FittedBox(
+                    fit: BoxFit.contain,
+                    child: IslandStage(islandId: ArtAssets.islandIds[index]),
+                  ),
                 ),
               );
             }
-            return Center(child: IslandStage(islandId: displayIslandId));
+            return Center(
+              child: FittedBox(
+                fit: BoxFit.contain,
+                child: IslandStage(islandId: displayIslandId),
+              ),
+            );
           }
 
           final stage = KeyedSubtree(
@@ -164,7 +169,6 @@ class _HomeSceneState extends State<HomeScene> {
               fit: StackFit.expand,
               clipBehavior: Clip.none,
               children: [
-                // e. Island + hero (bob together)
                 IslandLayer(
                   child: Stack(
                     fit: StackFit.expand,
@@ -174,7 +178,7 @@ class _HomeSceneState extends State<HomeScene> {
                         left: 0,
                         top: stageTop,
                         width: w,
-                        height: AppSpacing.islandStageSize,
+                        height: stageHeight,
                         child: AnimatedScale(
                           scale: selecting ? AppSpacing.islandSelectedScale : 1,
                           duration: AppDurations.islandSelectScaleDuration,
@@ -185,13 +189,12 @@ class _HomeSceneState extends State<HomeScene> {
                     ],
                   ),
                 ),
-                // Selection chevrons stay fixed (outside bob)
                 if (selecting)
                   Positioned(
                     left: chevronEdge,
                     right: chevronEdge,
                     top: stageTop,
-                    height: AppSpacing.islandStageSize,
+                    height: stageHeight,
                     child: IslandChevronRow(
                       size: chevronSize,
                       canGoBack: _previewIndex > 0,
