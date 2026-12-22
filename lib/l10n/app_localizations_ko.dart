@@ -407,6 +407,69 @@ class AppLocalizationsKo extends AppLocalizations {
   String get battleBeachBossCleared => '해변 섬의 원숭이 보스가 잠잠해졌어요!';
 
   @override
+  String get battleGreenBossCleared => '초록 섬의 악어 보스가 잠잠해졌어요!';
+
+  @override
+  String get battleVolcanoBossCleared => '화산 섬의 뱀 보스가 잠잠해졌어요!';
+
+  @override
+  String get battleSnowBossCleared => '눈 섬의 얼음 왕 보스가 잠잠해졌어요!';
+
+  @override
+  String get monsterNameBat => '박쥐';
+
+  @override
+  String get monsterNameGoblin => '고블린';
+
+  @override
+  String get monsterNameSpider => '거미';
+
+  @override
+  String get monsterNameSpirit => '정령';
+
+  @override
+  String get monsterNameSprout => '새싹';
+
+  @override
+  String get monsterNameGolem => '골렘';
+
+  @override
+  String get monsterNameFlower => '꽃';
+
+  @override
+  String get monsterNameCroc => '악어 보스';
+
+  @override
+  String get monsterNameOgre => '오우거';
+
+  @override
+  String get monsterNameFirecat => '불꽃 고양이';
+
+  @override
+  String get monsterNamePumpkin => '호박';
+
+  @override
+  String get monsterNameCrystal => '수정';
+
+  @override
+  String get monsterNameSnake => '뱀 보스';
+
+  @override
+  String get monsterNameIceImp => '얼음 도깨비';
+
+  @override
+  String get monsterNameWisp => '도깨비불';
+
+  @override
+  String get monsterNameIceBear => '얼음곰';
+
+  @override
+  String get monsterNameSnowBeast => '눈 괴물';
+
+  @override
+  String get monsterNameIceKing => '얼음 왕';
+
+  @override
   String get shopDetailTitle => '아이템 정보';
 
   @override

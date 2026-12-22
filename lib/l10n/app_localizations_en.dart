@@ -409,6 +409,72 @@ class AppLocalizationsEn extends AppLocalizations {
       'The beach island\'s monkey boss has calmed down!';
 
   @override
+  String get battleGreenBossCleared =>
+      'The green island\'s crocodile boss has calmed down!';
+
+  @override
+  String get battleVolcanoBossCleared =>
+      'The volcano island\'s snake boss has calmed down!';
+
+  @override
+  String get battleSnowBossCleared =>
+      'The snow island\'s ice king boss has calmed down!';
+
+  @override
+  String get monsterNameBat => 'Bat';
+
+  @override
+  String get monsterNameGoblin => 'Goblin';
+
+  @override
+  String get monsterNameSpider => 'Spider';
+
+  @override
+  String get monsterNameSpirit => 'Spirit';
+
+  @override
+  String get monsterNameSprout => 'Sprout';
+
+  @override
+  String get monsterNameGolem => 'Golem';
+
+  @override
+  String get monsterNameFlower => 'Flower';
+
+  @override
+  String get monsterNameCroc => 'Crocodile boss';
+
+  @override
+  String get monsterNameOgre => 'Ogre';
+
+  @override
+  String get monsterNameFirecat => 'Fire cat';
+
+  @override
+  String get monsterNamePumpkin => 'Pumpkin';
+
+  @override
+  String get monsterNameCrystal => 'Crystal';
+
+  @override
+  String get monsterNameSnake => 'Snake boss';
+
+  @override
+  String get monsterNameIceImp => 'Ice imp';
+
+  @override
+  String get monsterNameWisp => 'Wisp';
+
+  @override
+  String get monsterNameIceBear => 'Ice bear';
+
+  @override
+  String get monsterNameSnowBeast => 'Snow beast';
+
+  @override
+  String get monsterNameIceKing => 'Ice king';
+
+  @override
   String get shopDetailTitle => 'Item details';
 
   @override

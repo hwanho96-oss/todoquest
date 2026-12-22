@@ -26,8 +26,13 @@ abstract final class AppRules {
     return taskRewardOptions[index];
   }
 
-  /// Full HP of beach waves 0, 1, and 2 (skeleton, sidekick, monkey boss).
-  static const List<int> beachWaveHp = [3, 5, 8];
+  /// Full HP of episodes 1–5 on each island. Episode 5 is the island boss.
+  static const Map<String, List<int>> islandEpisodeHp = {
+    'beach': [3, 4, 5, 6, 8],
+    'green': [5, 6, 7, 8, 12],
+    'volcano': [7, 9, 11, 13, 18],
+    'snow': [10, 12, 15, 18, 25],
+  };
 
   /// HP removed from the current monster for each completed task.
   static const int battleDamagePerTask = 1;

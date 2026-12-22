@@ -4,18 +4,18 @@ import 'package:provider/provider.dart';
 import '../../../state/app_state.dart';
 import '../../../theme/app_durations.dart';
 import '../../../theme/app_spacing.dart';
+import '../../../theme/art_assets.dart';
 
-/// Shakes its child by whole pixels whenever a battle hit lands.
+/// Shakes its child by whole pixels whenever a battle hit lands on this island.
 class BattleStageShake extends StatefulWidget {
   const BattleStageShake({
     super.key,
-    required this.enabled,
+    required this.islandId,
     required this.scale,
     required this.child,
   });
 
-  /// Only the beach stage shakes.
-  final bool enabled;
+  final String islandId;
   final int scale;
   final Widget child;
 
@@ -28,6 +28,8 @@ class _BattleStageShakeState extends State<BattleStageShake>
   late final AnimationController _shake;
   int _seenHit = 0;
   bool _bound = false;
+
+  String get _island => ArtAssets.normalizeIslandId(widget.islandId);
 
   /// Integer source-pixel offsets, played in order across the shake.
   static const List<Offset> _steps = [
@@ -52,7 +54,15 @@ class _BattleStageShakeState extends State<BattleStageShake>
     super.didChangeDependencies();
     if (_bound) return;
     _bound = true;
-    _seenHit = context.read<AppState>().battleHitSerial;
+    _seenHit = context.read<AppState>().islandHitSerial(_island);
+  }
+
+  @override
+  void didUpdateWidget(BattleStageShake oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (ArtAssets.normalizeIslandId(oldWidget.islandId) != _island) {
+      _seenHit = context.read<AppState>().islandHitSerial(_island);
+    }
   }
 
   @override
@@ -63,20 +73,18 @@ class _BattleStageShakeState extends State<BattleStageShake>
 
   @override
   Widget build(BuildContext context) {
-    final hit = context.watch<AppState>().battleHitSerial;
+    final hit = context.watch<AppState>().islandHitSerial(_island);
     if (hit != _seenHit) {
       _seenHit = hit;
-      if (widget.enabled) {
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (mounted) _shake.forward(from: 0);
-        });
-      }
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _shake.forward(from: 0);
+      });
     }
     return AnimatedBuilder(
       animation: _shake,
       builder: (context, child) {
         var offset = Offset.zero;
-        if (_shake.isAnimating && widget.enabled) {
+        if (_shake.isAnimating) {
           final index = (_shake.value * _steps.length).floor().clamp(
             0,
             _steps.length - 1,

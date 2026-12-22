@@ -199,7 +199,12 @@ class _BeachMonsterState extends State<BeachMonster>
                 top: labelTop,
                 width: (AppSpacing.monsterLabelWidth * scale).toDouble(),
                 child: MonsterHpBar(
-                  spec: spec,
+                  monsterId: spec.wave == 2
+                      ? 'monkey'
+                      : spec.wave == 1
+                      ? 'monkey_sidekick'
+                      : 'i1_skeleton',
+                  isBoss: spec.isBoss,
                   hp: state.beachHp,
                   maxHp: state.beachMaxHp,
                   scale: scale,

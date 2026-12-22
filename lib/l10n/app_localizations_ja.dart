@@ -407,6 +407,69 @@ class AppLocalizationsJa extends AppLocalizations {
   String get battleBeachBossCleared => 'ビーチ島のサルのボスがおとなしくなりました！';
 
   @override
+  String get battleGreenBossCleared => '緑の島のワニのボスがおとなしくなりました！';
+
+  @override
+  String get battleVolcanoBossCleared => '火山島のヘビのボスがおとなしくなりました！';
+
+  @override
+  String get battleSnowBossCleared => '雪の島の氷の王のボスがおとなしくなりました！';
+
+  @override
+  String get monsterNameBat => 'コウモリ';
+
+  @override
+  String get monsterNameGoblin => 'ゴブリン';
+
+  @override
+  String get monsterNameSpider => 'クモ';
+
+  @override
+  String get monsterNameSpirit => '精霊';
+
+  @override
+  String get monsterNameSprout => '新芽';
+
+  @override
+  String get monsterNameGolem => 'ゴーレム';
+
+  @override
+  String get monsterNameFlower => '花';
+
+  @override
+  String get monsterNameCroc => 'ワニのボス';
+
+  @override
+  String get monsterNameOgre => 'オーガ';
+
+  @override
+  String get monsterNameFirecat => '炎のネコ';
+
+  @override
+  String get monsterNamePumpkin => 'カボチャ';
+
+  @override
+  String get monsterNameCrystal => 'クリスタル';
+
+  @override
+  String get monsterNameSnake => 'ヘビのボス';
+
+  @override
+  String get monsterNameIceImp => '氷の小鬼';
+
+  @override
+  String get monsterNameWisp => 'ウィスプ';
+
+  @override
+  String get monsterNameIceBear => '氷のクマ';
+
+  @override
+  String get monsterNameSnowBeast => '雪の怪物';
+
+  @override
+  String get monsterNameIceKing => '氷の王';
+
+  @override
   String get shopDetailTitle => 'アイテム情報';
 
   @override

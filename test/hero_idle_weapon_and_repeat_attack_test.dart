@@ -130,7 +130,7 @@ void main() {
     expect(_attackSheet(), findsOneWidget);
     await tester.pump(_swordImpact);
     final hp = state.beachHp;
-    expect(hp, AppRules.beachWaveHp[0] - 1);
+    expect(hp, AppRules.islandEpisodeHp['beach']![0] - 1);
     await tester.pump(const Duration(seconds: 1));
 
     final celebration = state.taskCompletedTick;
@@ -189,7 +189,7 @@ void main() {
     await tester.pump(_swordImpact);
     await tester.pump(const Duration(seconds: 1));
     final hp = state.beachHp;
-    expect(hp, AppRules.beachWaveHp[0] - 1);
+    expect(hp, AppRules.islandEpisodeHp['beach']![0] - 1);
 
     await state.toggleTaskCompleted(_id(state, 'other'));
     await tester.pump();

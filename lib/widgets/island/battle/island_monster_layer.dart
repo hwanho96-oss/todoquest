@@ -7,7 +7,6 @@ import '../../../theme/app_durations.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/art_assets.dart';
 import '../home_hero.dart';
-import 'beach_monster_spec.dart';
 import 'monster_actor.dart';
 import 'monster_hp_bar.dart';
 import 'purify_particles.dart';
@@ -39,21 +38,17 @@ class _BodyEntry {
 }
 
 class _IslandMonsterLayerState extends State<IslandMonsterLayer> {
-  int _shownWave = 0;
-
   @override
   Widget build(BuildContext context) {
     final state = context.watch<AppState>();
     final island = ArtAssets.normalizeIslandId(widget.islandId);
     final episode = state.islandEpisode(island);
     final group = IslandEpisodeRoster.group(island, episode);
-    final beach = island == ArtAssets.defaultIslandId;
+    final purifying = state.isIslandPurifying(island);
+    final hitSerial = state.islandHitSerial(island);
+    final purifySerial = state.islandPurifySerial(island);
     final scale = widget.scale;
     final heroFoot = AppSpacing.islandHeroFeet[island]!;
-
-    final wave = state.isPurifying ? _shownWave : state.beachWave;
-    if (!state.isPurifying) _shownWave = wave;
-    final spec = BeachMonsterSpec.forWave(wave);
 
     final bodies = <_BodyEntry>[];
     for (var slot = 0; slot < group.length; slot++) {
@@ -67,10 +62,10 @@ class _IslandMonsterLayerState extends State<IslandMonsterLayer> {
             placement: placement,
             scale: scale,
             part: MonsterActorPart.body,
-            hitSerial: state.battleHitSerial,
-            purifySerial: state.purifySerial,
-            isPurifying: state.isPurifying,
-            reacts: beach,
+            hitSerial: hitSerial,
+            purifySerial: purifySerial,
+            isPurifying: purifying,
+            reacts: true,
           ),
         ),
       );
@@ -100,7 +95,6 @@ class _IslandMonsterLayerState extends State<IslandMonsterLayer> {
       orElse: () => group.last,
     );
     final origin = representative.origin;
-    final purifying = state.isPurifying;
     final labelTop =
         (origin.dy -
             AppSpacing.monsterHpBarGap -
@@ -121,31 +115,32 @@ class _IslandMonsterLayerState extends State<IslandMonsterLayer> {
             placement: group[slot],
             scale: scale,
             part: MonsterActorPart.shadow,
-            purifySerial: state.purifySerial,
-            isPurifying: state.isPurifying,
-            reacts: beach,
+            purifySerial: purifySerial,
+            isPurifying: purifying,
+            reacts: true,
           ),
         for (final body in bodies) body.child,
-        if (beach && !purifying)
+        if (!purifying)
           Positioned(
             left: labelLeft,
             top: labelTop,
             width: (AppSpacing.monsterLabelWidth * scale).toDouble(),
             child: MonsterHpBar(
-              spec: spec,
-              hp: state.beachHp,
-              maxHp: state.beachMaxHp,
+              monsterId: representative.def.id,
+              isBoss: episode == IslandEpisodeRoster.episodeCount - 1,
+              hp: state.islandHp(island),
+              maxHp: state.islandMaxHp(island),
               scale: scale,
             ),
           ),
-        if (beach && purifying)
+        if (purifying)
           for (var slot = 0; slot < group.length; slot++)
             Positioned.fill(
               child: IgnorePointer(
                 child: _PurifyOverlay(
                   placement: group[slot],
                   scale: scale,
-                  serial: state.purifySerial,
+                  serial: purifySerial,
                 ),
               ),
             ),

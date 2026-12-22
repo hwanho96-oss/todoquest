@@ -38,12 +38,11 @@ class _IslandStageState extends State<IslandStage> {
   Widget build(BuildContext context) {
     final id = ArtAssets.normalizeIslandId(widget.islandId);
     const scale = AppSpacing.islandPixelScale;
-    final beach = id == ArtAssets.defaultIslandId;
     return SizedBox(
       width: AppSpacing.islandStageSize,
       height: AppSpacing.islandStageSize,
       child: BattleStageShake(
-        enabled: beach,
+        islandId: id,
         scale: scale,
         child: Stack(
           clipBehavior: Clip.none,
@@ -54,7 +53,7 @@ class _IslandStageState extends State<IslandStage> {
             Positioned.fill(
               child: IslandMonsterLayer(islandId: id, scale: scale),
             ),
-            if (beach) const BossClearNotice(),
+            BossClearNotice(islandId: id),
           ],
         ),
       ),

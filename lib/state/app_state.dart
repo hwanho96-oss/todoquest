@@ -78,6 +78,7 @@ class AppState extends ChangeNotifier
   String _islandSelectPreviewId = ArtAssets.defaultIslandId;
 
   String get backgroundId => _backgroundId;
+  @override
   String get islandId => _islandId;
   String get characterId => _characterId;
 
@@ -145,7 +146,6 @@ class AppState extends ChangeNotifier
     final storedEarned = readInt(prefs, StorageKeys.goldEarnedToday) ?? 0;
     _goldEarnedToday = storedEarned < 0 ? 0 : storedEarned;
     _goldEarnedDay = readString(prefs, StorageKeys.goldEarnedDay);
-
     final stored = readString(prefs, _prefFirstLaunchDay);
     if (stored != null) {
       _firstLaunchDay = DateTime.tryParse(stored);

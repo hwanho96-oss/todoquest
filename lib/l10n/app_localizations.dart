@@ -852,6 +852,132 @@ abstract class AppLocalizations {
   /// **'The beach island\'s monkey boss has calmed down!'**
   String get battleBeachBossCleared;
 
+  /// No description provided for @battleGreenBossCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'The green island\'s crocodile boss has calmed down!'**
+  String get battleGreenBossCleared;
+
+  /// No description provided for @battleVolcanoBossCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'The volcano island\'s snake boss has calmed down!'**
+  String get battleVolcanoBossCleared;
+
+  /// No description provided for @battleSnowBossCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'The snow island\'s ice king boss has calmed down!'**
+  String get battleSnowBossCleared;
+
+  /// No description provided for @monsterNameBat.
+  ///
+  /// In en, this message translates to:
+  /// **'Bat'**
+  String get monsterNameBat;
+
+  /// No description provided for @monsterNameGoblin.
+  ///
+  /// In en, this message translates to:
+  /// **'Goblin'**
+  String get monsterNameGoblin;
+
+  /// No description provided for @monsterNameSpider.
+  ///
+  /// In en, this message translates to:
+  /// **'Spider'**
+  String get monsterNameSpider;
+
+  /// No description provided for @monsterNameSpirit.
+  ///
+  /// In en, this message translates to:
+  /// **'Spirit'**
+  String get monsterNameSpirit;
+
+  /// No description provided for @monsterNameSprout.
+  ///
+  /// In en, this message translates to:
+  /// **'Sprout'**
+  String get monsterNameSprout;
+
+  /// No description provided for @monsterNameGolem.
+  ///
+  /// In en, this message translates to:
+  /// **'Golem'**
+  String get monsterNameGolem;
+
+  /// No description provided for @monsterNameFlower.
+  ///
+  /// In en, this message translates to:
+  /// **'Flower'**
+  String get monsterNameFlower;
+
+  /// No description provided for @monsterNameCroc.
+  ///
+  /// In en, this message translates to:
+  /// **'Crocodile boss'**
+  String get monsterNameCroc;
+
+  /// No description provided for @monsterNameOgre.
+  ///
+  /// In en, this message translates to:
+  /// **'Ogre'**
+  String get monsterNameOgre;
+
+  /// No description provided for @monsterNameFirecat.
+  ///
+  /// In en, this message translates to:
+  /// **'Fire cat'**
+  String get monsterNameFirecat;
+
+  /// No description provided for @monsterNamePumpkin.
+  ///
+  /// In en, this message translates to:
+  /// **'Pumpkin'**
+  String get monsterNamePumpkin;
+
+  /// No description provided for @monsterNameCrystal.
+  ///
+  /// In en, this message translates to:
+  /// **'Crystal'**
+  String get monsterNameCrystal;
+
+  /// No description provided for @monsterNameSnake.
+  ///
+  /// In en, this message translates to:
+  /// **'Snake boss'**
+  String get monsterNameSnake;
+
+  /// No description provided for @monsterNameIceImp.
+  ///
+  /// In en, this message translates to:
+  /// **'Ice imp'**
+  String get monsterNameIceImp;
+
+  /// No description provided for @monsterNameWisp.
+  ///
+  /// In en, this message translates to:
+  /// **'Wisp'**
+  String get monsterNameWisp;
+
+  /// No description provided for @monsterNameIceBear.
+  ///
+  /// In en, this message translates to:
+  /// **'Ice bear'**
+  String get monsterNameIceBear;
+
+  /// No description provided for @monsterNameSnowBeast.
+  ///
+  /// In en, this message translates to:
+  /// **'Snow beast'**
+  String get monsterNameSnowBeast;
+
+  /// No description provided for @monsterNameIceKing.
+  ///
+  /// In en, this message translates to:
+  /// **'Ice king'**
+  String get monsterNameIceKing;
+
   /// Shop item detail popup title
   ///
   /// In en, this message translates to:

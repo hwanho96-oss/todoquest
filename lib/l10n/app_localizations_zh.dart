@@ -407,6 +407,69 @@ class AppLocalizationsZh extends AppLocalizations {
   String get battleBeachBossCleared => '海滩岛的猴子首领平静下来了！';
 
   @override
+  String get battleGreenBossCleared => '绿色岛的鳄鱼首领平静下来了！';
+
+  @override
+  String get battleVolcanoBossCleared => '火山岛的蛇首领平静下来了！';
+
+  @override
+  String get battleSnowBossCleared => '雪岛的冰王首领平静下来了！';
+
+  @override
+  String get monsterNameBat => '蝙蝠';
+
+  @override
+  String get monsterNameGoblin => '哥布林';
+
+  @override
+  String get monsterNameSpider => '蜘蛛';
+
+  @override
+  String get monsterNameSpirit => '精灵';
+
+  @override
+  String get monsterNameSprout => '新芽';
+
+  @override
+  String get monsterNameGolem => '石魔';
+
+  @override
+  String get monsterNameFlower => '花';
+
+  @override
+  String get monsterNameCroc => '鳄鱼首领';
+
+  @override
+  String get monsterNameOgre => '食人魔';
+
+  @override
+  String get monsterNameFirecat => '火焰猫';
+
+  @override
+  String get monsterNamePumpkin => '南瓜';
+
+  @override
+  String get monsterNameCrystal => '水晶';
+
+  @override
+  String get monsterNameSnake => '蛇首领';
+
+  @override
+  String get monsterNameIceImp => '冰小鬼';
+
+  @override
+  String get monsterNameWisp => '鬼火';
+
+  @override
+  String get monsterNameIceBear => '冰熊';
+
+  @override
+  String get monsterNameSnowBeast => '雪怪';
+
+  @override
+  String get monsterNameIceKing => '冰王';
+
+  @override
   String get shopDetailTitle => '物品信息';
 
   @override

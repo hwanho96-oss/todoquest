@@ -1,107 +1,127 @@
 import 'dart:async';
-import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/app_rules.dart';
 import '../theme/app_durations.dart';
+import '../theme/art_assets.dart';
+import 'island_battle_progress.dart';
 import 'storage_keys.dart';
 
-/// Beach battle progress: wave, HP, and how often the boss was purified.
+/// Island battle progress: episode, HP, and boss clears for each island.
 ///
-/// Each first completion of a task reserves [AppRules.battleDamagePerTask]. The reserved
-/// damage lands when the hero attack reaches its impact. If another completion
-/// restarts the attack first, the earlier reservation is applied right away.
+/// Each first completion of a task reserves [heroAttackPower] against the island
+/// selected at that moment. The reserved damage lands when the hero attack
+/// reaches its impact. If another completion restarts the attack first, the
+/// earlier reservation is applied right away.
 mixin BattleStore on ChangeNotifier {
   /// Null until [AppState.init]; saves are skipped before that.
   SharedPreferences? get storagePrefs;
 
+  /// Island currently selected on the home scene.
+  String get islandId;
+
   /// Bumped only when a completion happens before [TaskItem.goldAwarded] is set.
   int get battleAttackTick;
 
-  int _wave = 0;
-  int _hp = AppRules.beachWaveHp.first;
-  int _bossClears = 0;
+  final Map<String, IslandBattleProgress> _islands = {
+    for (final id in ArtAssets.islandIds) id: IslandBattleProgress(id),
+  };
+  final List<PendingIslandHit> _pendingHits = [];
   int _seenTick = 0;
-  int _pendingDamage = 0;
-  int _deferredDamage = 0;
-  int _hitSerial = 0;
-  int _purifySerial = 0;
   int _bossNoticeSerial = 0;
-  bool _purifying = false;
-  bool _tickBound = false;
   int _mountedHeroes = 0;
-  Timer? _purifyTimer;
   Timer? _noticeTimer;
   bool _bossNoticeVisible = false;
-  final Map<String, int> _islandEpisodes = {};
+  String? _bossNoticeIslandId;
+  String? _pendingStoryFromIslandId;
+  bool _tickBound = false;
+
+  IslandBattleProgress _island(String id) =>
+      _islands[ArtAssets.normalizeIslandId(id)]!;
+
+  String get _selectedIsland => ArtAssets.normalizeIslandId(islandId);
+
+  /// Damage dealt by one first completion. Weapon and pet bonuses join here.
+  int get heroAttackPower => AppRules.battleDamagePerTask;
 
   /// Current episode index of [islandId], from 0 to 4. Defaults to 0.
-  int islandEpisode(String islandId) => _islandEpisodes[islandId] ?? 0;
+  int islandEpisode(String islandId) => _island(islandId).episode;
 
-  /// Selects the episode group shown on [islandId]. Not saved.
+  /// Selects the episode group shown on [islandId] and fills that episode's HP.
   void setIslandEpisode(String islandId, int index) {
-    final next = index.clamp(0, 4);
-    if (islandEpisode(islandId) == next) return;
-    _islandEpisodes[islandId] = next;
+    final progress = _island(islandId);
+    final next = index.clamp(0, progress.hpTable.length - 1);
+    if (progress.episode == next) return;
+    progress.episode = next;
+    progress.fillHp();
+    _save();
     super.notifyListeners();
   }
 
-  /// Beach wave index, 0 skeleton, 1 monkey sidekick, 2 monkey boss.
-  int get beachWave => _wave;
+  int islandHp(String islandId) => _island(islandId).hp;
 
-  /// Current monster HP.
-  int get beachHp => _hp;
+  int islandMaxHp(String islandId) => _island(islandId).maxHp;
 
-  /// Full HP of the current wave.
-  int get beachMaxHp => AppRules.beachWaveHp[_wave];
+  int islandBossClears(String islandId) => _island(islandId).bossClears;
 
-  /// How many times the monkey boss was purified.
-  int get bossClearCount => _bossClears;
+  bool isIslandPurifying(String islandId) => _island(islandId).purifying;
 
-  /// True while the defeated monster plays its purification.
-  bool get isPurifying => _purifying;
+  int islandHitSerial(String islandId) => _island(islandId).hitSerial;
 
-  /// Increases whenever damage lands, so the hit effect can replay.
-  int get battleHitSerial => _hitSerial;
+  int islandPurifySerial(String islandId) => _island(islandId).purifySerial;
 
-  /// Increases whenever a purification starts.
-  int get purifySerial => _purifySerial;
+  /// Episode index of the selected island.
+  int get beachWave => islandEpisode(_selectedIsland);
 
-  /// Increases whenever the boss-cleared notice should appear.
+  /// Current HP of the selected island.
+  int get beachHp => islandHp(_selectedIsland);
+
+  /// Full HP of the selected island's current episode.
+  int get beachMaxHp => islandMaxHp(_selectedIsland);
+
+  /// Boss clears of the selected island.
+  int get bossClearCount => islandBossClears(_selectedIsland);
+
+  /// True while the selected island's defeated monsters play purification.
+  bool get isPurifying => isIslandPurifying(_selectedIsland);
+
+  int get battleHitSerial => islandHitSerial(_selectedIsland);
+
+  int get purifySerial => islandPurifySerial(_selectedIsland);
+
   int get bossNoticeSerial => _bossNoticeSerial;
 
   bool get bossNoticeVisible => _bossNoticeVisible;
 
+  /// Island whose boss-cleared notice is showing, if any.
+  String? get bossNoticeIslandId => _bossNoticeIslandId;
+
+  bool isBossNoticeVisibleOn(String islandId) =>
+      _bossNoticeVisible &&
+      _bossNoticeIslandId == ArtAssets.normalizeIslandId(islandId);
+
+  /// Island whose boss was purified and whose story has not been shown yet.
+  String? get pendingStoryFromIslandId => _pendingStoryFromIslandId;
+
+  /// Returns the pending story island once, then clears the hook.
+  String? consumePendingStory() {
+    final id = _pendingStoryFromIslandId;
+    _pendingStoryFromIslandId = null;
+    return id;
+  }
+
   /// Damage reserved for the next impact and not applied yet.
-  int get pendingBattleDamage => _pendingDamage;
+  int get pendingBattleDamage =>
+      _pendingHits.fold(0, (sum, hit) => sum + hit.damage);
 
   void loadBattle(SharedPreferences prefs) {
-    _wave = 0;
-    _hp = AppRules.beachWaveHp.first;
-    _bossClears = 0;
     _seenTick = battleAttackTick;
     _tickBound = true;
-    final raw = readString(prefs, StorageKeys.battleState);
-    if (raw == null) return;
-    try {
-      final json = jsonDecode(raw) as Map<String, dynamic>;
-      final wave = json['wave'];
-      final hp = json['hp'];
-      final clears = json['bossClears'];
-      if (wave is! int || hp is! int || clears is! int) return;
-      if (wave < 0 || wave >= AppRules.beachWaveHp.length) return;
-      if (hp < 0 || hp > AppRules.beachWaveHp[wave] || clears < 0) return;
-      _wave = wave;
-      _hp = hp;
-      _bossClears = clears;
-      if (_hp == 0) _advanceWave();
-    } catch (error) {
-      debugPrint('Ignoring broken battle_state_v1: $error');
-      _wave = 0;
-      _hp = AppRules.beachWaveHp.first;
-      _bossClears = 0;
+    restoreIslandBattles(readString(prefs, StorageKeys.battleState), _islands);
+    for (final progress in _islands.values) {
+      if (progress.hp == 0) _advanceEpisode(progress);
     }
   }
 
@@ -120,14 +140,14 @@ mixin BattleStore on ChangeNotifier {
     final added = tick - _seenTick;
     _seenTick = tick;
     for (var i = 0; i < added; i++) {
-      if (_pendingDamage > 0) _applyPending();
-      _pendingDamage += AppRules.battleDamagePerTask;
+      if (_pendingHits.isNotEmpty) _applyPending();
+      _pendingHits.add(PendingIslandHit(_selectedIsland, heroAttackPower));
     }
   }
 
   /// Applies reserved damage at the hero attack impact.
   void applyBattleImpact() {
-    if (_pendingDamage <= 0) return;
+    if (_pendingHits.isEmpty) return;
     _applyPending();
     super.notifyListeners();
   }
@@ -138,79 +158,86 @@ mixin BattleStore on ChangeNotifier {
   /// If the last hero leaves before its impact, the reservation still lands.
   void unregisterBattleHero() {
     if (_mountedHeroes > 0) _mountedHeroes--;
-    if (_mountedHeroes == 0 && _pendingDamage > 0) {
+    if (_mountedHeroes == 0 && _pendingHits.isNotEmpty) {
       _applyPending();
     }
   }
 
   void _applyPending() {
-    final damage = _pendingDamage;
-    _pendingDamage = 0;
-    if (damage <= 0) return;
-    _hitSerial++;
-    if (_purifying) {
-      _deferredDamage += damage;
-    } else {
-      _damage(damage);
+    final hits = List<PendingIslandHit>.of(_pendingHits);
+    _pendingHits.clear();
+    for (final hit in hits) {
+      if (hit.damage <= 0) continue;
+      final progress = _island(hit.islandId);
+      progress.hitSerial++;
+      if (progress.purifying) {
+        progress.deferredDamage += hit.damage;
+      } else {
+        _damage(progress, hit.damage);
+      }
     }
     _save();
   }
 
-  void _damage(int damage) {
-    _hp = (_hp - damage).clamp(0, beachMaxHp);
-    if (_hp == 0) _startPurify();
+  void _damage(IslandBattleProgress progress, int damage) {
+    progress.hp = (progress.hp - damage).clamp(0, progress.maxHp);
+    if (progress.hp == 0) _startPurify(progress);
   }
 
-  void _startPurify() {
-    _purifying = true;
-    _purifySerial++;
-    if (_wave == AppRules.beachWaveHp.length - 1) _bossClears++;
-    _purifyTimer?.cancel();
-    _purifyTimer = Timer(AppDurations.monsterPurify, _finishPurify);
+  void _startPurify(IslandBattleProgress progress) {
+    progress.purifying = true;
+    progress.purifySerial++;
+    if (progress.isBoss) progress.bossClears++;
+    progress.purifyTimer?.cancel();
+    progress.purifyTimer = Timer(
+      AppDurations.monsterPurify,
+      () => _finishPurify(progress),
+    );
   }
 
-  void _finishPurify() {
-    final wasBoss = _wave == AppRules.beachWaveHp.length - 1;
-    _purifying = false;
-    _advanceWave();
+  void _finishPurify(IslandBattleProgress progress) {
+    final wasBoss = progress.isBoss;
+    progress.purifying = false;
+    _advanceEpisode(progress);
     if (wasBoss) {
+      _pendingStoryFromIslandId = progress.islandId;
       _bossNoticeSerial++;
       _bossNoticeVisible = true;
+      _bossNoticeIslandId = progress.islandId;
       _noticeTimer?.cancel();
       _noticeTimer = Timer(AppDurations.bossClearedNotice, () {
         _bossNoticeVisible = false;
         super.notifyListeners();
       });
     }
-    final deferred = _deferredDamage;
-    _deferredDamage = 0;
+    final deferred = progress.deferredDamage;
+    progress.deferredDamage = 0;
     if (deferred > 0) {
-      _hitSerial++;
-      _damage(deferred);
+      progress.hitSerial++;
+      _damage(progress, deferred);
     }
     _save();
     super.notifyListeners();
   }
 
-  void _advanceWave() {
-    _wave = (_wave + 1) % AppRules.beachWaveHp.length;
-    _hp = AppRules.beachWaveHp[_wave];
+  void _advanceEpisode(IslandBattleProgress progress) {
+    progress.episode = progress.isBoss ? 0 : progress.episode + 1;
+    progress.fillHp();
   }
 
   void _save() {
     final prefs = storagePrefs;
     if (prefs == null) return;
     unawaited(
-      prefs.setString(
-        StorageKeys.battleState,
-        jsonEncode({'wave': _wave, 'hp': _hp, 'bossClears': _bossClears}),
-      ),
+      prefs.setString(StorageKeys.battleState, encodeIslandBattles(_islands)),
     );
   }
 
   @override
   void dispose() {
-    _purifyTimer?.cancel();
+    for (final progress in _islands.values) {
+      progress.purifyTimer?.cancel();
+    }
     _noticeTimer?.cancel();
     super.dispose();
   }

@@ -80,14 +80,14 @@ void main() {
   ) async {
     final state = await _state(1);
     await tester.pumpWidget(_stage(state, 'beach'));
-    expect(state.beachHp, AppRules.beachWaveHp[0]);
+    expect(state.beachHp, AppRules.islandEpisodeHp['beach']![0]);
 
     await _complete(tester, state, 0);
     expect(state.beachHp, 3);
     await tester.pump(_swordImpact);
     expect(state.beachHp, 2);
-    expect((await _saved())['hp'], 2);
-    expect((await _saved())['wave'], 0);
+    expect((await _saved())['beach']['hp'], 2);
+    expect((await _saved())['beach']['episode'], 0);
     await tester.pumpWidget(const SizedBox.shrink());
     state.dispose();
   });
@@ -152,7 +152,7 @@ void main() {
         AppDurations.monsterPurify + const Duration(milliseconds: 50),
       );
       expect(state.beachWave, 1);
-      expect(state.beachHp, AppRules.beachWaveHp[1]);
+      expect(state.beachHp, AppRules.islandEpisodeHp['beach']![1]);
 
       final boss = await _state(
         0,
@@ -174,7 +174,7 @@ void main() {
         AppDurations.monsterPurify + const Duration(milliseconds: 50),
       );
       expect(boss.beachWave, 0);
-      expect(boss.beachHp, AppRules.beachWaveHp[0]);
+      expect(boss.beachHp, AppRules.islandEpisodeHp['beach']![0]);
       expect(boss.bossNoticeVisible, isTrue);
       state.dispose();
       boss.dispose();
@@ -207,7 +207,7 @@ void main() {
 
     final broken = await _state(0, prefs: {StorageKeys.battleState: '{oops'});
     expect(broken.beachWave, 0);
-    expect(broken.beachHp, AppRules.beachWaveHp[0]);
+    expect(broken.beachHp, AppRules.islandEpisodeHp['beach']![0]);
     broken.dispose();
 
     final invalid = await _state(
@@ -221,7 +221,7 @@ void main() {
       },
     );
     expect(invalid.beachWave, 0);
-    expect(invalid.beachHp, AppRules.beachWaveHp[0]);
+    expect(invalid.beachHp, AppRules.islandEpisodeHp['beach']![0]);
     invalid.dispose();
   });
 
@@ -251,12 +251,12 @@ void main() {
       ArtAssets.beachSkeletonIdle,
       'assets/monsters/beach/island1_skeleton_idle_2f.png',
     );
-    expect(find.text('해골'), findsOneWidget);
+    expect(find.text('박쥐'), findsOneWidget);
 
     for (final id in ['green', 'volcano', 'snow']) {
       await tester.pumpWidget(_stage(state, id));
       await tester.pump();
-      expect(find.byKey(const ValueKey('monster-hp-bar')), findsNothing);
+      expect(find.byKey(const ValueKey('monster-hp-bar')), findsOneWidget);
     }
     await tester.pumpWidget(const SizedBox.shrink());
     state.dispose();

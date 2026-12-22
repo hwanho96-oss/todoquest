@@ -271,7 +271,7 @@ class _HomeSceneState extends State<HomeScene> {
                       chapterNumber: chapterNumber,
                       title: l10n.chapterTitle(chapterNumber),
                       subtitle: l10n.chapterEpisodeSub(
-                        1,
+                        state.islandEpisode(state.islandId) + 1,
                         ArtAssets.episodesPerChapter,
                       ),
                     ),
