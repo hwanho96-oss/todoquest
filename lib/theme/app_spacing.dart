@@ -1232,6 +1232,18 @@ abstract final class AppSpacing {
   /// My Home furniture drag border width.
   static const double myHomeDragBorderWidth = 3;
 
+  /// Stroke width of the faint My Home placement grid lines.
+  static const double myHomeGridLineWidth = 1;
+
+  /// Stroke width of the highlighted My Home placement cell.
+  static const double myHomeGridHighlightWidth = 2;
+
+  /// Upward lift of My Home furniture while it is moved by long press.
+  static const double myHomeFurnitureLift = 10;
+
+  /// Scale of My Home furniture while it is moved by long press.
+  static const double myHomeFurnitureLiftScale = 1.04;
+
   /// My Home wardrobe hit area width / screen width.
   static const double myHomeWardrobeWidthFactor = 0.2;
 

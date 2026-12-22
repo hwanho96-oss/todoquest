@@ -13,6 +13,8 @@ import '../../widgets/my_home/my_home_character_actor.dart';
 import '../../widgets/my_home/my_home_character_controller.dart';
 import '../../widgets/my_home/my_home_drawer.dart';
 import '../../widgets/my_home/my_home_furniture_view.dart';
+import '../../widgets/my_home/my_home_grid.dart';
+import '../../widgets/my_home/my_home_grid_painter.dart';
 import '../../widgets/my_home/my_home_names.dart';
 import '../../widgets/my_home/my_home_room_geometry.dart';
 import '../../widgets/my_home/my_home_room_painter.dart';
@@ -32,6 +34,7 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
   late final MyHomeCharacterController _character;
   List<MyHomeFurniture> _placed = const [];
   final GlobalKey _worldKey = GlobalKey();
+  MyHomeFurnitureDragState? _furnitureDrag;
 
   @override
   void initState() {
@@ -81,6 +84,12 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
         final actorWidth = room.actorWidth;
         final actorHeight = room.actorHeight;
         final wardrobe = room.wardrobeRect;
+        ({double u, double v}) dragCoords(Offset globalPosition) {
+          final box =
+              _worldKey.currentContext?.findRenderObject() as RenderBox?;
+          final local = box?.globalToLocal(globalPosition) ?? globalPosition;
+          return room.floorCoords(local);
+        }
 
         return Stack(
           fit: StackFit.expand,
@@ -92,16 +101,23 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
                   _character.u,
                   _character.v,
                 );
+                final drag = _furnitureDrag;
                 final actors = <({double footY, Widget child})>[
                   for (final item in state.placedFurniture)
                     (
-                      footY: room.floorPoint(item.u, item.v).dy,
+                      footY: drag != null && drag.dragging && drag.id == item.id
+                          ? double.infinity
+                          : room.floorPoint(item.u, item.v).dy,
                       child: MyHomeFurnitureView(
                         key: ValueKey(item.id),
                         furniture: item,
                         label: myHomeFurnitureName(l10n, item.id),
                         room: room,
                         onMoved: state.moveFurniture,
+                        dragCoords: dragCoords,
+                        placedFurniture: state.placedFurniture,
+                        onDragStateChanged: (value) =>
+                            setState(() => _furnitureDrag = value),
                       ),
                     ),
                   (
@@ -116,15 +132,7 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
                       child: MyHomeCharacterActor(
                         controller: _character,
                         room: room,
-                        dragCoords: (globalPosition) {
-                          final box =
-                              _worldKey.currentContext?.findRenderObject()
-                                  as RenderBox?;
-                          final local =
-                              box?.globalToLocal(globalPosition) ??
-                              globalPosition;
-                          return room.floorCoords(local);
-                        },
+                        dragCoords: dragCoords,
                       ),
                     ),
                   ),
@@ -145,6 +153,7 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
                           viewportSize: viewport,
                         ),
                       ),
+                      MyHomeGridOverlay(room: room, drag: _furnitureDrag),
                       Positioned.fill(
                         child: GestureDetector(
                           behavior: HitTestBehavior.opaque,

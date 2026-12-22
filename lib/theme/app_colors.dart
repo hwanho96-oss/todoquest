@@ -211,6 +211,18 @@ abstract final class AppColors {
   /// Highlight border of furniture while it is dragged.
   static const Color myHomeDragHighlight = Color(0xFFFFD54A);
 
+  /// Faint translucent lines of the My Home placement grid.
+  static const Color myHomeGridLine = Color(0x55FFFFFF);
+
+  /// Fill of a grid cell where furniture can be placed.
+  static const Color myHomeGridValidFill = Color(0x66FFE066);
+
+  /// Fill of a grid cell already occupied by other furniture.
+  static const Color myHomeGridBlockedFill = Color(0x66FF6B6B);
+
+  /// Border of a grid cell already occupied by other furniture.
+  static const Color myHomeGridBlockedBorder = Color(0xCCE53935);
+
   /// Warm wood theme: left wall.
   static const Color myHomeWarmLeftWall = Color(0xFFE8C9A0);
 
