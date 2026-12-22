@@ -89,17 +89,12 @@ class MyHomeRoomGeometry {
   /// Lowest foot position, just above the front wall.
   double get _maxFootY => frontWallTopY;
 
-  /// Lowest foot position that keeps the actor box below the wall boundary.
+  /// Highest foot position, a small floor margin in front of the wall boundary.
+  ///
+  /// Furniture and the character may stand close to the back walls, so their
+  /// upper parts can overlap the wall in front of it.
   double _minFootY(double x) {
-    final left = (x - _halfActorWidth).clamp(0.0, size.width);
-    final right = (x + _halfActorWidth).clamp(0.0, size.width);
-    var boundary = floorBoundaryY(x);
-    for (final sample in [left, right, cornerX]) {
-      if (sample < left || sample > right) continue;
-      final y = floorBoundaryY(sample);
-      if (y > boundary) boundary = y;
-    }
-    return boundary + actorHeight;
+    return floorBoundaryY(x) + AppSpacing.sm;
   }
 
   /// Maps [value] from the draggable range onto `0..1`.

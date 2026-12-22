@@ -33,9 +33,9 @@ void main() {
       'lamp',
     ]);
     expect(state.furnitureById('wardrobe')!.u, closeTo(0.80, 0.0001));
-    expect(state.furnitureById('wardrobe')!.v, closeTo(0.12, 0.0001));
-    expect(state.furnitureById('lamp')!.u, closeTo(0.52, 0.0001));
-    expect(state.furnitureById('lamp')!.v, closeTo(0.12, 0.0001));
+    expect(state.furnitureById('wardrobe')!.v, closeTo(0.08, 0.0001));
+    expect(state.furnitureById('lamp')!.u, closeTo(0.58, 0.0001));
+    expect(state.furnitureById('lamp')!.v, closeTo(0.08, 0.0001));
     expect(state.myHomeThemeId, MyHomeFurniture.warmWood);
   });
 
@@ -89,7 +89,7 @@ void main() {
     expect(state.furnitureById('wardrobe')!.placed, isTrue);
     expect(state.furnitureById('wardrobe')!.u, closeTo(0.80, 0.0001));
     expect(state.furnitureById('lamp')!.placed, isTrue);
-    expect(state.furnitureById('lamp')!.u, closeTo(0.52, 0.0001));
+    expect(state.furnitureById('lamp')!.u, closeTo(0.58, 0.0001));
   });
 
   test('saved wardrobe and lamp positions survive reload', () async {
