@@ -475,16 +475,16 @@ abstract final class AppSpacing {
   static const double plusHeightInHomeFactor = 60 / homeBodyDesignHeight;
 
   static const double memoryLeftFactor = 23 / designWidth;
-  static const double memoryTopFactor = 692 / designHeight;
+  static const double memoryTopFactor = 687 / designHeight;
   static const double memoryTopSafeFactor =
-      (692 - statusBarDesignHeight) / safeCanvasDesignHeight;
+      (687 - statusBarDesignHeight) / safeCanvasDesignHeight;
   static const double memoryWidthFactor = 268 / designWidth;
   static const double memoryHeightFactor = 64 / designHeight;
   static const double memoryHeightSafeFactor = 64 / safeCanvasDesignHeight;
 
-  /// Gap from tab-bar top up to the memory-card bottom (805 − 716 − 64).
+  /// Gap from tab-bar top up to the memory-card bottom (805 − 687 − 64).
   static const double memoryBottomFromTabFactor =
-      (805 - 716 - 64) / homeBodyDesignHeight;
+      (805 - 687 - 64) / homeBodyDesignHeight;
 
   /// Memory card height as a fraction of the home body (above tab bar).
   static const double memoryHeightInHomeFactor = 64 / homeBodyDesignHeight;
