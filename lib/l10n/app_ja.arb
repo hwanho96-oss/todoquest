@@ -217,8 +217,48 @@
   "myHomeWeaponShopMagicStaff": "魔法の杖",
   "myHomeWeaponShopHunterBow": "狩人の弓",
   "myHomeWeaponShopClose": "武器取引所を閉じる",
-  "myHomeWeaponShopOwnedEquipped": "Lv.1 · 装備中 / 強化 ↑",
-  "myHomeWeaponShopOwnedUpgrade": "Lv.1 · 強化 ↑",
+  "myHomeWeaponShopOwnedEquipped": "Lv.{level} · 装備中 / 強化 ↑",
+  "@myHomeWeaponShopOwnedEquipped": {
+    "placeholders": {
+      "level": {"type": "int"}
+    }
+  },
+  "myHomeWeaponShopOwnedUpgrade": "Lv.{level} · 強化 ↑",
+  "@myHomeWeaponShopOwnedUpgrade": {
+    "placeholders": {
+      "level": {"type": "int"}
+    }
+  },
+  "myHomeWeaponLevelUpTitle": "武器レベルアップ",
+  "myHomeWeaponLevelUpBack": "< 取引所へ",
+  "myHomeWeaponLevelUpAttack": "攻撃力",
+  "myHomeWeaponLevelUpBossDamage": "ボス追加ダメージ",
+  "myHomeWeaponLevelUpTodoBonus": "ToDo完了ボーナス",
+  "myHomeWeaponLevelUpRequiredCost": "必要コスト {cost} {currency}",
+  "@myHomeWeaponLevelUpRequiredCost": {
+    "placeholders": {
+      "cost": {"type": "int"},
+      "currency": {"type": "String"}
+    }
+  },
+  "myHomeWeaponLevelUpOwned": "所持 {gold} {currency}",
+  "@myHomeWeaponLevelUpOwned": {
+    "placeholders": {
+      "gold": {"type": "int"},
+      "currency": {"type": "String"}
+    }
+  },
+  "myHomeWeaponLevelUpAction": "レベルアップ | {cost}",
+  "@myHomeWeaponLevelUpAction": {
+    "placeholders": {
+      "cost": {"type": "int"}
+    }
+  },
+  "myHomeWeaponLevelUpMaxLevel": "最大レベル",
+  "myHomeWeaponLevelUpMax": "MAX",
+  "myHomeWeaponLevelUpEquip": "装備する",
+  "myHomeWeaponLevelUpCommon": "ノーマル",
+  "myHomeWeaponLevelUpRare": "レア",
   "myHomeWeaponShopLevel": "Lv.{level}",
   "@myHomeWeaponShopLevel": {
     "placeholders": {

@@ -693,10 +693,59 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myHomeWeaponShopClose => 'Close weapon shop';
 
   @override
-  String get myHomeWeaponShopOwnedEquipped => 'Lv.1 · Equipped / Upgrade ↑';
+  String myHomeWeaponShopOwnedEquipped(int level) {
+    return 'Lv.$level · Equipped / Upgrade ↑';
+  }
 
   @override
-  String get myHomeWeaponShopOwnedUpgrade => 'Lv.1 · Upgrade ↑';
+  String myHomeWeaponShopOwnedUpgrade(int level) {
+    return 'Lv.$level · Upgrade ↑';
+  }
+
+  @override
+  String get myHomeWeaponLevelUpTitle => 'Weapon Level Up';
+
+  @override
+  String get myHomeWeaponLevelUpBack => '< To Shop';
+
+  @override
+  String get myHomeWeaponLevelUpAttack => 'Attack';
+
+  @override
+  String get myHomeWeaponLevelUpBossDamage => 'Bonus Boss Damage';
+
+  @override
+  String get myHomeWeaponLevelUpTodoBonus => 'Todo Completion Bonus';
+
+  @override
+  String myHomeWeaponLevelUpRequiredCost(int cost, String currency) {
+    return 'Cost $cost $currency';
+  }
+
+  @override
+  String myHomeWeaponLevelUpOwned(int gold, String currency) {
+    return 'Owned $gold $currency';
+  }
+
+  @override
+  String myHomeWeaponLevelUpAction(int cost) {
+    return 'Level Up | $cost';
+  }
+
+  @override
+  String get myHomeWeaponLevelUpMaxLevel => 'Max Level';
+
+  @override
+  String get myHomeWeaponLevelUpMax => 'MAX';
+
+  @override
+  String get myHomeWeaponLevelUpEquip => 'Equip';
+
+  @override
+  String get myHomeWeaponLevelUpCommon => 'Common';
+
+  @override
+  String get myHomeWeaponLevelUpRare => 'Rare';
 
   @override
   String myHomeWeaponShopLevel(int level) {

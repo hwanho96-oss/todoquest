@@ -685,10 +685,59 @@ class AppLocalizationsZh extends AppLocalizations {
   String get myHomeWeaponShopClose => '关闭武器交易所';
 
   @override
-  String get myHomeWeaponShopOwnedEquipped => 'Lv.1 · 装备中 / 强化 ↑';
+  String myHomeWeaponShopOwnedEquipped(int level) {
+    return 'Lv.$level · 装备中 / 强化 ↑';
+  }
 
   @override
-  String get myHomeWeaponShopOwnedUpgrade => 'Lv.1 · 强化 ↑';
+  String myHomeWeaponShopOwnedUpgrade(int level) {
+    return 'Lv.$level · 强化 ↑';
+  }
+
+  @override
+  String get myHomeWeaponLevelUpTitle => '武器升级';
+
+  @override
+  String get myHomeWeaponLevelUpBack => '< 返回交易所';
+
+  @override
+  String get myHomeWeaponLevelUpAttack => '攻击力';
+
+  @override
+  String get myHomeWeaponLevelUpBossDamage => '首领额外伤害';
+
+  @override
+  String get myHomeWeaponLevelUpTodoBonus => '待办完成奖励';
+
+  @override
+  String myHomeWeaponLevelUpRequiredCost(int cost, String currency) {
+    return '所需费用 $cost $currency';
+  }
+
+  @override
+  String myHomeWeaponLevelUpOwned(int gold, String currency) {
+    return '持有 $gold $currency';
+  }
+
+  @override
+  String myHomeWeaponLevelUpAction(int cost) {
+    return '升级 | $cost';
+  }
+
+  @override
+  String get myHomeWeaponLevelUpMaxLevel => '已达最高等级';
+
+  @override
+  String get myHomeWeaponLevelUpMax => 'MAX';
+
+  @override
+  String get myHomeWeaponLevelUpEquip => '装备';
+
+  @override
+  String get myHomeWeaponLevelUpCommon => '普通';
+
+  @override
+  String get myHomeWeaponLevelUpRare => '稀有';
 
   @override
   String myHomeWeaponShopLevel(int level) {

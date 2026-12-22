@@ -313,6 +313,15 @@ abstract final class AppColors {
   /// Green button on owned weapon cards in the weapon shop.
   static const Color myHomeWeaponShopGreen = Color(0xFF3E9B57);
 
+  /// Circular spotlight behind the weapon on the weapon level-up view.
+  static const Color myHomeWeaponLevelUpSpotlight = Color(0x33FBE588);
+
+  /// Track of the attack progress bar on the weapon level-up view.
+  static const Color myHomeWeaponLevelUpBarTrack = Color(0xFF233035);
+
+  /// Disabled level-up button when light power is insufficient or level is max.
+  static const Color myHomeWeaponLevelUpDisabled = Color(0xFF53656B);
+
   /// Subtle shade over the warm wood right wall tile (black, alpha 0.09).
   static const Color myHomeWarmRightWallShade = Color(0x17000000);
 }

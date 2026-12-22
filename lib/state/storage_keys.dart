@@ -13,6 +13,9 @@ abstract final class StorageKeys {
   static const String shopOwned = 'shop_owned_v1';
   static const String shopEquipped = 'shop_equipped_v1';
 
+  /// Per-weapon upgrade levels, keyed by weapon catalog id.
+  static const String shopWeaponLevels = 'shop_weapon_levels_v1';
+
   /// Beach battle: wave index, current HP, boss purification count.
   static const String battleState = 'battle_state_v1';
 

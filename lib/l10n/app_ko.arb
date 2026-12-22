@@ -223,8 +223,48 @@
   "myHomeWeaponShopMagicStaff": "마법 지팡이",
   "myHomeWeaponShopHunterBow": "사냥꾼의 활",
   "myHomeWeaponShopClose": "무기 거래소 닫기",
-  "myHomeWeaponShopOwnedEquipped": "Lv.1 · 장착중 / 강화 ↑",
-  "myHomeWeaponShopOwnedUpgrade": "Lv.1 · 강화 ↑",
+  "myHomeWeaponShopOwnedEquipped": "Lv.{level} · 장착중 / 강화 ↑",
+  "@myHomeWeaponShopOwnedEquipped": {
+    "placeholders": {
+      "level": {"type": "int"}
+    }
+  },
+  "myHomeWeaponShopOwnedUpgrade": "Lv.{level} · 강화 ↑",
+  "@myHomeWeaponShopOwnedUpgrade": {
+    "placeholders": {
+      "level": {"type": "int"}
+    }
+  },
+  "myHomeWeaponLevelUpTitle": "무기 레벨업",
+  "myHomeWeaponLevelUpBack": "< 거래소로",
+  "myHomeWeaponLevelUpAttack": "공격력",
+  "myHomeWeaponLevelUpBossDamage": "보스 추가 피해",
+  "myHomeWeaponLevelUpTodoBonus": "투두 완료 보너스",
+  "myHomeWeaponLevelUpRequiredCost": "필요 비용 {cost} {currency}",
+  "@myHomeWeaponLevelUpRequiredCost": {
+    "placeholders": {
+      "cost": {"type": "int"},
+      "currency": {"type": "String"}
+    }
+  },
+  "myHomeWeaponLevelUpOwned": "보유 {gold} {currency}",
+  "@myHomeWeaponLevelUpOwned": {
+    "placeholders": {
+      "gold": {"type": "int"},
+      "currency": {"type": "String"}
+    }
+  },
+  "myHomeWeaponLevelUpAction": "레벨업 하기 | {cost}",
+  "@myHomeWeaponLevelUpAction": {
+    "placeholders": {
+      "cost": {"type": "int"}
+    }
+  },
+  "myHomeWeaponLevelUpMaxLevel": "최대 레벨",
+  "myHomeWeaponLevelUpMax": "MAX",
+  "myHomeWeaponLevelUpEquip": "장착하기",
+  "myHomeWeaponLevelUpCommon": "일반",
+  "myHomeWeaponLevelUpRare": "희귀",
   "myHomeWeaponShopLevel": "Lv.{level}",
   "@myHomeWeaponShopLevel": {
     "placeholders": {

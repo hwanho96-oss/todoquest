@@ -21,7 +21,11 @@ class WeaponShopCard extends StatelessWidget {
     this.sale = false,
     this.lockedLevel,
     this.stars = 0,
+    this.level = 1,
   });
+
+  /// Upgrade level shown on an owned weapon card.
+  final int level;
 
   final String name;
   final String? assetPath;
@@ -169,8 +173,8 @@ class WeaponShopCard extends StatelessWidget {
   Widget _bottom(AppLocalizations l10n) {
     if (owned) {
       final label = equipped
-          ? l10n.myHomeWeaponShopOwnedEquipped
-          : l10n.myHomeWeaponShopOwnedUpgrade;
+          ? l10n.myHomeWeaponShopOwnedEquipped(level)
+          : l10n.myHomeWeaponShopOwnedUpgrade(level);
       return WeaponShopBadge(
         label: label,
         color: AppColors.myHomeWeaponShopGreen,

@@ -233,6 +233,44 @@ void main() {
     await pumpFrames(tester);
     expect(find.text('Weapon Shop'), findsNothing);
   });
+  testWidgets('owned weapon opens level-up view, upgrades, and returns', (
+    tester,
+  ) async {
+    final state = await pumpShopApp(
+      tester,
+      beforePump: (state) async {
+        await state.awardGold(200);
+        await state.buyItem('weapon_wood_sword');
+      },
+    );
+    await tester.tap(find.byTooltip('My Home'));
+    await pumpFrames(tester);
+    await tapWeaponRack(tester);
+    final before = state.gold;
+    await tester.tap(
+      find.byKey(const ValueKey('weapon_shop_weapon_wood_sword')),
+    );
+    await pumpFrames(tester);
+    expect(find.text('Item details'), findsNothing);
+    expect(
+      find.byKey(const ValueKey('my_home_weapon_levelup')),
+      findsOneWidget,
+    );
+    expect(find.text('Weapon Level Up'), findsOneWidget);
+    expect(find.text('Lv.1'), findsOneWidget);
+    await tester.tap(
+      find.byKey(const ValueKey('my_home_weapon_levelup_button')),
+    );
+    await pumpFrames(tester);
+    expect(state.weaponLevel('weapon_wood_sword'), 2);
+    expect(state.gold, before - 40);
+    expect(find.text('Lv.2'), findsWidgets);
+    await tester.tap(find.byKey(const ValueKey('my_home_weapon_levelup_back')));
+    await pumpFrames(tester);
+    expect(find.text('Weapon Level Up'), findsNothing);
+    expect(find.text("Today's Deals"), findsOneWidget);
+    expect(find.text('Lv.2 · Upgrade ↑'), findsOneWidget);
+  });
   testWidgets('buying and equipping a sword does not throw', (tester) async {
     await pumpShopApp(tester, beforePump: (state) => state.awardGold(200));
     await openWardrobe(tester);

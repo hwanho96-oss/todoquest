@@ -43,8 +43,24 @@ mixin BattleStore on ChangeNotifier {
 
   String get _selectedIsland => ArtAssets.normalizeIslandId(islandId);
 
+  /// Attack of the equipped weapon, or [AppRules.battleDamagePerTask] if none.
+  int get equippedWeaponAttack;
+
+  /// Extra boss damage percent of the equipped weapon.
+  int get equippedWeaponBossBonusPercent;
+
   /// Damage dealt by one first completion. Weapon and pet bonuses join here.
-  int get heroAttackPower => AppRules.battleDamagePerTask;
+  ///
+  /// On the boss episode of the selected island, the equipped weapon's boss
+  /// bonus damage percent is applied.
+  int get heroAttackPower {
+    final attack = equippedWeaponAttack;
+    if (equippedWeaponBossBonusPercent <= 0 ||
+        !_island(_selectedIsland).isBoss) {
+      return attack;
+    }
+    return (attack * (100 + equippedWeaponBossBonusPercent) / 100).round();
+  }
 
   /// Current episode index of [islandId], from 0 to 4. Defaults to 0.
   int islandEpisode(String islandId) => _island(islandId).episode;

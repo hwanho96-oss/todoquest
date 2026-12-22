@@ -217,8 +217,48 @@
   "myHomeWeaponShopMagicStaff": "魔法法杖",
   "myHomeWeaponShopHunterBow": "猎人的弓",
   "myHomeWeaponShopClose": "关闭武器交易所",
-  "myHomeWeaponShopOwnedEquipped": "Lv.1 · 装备中 / 强化 ↑",
-  "myHomeWeaponShopOwnedUpgrade": "Lv.1 · 强化 ↑",
+  "myHomeWeaponShopOwnedEquipped": "Lv.{level} · 装备中 / 强化 ↑",
+  "@myHomeWeaponShopOwnedEquipped": {
+    "placeholders": {
+      "level": {"type": "int"}
+    }
+  },
+  "myHomeWeaponShopOwnedUpgrade": "Lv.{level} · 强化 ↑",
+  "@myHomeWeaponShopOwnedUpgrade": {
+    "placeholders": {
+      "level": {"type": "int"}
+    }
+  },
+  "myHomeWeaponLevelUpTitle": "武器升级",
+  "myHomeWeaponLevelUpBack": "< 返回交易所",
+  "myHomeWeaponLevelUpAttack": "攻击力",
+  "myHomeWeaponLevelUpBossDamage": "首领额外伤害",
+  "myHomeWeaponLevelUpTodoBonus": "待办完成奖励",
+  "myHomeWeaponLevelUpRequiredCost": "所需费用 {cost} {currency}",
+  "@myHomeWeaponLevelUpRequiredCost": {
+    "placeholders": {
+      "cost": {"type": "int"},
+      "currency": {"type": "String"}
+    }
+  },
+  "myHomeWeaponLevelUpOwned": "持有 {gold} {currency}",
+  "@myHomeWeaponLevelUpOwned": {
+    "placeholders": {
+      "gold": {"type": "int"},
+      "currency": {"type": "String"}
+    }
+  },
+  "myHomeWeaponLevelUpAction": "升级 | {cost}",
+  "@myHomeWeaponLevelUpAction": {
+    "placeholders": {
+      "cost": {"type": "int"}
+    }
+  },
+  "myHomeWeaponLevelUpMaxLevel": "已达最高等级",
+  "myHomeWeaponLevelUpMax": "MAX",
+  "myHomeWeaponLevelUpEquip": "装备",
+  "myHomeWeaponLevelUpCommon": "普通",
+  "myHomeWeaponLevelUpRare": "稀有",
   "myHomeWeaponShopLevel": "Lv.{level}",
   "@myHomeWeaponShopLevel": {
     "placeholders": {

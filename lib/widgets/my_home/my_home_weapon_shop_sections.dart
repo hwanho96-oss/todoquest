@@ -93,11 +93,15 @@ class WeaponShopBody extends StatelessWidget {
     required this.filter,
     required this.mode,
     required this.countdown,
+    required this.onLevelUp,
   });
 
   final WeaponShopFilter filter;
   final WeaponShopMode mode;
   final String countdown;
+
+  /// Opens the level-up screen for an owned weapon.
+  final ValueChanged<String> onLevelUp;
 
   @override
   Widget build(BuildContext context) {
@@ -183,8 +187,11 @@ class WeaponShopBody extends StatelessWidget {
       price: item.price,
       owned: state.isOwned(item.id),
       equipped: state.equippedId(item.category) == item.id,
+      level: state.weaponLevel(item.id),
       sale: !state.isOwned(item.id) && item.id == weaponShopSaleId,
-      onTap: () => showShopItemDetail(context, item),
+      onTap: () => state.isOwned(item.id)
+          ? onLevelUp(item.id)
+          : showShopItemDetail(context, item),
     );
   }
 

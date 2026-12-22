@@ -688,10 +688,59 @@ class AppLocalizationsKo extends AppLocalizations {
   String get myHomeWeaponShopClose => '무기 거래소 닫기';
 
   @override
-  String get myHomeWeaponShopOwnedEquipped => 'Lv.1 · 장착중 / 강화 ↑';
+  String myHomeWeaponShopOwnedEquipped(int level) {
+    return 'Lv.$level · 장착중 / 강화 ↑';
+  }
 
   @override
-  String get myHomeWeaponShopOwnedUpgrade => 'Lv.1 · 강화 ↑';
+  String myHomeWeaponShopOwnedUpgrade(int level) {
+    return 'Lv.$level · 강화 ↑';
+  }
+
+  @override
+  String get myHomeWeaponLevelUpTitle => '무기 레벨업';
+
+  @override
+  String get myHomeWeaponLevelUpBack => '< 거래소로';
+
+  @override
+  String get myHomeWeaponLevelUpAttack => '공격력';
+
+  @override
+  String get myHomeWeaponLevelUpBossDamage => '보스 추가 피해';
+
+  @override
+  String get myHomeWeaponLevelUpTodoBonus => '투두 완료 보너스';
+
+  @override
+  String myHomeWeaponLevelUpRequiredCost(int cost, String currency) {
+    return '필요 비용 $cost $currency';
+  }
+
+  @override
+  String myHomeWeaponLevelUpOwned(int gold, String currency) {
+    return '보유 $gold $currency';
+  }
+
+  @override
+  String myHomeWeaponLevelUpAction(int cost) {
+    return '레벨업 하기 | $cost';
+  }
+
+  @override
+  String get myHomeWeaponLevelUpMaxLevel => '최대 레벨';
+
+  @override
+  String get myHomeWeaponLevelUpMax => 'MAX';
+
+  @override
+  String get myHomeWeaponLevelUpEquip => '장착하기';
+
+  @override
+  String get myHomeWeaponLevelUpCommon => '일반';
+
+  @override
+  String get myHomeWeaponLevelUpRare => '희귀';
 
   @override
   String myHomeWeaponShopLevel(int level) {

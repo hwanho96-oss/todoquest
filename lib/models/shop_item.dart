@@ -39,3 +39,6 @@ class ShopItem {
 
 /// Result of [ShopStore.buyItem].
 enum ShopBuyResult { success, alreadyOwned, notEnoughLight }
+
+/// Result of [ShopStore.upgradeWeapon].
+enum WeaponUpgradeResult { success, notEnoughLight, maxLevel, notOwned }

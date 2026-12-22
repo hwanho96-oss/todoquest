@@ -703,8 +703,48 @@
   "myHomeWeaponShopMagicStaff": "Magic Staff",
   "myHomeWeaponShopHunterBow": "Hunter's Bow",
   "myHomeWeaponShopClose": "Close weapon shop",
-  "myHomeWeaponShopOwnedEquipped": "Lv.1 · Equipped / Upgrade ↑",
-  "myHomeWeaponShopOwnedUpgrade": "Lv.1 · Upgrade ↑",
+  "myHomeWeaponShopOwnedEquipped": "Lv.{level} · Equipped / Upgrade ↑",
+  "@myHomeWeaponShopOwnedEquipped": {
+    "placeholders": {
+      "level": {"type": "int"}
+    }
+  },
+  "myHomeWeaponShopOwnedUpgrade": "Lv.{level} · Upgrade ↑",
+  "@myHomeWeaponShopOwnedUpgrade": {
+    "placeholders": {
+      "level": {"type": "int"}
+    }
+  },
+  "myHomeWeaponLevelUpTitle": "Weapon Level Up",
+  "myHomeWeaponLevelUpBack": "< To Shop",
+  "myHomeWeaponLevelUpAttack": "Attack",
+  "myHomeWeaponLevelUpBossDamage": "Bonus Boss Damage",
+  "myHomeWeaponLevelUpTodoBonus": "Todo Completion Bonus",
+  "myHomeWeaponLevelUpRequiredCost": "Cost {cost} {currency}",
+  "@myHomeWeaponLevelUpRequiredCost": {
+    "placeholders": {
+      "cost": {"type": "int"},
+      "currency": {"type": "String"}
+    }
+  },
+  "myHomeWeaponLevelUpOwned": "Owned {gold} {currency}",
+  "@myHomeWeaponLevelUpOwned": {
+    "placeholders": {
+      "gold": {"type": "int"},
+      "currency": {"type": "String"}
+    }
+  },
+  "myHomeWeaponLevelUpAction": "Level Up | {cost}",
+  "@myHomeWeaponLevelUpAction": {
+    "placeholders": {
+      "cost": {"type": "int"}
+    }
+  },
+  "myHomeWeaponLevelUpMaxLevel": "Max Level",
+  "myHomeWeaponLevelUpMax": "MAX",
+  "myHomeWeaponLevelUpEquip": "Equip",
+  "myHomeWeaponLevelUpCommon": "Common",
+  "myHomeWeaponLevelUpRare": "Rare",
   "myHomeWeaponShopLevel": "Lv.{level}",
   "@myHomeWeaponShopLevel": {
     "placeholders": {

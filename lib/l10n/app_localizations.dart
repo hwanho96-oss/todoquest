@@ -1407,14 +1407,92 @@ abstract class AppLocalizations {
   /// No description provided for @myHomeWeaponShopOwnedEquipped.
   ///
   /// In en, this message translates to:
-  /// **'Lv.1 · Equipped / Upgrade ↑'**
-  String get myHomeWeaponShopOwnedEquipped;
+  /// **'Lv.{level} · Equipped / Upgrade ↑'**
+  String myHomeWeaponShopOwnedEquipped(int level);
 
   /// No description provided for @myHomeWeaponShopOwnedUpgrade.
   ///
   /// In en, this message translates to:
-  /// **'Lv.1 · Upgrade ↑'**
-  String get myHomeWeaponShopOwnedUpgrade;
+  /// **'Lv.{level} · Upgrade ↑'**
+  String myHomeWeaponShopOwnedUpgrade(int level);
+
+  /// No description provided for @myHomeWeaponLevelUpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weapon Level Up'**
+  String get myHomeWeaponLevelUpTitle;
+
+  /// No description provided for @myHomeWeaponLevelUpBack.
+  ///
+  /// In en, this message translates to:
+  /// **'< To Shop'**
+  String get myHomeWeaponLevelUpBack;
+
+  /// No description provided for @myHomeWeaponLevelUpAttack.
+  ///
+  /// In en, this message translates to:
+  /// **'Attack'**
+  String get myHomeWeaponLevelUpAttack;
+
+  /// No description provided for @myHomeWeaponLevelUpBossDamage.
+  ///
+  /// In en, this message translates to:
+  /// **'Bonus Boss Damage'**
+  String get myHomeWeaponLevelUpBossDamage;
+
+  /// No description provided for @myHomeWeaponLevelUpTodoBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Todo Completion Bonus'**
+  String get myHomeWeaponLevelUpTodoBonus;
+
+  /// No description provided for @myHomeWeaponLevelUpRequiredCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost {cost} {currency}'**
+  String myHomeWeaponLevelUpRequiredCost(int cost, String currency);
+
+  /// No description provided for @myHomeWeaponLevelUpOwned.
+  ///
+  /// In en, this message translates to:
+  /// **'Owned {gold} {currency}'**
+  String myHomeWeaponLevelUpOwned(int gold, String currency);
+
+  /// No description provided for @myHomeWeaponLevelUpAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Level Up | {cost}'**
+  String myHomeWeaponLevelUpAction(int cost);
+
+  /// No description provided for @myHomeWeaponLevelUpMaxLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Max Level'**
+  String get myHomeWeaponLevelUpMaxLevel;
+
+  /// No description provided for @myHomeWeaponLevelUpMax.
+  ///
+  /// In en, this message translates to:
+  /// **'MAX'**
+  String get myHomeWeaponLevelUpMax;
+
+  /// No description provided for @myHomeWeaponLevelUpEquip.
+  ///
+  /// In en, this message translates to:
+  /// **'Equip'**
+  String get myHomeWeaponLevelUpEquip;
+
+  /// No description provided for @myHomeWeaponLevelUpCommon.
+  ///
+  /// In en, this message translates to:
+  /// **'Common'**
+  String get myHomeWeaponLevelUpCommon;
+
+  /// No description provided for @myHomeWeaponLevelUpRare.
+  ///
+  /// In en, this message translates to:
+  /// **'Rare'**
+  String get myHomeWeaponLevelUpRare;
 
   /// No description provided for @myHomeWeaponShopLevel.
   ///

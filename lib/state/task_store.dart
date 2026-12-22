@@ -29,6 +29,9 @@ mixin TaskStore on ChangeNotifier {
   @protected
   Future<void> awardGold(int amount);
 
+  /// Extra light power added to a first-time todo completion reward.
+  int get taskCompletionLightBonus => 0;
+
   /// True when premium lifts the free-plan task count limit.
   bool get isPremium;
 
@@ -207,7 +210,7 @@ mixin TaskStore on ChangeNotifier {
     if (!task.goldAwarded) {
       _battleAttackTick++;
       task.goldAwarded = true;
-      await awardGold(task.goldReward);
+      await awardGold(task.goldReward + taskCompletionLightBonus);
     }
     if (!_firstTaskCompleted) {
       _firstTaskCompleted = true;

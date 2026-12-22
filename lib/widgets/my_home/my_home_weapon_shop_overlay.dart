@@ -3,10 +3,13 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../models/shop_item.dart';
 import '../../state/app_state.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_durations.dart';
 import '../../theme/app_spacing.dart';
+import '../../state/shop_catalog.dart';
+import 'my_home_weapon_levelup_view.dart';
 import 'my_home_weapon_shop_controls.dart';
 import 'my_home_weapon_shop_header.dart';
 import 'my_home_weapon_shop_sections.dart';
@@ -29,6 +32,14 @@ class WeaponShopOverlay extends StatefulWidget {
 class _WeaponShopOverlayState extends State<WeaponShopOverlay> {
   WeaponShopFilter _filter = WeaponShopFilter.all;
   WeaponShopMode _mode = WeaponShopMode.shop;
+  String? _levelUpId;
+
+  @override
+  void didUpdateWidget(WeaponShopOverlay oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!widget.open) _levelUpId = null;
+  }
+
   Timer? _timer;
   Duration _remaining = Duration.zero;
 
@@ -51,6 +62,11 @@ class _WeaponShopOverlayState extends State<WeaponShopOverlay> {
     final now = DateTime.now();
     final midnight = DateTime(now.year, now.month, now.day + 1);
     return midnight.difference(now);
+  }
+
+  ShopItem? get _levelUpItem {
+    final id = _levelUpId;
+    return id == null ? null : ShopCatalog.byId(id);
   }
 
   String get _countdown {
@@ -110,26 +126,38 @@ class _WeaponShopOverlayState extends State<WeaponShopOverlay> {
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                                   WeaponShopAwning(onClose: widget.onClose),
-                                  WeaponShopTabs(
-                                    selected: _filter,
-                                    onChanged: (filter) =>
-                                        setState(() => _filter = filter),
-                                  ),
-                                  WeaponShopModeToggle(
-                                    selected: _mode,
-                                    onChanged: (mode) =>
-                                        setState(() => _mode = mode),
-                                  ),
+                                  if (_levelUpItem == null) ...[
+                                    WeaponShopTabs(
+                                      selected: _filter,
+                                      onChanged: (filter) =>
+                                          setState(() => _filter = filter),
+                                    ),
+                                    WeaponShopModeToggle(
+                                      selected: _mode,
+                                      onChanged: (mode) =>
+                                          setState(() => _mode = mode),
+                                    ),
+                                  ],
                                   Flexible(
                                     child: SingleChildScrollView(
                                       padding: const EdgeInsets.all(
                                         AppSpacing.md,
                                       ),
-                                      child: WeaponShopBody(
-                                        filter: _filter,
-                                        mode: _mode,
-                                        countdown: _countdown,
-                                      ),
+                                      child: _levelUpItem != null
+                                          ? WeaponLevelUpView(
+                                              item: _levelUpItem!,
+                                              onBack: () => setState(
+                                                () => _levelUpId = null,
+                                              ),
+                                            )
+                                          : WeaponShopBody(
+                                              filter: _filter,
+                                              mode: _mode,
+                                              countdown: _countdown,
+                                              onLevelUp: (id) => setState(
+                                                () => _levelUpId = id,
+                                              ),
+                                            ),
                                     ),
                                   ),
                                 ],

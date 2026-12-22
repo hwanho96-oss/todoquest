@@ -1426,4 +1426,16 @@ abstract final class AppSpacing {
 
   /// Opacity of the icon on a locked weapon card.
   static const double myHomeWeaponShopLockedOpacity = 0.35;
+
+  /// Diameter of the circular spotlight behind the weapon on the level-up view.
+  static const double myHomeWeaponLevelUpSpotlightSize = 112;
+
+  /// Size of the enlarged weapon icon on the level-up view.
+  static const double myHomeWeaponLevelUpIconSize = 72;
+
+  /// Height of the attack progress bar on the weapon level-up view.
+  static const double myHomeWeaponLevelUpBarHeight = 8;
+
+  /// Height of the main level-up button.
+  static const double myHomeWeaponLevelUpButtonHeight = 48;
 }

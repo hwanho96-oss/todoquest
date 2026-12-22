@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../core/app_rules.dart';
 import '../models/shop_category.dart';
 import '../models/shop_item.dart';
 import 'shop_catalog.dart';
@@ -23,6 +24,90 @@ mixin ShopStore on ChangeNotifier {
 
   final Set<String> _ownedIds = <String>{};
   final Map<ShopCategory, String> _equippedIds = <ShopCategory, String>{};
+  final Map<String, int> _weaponLevels = <String, int>{};
+
+  /// Highest level a weapon can reach.
+  static const int maxWeaponLevel = 10;
+
+  /// Upgrade level of each weapon that has been upgraded. Missing ids are 1.
+  Map<String, int> get weaponLevels => Map.unmodifiable(_weaponLevels);
+
+  /// Upgrade level of weapon [id], from 1 to [maxWeaponLevel].
+  int weaponLevel(String id) =>
+      (_weaponLevels[id] ?? 1).clamp(1, maxWeaponLevel);
+
+  /// Base attack of weapon [id] at level 1.
+  static int weaponBaseAttack(String id) => switch (id) {
+    'weapon_bow' || 'weapon_staff' => 15,
+    'weapon_knight_sword' => 18,
+    _ => 12,
+  };
+
+  /// Light power needed to raise weapon [id] from level 1.
+  static int weaponBaseUpgradeCost(String id) => switch (id) {
+    'weapon_bow' || 'weapon_staff' => 80,
+    'weapon_knight_sword' => 120,
+    _ => 40,
+  };
+
+  /// Whether weapon [id] is shown with the rare badge.
+  static bool weaponIsRare(String id) =>
+      id == 'weapon_bow' || id == 'weapon_staff' || id == 'weapon_knight_sword';
+
+  /// Attack of weapon [id] at [level]: base attack + (level - 1) * 8.
+  static int weaponAttackAt(String id, int level) =>
+      weaponBaseAttack(id) + (level - 1) * 8;
+
+  /// Boss bonus damage percent of a weapon at [level]: level * 5.
+  static int weaponBossBonusPercentAt(int level) => level * 5;
+
+  /// Extra light power from a todo completion at [level]: level * 2.
+  static int weaponTodoBonusAt(int level) => level * 2;
+
+  /// Light power needed to raise weapon [id] from [level] to the next level.
+  static int weaponUpgradeCost(String id, int level) =>
+      weaponBaseUpgradeCost(id) * level;
+
+  /// Attack of the currently equipped weapon, including its level.
+  int get equippedWeaponAttack {
+    final id = equippedId(ShopCategory.weapon);
+    if (id == null) return AppRules.battleDamagePerTask;
+    return weaponAttackAt(id, weaponLevel(id));
+  }
+
+  /// Boss bonus damage percent of the equipped weapon; 0 when none is equipped.
+  int get equippedWeaponBossBonusPercent {
+    final id = equippedId(ShopCategory.weapon);
+    if (id == null) return 0;
+    return weaponBossBonusPercentAt(weaponLevel(id));
+  }
+
+  /// Extra light power granted by the equipped weapon on a todo completion.
+  int get taskCompletionLightBonus {
+    final id = equippedId(ShopCategory.weapon);
+    if (id == null) return 0;
+    return weaponTodoBonusAt(weaponLevel(id));
+  }
+
+  /// Raises owned weapon [id] by one level and spends its upgrade cost.
+  Future<WeaponUpgradeResult> upgradeWeapon(String id) async {
+    final item = ShopCatalog.byId(id);
+    if (item == null ||
+        item.category != ShopCategory.weapon ||
+        !_ownedIds.contains(id)) {
+      return WeaponUpgradeResult.notOwned;
+    }
+    final level = weaponLevel(id);
+    if (level >= maxWeaponLevel) return WeaponUpgradeResult.maxLevel;
+    final cost = weaponUpgradeCost(id, level);
+    if (gold < cost) return WeaponUpgradeResult.notEnoughLight;
+
+    await spendGold(cost);
+    _weaponLevels[id] = level + 1;
+    notifyListeners();
+    await _saveShop();
+    return WeaponUpgradeResult.success;
+  }
 
   /// Whether the player owns catalog item [id].
   bool isOwned(String id) => _ownedIds.contains(id);
@@ -79,6 +164,12 @@ mixin ShopStore on ChangeNotifier {
     _equippedIds
       ..clear()
       ..addAll(_decodeEquipped(readString(prefs, StorageKeys.shopEquipped)));
+
+    _weaponLevels
+      ..clear()
+      ..addAll(
+        _decodeWeaponLevels(readString(prefs, StorageKeys.shopWeaponLevels)),
+      );
   }
 
   Future<void> _saveShop() async {
@@ -94,6 +185,29 @@ mixin ShopStore on ChangeNotifier {
         for (final entry in _equippedIds.entries) entry.key.name: entry.value,
       }),
     );
+    await prefs.setString(
+      StorageKeys.shopWeaponLevels,
+      jsonEncode(_weaponLevels),
+    );
+  }
+
+  Map<String, int> _decodeWeaponLevels(String? raw) {
+    if (raw == null || raw.isEmpty) return {};
+    try {
+      final map = jsonDecode(raw) as Map<String, dynamic>;
+      final result = <String, int>{};
+      for (final entry in map.entries) {
+        final item = ShopCatalog.byId(entry.key);
+        final level = entry.value;
+        if (item == null || item.category != ShopCategory.weapon) continue;
+        if (level is! int) continue;
+        result[entry.key] = level.clamp(1, maxWeaponLevel);
+      }
+      return result;
+    } catch (e) {
+      debugPrint('Ignoring broken ${StorageKeys.shopWeaponLevels}: $e');
+      return {};
+    }
   }
 
   Set<String> _decodeOwned(String? raw) {
