@@ -124,7 +124,6 @@ class _CreateScreenState extends State<CreateScreen> {
     } else {
       context.go('/home');
     }
-    state.requestTaskOverview();
   }
 
   static String _formatDate(DateTime date) {

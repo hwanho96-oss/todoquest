@@ -32,31 +32,24 @@ Future<void> _createTask(WidgetTester tester, String title) async {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('create from home opens overview, auto-closes after 3s', (
-    tester,
-  ) async {
+  testWidgets('create from home does not open overview', (tester) async {
     final state = await _pumpApp(tester);
     expect(state.taskOverviewTick, 0);
 
     await _createTask(tester, 'Overview task');
     await pumpFrames(tester, duration: const Duration(milliseconds: 500));
-    expect(state.taskOverviewTick, 1);
+    expect(state.taskOverviewTick, 0);
     expect(find.text('New task'), findsNothing);
 
-    // Fully open after the 2s expand.
     await pumpFrames(tester, duration: const Duration(milliseconds: 2200));
-    expect(state.homeTasksExpanded, isTrue);
-    expect(find.text('Overview task'), findsWidgets);
-
-    // Still open just before the 3s wait ends.
-    await pumpFrames(tester, duration: const Duration(milliseconds: 2500));
-    expect(state.homeTasksExpanded, isTrue);
-
-    await pumpFrames(tester, duration: const Duration(milliseconds: 1500));
     expect(state.homeTasksExpanded, isFalse);
+
+    await pumpFrames(tester, duration: const Duration(milliseconds: 4000));
+    expect(state.homeTasksExpanded, isFalse);
+    expect(state.taskOverviewTick, 0);
   });
 
-  testWidgets('create from another tab goes home and opens overview', (
+  testWidgets('create from another tab goes home without opening overview', (
     tester,
   ) async {
     final state = await _pumpApp(tester);
@@ -74,10 +67,26 @@ void main() {
 
     expect(find.text('New task'), findsNothing);
     expect(find.byTooltip('Create quest'), findsOneWidget);
-    expect(state.homeTasksExpanded, isTrue);
-    expect(find.text('From stats'), findsWidgets);
+    expect(state.taskOverviewTick, 0);
+    expect(state.homeTasksExpanded, isFalse);
 
     await pumpFrames(tester, duration: const Duration(seconds: 5));
+    expect(state.homeTasksExpanded, isFalse);
+  });
+
+  testWidgets('manual request opens overview and auto-closes after 3s', (
+    tester,
+  ) async {
+    final state = await _pumpApp(tester);
+    state.requestTaskOverview();
+    await pumpFrames(tester, duration: const Duration(milliseconds: 2700));
+    expect(state.taskOverviewTick, 1);
+    expect(state.homeTasksExpanded, isTrue);
+
+    await pumpFrames(tester, duration: const Duration(milliseconds: 2500));
+    expect(state.homeTasksExpanded, isTrue);
+
+    await pumpFrames(tester, duration: const Duration(milliseconds: 1500));
     expect(state.homeTasksExpanded, isFalse);
   });
 
@@ -85,7 +94,7 @@ void main() {
     tester,
   ) async {
     final state = await _pumpApp(tester);
-    await _createTask(tester, 'Cancel me');
+    state.requestTaskOverview();
     await pumpFrames(tester, duration: const Duration(milliseconds: 2500));
     expect(state.homeTasksExpanded, isTrue);
 

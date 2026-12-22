@@ -262,9 +262,9 @@ abstract final class AppSpacing {
   /// Island stage edge on screen: [islandFramePx] × [islandPixelScale].
   static const double islandStageSize = islandFramePx * islandPixelScale * 1.0;
 
-  /// Stage top in design y (402×874 frame, status bar included) = 332.
+  /// Stage top in design y (402×874 frame, status bar included) = 308.
   static const double islandStageTopSafeFactor =
-      (332 - statusBarDesignHeight) / safeCanvasDesignHeight;
+      (332 - 24 - statusBarDesignHeight) / safeCanvasDesignHeight;
 
   /// Side gap of the select-mode chevron row (design 13px).
   static const double islandChevronEdgeFactor = 13 / designWidth;
@@ -482,9 +482,9 @@ abstract final class AppSpacing {
   static const double memoryHeightFactor = 64 / designHeight;
   static const double memoryHeightSafeFactor = 64 / safeCanvasDesignHeight;
 
-  /// Gap from tab-bar top up to the memory-card bottom (805−756).
+  /// Gap from tab-bar top up to the memory-card bottom (805 − 716 − 64).
   static const double memoryBottomFromTabFactor =
-      (805 - 692 - 64) / homeBodyDesignHeight;
+      (805 - 716 - 64) / homeBodyDesignHeight;
 
   /// Memory card height as a fraction of the home body (above tab bar).
   static const double memoryHeightInHomeFactor = 64 / homeBodyDesignHeight;
