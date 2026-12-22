@@ -18,6 +18,8 @@ class MyHomeFurniture {
   static const String sofaId = 'sofa';
   static const String tvId = 'tv';
   static const String plantId = 'plant';
+  static const String wardrobeId = 'wardrobe';
+  static const String lampId = 'lamp';
 
   /// Room background themes offered in the background tab.
   static const String warmWood = 'warm_wood';
@@ -37,12 +39,14 @@ class MyHomeFurniture {
     return value.clamp(minCoord, maxCoord).toDouble();
   }
 
-  /// First-launch catalog: chair and sofa start placed.
+  /// First-launch catalog: chair, sofa, wardrobe, and lamp start placed.
   static List<MyHomeFurniture> defaultCatalog() => const [
     MyHomeFurniture(id: chairId, name: '의자', placed: true, u: 0.68, v: 0.30),
     MyHomeFurniture(id: sofaId, name: '소파', placed: true, u: 0.30, v: 0.62),
     MyHomeFurniture(id: tvId, name: 'TV', placed: false, u: 0.24, v: 0.28),
     MyHomeFurniture(id: plantId, name: '화분', placed: false, u: 0.72, v: 0.70),
+    MyHomeFurniture(id: wardrobeId, name: '옷장', placed: true, u: 0.80, v: 0.12),
+    MyHomeFurniture(id: lampId, name: '스탠드 조명', placed: true, u: 0.52, v: 0.12),
   ];
 
   MyHomeFurniture copyWith({bool? placed, double? u, double? v}) {

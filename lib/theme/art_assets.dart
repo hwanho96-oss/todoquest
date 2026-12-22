@@ -73,6 +73,10 @@ abstract final class ArtAssets {
   static const String myHomeWardrobeClosed =
       'assets/my_home/wardrobe_closed_96x96.png';
 
+  /// My Home wardrobe door animation sheet (864×96, 9 frames of 96×96).
+  static const String myHomeWardrobeSheet =
+      'assets/my_home/wardrobe_open_9f_sheet.png';
+
   /// My Home wooden wardrobe with open doors (96×96).
   static const String myHomeWardrobeOpen =
       'assets/my_home/wardrobe_open_96x96.png';

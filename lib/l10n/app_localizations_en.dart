@@ -562,6 +562,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myHomeFurniturePlant => 'Plant';
 
   @override
+  String get myHomeFurnitureWardrobe => 'Wardrobe';
+
+  @override
+  String get myHomeFurnitureLamp => 'Floor Lamp';
+
+  @override
   String get myHomeThemeWarmWood => 'Warm Wood';
 
   @override

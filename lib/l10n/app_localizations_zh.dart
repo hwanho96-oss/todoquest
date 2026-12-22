@@ -554,6 +554,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get myHomeFurniturePlant => '盆栽';
 
   @override
+  String get myHomeFurnitureWardrobe => '衣柜';
+
+  @override
+  String get myHomeFurnitureLamp => '落地灯';
+
+  @override
   String get myHomeThemeWarmWood => '温暖木色';
 
   @override

@@ -11,6 +11,7 @@ import '../../theme/app_text_styles.dart';
 import '../shop/shop_category_tabs.dart';
 import '../shop/shop_item_area.dart';
 import 'my_home_furniture_painter.dart';
+import 'my_home_furniture_sprite.dart';
 import 'my_home_names.dart';
 import 'my_home_room_geometry.dart';
 
@@ -38,13 +39,20 @@ class MyHomeFurniturePage extends StatelessWidget {
             child: Row(
               children: [
                 Expanded(
-                  child: CustomPaint(
-                    painter: MyHomeFurniturePainter(
-                      id: item.id,
-                      dragging: false,
-                    ),
-                    child: const SizedBox.expand(),
-                  ),
+                  child: MyHomeFurnitureSprite.supports(item.id)
+                      ? MyHomeFurnitureSprite(
+                          id: item.id,
+                          label: myHomeFurnitureName(l10n, item.id),
+                          viewportWidth: MediaQuery.sizeOf(context).width,
+                          thumbnail: true,
+                        )
+                      : CustomPaint(
+                          painter: MyHomeFurniturePainter(
+                            id: item.id,
+                            dragging: false,
+                          ),
+                          child: const SizedBox.expand(),
+                        ),
                 ),
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(

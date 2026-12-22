@@ -8,6 +8,7 @@ import 'package:todoquest/theme/art_assets.dart';
 import 'package:todoquest/widgets/character/layered_character.dart';
 import 'package:todoquest/widgets/my_home/my_home_carry_sway.dart';
 import 'package:todoquest/widgets/shop/shop_category_tabs.dart';
+import 'package:todoquest/widgets/my_home/my_home_furniture_view.dart';
 import 'package:todoquest/widgets/shop/shop_item_card.dart';
 
 import 'test_helpers.dart';
@@ -48,6 +49,41 @@ void main() {
     await tester.tap(find.text('Weapons'));
     await pumpFrames(tester);
     expect(find.text('Weapons'), findsOneWidget);
+  });
+
+  testWidgets('moved wardrobe still opens the wardrobe drawer when tapped', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(402, 874);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({});
+    final appState = AppState();
+    await appState.init();
+    await appState.moveFurniture('wardrobe', 0.55, 0.78);
+    await tester.pumpWidget(TodoquestApp(appState: appState));
+    await pumpFrames(tester);
+
+    await tester.tap(find.byTooltip('My Home'));
+    await pumpFrames(tester);
+
+    final wardrobe = find.byWidgetPredicate(
+      (widget) =>
+          widget is MyHomeFurnitureView &&
+          widget.furniture.id == 'wardrobe' &&
+          (widget.furniture.u - 0.55).abs() < 0.0001 &&
+          (widget.furniture.v - 0.78).abs() < 0.0001,
+    );
+    expect(wardrobe, findsOneWidget);
+    expect(find.text('Tops'), findsNothing);
+
+    await tester.tap(wardrobe);
+    await pumpFrames(tester);
+
+    expect(find.text('Tops'), findsOneWidget);
+    expect(find.text('Bottoms'), findsOneWidget);
+    expect(find.byType(ShopCategoryTabs), findsOneWidget);
+    expect(tester.widget<MyHomeFurnitureView>(wardrobe).wardrobeOpen, isTrue);
   });
 
   testWidgets('item card opens detail popup with Buy and closes on X', (
@@ -123,7 +159,7 @@ Future<void> _openWardrobe(WidgetTester tester) async {
   await pumpFrames(tester);
   await tester.tap(find.byTooltip('Decorate'));
   await pumpFrames(tester);
-  await tester.tap(find.text('Wardrobe').last);
+  await tester.tap(find.text('Wardrobe').first);
   await pumpFrames(tester);
 }
 

@@ -1146,6 +1146,18 @@ abstract class AppLocalizations {
   /// **'Plant'**
   String get myHomeFurniturePlant;
 
+  /// No description provided for @myHomeFurnitureWardrobe.
+  ///
+  /// In en, this message translates to:
+  /// **'Wardrobe'**
+  String get myHomeFurnitureWardrobe;
+
+  /// No description provided for @myHomeFurnitureLamp.
+  ///
+  /// In en, this message translates to:
+  /// **'Floor Lamp'**
+  String get myHomeFurnitureLamp;
+
   /// No description provided for @myHomeThemeWarmWood.
   ///
   /// In en, this message translates to:

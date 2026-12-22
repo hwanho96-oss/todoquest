@@ -1244,6 +1244,24 @@ abstract final class AppSpacing {
   /// Integer pixel scale of the My Home corner lamp at the design size.
   static const int myHomeLampPixelScale = 2;
 
+  /// Source width of one My Home wardrobe frame, in pixels.
+  static const double myHomeWardrobeSourceWidth = 96;
+
+  /// Source height of one My Home wardrobe frame, in pixels.
+  static const double myHomeWardrobeSourceHeight = 96;
+
+  /// Source width of the My Home corner lamp, in pixels.
+  static const double myHomeLampSourceWidth = 64;
+
+  /// Source height of the My Home corner lamp, in pixels.
+  static const double myHomeLampSourceHeight = 96;
+
+  /// Number of horizontal frames in the My Home wardrobe animation sheet.
+  static const int myHomeWardrobeSheetFrames = 9;
+
+  /// Last frame index played by the My Home wardrobe door animation (f0 to f7).
+  static const int myHomeWardrobeLastFrame = 7;
+
   /// Horizontal center of the wardrobe on the floor / world width.
   static const double myHomeWardrobeFloorXFactor = 0.84;
 

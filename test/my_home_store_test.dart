@@ -23,8 +23,19 @@ void main() {
       'sofa',
       'tv',
       'plant',
+      'wardrobe',
+      'lamp',
     ]);
-    expect(state.placedFurniture.map((item) => item.id), ['chair', 'sofa']);
+    expect(state.placedFurniture.map((item) => item.id), [
+      'chair',
+      'sofa',
+      'wardrobe',
+      'lamp',
+    ]);
+    expect(state.furnitureById('wardrobe')!.u, closeTo(0.80, 0.0001));
+    expect(state.furnitureById('wardrobe')!.v, closeTo(0.12, 0.0001));
+    expect(state.furnitureById('lamp')!.u, closeTo(0.52, 0.0001));
+    expect(state.furnitureById('lamp')!.v, closeTo(0.12, 0.0001));
     expect(state.myHomeThemeId, MyHomeFurniture.warmWood);
   });
 
@@ -75,6 +86,33 @@ void main() {
     expect(state.furnitureById('chair')!.u, MyHomeFurniture.minCoord);
     expect(state.furnitureById('chair')!.v, MyHomeFurniture.maxCoord);
     expect(state.furnitureById('sofa')!.placed, isTrue);
+    expect(state.furnitureById('wardrobe')!.placed, isTrue);
+    expect(state.furnitureById('wardrobe')!.u, closeTo(0.80, 0.0001));
+    expect(state.furnitureById('lamp')!.placed, isTrue);
+    expect(state.furnitureById('lamp')!.u, closeTo(0.52, 0.0001));
+  });
+
+  test('saved wardrobe and lamp positions survive reload', () async {
+    SharedPreferences.setMockInitialValues({
+      StorageKeys.myHomeState: jsonEncode({
+        'theme': MyHomeFurniture.warmWood,
+        'furniture': [
+          {
+            'id': 'wardrobe',
+            'name': '옷장',
+            'placed': true,
+            'u': 0.35,
+            'v': 0.55,
+          },
+          {'id': 'lamp', 'name': '스탠드 조명', 'placed': false, 'u': 0.4, 'v': 0.4},
+        ],
+      }),
+    });
+    final state = await _freshState();
+    expect(state.furnitureById('wardrobe')!.u, closeTo(0.35, 0.0001));
+    expect(state.furnitureById('wardrobe')!.v, closeTo(0.55, 0.0001));
+    expect(state.furnitureById('lamp')!.placed, isFalse);
+    expect(state.furnitureById('chair')!.placed, isTrue);
   });
 
   test(
@@ -101,7 +139,12 @@ void main() {
       StorageKeys.myHomeState: '{broken',
     });
     final state = await _freshState();
-    expect(state.placedFurniture.map((item) => item.id), ['chair', 'sofa']);
+    expect(state.placedFurniture.map((item) => item.id), [
+      'chair',
+      'sofa',
+      'wardrobe',
+      'lamp',
+    ]);
     expect(state.myHomeThemeId, MyHomeFurniture.warmWood);
   });
 }

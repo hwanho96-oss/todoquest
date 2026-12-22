@@ -16,7 +16,6 @@ import '../../widgets/my_home/my_home_furniture_view.dart';
 import '../../widgets/my_home/my_home_grid.dart';
 import '../../widgets/my_home/my_home_grid_painter.dart';
 import '../../widgets/my_home/my_home_names.dart';
-import '../../widgets/my_home/my_home_room_decor.dart';
 import '../../widgets/my_home/my_home_room_geometry.dart';
 import '../../widgets/my_home/my_home_room_painter.dart';
 import '../../widgets/my_home/my_home_top_bar.dart';
@@ -118,6 +117,10 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
                         placedFurniture: state.placedFurniture,
                         onDragStateChanged: (value) =>
                             setState(() => _furnitureDrag = value),
+                        onTap: item.id == MyHomeFurniture.wardrobeId
+                            ? () => _openDrawer(MyHomeDrawerTab.wardrobe)
+                            : null,
+                        wardrobeOpen: _drawerOpen,
                       ),
                     ),
                   (
@@ -160,12 +163,6 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
                           onTapUp: (details) =>
                               _onFloorTap(details.localPosition, room),
                         ),
-                      ),
-                      MyHomeRoomDecor(
-                        room: room,
-                        wardrobeOpen: _drawerOpen,
-                        onWardrobeTap: () =>
-                            _openDrawer(MyHomeDrawerTab.wardrobe),
                       ),
                       Stack(
                         fit: StackFit.expand,

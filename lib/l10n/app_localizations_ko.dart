@@ -557,6 +557,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get myHomeFurniturePlant => '화분';
 
   @override
+  String get myHomeFurnitureWardrobe => '옷장';
+
+  @override
+  String get myHomeFurnitureLamp => '스탠드 조명';
+
+  @override
   String get myHomeThemeWarmWood => '따뜻한 나무';
 
   @override

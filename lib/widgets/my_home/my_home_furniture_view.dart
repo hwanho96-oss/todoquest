@@ -6,6 +6,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
 import '../../theme/app_text_styles.dart';
 import 'my_home_furniture_painter.dart';
+import 'my_home_furniture_sprite.dart';
 import 'my_home_grid.dart';
 import 'my_home_room_geometry.dart';
 
@@ -20,7 +21,15 @@ class MyHomeFurnitureView extends StatefulWidget {
     required this.dragCoords,
     required this.placedFurniture,
     required this.onDragStateChanged,
+    this.onTap,
+    this.wardrobeOpen = false,
   });
+
+  /// Called on a short tap. The wardrobe uses this to open its drawer.
+  final VoidCallback? onTap;
+
+  /// Whether the wardrobe doors should animate open.
+  final bool wardrobeOpen;
 
   final MyHomeFurniture furniture;
   final String label;
@@ -145,8 +154,29 @@ class _MyHomeFurnitureViewState extends State<MyHomeFurnitureView> {
 
   @override
   Widget build(BuildContext context) {
-    final width = widget.room.actorWidth;
-    final height = widget.room.actorHeight;
+    final sprite = MyHomeFurnitureSprite.supports(widget.furniture.id);
+    final scale = widget.room.viewportSize.width / AppSpacing.designWidth;
+    var width = widget.room.actorWidth;
+    var height = widget.room.actorHeight;
+    if (widget.furniture.id == MyHomeFurniture.wardrobeId) {
+      width =
+          AppSpacing.myHomeWardrobeSourceWidth *
+          AppSpacing.myHomeWardrobePixelScale *
+          scale;
+      height =
+          AppSpacing.myHomeWardrobeSourceHeight *
+          AppSpacing.myHomeWardrobePixelScale *
+          scale;
+    } else if (widget.furniture.id == MyHomeFurniture.lampId) {
+      width =
+          AppSpacing.myHomeLampSourceWidth *
+          AppSpacing.myHomeLampPixelScale *
+          scale;
+      height =
+          AppSpacing.myHomeLampSourceHeight *
+          AppSpacing.myHomeLampPixelScale *
+          scale;
+    }
     final foot = widget.room.floorPoint(u, v);
 
     return Positioned(
@@ -156,7 +186,7 @@ class _MyHomeFurnitureViewState extends State<MyHomeFurnitureView> {
       height: height,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: () {},
+        onTap: widget.onTap ?? () {},
         onLongPressStart: _start,
         onLongPressMoveUpdate: _move,
         onLongPressEnd: (_) => _finish(save: true),
@@ -166,11 +196,24 @@ class _MyHomeFurnitureViewState extends State<MyHomeFurnitureView> {
           child: Transform.scale(
             scale: _dragging ? AppSpacing.myHomeFurnitureLiftScale : 1,
             alignment: Alignment.bottomCenter,
-            child: _body(),
+            child: sprite ? _sprite() : _body(),
           ),
         ),
       ),
     );
+  }
+
+  Widget _sprite() {
+    final image = MyHomeFurnitureSprite(
+      id: widget.furniture.id,
+      label: widget.label,
+      viewportWidth: widget.room.viewportSize.width,
+      wardrobeOpen: widget.wardrobeOpen,
+      dragging: _dragging,
+      overlapping: _overlapping,
+    );
+    if (widget.furniture.id != MyHomeFurniture.wardrobeId) return image;
+    return Semantics(button: true, label: widget.label, child: image);
   }
 
   Widget _body() {

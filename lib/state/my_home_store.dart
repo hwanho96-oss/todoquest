@@ -53,6 +53,8 @@ mixin MyHomeStore on ChangeNotifier {
         final item = MyHomeFurniture.fromJson(entry);
         if (item != null) saved[item.id] = item;
       }
+      // Catalog items missing from older saves, including wardrobe and lamp,
+      // are restored from their defaults.
       _furniture = [
         for (final item in MyHomeFurniture.defaultCatalog())
           saved[item.id] ?? item,

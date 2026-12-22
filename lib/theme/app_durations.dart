@@ -340,4 +340,7 @@ abstract final class AppDurations {
 
   /// Landing drop after the My Home character is released from a carry.
   static const Duration myHomeCarryLanding = Duration(milliseconds: 180);
+
+  /// Duration of the My Home wardrobe door opening or closing animation.
+  static const Duration myHomeWardrobeDoor = Duration(milliseconds: 320);
 }
