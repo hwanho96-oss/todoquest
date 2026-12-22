@@ -206,11 +206,9 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
                     key: _worldKey,
                     fit: StackFit.expand,
                     children: [
-                      CustomPaint(
-                        painter: MyHomeRoomPainter(
-                          colors: MyHomeThemeColors.of(state.myHomeThemeId),
-                          viewportSize: viewport,
-                        ),
+                      MyHomeRoomBackground(
+                        themeId: state.myHomeThemeId,
+                        viewportSize: viewport,
                       ),
                       MyHomeGridOverlay(room: room, drag: _furnitureDrag),
                       Positioned.fill(

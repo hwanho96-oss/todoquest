@@ -85,6 +85,14 @@ abstract final class ArtAssets {
   static const String myHomeWardrobeOpen =
       'assets/my_home/wardrobe_open_96x96.png';
 
+  /// Oak floor tile for the My Home warm wood room (64×64).
+  static const String myHomeFloorWoodOakPath =
+      'assets/my_home/floor_wood_oak_64x64.png';
+
+  /// Cream plaster wall tile with a bottom baseboard for the warm wood room (64×64).
+  static const String myHomeWallCreamPlasterPath =
+      'assets/my_home/wall_cream_plaster_64x64.png';
+
   /// Raised-arm body with the staff already painted. No staff item yet.
   static const String heroMaleIdleStaffPath =
       'assets/characters/hero/hero_m_idle_staff_10f_g45.png';

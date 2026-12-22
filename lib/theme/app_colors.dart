@@ -312,4 +312,7 @@ abstract final class AppColors {
 
   /// Green button on owned weapon cards in the weapon shop.
   static const Color myHomeWeaponShopGreen = Color(0xFF3E9B57);
+
+  /// Subtle shade over the warm wood right wall tile (black, alpha 0.09).
+  static const Color myHomeWarmRightWallShade = Color(0x17000000);
 }
