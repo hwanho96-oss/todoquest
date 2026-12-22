@@ -65,9 +65,8 @@ class _MyHomeFurnitureViewState extends State<MyHomeFurnitureView> {
 
   @override
   Widget build(BuildContext context) {
-    final size = widget.room.size;
-    final width = size.width * AppSpacing.myHomeActorWidthFactor;
-    final height = size.height * AppSpacing.myHomeActorHeightFactor;
+    final width = widget.room.actorWidth;
+    final height = widget.room.actorHeight;
     final foot = widget.room.floorPoint(u, v);
 
     return Positioned(

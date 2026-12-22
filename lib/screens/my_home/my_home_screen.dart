@@ -8,6 +8,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_durations.dart';
 import '../../theme/app_spacing.dart';
 import '../../theme/app_text_styles.dart';
+import '../../widgets/my_home/my_home_camera.dart';
 import '../../widgets/my_home/my_home_character_actor.dart';
 import '../../widgets/my_home/my_home_character_controller.dart';
 import '../../widgets/my_home/my_home_drawer.dart';
@@ -57,12 +58,10 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
     _character.setDrawerOpen(false);
   }
 
-  void _onFloorTap(Offset position, Size size, MyHomeRoomGeometry room) {
+  void _onFloorTap(Offset position, MyHomeRoomGeometry room) {
     if (_drawerOpen) return;
     if (position.dy <= room.floorBoundaryY(position.dx)) return;
-    if (position.dy >= size.height * MyHomeRoomGeometry.bottomBarTopFactor) {
-      return;
-    }
+    if (position.dy >= room.frontWallTopY) return;
     final coords = room.floorCoords(position);
     _character.moveToUserTarget(coords.u, coords.v);
   }
@@ -75,39 +74,16 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final size = Size(constraints.maxWidth, constraints.maxHeight);
-        final room = MyHomeRoomGeometry(size);
-        final actorWidth = size.width * AppSpacing.myHomeActorWidthFactor;
-        final actorHeight = size.height * AppSpacing.myHomeActorHeightFactor;
+        final viewport = Size(constraints.maxWidth, constraints.maxHeight);
+        final world = MyHomeRoomGeometry.worldSizeFor(viewport);
+        final room = MyHomeRoomGeometry(world, viewportSize: viewport);
+        final actorWidth = room.actorWidth;
+        final actorHeight = room.actorHeight;
         final wardrobe = room.wardrobeRect;
 
         return Stack(
           fit: StackFit.expand,
           children: [
-            CustomPaint(
-              painter: MyHomeRoomPainter(
-                colors: MyHomeThemeColors.of(state.myHomeThemeId),
-                wardrobeOpen: _drawerOpen,
-              ),
-            ),
-            Positioned.fill(
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTapUp: (details) =>
-                    _onFloorTap(details.localPosition, size, room),
-              ),
-            ),
-            Positioned.fromRect(
-              rect: wardrobe,
-              child: Semantics(
-                button: true,
-                label: l10n.myHomeWardrobe,
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () => _openDrawer(MyHomeDrawerTab.wardrobe),
-                ),
-              ),
-            ),
             ListenableBuilder(
               listenable: _character,
               builder: (context, _) {
@@ -138,10 +114,47 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
                     ),
                   ),
                 ]..sort((a, b) => a.footY.compareTo(b.footY));
-                return Stack(
-                  fit: StackFit.expand,
-                  clipBehavior: Clip.none,
-                  children: [for (final actor in actors) actor.child],
+                return MyHomeCamera(
+                  viewportSize: viewport,
+                  worldSize: world,
+                  characterFoot: characterFoot,
+                  actorHeight: actorHeight,
+                  drawerOpen: _drawerOpen,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      CustomPaint(
+                        painter: MyHomeRoomPainter(
+                          colors: MyHomeThemeColors.of(state.myHomeThemeId),
+                          wardrobeOpen: _drawerOpen,
+                          viewportSize: viewport,
+                        ),
+                      ),
+                      Positioned.fill(
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTapUp: (details) =>
+                              _onFloorTap(details.localPosition, room),
+                        ),
+                      ),
+                      Positioned.fromRect(
+                        rect: wardrobe,
+                        child: Semantics(
+                          button: true,
+                          label: l10n.myHomeWardrobe,
+                          child: GestureDetector(
+                            behavior: HitTestBehavior.opaque,
+                            onTap: () => _openDrawer(MyHomeDrawerTab.wardrobe),
+                          ),
+                        ),
+                      ),
+                      Stack(
+                        fit: StackFit.expand,
+                        clipBehavior: Clip.none,
+                        children: [for (final actor in actors) actor.child],
+                      ),
+                    ],
+                  ),
                 );
               },
             ),

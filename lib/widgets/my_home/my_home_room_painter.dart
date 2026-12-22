@@ -7,14 +7,19 @@ import 'my_home_room_geometry.dart';
 /// Draws the temporary three-sided My Home room: two walls, floor, window,
 /// and the wardrobe in its closed or open shape.
 class MyHomeRoomPainter extends CustomPainter {
-  const MyHomeRoomPainter({required this.colors, required this.wardrobeOpen});
+  const MyHomeRoomPainter({
+    required this.colors,
+    required this.wardrobeOpen,
+    this.viewportSize,
+  });
 
   final MyHomeThemeColors colors;
   final bool wardrobeOpen;
+  final Size? viewportSize;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final room = MyHomeRoomGeometry(size);
+    final room = MyHomeRoomGeometry(size, viewportSize: viewportSize);
     final stroke = Paint()
       ..color = AppColors.myHomeOutline
       ..style = PaintingStyle.stroke
@@ -57,8 +62,33 @@ class MyHomeRoomPainter extends CustomPainter {
       ..lineTo(size.width, room.rightWallBottomY);
     canvas.drawPath(seams, stroke);
 
+    _paintFrontWall(canvas, size, room, stroke);
     _paintWindow(canvas, size, room, stroke);
     _paintWardrobe(canvas, room.wardrobeRect, stroke);
+  }
+
+  /// Low front wall along the bottom of the floor, visible when the camera
+  /// moves down.
+  void _paintFrontWall(
+    Canvas canvas,
+    Size size,
+    MyHomeRoomGeometry room,
+    Paint stroke,
+  ) {
+    final top = room.frontWallTopY;
+    final band = Rect.fromLTRB(0, top, size.width, size.height);
+    canvas.drawRect(band, Paint()..color = colors.floorEdge);
+    final railHeight = (size.height - top) * 0.28;
+    canvas.drawRect(
+      Rect.fromLTRB(0, top, size.width, top + railHeight),
+      Paint()..color = colors.leftWall,
+    );
+    canvas.drawLine(Offset(0, top), Offset(size.width, top), stroke);
+    canvas.drawLine(
+      Offset(0, top + railHeight),
+      Offset(size.width, top + railHeight),
+      stroke,
+    );
   }
 
   void _paintWindow(
@@ -193,6 +223,7 @@ class MyHomeRoomPainter extends CustomPainter {
   @override
   bool shouldRepaint(MyHomeRoomPainter oldDelegate) {
     return oldDelegate.colors != colors ||
-        oldDelegate.wardrobeOpen != wardrobeOpen;
+        oldDelegate.wardrobeOpen != wardrobeOpen ||
+        oldDelegate.viewportSize != viewportSize;
   }
 }

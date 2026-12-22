@@ -331,4 +331,7 @@ abstract final class AppDurations {
 
   /// Fade and scale duration of the My Home interaction bubble.
   static const Duration myHomeBubbleFade = Duration(milliseconds: 220);
+
+  /// Time constant for the My Home camera to ease toward its follow target.
+  static const Duration myHomeCameraFollowTime = Duration(milliseconds: 280);
 }

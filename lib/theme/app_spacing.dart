@@ -1264,4 +1264,13 @@ abstract final class AppSpacing {
 
   /// Height of the My Home auto mode badge.
   static const double myHomeAutoBadgeHeight = 22;
+
+  /// My Home room world size / viewport size on each axis.
+  static const double myHomeWorldScale = 1.35;
+
+  /// Low front wall height / My Home world height.
+  static const double myHomeFrontWallHeightFactor = 0.08;
+
+  /// Camera dead-zone margin / viewport size on each side.
+  static const double myHomeCameraDeadZoneFactor = 0.28;
 }

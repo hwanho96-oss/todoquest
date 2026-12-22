@@ -6,9 +6,22 @@ import '../../theme/app_spacing.dart';
 
 /// Two walls and a full-width floor for the three-sided My Home diorama.
 class MyHomeRoomGeometry {
-  const MyHomeRoomGeometry(this.size);
+  const MyHomeRoomGeometry(this.size, {Size? viewportSize})
+    : viewportSize = viewportSize ?? size;
 
+  /// World size of the room. This can be larger than the visible viewport.
   final Size size;
+
+  /// Visible viewport used to size characters, furniture, and the wardrobe.
+  final Size viewportSize;
+
+  /// Room world size that extends beyond [viewport].
+  static Size worldSizeFor(Size viewport) {
+    return Size(
+      viewport.width * AppSpacing.myHomeWorldScale,
+      viewport.height * AppSpacing.myHomeWorldScale,
+    );
+  }
 
   /// Inner corner x / screen width, where the two walls meet.
   static const double cornerXFactor = 0.68;
@@ -57,16 +70,24 @@ class MyHomeRoomGeometry {
     return cornerY + (rightWallBottomY - cornerY) * t;
   }
 
-  double get _halfActorWidth =>
-      size.width * AppSpacing.myHomeActorWidthFactor / 2;
+  double get actorWidth =>
+      viewportSize.width * AppSpacing.myHomeActorWidthFactor;
 
-  double get _actorHeight => size.height * AppSpacing.myHomeActorHeightFactor;
+  double get actorHeight =>
+      viewportSize.height * AppSpacing.myHomeActorHeightFactor;
+
+  double get _halfActorWidth => actorWidth / 2;
+
+  /// Top of the low front wall along the bottom edge of the world.
+  double get frontWallTopY =>
+      size.height * (1 - AppSpacing.myHomeFrontWallHeightFactor);
 
   double get _minFootX => _halfActorWidth;
 
   double get _maxFootX => size.width - _halfActorWidth;
 
-  double get _maxFootY => size.height * bottomBarTopFactor;
+  /// Lowest foot position, just above the front wall.
+  double get _maxFootY => frontWallTopY;
 
   /// Lowest foot position that keeps the actor box below the wall boundary.
   double _minFootY(double x) {
@@ -78,7 +99,7 @@ class MyHomeRoomGeometry {
       final y = floorBoundaryY(sample);
       if (y > boundary) boundary = y;
     }
-    return boundary + _actorHeight;
+    return boundary + actorHeight;
   }
 
   /// Maps [value] from the draggable range onto `0..1`.
@@ -116,8 +137,8 @@ class MyHomeRoomGeometry {
 
   /// Wardrobe bounds on the right wall, used for painting and tapping.
   Rect get wardrobeRect {
-    final width = size.width * AppSpacing.myHomeWardrobeWidthFactor;
-    final height = size.height * AppSpacing.myHomeWardrobeHeightFactor;
+    final width = viewportSize.width * AppSpacing.myHomeWardrobeWidthFactor;
+    final height = viewportSize.height * AppSpacing.myHomeWardrobeHeightFactor;
     final center = Offset(
       size.width * wardrobeCenterXFactor,
       size.height * wardrobeCenterYFactor,
