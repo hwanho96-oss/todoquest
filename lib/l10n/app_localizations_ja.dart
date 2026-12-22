@@ -560,6 +560,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get myHomeFurnitureLamp => 'スタンドライト';
 
   @override
+  String get myHomeFurnitureWeaponRack => '武器ラック';
+
+  @override
   String get myHomeThemeWarmWood => 'あたたかい木';
 
   @override

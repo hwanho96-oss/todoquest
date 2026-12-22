@@ -560,6 +560,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get myHomeFurnitureLamp => '落地灯';
 
   @override
+  String get myHomeFurnitureWeaponRack => '武器架';
+
+  @override
   String get myHomeThemeWarmWood => '温暖木色';
 
   @override

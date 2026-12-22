@@ -25,13 +25,17 @@ void main() {
       'plant',
       'wardrobe',
       'lamp',
+      'weapon_rack',
     ]);
     expect(state.placedFurniture.map((item) => item.id), [
       'chair',
       'sofa',
       'wardrobe',
       'lamp',
+      'weapon_rack',
     ]);
+    expect(state.furnitureById('weapon_rack')!.u, closeTo(0.22, 0.0001));
+    expect(state.furnitureById('weapon_rack')!.v, closeTo(0.14, 0.0001));
     expect(state.furnitureById('wardrobe')!.u, closeTo(0.80, 0.0001));
     expect(state.furnitureById('wardrobe')!.v, closeTo(0.08, 0.0001));
     expect(state.furnitureById('lamp')!.u, closeTo(0.58, 0.0001));
@@ -112,6 +116,9 @@ void main() {
     expect(state.furnitureById('wardrobe')!.u, closeTo(0.35, 0.0001));
     expect(state.furnitureById('wardrobe')!.v, closeTo(0.55, 0.0001));
     expect(state.furnitureById('lamp')!.placed, isFalse);
+    expect(state.furnitureById('weapon_rack')!.placed, isTrue);
+    expect(state.furnitureById('weapon_rack')!.u, closeTo(0.22, 0.0001));
+    expect(state.furnitureById('weapon_rack')!.v, closeTo(0.14, 0.0001));
     expect(state.furnitureById('chair')!.placed, isTrue);
   });
 
@@ -144,6 +151,7 @@ void main() {
       'sofa',
       'wardrobe',
       'lamp',
+      'weapon_rack',
     ]);
     expect(state.myHomeThemeId, MyHomeFurniture.warmWood);
   });

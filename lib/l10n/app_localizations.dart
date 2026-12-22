@@ -1158,6 +1158,12 @@ abstract class AppLocalizations {
   /// **'Floor Lamp'**
   String get myHomeFurnitureLamp;
 
+  /// No description provided for @myHomeFurnitureWeaponRack.
+  ///
+  /// In en, this message translates to:
+  /// **'Weapon Rack'**
+  String get myHomeFurnitureWeaponRack;
+
   /// No description provided for @myHomeThemeWarmWood.
   ///
   /// In en, this message translates to:

@@ -14,6 +14,8 @@ String myHomeFurnitureName(AppLocalizations l10n, String id) {
       return l10n.myHomeFurnitureWardrobe;
     case MyHomeFurniture.lampId:
       return l10n.myHomeFurnitureLamp;
+    case MyHomeFurniture.weaponRackId:
+      return l10n.myHomeFurnitureWeaponRack;
     default:
       return l10n.myHomeFurnitureChair;
   }

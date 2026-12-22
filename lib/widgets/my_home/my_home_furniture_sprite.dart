@@ -31,7 +31,9 @@ class MyHomeFurnitureSprite extends StatelessWidget {
   final bool thumbnail;
 
   static bool supports(String id) =>
-      id == MyHomeFurniture.wardrobeId || id == MyHomeFurniture.lampId;
+      id == MyHomeFurniture.wardrobeId ||
+      id == MyHomeFurniture.lampId ||
+      id == MyHomeFurniture.weaponRackId;
 
   @override
   Widget build(BuildContext context) {
@@ -55,14 +57,16 @@ class MyHomeFurnitureSprite extends StatelessWidget {
         child: SizedBox(
           width: sourceWidth,
           height: sourceHeight,
-          child: SafeAssetImage(
-            assetPath: lamp
-                ? ArtAssets.myHomeLampCorner
-                : ArtAssets.myHomeWardrobeClosed,
-            label: label,
-            fit: BoxFit.fill,
-            filterQuality: FilterQuality.none,
-          ),
+          child: id == MyHomeFurniture.weaponRackId
+              ? const _WeaponRackPlaceholder()
+              : SafeAssetImage(
+                  assetPath: lamp
+                      ? ArtAssets.myHomeLampCorner
+                      : ArtAssets.myHomeWardrobeClosed,
+                  label: label,
+                  fit: BoxFit.fill,
+                  filterQuality: FilterQuality.none,
+                ),
         ),
       );
     } else {
@@ -73,7 +77,9 @@ class MyHomeFurnitureSprite extends StatelessWidget {
         child: SizedBox(
           width: width,
           height: height,
-          child: lamp
+          child: id == MyHomeFurniture.weaponRackId
+              ? const _WeaponRackPlaceholder()
+              : lamp
               ? SafeAssetImage(
                   assetPath: ArtAssets.myHomeLampCorner,
                   label: label,
@@ -103,6 +109,22 @@ class MyHomeFurnitureSprite extends StatelessWidget {
         ),
       ),
       child: image,
+    );
+  }
+}
+
+/// Temporary stand-in until the weapon rack pixel image is in assets/.
+class _WeaponRackPlaceholder extends StatelessWidget {
+  const _WeaponRackPlaceholder();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Align(
+      alignment: Alignment.bottomCenter,
+      child: FittedBox(
+        fit: BoxFit.contain,
+        child: Icon(Icons.shelves, color: AppColors.myHomeWardrobeDark),
+      ),
     );
   }
 }

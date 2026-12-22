@@ -158,7 +158,8 @@ class _MyHomeFurnitureViewState extends State<MyHomeFurnitureView> {
     final scale = widget.room.viewportSize.width / AppSpacing.designWidth;
     var width = widget.room.actorWidth;
     var height = widget.room.actorHeight;
-    if (widget.furniture.id == MyHomeFurniture.wardrobeId) {
+    if (widget.furniture.id == MyHomeFurniture.wardrobeId ||
+        widget.furniture.id == MyHomeFurniture.weaponRackId) {
       width =
           AppSpacing.myHomeWardrobeSourceWidth *
           AppSpacing.myHomeWardrobePixelScale *
