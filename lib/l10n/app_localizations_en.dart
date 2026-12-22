@@ -652,4 +652,59 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get myHomeWardrobeClose => 'Close wardrobe';
+
+  @override
+  String get myHomeWeaponShopTitle => 'Weapon Shop';
+
+  @override
+  String get myHomeWeaponShopModeShop => 'Shop';
+
+  @override
+  String get myHomeWeaponShopOwnedWeapons => 'Owned Weapons';
+
+  @override
+  String get myHomeWeaponShopTodayDeals => 'Today\'s Deals';
+
+  @override
+  String get myHomeWeaponShopLevelUnlock => 'Level Unlock Weapons';
+
+  @override
+  String get myHomeWeaponShopSword => 'Sword';
+
+  @override
+  String get myHomeWeaponShopBow => 'Bow';
+
+  @override
+  String get myHomeWeaponShopStaff => 'Staff';
+
+  @override
+  String get myHomeWeaponShopSale => 'Sale';
+
+  @override
+  String get myHomeWeaponShopSteelSword => 'Steel Sword';
+
+  @override
+  String get myHomeWeaponShopMagicStaff => 'Magic Staff';
+
+  @override
+  String get myHomeWeaponShopHunterBow => 'Hunter\'s Bow';
+
+  @override
+  String get myHomeWeaponShopClose => 'Close weapon shop';
+
+  @override
+  String get myHomeWeaponShopOwnedEquipped => 'Lv.1 · Equipped / Upgrade ↑';
+
+  @override
+  String get myHomeWeaponShopOwnedUpgrade => 'Lv.1 · Upgrade ↑';
+
+  @override
+  String myHomeWeaponShopLevel(int level) {
+    return 'Lv.$level';
+  }
+
+  @override
+  String myHomeWeaponShopLocked(int level) {
+    return 'This weapon unlocks at Lv.$level';
+  }
 }

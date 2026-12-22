@@ -644,4 +644,59 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get myHomeWardrobeClose => 'クローゼットを閉じる';
+
+  @override
+  String get myHomeWeaponShopTitle => '武器取引所';
+
+  @override
+  String get myHomeWeaponShopModeShop => '取引所';
+
+  @override
+  String get myHomeWeaponShopOwnedWeapons => '所持武器';
+
+  @override
+  String get myHomeWeaponShopTodayDeals => '本日の取引';
+
+  @override
+  String get myHomeWeaponShopLevelUnlock => 'レベル解放武器';
+
+  @override
+  String get myHomeWeaponShopSword => '剣';
+
+  @override
+  String get myHomeWeaponShopBow => '弓';
+
+  @override
+  String get myHomeWeaponShopStaff => '杖';
+
+  @override
+  String get myHomeWeaponShopSale => '特価';
+
+  @override
+  String get myHomeWeaponShopSteelSword => '鋼の剣';
+
+  @override
+  String get myHomeWeaponShopMagicStaff => '魔法の杖';
+
+  @override
+  String get myHomeWeaponShopHunterBow => '狩人の弓';
+
+  @override
+  String get myHomeWeaponShopClose => '武器取引所を閉じる';
+
+  @override
+  String get myHomeWeaponShopOwnedEquipped => 'Lv.1 · 装備中 / 強化 ↑';
+
+  @override
+  String get myHomeWeaponShopOwnedUpgrade => 'Lv.1 · 強化 ↑';
+
+  @override
+  String myHomeWeaponShopLevel(int level) {
+    return 'Lv.$level';
+  }
+
+  @override
+  String myHomeWeaponShopLocked(int level) {
+    return 'Lv.$levelで解放される武器です';
+  }
 }

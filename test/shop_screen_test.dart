@@ -1,12 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'package:todoquest/app.dart';
-import 'package:todoquest/state/app_state.dart';
 import 'package:todoquest/theme/app_colors.dart';
 import 'package:todoquest/models/my_home_furniture.dart';
 import 'package:todoquest/theme/art_assets.dart';
-import 'package:todoquest/widgets/character/layered_character.dart';
 import 'package:todoquest/widgets/my_home/my_home_carry_sway.dart';
 import 'package:todoquest/widgets/my_home/my_home_furniture_view.dart';
 import 'package:todoquest/widgets/my_home/my_home_grid.dart';
@@ -27,7 +23,6 @@ void main() {
         expect(grid.isSafe(-3, -2), isFalse);
       }
       expect(grid.isSafe(0, 0), isTrue);
-
       for (var col = 0; col <= MyHomeGrid.searchRange; col++) {
         for (var row = 0; row <= MyHomeGrid.searchRange; row++) {
           if (!grid.isSafe(col, row)) continue;
@@ -43,7 +38,6 @@ void main() {
       }
     }
   });
-
   test('wardrobe and weapon rack occupy multiple tiles and stay wall-safe', () {
     final grid = MyHomeGrid(const MyHomeRoomGeometry(Size(402, 874)));
     const a = MyHomeGridCell(1, 1);
@@ -78,7 +72,6 @@ void main() {
       }
     }
     expect(edgeRejected, greaterThan(0));
-
     for (final item in MyHomeFurniture.defaultCatalog()) {
       if (!ids.contains(item.id)) continue;
       final placed = [item];
@@ -88,21 +81,11 @@ void main() {
       expect(grid.isOccupied(at, movingId: item.id, placed: placed), isFalse);
     }
   });
-
   testWidgets('my home wardrobe overlay shows folder tabs and filters', (
     tester,
   ) async {
-    tester.view.physicalSize = const Size(402, 874);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
-    SharedPreferences.setMockInitialValues({});
-    final appState = AppState();
-    await appState.init();
-    await tester.pumpWidget(TodoquestApp(appState: appState));
-    await pumpFrames(tester);
-
-    await _openWardrobe(tester);
-
+    await pumpShopApp(tester);
+    await openWardrobe(tester);
     expect(find.byType(WardrobeOverlay), findsOneWidget);
     expect(find.text('My Clothes'), findsOneWidget);
     expect(find.text('Tops'), findsOneWidget);
@@ -119,7 +102,6 @@ void main() {
       find.byKey(const ValueKey('my_home_wardrobe_close')),
       findsOneWidget,
     );
-
     expect(
       find.byWidgetPredicate(
         (widget) =>
@@ -130,21 +112,17 @@ void main() {
       ),
       findsWidgets,
     );
-
     await tester.tap(find.text('Tops'));
     await pumpFrames(tester);
     expect(find.text('Tops 3'), findsOneWidget);
     expect(find.byType(MyHomeWardrobeCard), findsNWidgets(3));
-
     await tester.tap(find.text('Owned'));
     await pumpFrames(tester);
     expect(find.byType(MyHomeWardrobeCard), findsNothing);
     expect(find.text('Tops 0'), findsOneWidget);
-
     await tester.tap(find.text('Not Owned'));
     await pumpFrames(tester);
     expect(find.byType(MyHomeWardrobeCard), findsNWidgets(3));
-
     await tester.tap(find.byKey(const ValueKey('my_home_wardrobe_close')));
     await pumpFrames(tester);
     expect(find.text('My Clothes'), findsNothing);
@@ -154,23 +132,15 @@ void main() {
     );
     expect(tester.widget<MyHomeFurnitureView>(wardrobe).wardrobeOpen, isFalse);
   });
-
   testWidgets('moved wardrobe still opens the wardrobe drawer when tapped', (
     tester,
   ) async {
-    tester.view.physicalSize = const Size(402, 874);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
-    SharedPreferences.setMockInitialValues({});
-    final appState = AppState();
-    await appState.init();
-    await appState.moveFurniture('wardrobe', 0.55, 0.78);
-    await tester.pumpWidget(TodoquestApp(appState: appState));
-    await pumpFrames(tester);
-
+    await pumpShopApp(
+      tester,
+      beforePump: (state) => state.moveFurniture('wardrobe', 0.55, 0.78),
+    );
     await tester.tap(find.byTooltip('My Home'));
     await pumpFrames(tester);
-
     final wardrobe = find.byWidgetPredicate(
       (widget) =>
           widget is MyHomeFurnitureView &&
@@ -180,88 +150,108 @@ void main() {
     );
     expect(wardrobe, findsOneWidget);
     expect(find.text('Tops'), findsNothing);
-
     await tester.tap(wardrobe);
     await tester.pump();
     expect(tester.widget<MyHomeFurnitureView>(wardrobe).wardrobeOpen, isTrue);
     expect(find.text('Tops'), findsNothing);
-
     await tester.pump(const Duration(milliseconds: 300));
     await pumpFrames(tester);
-
     expect(find.text('My Clothes'), findsOneWidget);
     expect(find.text('Tops'), findsOneWidget);
     expect(find.text('Bottoms'), findsOneWidget);
     expect(find.byType(MyHomeWardrobeTabs), findsOneWidget);
     expect(tester.widget<MyHomeFurnitureView>(wardrobe).wardrobeOpen, isTrue);
-
     await tester.tapAt(const Offset(20, 140));
     await pumpFrames(tester);
     expect(find.text('My Clothes'), findsNothing);
     expect(tester.widget<MyHomeFurnitureView>(wardrobe).wardrobeOpen, isFalse);
   });
-
   testWidgets('item card opens detail popup with Buy and closes on X', (
     tester,
   ) async {
-    tester.view.physicalSize = const Size(402, 874);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
-    SharedPreferences.setMockInitialValues({});
-    final appState = AppState();
-    await appState.init();
-    await tester.pumpWidget(TodoquestApp(appState: appState));
-    await pumpFrames(tester);
-
-    await _openWardrobe(tester);
-
+    await pumpShopApp(tester);
+    await openWardrobe(tester);
     await tester.tap(find.text('Tops'));
     await pumpFrames(tester);
     await tester.tap(find.byType(MyHomeWardrobeCard).first);
     await pumpFrames(tester);
-
     expect(find.text('Buy'), findsOneWidget);
     expect(find.text('Item details'), findsOneWidget);
-
     await tester.tap(find.byTooltip('Close'));
     await pumpFrames(tester);
-
     expect(find.text('Buy'), findsNothing);
     expect(find.text('Item details'), findsNothing);
   });
-
-  testWidgets('buying and equipping a sword does not throw', (tester) async {
-    tester.view.physicalSize = const Size(402, 874);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
-    SharedPreferences.setMockInitialValues({});
-    final appState = AppState();
-    await appState.init();
-    await appState.awardGold(200);
-    await tester.pumpWidget(TodoquestApp(appState: appState));
+  testWidgets('tapping the weapon rack opens the weapon shop overlay', (
+    tester,
+  ) async {
+    await pumpShopApp(tester);
+    await tester.tap(find.byTooltip('My Home'));
     await pumpFrames(tester);
-
-    await _openWardrobe(tester);
-
-    expect(_layerPaths(tester), [
+    await tapWeaponRack(tester);
+    expect(find.text('Weapon Shop'), findsOneWidget);
+    for (final label in ['All', 'Sword', 'Staff', 'Sale', 'Shop']) {
+      expect(find.text(label), findsWidgets);
+    }
+    expect(find.text("Today's Deals"), findsOneWidget);
+    expect(find.text('Level Unlock Weapons'), findsOneWidget);
+    expect(find.text('Steel Sword'), findsOneWidget);
+    expect(find.text('30%'), findsOneWidget);
+    expect(find.text('Gold'), findsNothing);
+    expect(find.textContaining('Light'), findsWidgets);
+    await tester.tap(find.text('Sword'));
+    await pumpFrames(tester);
+    expect(find.byKey(const ValueKey('weapon_shop_weapon_bow')), findsNothing);
+    expect(find.text('Steel Sword'), findsOneWidget);
+    expect(find.text('Magic Staff'), findsNothing);
+    await tester.tap(find.text('All'));
+    await tester.tap(
+      find.byKey(const ValueKey('my_home_weapon_shop_mode_owned')),
+    );
+    await pumpFrames(tester);
+    expect(find.text('Level Unlock Weapons'), findsNothing);
+    expect(find.text('Steel Sword'), findsNothing);
+    expect(
+      find.byKey(const ValueKey('weapon_shop_weapon_staff')),
+      findsNothing,
+    );
+    await tester.tap(
+      find.byKey(const ValueKey('my_home_weapon_shop_mode_shop')),
+    );
+    await pumpFrames(tester);
+    await tester.tap(find.byKey(const ValueKey('weapon_shop_weapon_staff')));
+    await pumpFrames(tester);
+    expect(find.text('Item details'), findsOneWidget);
+    await tester.tap(find.byTooltip('Close'));
+    await pumpFrames(tester);
+    await tester.tap(find.byKey(const ValueKey('my_home_weapon_shop_close')));
+    await pumpFrames(tester);
+    expect(find.text('Weapon Shop'), findsNothing);
+    await tapWeaponRack(tester);
+    expect(find.text('Weapon Shop'), findsOneWidget);
+    await tester.tapAt(const Offset(5, 5));
+    await pumpFrames(tester);
+    expect(find.text('Weapon Shop'), findsNothing);
+  });
+  testWidgets('buying and equipping a sword does not throw', (tester) async {
+    await pumpShopApp(tester, beforePump: (state) => state.awardGold(200));
+    await openWardrobe(tester);
+    expect(characterLayerPaths(tester), [
       ArtAssets.heroMaleIdlePath,
       ArtAssets.heroWeaponSwordPath,
       ArtAssets.heroFistSwordMalePath,
     ]);
     expect(find.byType(MyHomeGroundShadow), findsOneWidget);
-
     await tester.tap(find.text('Weapons'));
     await pumpFrames(tester);
     await tester.tap(find.byType(MyHomeWardrobeCard).first);
     await pumpFrames(tester);
     expect(find.text('Wooden Sword'), findsWidgets);
-
     await tester.tap(find.text('Buy'));
     await pumpFrames(tester);
     await tester.tap(find.text('Equip'));
     await pumpFrames(tester);
-
-    expect(_layerPaths(tester), [
+    expect(characterLayerPaths(tester), [
       ArtAssets.heroMaleIdlePath,
       ArtAssets.heroWeaponSwordPath,
       ArtAssets.heroFistSwordMalePath,
@@ -269,24 +259,4 @@ void main() {
     expect(find.byType(MyHomeGroundShadow), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
-}
-
-Future<void> _openWardrobe(WidgetTester tester) async {
-  await tester.tap(find.byTooltip('My Home'));
-  await pumpFrames(tester);
-  await tester.tap(
-    find.byWidgetPredicate(
-      (widget) =>
-          widget is MyHomeFurnitureView && widget.furniture.id == 'wardrobe',
-    ),
-  );
-  await tester.pump(const Duration(milliseconds: 300));
-  await pumpFrames(tester);
-}
-
-List<String> _layerPaths(WidgetTester tester) {
-  final layered = tester.widget<LayeredCharacter>(
-    find.byType(LayeredCharacter),
-  );
-  return [for (final layer in layered.layers) layer.assetPath];
 }

@@ -647,4 +647,59 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get myHomeWardrobeClose => '옷장 닫기';
+
+  @override
+  String get myHomeWeaponShopTitle => '무기 거래소';
+
+  @override
+  String get myHomeWeaponShopModeShop => '거래소';
+
+  @override
+  String get myHomeWeaponShopOwnedWeapons => '보유 무기';
+
+  @override
+  String get myHomeWeaponShopTodayDeals => '오늘의 거래';
+
+  @override
+  String get myHomeWeaponShopLevelUnlock => '레벨 해금 무기';
+
+  @override
+  String get myHomeWeaponShopSword => '검';
+
+  @override
+  String get myHomeWeaponShopBow => '활';
+
+  @override
+  String get myHomeWeaponShopStaff => '지팡이';
+
+  @override
+  String get myHomeWeaponShopSale => '특가';
+
+  @override
+  String get myHomeWeaponShopSteelSword => '강철 검';
+
+  @override
+  String get myHomeWeaponShopMagicStaff => '마법 지팡이';
+
+  @override
+  String get myHomeWeaponShopHunterBow => '사냥꾼의 활';
+
+  @override
+  String get myHomeWeaponShopClose => '무기 거래소 닫기';
+
+  @override
+  String get myHomeWeaponShopOwnedEquipped => 'Lv.1 · 장착중 / 강화 ↑';
+
+  @override
+  String get myHomeWeaponShopOwnedUpgrade => 'Lv.1 · 강화 ↑';
+
+  @override
+  String myHomeWeaponShopLevel(int level) {
+    return 'Lv.$level';
+  }
+
+  @override
+  String myHomeWeaponShopLocked(int level) {
+    return 'Lv.$level에 해금되는 무기예요';
+  }
 }

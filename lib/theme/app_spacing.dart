@@ -1396,4 +1396,34 @@ abstract final class AppSpacing {
 
   /// Size of the star icon inside a wardrobe overlay price pill.
   static const double myHomeWardrobePriceIconSize = 12;
+
+  /// Weapon shop overlay height / screen height.
+  static const double myHomeWeaponShopOverlayHeightFactor = 0.78;
+
+  /// Height of the striped awning at the top of the weapon shop.
+  static const double myHomeWeaponShopAwningHeight = 64;
+
+  /// Number of vertical stripes across the weapon shop awning.
+  static const int myHomeWeaponShopAwningStripes = 10;
+
+  /// Depth of the wavy scallops along the bottom of the weapon shop awning.
+  static const double myHomeWeaponShopAwningScallop = 10;
+
+  /// Height of the yellow underline under the selected weapon shop tab.
+  static const double myHomeWeaponShopUnderlineHeight = 3;
+
+  /// Number of columns in the weapon shop grids.
+  static const int myHomeWeaponShopGridColumns = 3;
+
+  /// Width / height of a weapon shop card.
+  static const double myHomeWeaponShopCardAspect = 0.72;
+
+  /// Size of the fallback weapon icon on a weapon shop card.
+  static const double myHomeWeaponShopIconSize = 36;
+
+  /// Discount percentage of the sale weapon in today's deals.
+  static const int myHomeWeaponShopSalePercent = 30;
+
+  /// Opacity of the icon on a locked weapon card.
+  static const double myHomeWeaponShopLockedOpacity = 0.35;
 }

@@ -8,8 +8,7 @@ import '../../models/my_home_furniture.dart';
 import '../../state/app_state.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_durations.dart';
-import '../../theme/app_spacing.dart';
-import '../../theme/app_text_styles.dart';
+import '../../widgets/my_home/my_home_auto_badge.dart';
 import '../../widgets/my_home/my_home_camera.dart';
 import '../../widgets/my_home/my_home_character_actor.dart';
 import '../../widgets/my_home/my_home_character_controller.dart';
@@ -22,6 +21,7 @@ import '../../widgets/my_home/my_home_room_geometry.dart';
 import '../../widgets/my_home/my_home_room_painter.dart';
 import '../../widgets/my_home/my_home_top_bar.dart';
 import '../../widgets/my_home/my_home_wardrobe_overlay.dart';
+import '../../widgets/my_home/my_home_weapon_shop_overlay.dart';
 
 /// Full-screen My Home diorama with draggable furniture and a shop drawer.
 class MyHomeScreen extends StatefulWidget {
@@ -34,6 +34,7 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
   bool _drawerOpen = false;
   bool _wardrobeDoorOpen = false;
   bool _wardrobeOverlayOpen = false;
+  bool _weaponShopOpen = false;
   Timer? _wardrobeDrawerTimer;
   MyHomeDrawerTab _tab = MyHomeDrawerTab.furniture;
   late final MyHomeCharacterController _character;
@@ -75,21 +76,38 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
     });
   }
 
+  void _openWeaponShop() {
+    if (!_canPanRoom() || _furnitureDrag?.dragging == true) return;
+    setState(() => _weaponShopOpen = true);
+    _character.setDrawerOpen(true);
+  }
+
   void _closeDrawer() {
     _wardrobeDrawerTimer?.cancel();
     _wardrobeDrawerTimer = null;
-    if (!_drawerOpen && !_wardrobeDoorOpen && !_wardrobeOverlayOpen) return;
+    if (!_drawerOpen &&
+        !_wardrobeDoorOpen &&
+        !_wardrobeOverlayOpen &&
+        !_weaponShopOpen) {
+      return;
+    }
     setState(() {
       _drawerOpen = false;
       _wardrobeDoorOpen = false;
       _wardrobeOverlayOpen = false;
+      _weaponShopOpen = false;
     });
     _character.setDrawerOpen(false);
   }
 
   bool _canPanRoom() {
     final drag = _furnitureDrag?.dragging == true || _character.isCarried;
-    return !drag && !(_drawerOpen || _wardrobeDoorOpen || _wardrobeOverlayOpen);
+    final overlayOpen =
+        _drawerOpen ||
+        _wardrobeDoorOpen ||
+        _wardrobeOverlayOpen ||
+        _weaponShopOpen;
+    return !drag && !overlayOpen;
   }
 
   void _startRoomPan() {
@@ -151,9 +169,11 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
                         placedFurniture: state.placedFurniture,
                         onDragStateChanged: (value) =>
                             setState(() => _furnitureDrag = value),
-                        onTap: item.id == MyHomeFurniture.wardrobeId
-                            ? _openWardrobe
-                            : null,
+                        onTap: switch (item.id) {
+                          MyHomeFurniture.wardrobeId => _openWardrobe,
+                          MyHomeFurniture.weaponRackId => _openWeaponShop,
+                          _ => null,
+                        },
                         wardrobeOpen: _wardrobeDoorOpen,
                       ),
                     ),
@@ -224,53 +244,7 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
                 onDecorate: () => _openDrawer(MyHomeDrawerTab.furniture),
               ),
             ),
-            ListenableBuilder(
-              listenable: _character,
-              builder: (context, _) {
-                if (!_character.isAutoMode) return const SizedBox.shrink();
-                return Positioned(
-                  top: 0,
-                  right: 0,
-                  child: IgnorePointer(
-                    child: SafeArea(
-                      bottom: false,
-                      child: Padding(
-                        padding: const EdgeInsets.only(
-                          top: AppSpacing.myHomeTopButtonHeight + AppSpacing.lg,
-                          right: AppSpacing.md,
-                        ),
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(
-                            color: AppColors.myHomeOverlayButton,
-                            borderRadius: BorderRadius.circular(
-                              AppSpacing.radiusCard,
-                            ),
-                          ),
-                          child: SizedBox(
-                            height: AppSpacing.myHomeAutoBadgeHeight,
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: AppSpacing.sm,
-                              ),
-                              child: Center(
-                                child: Text(
-                                  l10n.myHomeAutoBadge,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: AppTextStyles.label.copyWith(
-                                    color: AppColors.inkPixel,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                );
-              },
-            ),
+            MyHomeAutoBadge(character: _character),
             Positioned.fill(
               child: IgnorePointer(
                 ignoring: !_drawerOpen,
@@ -292,6 +266,7 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
               onClose: _closeDrawer,
             ),
             WardrobeOverlay(open: _wardrobeOverlayOpen, onClose: _closeDrawer),
+            WeaponShopOverlay(open: _weaponShopOpen, onClose: _closeDrawer),
           ],
         );
       },

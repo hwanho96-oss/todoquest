@@ -209,5 +209,32 @@
       "count": {"type": "int"}
     }
   },
-  "myHomeWardrobeClose": "옷장 닫기"
+  "myHomeWardrobeClose": "옷장 닫기",
+  "myHomeWeaponShopTitle": "무기 거래소",
+  "myHomeWeaponShopModeShop": "거래소",
+  "myHomeWeaponShopOwnedWeapons": "보유 무기",
+  "myHomeWeaponShopTodayDeals": "오늘의 거래",
+  "myHomeWeaponShopLevelUnlock": "레벨 해금 무기",
+  "myHomeWeaponShopSword": "검",
+  "myHomeWeaponShopBow": "활",
+  "myHomeWeaponShopStaff": "지팡이",
+  "myHomeWeaponShopSale": "특가",
+  "myHomeWeaponShopSteelSword": "강철 검",
+  "myHomeWeaponShopMagicStaff": "마법 지팡이",
+  "myHomeWeaponShopHunterBow": "사냥꾼의 활",
+  "myHomeWeaponShopClose": "무기 거래소 닫기",
+  "myHomeWeaponShopOwnedEquipped": "Lv.1 · 장착중 / 강화 ↑",
+  "myHomeWeaponShopOwnedUpgrade": "Lv.1 · 강화 ↑",
+  "myHomeWeaponShopLevel": "Lv.{level}",
+  "@myHomeWeaponShopLevel": {
+    "placeholders": {
+      "level": {"type": "int"}
+    }
+  },
+  "myHomeWeaponShopLocked": "Lv.{level}에 해금되는 무기예요",
+  "@myHomeWeaponShopLocked": {
+    "placeholders": {
+      "level": {"type": "int"}
+    }
+  }
 }

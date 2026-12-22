@@ -300,4 +300,16 @@ abstract final class AppColors {
 
   /// Translucent backdrop behind the wardrobe overlay.
   static const Color myHomeWardrobeScrim = Color(0x66000000);
+
+  /// Ochre stripe of the weapon shop awning (#D8A850).
+  static const Color myHomeWeaponShopOchre = Color(0xFFD8A850);
+
+  /// Dark brown sign on the weapon shop awning.
+  static const Color myHomeWeaponShopSign = Color(0xFF4A2E1B);
+
+  /// Red used by the weapon shop close button, deal badge, and discount badge.
+  static const Color myHomeWeaponShopRed = Color(0xFFE5484D);
+
+  /// Green button on owned weapon cards in the weapon shop.
+  static const Color myHomeWeaponShopGreen = Color(0xFF3E9B57);
 }

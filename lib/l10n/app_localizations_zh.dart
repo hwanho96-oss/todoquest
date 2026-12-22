@@ -644,4 +644,59 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get myHomeWardrobeClose => '关闭衣柜';
+
+  @override
+  String get myHomeWeaponShopTitle => '武器交易所';
+
+  @override
+  String get myHomeWeaponShopModeShop => '交易所';
+
+  @override
+  String get myHomeWeaponShopOwnedWeapons => '已拥有的武器';
+
+  @override
+  String get myHomeWeaponShopTodayDeals => '今日交易';
+
+  @override
+  String get myHomeWeaponShopLevelUnlock => '等级解锁武器';
+
+  @override
+  String get myHomeWeaponShopSword => '剑';
+
+  @override
+  String get myHomeWeaponShopBow => '弓';
+
+  @override
+  String get myHomeWeaponShopStaff => '法杖';
+
+  @override
+  String get myHomeWeaponShopSale => '特价';
+
+  @override
+  String get myHomeWeaponShopSteelSword => '钢剑';
+
+  @override
+  String get myHomeWeaponShopMagicStaff => '魔法法杖';
+
+  @override
+  String get myHomeWeaponShopHunterBow => '猎人的弓';
+
+  @override
+  String get myHomeWeaponShopClose => '关闭武器交易所';
+
+  @override
+  String get myHomeWeaponShopOwnedEquipped => 'Lv.1 · 装备中 / 强化 ↑';
+
+  @override
+  String get myHomeWeaponShopOwnedUpgrade => 'Lv.1 · 强化 ↑';
+
+  @override
+  String myHomeWeaponShopLevel(int level) {
+    return 'Lv.$level';
+  }
+
+  @override
+  String myHomeWeaponShopLocked(int level) {
+    return '该武器将在 Lv.$level 解锁';
+  }
 }

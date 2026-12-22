@@ -1325,6 +1325,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Close wardrobe'**
   String get myHomeWardrobeClose;
+
+  /// No description provided for @myHomeWeaponShopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weapon Shop'**
+  String get myHomeWeaponShopTitle;
+
+  /// No description provided for @myHomeWeaponShopModeShop.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop'**
+  String get myHomeWeaponShopModeShop;
+
+  /// No description provided for @myHomeWeaponShopOwnedWeapons.
+  ///
+  /// In en, this message translates to:
+  /// **'Owned Weapons'**
+  String get myHomeWeaponShopOwnedWeapons;
+
+  /// No description provided for @myHomeWeaponShopTodayDeals.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s Deals'**
+  String get myHomeWeaponShopTodayDeals;
+
+  /// No description provided for @myHomeWeaponShopLevelUnlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Level Unlock Weapons'**
+  String get myHomeWeaponShopLevelUnlock;
+
+  /// No description provided for @myHomeWeaponShopSword.
+  ///
+  /// In en, this message translates to:
+  /// **'Sword'**
+  String get myHomeWeaponShopSword;
+
+  /// No description provided for @myHomeWeaponShopBow.
+  ///
+  /// In en, this message translates to:
+  /// **'Bow'**
+  String get myHomeWeaponShopBow;
+
+  /// No description provided for @myHomeWeaponShopStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff'**
+  String get myHomeWeaponShopStaff;
+
+  /// No description provided for @myHomeWeaponShopSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale'**
+  String get myHomeWeaponShopSale;
+
+  /// No description provided for @myHomeWeaponShopSteelSword.
+  ///
+  /// In en, this message translates to:
+  /// **'Steel Sword'**
+  String get myHomeWeaponShopSteelSword;
+
+  /// No description provided for @myHomeWeaponShopMagicStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Magic Staff'**
+  String get myHomeWeaponShopMagicStaff;
+
+  /// No description provided for @myHomeWeaponShopHunterBow.
+  ///
+  /// In en, this message translates to:
+  /// **'Hunter\'s Bow'**
+  String get myHomeWeaponShopHunterBow;
+
+  /// No description provided for @myHomeWeaponShopClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close weapon shop'**
+  String get myHomeWeaponShopClose;
+
+  /// No description provided for @myHomeWeaponShopOwnedEquipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Lv.1 · Equipped / Upgrade ↑'**
+  String get myHomeWeaponShopOwnedEquipped;
+
+  /// No description provided for @myHomeWeaponShopOwnedUpgrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Lv.1 · Upgrade ↑'**
+  String get myHomeWeaponShopOwnedUpgrade;
+
+  /// No description provided for @myHomeWeaponShopLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Lv.{level}'**
+  String myHomeWeaponShopLevel(int level);
+
+  /// No description provided for @myHomeWeaponShopLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'This weapon unlocks at Lv.{level}'**
+  String myHomeWeaponShopLocked(int level);
 }
 
 class _AppLocalizationsDelegate

@@ -203,5 +203,32 @@
   "myHomeWardrobeFilterUnowned": "未所持",
   "myHomeWardrobeEquipped": "装備中",
   "myHomeWardrobeItemCount": "{tab} {count}個",
-  "myHomeWardrobeClose": "クローゼットを閉じる"
+  "myHomeWardrobeClose": "クローゼットを閉じる",
+  "myHomeWeaponShopTitle": "武器取引所",
+  "myHomeWeaponShopModeShop": "取引所",
+  "myHomeWeaponShopOwnedWeapons": "所持武器",
+  "myHomeWeaponShopTodayDeals": "本日の取引",
+  "myHomeWeaponShopLevelUnlock": "レベル解放武器",
+  "myHomeWeaponShopSword": "剣",
+  "myHomeWeaponShopBow": "弓",
+  "myHomeWeaponShopStaff": "杖",
+  "myHomeWeaponShopSale": "特価",
+  "myHomeWeaponShopSteelSword": "鋼の剣",
+  "myHomeWeaponShopMagicStaff": "魔法の杖",
+  "myHomeWeaponShopHunterBow": "狩人の弓",
+  "myHomeWeaponShopClose": "武器取引所を閉じる",
+  "myHomeWeaponShopOwnedEquipped": "Lv.1 · 装備中 / 強化 ↑",
+  "myHomeWeaponShopOwnedUpgrade": "Lv.1 · 強化 ↑",
+  "myHomeWeaponShopLevel": "Lv.{level}",
+  "@myHomeWeaponShopLevel": {
+    "placeholders": {
+      "level": {"type": "int"}
+    }
+  },
+  "myHomeWeaponShopLocked": "Lv.{level}で解放される武器です",
+  "@myHomeWeaponShopLocked": {
+    "placeholders": {
+      "level": {"type": "int"}
+    }
+  }
 }

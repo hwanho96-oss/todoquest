@@ -689,5 +689,32 @@
       "count": {"type": "int"}
     }
   },
-  "myHomeWardrobeClose": "Close wardrobe"
+  "myHomeWardrobeClose": "Close wardrobe",
+  "myHomeWeaponShopTitle": "Weapon Shop",
+  "myHomeWeaponShopModeShop": "Shop",
+  "myHomeWeaponShopOwnedWeapons": "Owned Weapons",
+  "myHomeWeaponShopTodayDeals": "Today's Deals",
+  "myHomeWeaponShopLevelUnlock": "Level Unlock Weapons",
+  "myHomeWeaponShopSword": "Sword",
+  "myHomeWeaponShopBow": "Bow",
+  "myHomeWeaponShopStaff": "Staff",
+  "myHomeWeaponShopSale": "Sale",
+  "myHomeWeaponShopSteelSword": "Steel Sword",
+  "myHomeWeaponShopMagicStaff": "Magic Staff",
+  "myHomeWeaponShopHunterBow": "Hunter's Bow",
+  "myHomeWeaponShopClose": "Close weapon shop",
+  "myHomeWeaponShopOwnedEquipped": "Lv.1 · Equipped / Upgrade ↑",
+  "myHomeWeaponShopOwnedUpgrade": "Lv.1 · Upgrade ↑",
+  "myHomeWeaponShopLevel": "Lv.{level}",
+  "@myHomeWeaponShopLevel": {
+    "placeholders": {
+      "level": {"type": "int"}
+    }
+  },
+  "myHomeWeaponShopLocked": "This weapon unlocks at Lv.{level}",
+  "@myHomeWeaponShopLocked": {
+    "placeholders": {
+      "level": {"type": "int"}
+    }
+  }
 }

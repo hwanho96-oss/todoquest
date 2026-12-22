@@ -2,6 +2,9 @@ import 'package:flutter/animation.dart';
 
 /// Duration and curve tokens used across motion in the app.
 abstract final class AppDurations {
+  /// Refresh interval of the weapon shop countdown until midnight.
+  static const Duration myHomeWeaponShopCountdownTick = Duration(seconds: 1);
+
   /// How long the pull pencil scribbles before the sheet expands.
   static const Duration pullToExpandSpinDuration = Duration(milliseconds: 400);
 
