@@ -16,8 +16,6 @@ Material 아이콘으로 임시 대체한 픽셀 아이콘 목록.
 - 필요한 아이콘: 마이홈 탭 (tab_my_home), 하단바 마이홈 탭
 - 필요한 아이콘: 잠금 (icon_lock), 소셜 탭 준비 중 화면
 - 필요한 아이콘: 설정 톱니바퀴 (icon_settings), 마이홈 우측 상단 설정 버튼
-- 필요한 이미지: 마이홈 방 벽·바닥·창문·옷장·가구 4종(의자, 소파, TV, 화분), 마이홈 1단계 화면은 임시 도형으로 그림
-- 필요한 이미지: 무기저장고 (weapon_rack_left_96x96.png), 마이홈 방과 가구 서랍 미리보기. 파일이 없어 Material 아이콘으로 임시 대체
-- 히어로 성별: 남/여 설정이 없어 상점 미리보기는 남성 시트(hero_m_idle_10f.png, fist_sword_m_64.png, fist_bow_m_64.png)를 쓴다. 여성 파일(hero_f_idle_10f.png, hero_f_idle_staff_10f_g45.png, fist_sword_f_64.png, fist_bow_f_64.png)은 준비되어 있다.
+- 필요한 이미지: 마이홈 방 벽·바닥·창문·옷장·가구 4종(의자, 소파, TV, 화분), 마이홈 1단계 화면은 임시 도형으로 그림- 히어로 성별: 남/여 설정이 없어 상점 미리보기는 남성 시트(hero_m_idle_10f.png, fist_sword_m_64.png, fist_bow_m_64.png)를 쓴다. 여성 파일(hero_f_idle_10f.png, hero_f_idle_staff_10f_g45.png, fist_sword_f_64.png, fist_bow_f_64.png)은 준비되어 있다.
 - 지팡이: hero_m_idle_staff_10f_g45.png / hero_f_idle_staff_10f_g45.png 는 팔 45° 전용 몸(지팡이가 시트에 포함). 카탈로그에 지팡이가 없어 bodySheetOverridePath 는 아직 비어 있다.
 - 히어로 좌표: 모든 층은 64×64 칸, 같은 (0,0)에 쌓는다. 발 중심 (34, 55), 정면(south)만. idle 은 눈 깜빡임 10프레임, 180ms, 시트 640×64. 그림자 shadow_64.png 는 64×7, 위쪽 끝을 y=52 에 둔다. 순서: 그림자 → 몸 → 하의 → 상의 → 무기 → 주먹 조각. 상의·하의 그림은 아직 없다. 미리보기는 정수 2배(128)만 쓴다.

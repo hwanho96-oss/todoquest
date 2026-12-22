@@ -69,6 +69,10 @@ abstract final class ArtAssets {
   /// My Home corner floor lamp (64×96).
   static const String myHomeLampCorner = 'assets/my_home/lamp_corner_64x96.png';
 
+  /// My Home weapon rack on the left side (96×96).
+  static const String myHomeWeaponRack =
+      'assets/my_home/weapon_rack_left_96x96.png';
+
   /// My Home wooden wardrobe with closed doors (96×96).
   static const String myHomeWardrobeClosed =
       'assets/my_home/wardrobe_closed_96x96.png';

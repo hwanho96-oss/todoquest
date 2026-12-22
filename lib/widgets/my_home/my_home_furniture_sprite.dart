@@ -57,16 +57,17 @@ class MyHomeFurnitureSprite extends StatelessWidget {
         child: SizedBox(
           width: sourceWidth,
           height: sourceHeight,
-          child: id == MyHomeFurniture.weaponRackId
-              ? const _WeaponRackPlaceholder()
-              : SafeAssetImage(
-                  assetPath: lamp
-                      ? ArtAssets.myHomeLampCorner
-                      : ArtAssets.myHomeWardrobeClosed,
-                  label: label,
-                  fit: BoxFit.fill,
-                  filterQuality: FilterQuality.none,
-                ),
+          child: SafeAssetImage(
+            assetPath: id == MyHomeFurniture.weaponRackId
+                ? ArtAssets.myHomeWeaponRack
+                : lamp
+                ? ArtAssets.myHomeLampCorner
+                : ArtAssets.myHomeWardrobeClosed,
+            label: label,
+            fit: BoxFit.fill,
+            alignment: Alignment.bottomCenter,
+            filterQuality: FilterQuality.none,
+          ),
         ),
       );
     } else {
@@ -78,7 +79,15 @@ class MyHomeFurnitureSprite extends StatelessWidget {
           width: width,
           height: height,
           child: id == MyHomeFurniture.weaponRackId
-              ? const _WeaponRackPlaceholder()
+              ? SafeAssetImage(
+                  assetPath: ArtAssets.myHomeWeaponRack,
+                  label: label,
+                  width: width,
+                  height: height,
+                  fit: BoxFit.fill,
+                  alignment: Alignment.bottomCenter,
+                  filterQuality: FilterQuality.none,
+                )
               : lamp
               ? SafeAssetImage(
                   assetPath: ArtAssets.myHomeLampCorner,
@@ -109,22 +118,6 @@ class MyHomeFurnitureSprite extends StatelessWidget {
         ),
       ),
       child: image,
-    );
-  }
-}
-
-/// Temporary stand-in until the weapon rack pixel image is in assets/.
-class _WeaponRackPlaceholder extends StatelessWidget {
-  const _WeaponRackPlaceholder();
-
-  @override
-  Widget build(BuildContext context) {
-    return const Align(
-      alignment: Alignment.bottomCenter,
-      child: FittedBox(
-        fit: BoxFit.contain,
-        child: Icon(Icons.shelves, color: AppColors.myHomeWardrobeDark),
-      ),
     );
   }
 }
