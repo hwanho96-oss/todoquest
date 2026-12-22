@@ -6,6 +6,7 @@ import 'package:todoquest/models/hero_weapon_kind.dart';
 import 'package:todoquest/models/shop_category.dart';
 import 'package:todoquest/models/task_draft.dart';
 import 'package:todoquest/state/app_state.dart';
+import 'package:todoquest/theme/app_durations.dart';
 import 'package:todoquest/theme/app_spacing.dart';
 import 'package:todoquest/theme/art_assets.dart';
 import 'package:todoquest/widgets/character/layered_character.dart';
@@ -157,6 +158,7 @@ void main() {
 
     await tester.pump(const Duration(milliseconds: 160));
     expect(_vfx(ArtAssets.vfxStaffSlamSheet), findsOneWidget);
+    await tester.pump(AppDurations.monsterPurify);
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
@@ -179,6 +181,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 180));
     expect(find.byKey(const ValueKey('hero-arrow')), findsNothing);
     expect(_vfx(ArtAssets.vfxBowHitSheet), findsOneWidget);
+    await tester.pump(AppDurations.monsterPurify);
     await tester.pumpWidget(const SizedBox.shrink());
   });
 }
