@@ -117,9 +117,8 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
                 return MyHomeCamera(
                   viewportSize: viewport,
                   worldSize: world,
-                  characterFoot: characterFoot,
-                  actorHeight: actorHeight,
-                  drawerOpen: _drawerOpen,
+                  characterU: _character.u,
+                  characterV: _character.v,
                   child: Stack(
                     fit: StackFit.expand,
                     children: [

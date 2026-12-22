@@ -20,59 +20,33 @@ class MyHomeCameraFollow {
     );
   }
 
-  /// Offset that places [foot] near the center of [viewport].
-  static Offset centeredOn({
-    required Offset foot,
-    required double actorHeight,
+  /// Maps a normalized floor coordinate onto `0..maxOffset`.
+  ///
+  /// Values at or below [AppSpacing.myHomeCameraCoordStart] map to 0, and
+  /// values at or above [AppSpacing.myHomeCameraCoordEnd] map to [maxOffset].
+  static double offsetForCoord(double coord, double maxOffset) {
+    const start = AppSpacing.myHomeCameraCoordStart;
+    const end = AppSpacing.myHomeCameraCoordEnd;
+    if (coord <= start) return 0;
+    if (coord >= end) return maxOffset;
+    final t = (coord - start) / (end - start);
+    return maxOffset * t;
+  }
+
+  /// Target offset from the character's normalized floor coordinates [u], [v].
+  static Offset targetFor({
+    required double u,
+    required double v,
     required Size world,
     required Size viewport,
   }) {
-    final bodyCenterY = foot.dy - actorHeight / 2;
+    final maxX = math.max(0.0, world.width - viewport.width);
+    final maxY = math.max(0.0, world.height - viewport.height);
     return clampOffset(
-      Offset(foot.dx - viewport.width / 2, bodyCenterY - viewport.height / 2),
+      Offset(offsetForCoord(u, maxX), offsetForCoord(v, maxY)),
       world,
       viewport,
     );
-  }
-
-  /// Target offset that follows [foot] only after it leaves the dead zone.
-  ///
-  /// When [drawerOpen] is true, the vertical target keeps the character in
-  /// the area above the drawer.
-  static Offset targetFor({
-    required Offset current,
-    required Offset foot,
-    required double actorHeight,
-    required Size world,
-    required Size viewport,
-    required bool drawerOpen,
-  }) {
-    final marginX = viewport.width * AppSpacing.myHomeCameraDeadZoneFactor;
-    final marginY = viewport.height * AppSpacing.myHomeCameraDeadZoneFactor;
-    var x = current.dx;
-    final screenX = foot.dx - current.dx;
-    if (screenX < marginX) {
-      x = foot.dx - marginX;
-    } else if (screenX > viewport.width - marginX) {
-      x = foot.dx - (viewport.width - marginX);
-    }
-
-    var y = current.dy;
-    if (drawerOpen) {
-      final visibleHeight =
-          viewport.height * (1 - AppSpacing.myHomeDrawerHeightFactor);
-      final desiredFootY = visibleHeight / 2 + actorHeight / 2;
-      y = foot.dy - desiredFootY;
-    } else {
-      final screenY = foot.dy - current.dy;
-      if (screenY < marginY) {
-        y = foot.dy - marginY;
-      } else if (screenY > viewport.height - marginY) {
-        y = foot.dy - (viewport.height - marginY);
-      }
-    }
-
-    return clampOffset(Offset(x, y), world, viewport);
   }
 
   /// Eases [current] toward [target] over [elapsed].
@@ -92,17 +66,15 @@ class MyHomeCamera extends StatefulWidget {
     super.key,
     required this.viewportSize,
     required this.worldSize,
-    required this.characterFoot,
-    required this.actorHeight,
-    required this.drawerOpen,
+    required this.characterU,
+    required this.characterV,
     required this.child,
   });
 
   final Size viewportSize;
   final Size worldSize;
-  final Offset characterFoot;
-  final double actorHeight;
-  final bool drawerOpen;
+  final double characterU;
+  final double characterV;
   final Widget child;
 
   @override
@@ -125,9 +97,9 @@ class _MyHomeCameraState extends State<MyHomeCamera>
   }
 
   Offset _initialOffset() {
-    return MyHomeCameraFollow.centeredOn(
-      foot: widget.characterFoot,
-      actorHeight: widget.actorHeight,
+    return MyHomeCameraFollow.targetFor(
+      u: widget.characterU,
+      v: widget.characterV,
       world: widget.worldSize,
       viewport: widget.viewportSize,
     );
@@ -137,12 +109,10 @@ class _MyHomeCameraState extends State<MyHomeCamera>
     final dt = elapsed - _lastTick;
     _lastTick = elapsed;
     final target = MyHomeCameraFollow.targetFor(
-      current: _offset,
-      foot: widget.characterFoot,
-      actorHeight: widget.actorHeight,
+      u: widget.characterU,
+      v: widget.characterV,
       world: widget.worldSize,
       viewport: widget.viewportSize,
-      drawerOpen: widget.drawerOpen,
     );
     final next = MyHomeCameraFollow.clampOffset(
       MyHomeCameraFollow.smooth(_offset, target, dt),

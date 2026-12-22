@@ -1271,6 +1271,9 @@ abstract final class AppSpacing {
   /// Low front wall height / My Home world height.
   static const double myHomeFrontWallHeightFactor = 0.08;
 
-  /// Camera dead-zone margin / viewport size on each side.
-  static const double myHomeCameraDeadZoneFactor = 0.28;
+  /// Normalized floor coordinate at or below which the camera target is 0.
+  static const double myHomeCameraCoordStart = 0.22;
+
+  /// Normalized floor coordinate at or above which the camera target is max.
+  static const double myHomeCameraCoordEnd = 0.78;
 }

@@ -8,7 +8,17 @@ import 'package:todoquest/widgets/my_home/my_home_room_geometry.dart';
 void main() {
   const viewport = Size(400, 800);
   final world = MyHomeRoomGeometry.worldSizeFor(viewport);
-  const actorHeight = 128.0;
+  final maxX = world.width - viewport.width;
+  final maxY = world.height - viewport.height;
+
+  Offset target(double u, double v) {
+    return MyHomeCameraFollow.targetFor(
+      u: u,
+      v: v,
+      world: world,
+      viewport: viewport,
+    );
+  }
 
   test('world is larger than the viewport and actors use viewport size', () {
     expect(world.width, closeTo(viewport.width * 1.35, 0.001));
@@ -38,71 +48,47 @@ void main() {
     expect(room.floorPoint(below.u, below.v).dy, lessThanOrEqualTo(front.dy));
   });
 
-  test('initial camera centers the character and stays inside the world', () {
-    const foot = Offset(270, 540);
-    final offset = MyHomeCameraFollow.centeredOn(
-      foot: foot,
-      actorHeight: actorHeight,
-      world: world,
-      viewport: viewport,
-    );
-    expect(offset.dx, closeTo(foot.dx - viewport.width / 2, 0.001));
-    expect(
-      offset.dy,
-      closeTo(foot.dy - actorHeight / 2 - viewport.height / 2, 0.001),
-    );
-
-    final edge = MyHomeCameraFollow.centeredOn(
-      foot: Offset.zero,
-      actorHeight: actorHeight,
-      world: world,
-      viewport: viewport,
-    );
-    expect(edge, Offset.zero);
+  test('camera target reaches the top and left ends', () {
+    expect(target(0.22, 0.22), Offset.zero);
+    expect(target(0.08, 0.08), Offset.zero);
+    expect(target(0.0, 0.0), Offset.zero);
   });
 
-  test('camera stays still while the foot is inside the dead zone', () {
-    const current = Offset(40, 80);
-    final foot = Offset(
-      current.dx + viewport.width / 2,
-      current.dy + viewport.height / 2,
-    );
-    final target = MyHomeCameraFollow.targetFor(
-      current: current,
-      foot: foot,
-      actorHeight: actorHeight,
-      world: world,
-      viewport: viewport,
-      drawerOpen: false,
-    );
-    expect(target, current);
+  test('camera target reaches the bottom and right ends', () {
+    final end = target(0.78, 0.78);
+    expect(end.dx, closeTo(maxX, 0.001));
+    expect(end.dy, closeTo(maxY, 0.001));
+
+    final far = target(0.92, 0.92);
+    expect(far.dx, closeTo(maxX, 0.001));
+    expect(far.dy, closeTo(maxY, 0.001));
   });
 
-  test('camera target follows the foot outside the dead zone', () {
-    const current = Offset(0, 80);
-    final marginX = viewport.width * AppSpacing.myHomeCameraDeadZoneFactor;
-    final marginY = viewport.height * AppSpacing.myHomeCameraDeadZoneFactor;
-    final foot = Offset(
-      current.dx + viewport.width - marginX + 20,
-      current.dy + viewport.height - marginY + 20,
-    );
+  test('camera target interpolates between the coordinate ends', () {
+    final middle = target(0.5, 0.5);
+    expect(middle.dx, closeTo(maxX / 2, 0.001));
+    expect(middle.dy, closeTo(maxY / 2, 0.001));
 
-    final target = MyHomeCameraFollow.targetFor(
-      current: current,
-      foot: foot,
-      actorHeight: actorHeight,
-      world: world,
-      viewport: viewport,
-      drawerOpen: false,
+    final quarter = target(0.22 + (0.78 - 0.22) * 0.25, 0.5);
+    expect(quarter.dx, closeTo(maxX * 0.25, 0.001));
+  });
+
+  test('returning upward moves the camera target back to the top', () {
+    final bottom = target(0.5, 0.86);
+    final top = target(0.5, 0.18);
+    expect(bottom.dy, closeTo(maxY, 0.001));
+    expect(top.dy, 0);
+
+    final next = MyHomeCameraFollow.smooth(
+      bottom,
+      top,
+      const Duration(milliseconds: 100),
     );
-    expect(target.dx, closeTo(foot.dx - (viewport.width - marginX), 0.001));
-    expect(target.dy, closeTo(foot.dy - (viewport.height - marginY), 0.001));
+    expect(next.dy, lessThan(bottom.dy));
+    expect(next.dy, greaterThan(top.dy));
   });
 
   test('camera offset is clamped to the world bounds', () {
-    final maxX = world.width - viewport.width;
-    final maxY = world.height - viewport.height;
-
     expect(
       MyHomeCameraFollow.clampOffset(const Offset(-50, -20), world, viewport),
       Offset.zero,
@@ -116,40 +102,13 @@ void main() {
       Offset(maxX, maxY),
     );
 
-    final target = MyHomeCameraFollow.targetFor(
-      current: Offset(maxX, maxY),
-      foot: Offset(world.width, world.height),
-      actorHeight: actorHeight,
-      world: world,
-      viewport: viewport,
-      drawerOpen: false,
-    );
-    expect(target.dx, lessThanOrEqualTo(maxX));
-    expect(target.dy, lessThanOrEqualTo(maxY));
-  });
+    final beyond = target(2, 2);
+    expect(beyond.dx, lessThanOrEqualTo(maxX));
+    expect(beyond.dy, lessThanOrEqualTo(maxY));
+    expect(beyond.dx, greaterThanOrEqualTo(0));
+    expect(beyond.dy, greaterThanOrEqualTo(0));
 
-  test('open drawer moves the view so the character stays above it', () {
-    const current = Offset(40, 80);
-    const foot = Offset(270, 700);
-    final target = MyHomeCameraFollow.targetFor(
-      current: current,
-      foot: foot,
-      actorHeight: actorHeight,
-      world: world,
-      viewport: viewport,
-      drawerOpen: true,
-    );
-    final screenFootY = foot.dy - target.dy;
-    final drawerTop =
-        viewport.height * (1 - AppSpacing.myHomeDrawerHeightFactor);
-    expect(screenFootY, lessThan(drawerTop));
-
-    final next = MyHomeCameraFollow.smooth(
-      current,
-      target,
-      const Duration(milliseconds: 100),
-    );
-    expect(next.dy, greaterThan(current.dy));
-    expect(next.dy, lessThan(target.dy));
+    final negative = target(-1, -1);
+    expect(negative, Offset.zero);
   });
 }
