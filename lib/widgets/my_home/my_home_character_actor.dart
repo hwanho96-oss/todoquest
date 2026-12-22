@@ -9,16 +9,27 @@ import '../../theme/app_durations.dart';
 import '../../theme/app_spacing.dart';
 import '../../theme/app_text_styles.dart';
 import '../shop/shop_character_slot.dart';
+import 'my_home_carry_sway.dart';
 import 'my_home_character_controller.dart';
+import 'my_home_room_geometry.dart';
 
 /// My Home character with facing, a step bounce, and an interaction bubble.
 ///
 /// The character art is isolated in [_CharacterArt] so a walking sheet can
 /// replace the idle slot later.
 class MyHomeCharacterActor extends StatefulWidget {
-  const MyHomeCharacterActor({super.key, required this.controller});
+  const MyHomeCharacterActor({
+    super.key,
+    required this.controller,
+    required this.room,
+    required this.dragCoords,
+  });
 
   final MyHomeCharacterController controller;
+  final MyHomeRoomGeometry room;
+
+  /// Converts a global pointer position into world floor coordinates.
+  final ({double u, double v}) Function(Offset globalPosition) dragCoords;
 
   @override
   State<MyHomeCharacterActor> createState() => _MyHomeCharacterActorState();
@@ -30,6 +41,13 @@ class _MyHomeCharacterActorState extends State<MyHomeCharacterActor>
     vsync: this,
     duration: AppDurations.myHomeStepBounce,
   );
+
+  ({double u, double v})? _grabCoords;
+  double _grabU = 0;
+  double _grabV = 0;
+  double _horizontalDelta = 0;
+  double _lastGlobalX = 0;
+  int _movementId = 0;
 
   @override
   void initState() {
@@ -49,12 +67,43 @@ class _MyHomeCharacterActorState extends State<MyHomeCharacterActor>
   }
 
   void _syncBounce() {
-    if (widget.controller.isMoving) {
+    if (widget.controller.isMoving && !widget.controller.isCarried) {
       if (!_bounce.isAnimating) _bounce.repeat();
     } else if (_bounce.isAnimating || _bounce.value != 0) {
       _bounce.stop();
       _bounce.value = 0;
     }
+  }
+
+  void _startCarry(LongPressStartDetails details) {
+    _grabCoords = widget.dragCoords(details.globalPosition);
+    _grabU = widget.controller.u;
+    _grabV = widget.controller.v;
+    _lastGlobalX = details.globalPosition.dx;
+    _horizontalDelta = 0;
+    widget.controller.startCarry();
+  }
+
+  void _moveCarry(LongPressMoveUpdateDetails details) {
+    final grab = _grabCoords;
+    if (grab == null || !widget.controller.isCarried) return;
+    final current = widget.dragCoords(details.globalPosition);
+    final dx = details.globalPosition.dx - _lastGlobalX;
+    _lastGlobalX = details.globalPosition.dx;
+    setState(() {
+      _horizontalDelta = dx;
+      _movementId++;
+    });
+    widget.controller.updateCarry(
+      _grabU + (current.u - grab.u),
+      _grabV + (current.v - grab.v),
+    );
+  }
+
+  void _endCarry() {
+    _grabCoords = null;
+    setState(() => _horizontalDelta = 0);
+    widget.controller.endCarry();
   }
 
   @override
@@ -70,56 +119,87 @@ class _MyHomeCharacterActorState extends State<MyHomeCharacterActor>
     final l10n = AppLocalizations.of(context);
     final bubble = _localizedBubble(l10n, controller.interactionBubble);
 
-    return Stack(
-      clipBehavior: Clip.none,
-      alignment: Alignment.bottomCenter,
-      children: [
-        Positioned.fill(
-          child: AnimatedBuilder(
-            animation: _bounce,
-            builder: (context, child) {
-              final hop =
-                  -AppSpacing.myHomeStepBounceHeight *
-                  math.sin(_bounce.value * math.pi).abs();
-              return Transform.translate(
-                offset: Offset(0, hop),
-                child: Transform.flip(
-                  flipX: controller.facingLeft,
-                  child: child,
-                ),
-              );
-            },
-            child: const IgnorePointer(child: _CharacterArt()),
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: controller.tapCharacter,
+      onLongPressStart: _startCarry,
+      onLongPressMoveUpdate: _moveCarry,
+      onLongPressEnd: (_) => _endCarry(),
+      onLongPressCancel: _endCarry,
+      child: Stack(
+        clipBehavior: Clip.none,
+        alignment: Alignment.bottomCenter,
+        children: [
+          Positioned.fill(
+            child: MyHomeCarrySway(
+              carried: controller.isCarried,
+              horizontalDelta: _horizontalDelta,
+              movementId: _movementId,
+              child: AnimatedBuilder(
+                animation: _bounce,
+                builder: (context, child) {
+                  final hop =
+                      -AppSpacing.myHomeStepBounceHeight *
+                      math.sin(_bounce.value * math.pi).abs();
+                  return Transform.translate(
+                    offset: Offset(0, controller.isCarried ? 0 : hop),
+                    child: Transform.flip(
+                      flipX: controller.facingLeft,
+                      child: child,
+                    ),
+                  );
+                },
+                child: const IgnorePointer(child: _CharacterArt()),
+              ),
+            ),
           ),
-        ),
-        Positioned(
-          left: 0,
-          right: 0,
-          top: -AppSpacing.myHomeBubbleLift,
-          height: AppSpacing.myHomeBubbleLift,
-          child: IgnorePointer(
-            child: AnimatedOpacity(
-              opacity: bubble == null ? 0 : 1,
-              duration: AppDurations.myHomeBubbleFade,
-              curve: AppDurations.myHomeDrawerCurve,
-              child: AnimatedScale(
-                scale: bubble == null ? 0.8 : 1,
+          Positioned(
+            left: 0,
+            right: 0,
+            top:
+                -AppSpacing.myHomeBubbleLift -
+                (controller.isCarried ? AppSpacing.myHomeCarryLift : 0),
+            height: AppSpacing.myHomeBubbleLift,
+            child: IgnorePointer(
+              child: AnimatedOpacity(
+                opacity: bubble == null ? 0 : 1,
                 duration: AppDurations.myHomeBubbleFade,
                 curve: AppDurations.myHomeDrawerCurve,
-                child: OverflowBox(
-                  maxWidth: double.infinity,
-                  child: _Bubble(text: bubble ?? ''),
+                child: AnimatedScale(
+                  scale: bubble == null ? 0.8 : 1,
+                  duration: AppDurations.myHomeBubbleFade,
+                  curve: AppDurations.myHomeDrawerCurve,
+                  child: OverflowBox(
+                    maxWidth: double.infinity,
+                    child: _Bubble(text: bubble ?? ''),
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
   String? _localizedBubble(AppLocalizations l10n, String? bubble) {
     if (bubble == null) return null;
+    switch (bubble) {
+      case 'myHomeTapLine1':
+        return l10n.myHomeTapLine1;
+      case 'myHomeTapLine2':
+        return l10n.myHomeTapLine2;
+      case 'myHomeTapLine3':
+        return l10n.myHomeTapLine3;
+      case 'myHomeTapLine4':
+        return l10n.myHomeTapLine4;
+      case 'myHomeTapLine5':
+        return l10n.myHomeTapLine5;
+      case 'myHomeTapLine6':
+        return l10n.myHomeTapLine6;
+      case MyHomeCharacterCarry.carryLineKey:
+        return l10n.myHomeCarryLine;
+    }
     if (bubble ==
         MyHomeCharacterController.bubbleFor(MyHomeFurniture.chairId)) {
       return l10n.myHomeBubbleChair;

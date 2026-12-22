@@ -83,6 +83,75 @@ void main() {
     controller.dispose();
   });
 
+  testWidgets('tapping the character shows random lines without repeats', (
+    tester,
+  ) async {
+    final controller = MyHomeCharacterController();
+    await tester.pump(const Duration(seconds: 5));
+    expect(controller.isAutoMode, isTrue);
+
+    String? previous;
+    for (var i = 0; i < 20; i++) {
+      controller.tapCharacter();
+      final line = controller.interactionBubble;
+      expect(controller.isAutoMode, isFalse);
+      expect(MyHomeCharacterCarry.tapLineKeys, contains(line));
+      if (previous != null) expect(line, isNot(previous));
+      previous = line;
+    }
+
+    await tester.pump(const Duration(milliseconds: 2400));
+    expect(controller.interactionBubble, previous);
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(controller.interactionBubble, isNull);
+
+    await tester.pump(const Duration(milliseconds: 2300));
+    expect(controller.isAutoMode, isFalse);
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(controller.isAutoMode, isTrue);
+    controller.dispose();
+  });
+
+  testWidgets('carry moves clamped coordinates and restarts idle timer', (
+    tester,
+  ) async {
+    final controller = MyHomeCharacterController();
+    controller.moveToUserTarget(0.8, 0.8);
+    controller.startCarry();
+    expect(controller.isCarried, isTrue);
+    expect(controller.isMoving, isFalse);
+    expect(controller.isAutoMode, isFalse);
+    expect(controller.interactionBubble, MyHomeCharacterCarry.carryLineKey);
+
+    controller.tapCharacter();
+    expect(controller.interactionBubble, MyHomeCharacterCarry.carryLineKey);
+
+    controller.updateCarry(2, -1);
+    expect(controller.u, MyHomeFurniture.maxCoord);
+    expect(controller.v, MyHomeFurniture.minCoord);
+
+    controller.updateCarry(0.3, 0.4);
+    expect(controller.u, closeTo(0.3, 0.0001));
+    expect(controller.v, closeTo(0.4, 0.0001));
+    expect(controller.facingLeft, isTrue);
+
+    await tester.pump(const Duration(seconds: 6));
+    expect(controller.isCarried, isTrue);
+    expect(controller.isAutoMode, isFalse);
+
+    controller.endCarry();
+    expect(controller.isCarried, isFalse);
+    expect(controller.interactionBubble, isNull);
+    expect(controller.u, closeTo(0.3, 0.0001));
+    expect(controller.v, closeTo(0.4, 0.0001));
+
+    await tester.pump(const Duration(milliseconds: 4900));
+    expect(controller.isAutoMode, isFalse);
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(controller.isAutoMode, isTrue);
+    controller.dispose();
+  });
+
   testWidgets('dispose cancels timers without later notifications', (
     tester,
   ) async {

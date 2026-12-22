@@ -599,4 +599,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get myHomeAutoBadge => 'AUTO';
+
+  @override
+  String get myHomeTapLine1 => 'Let\'s keep going together today!';
+
+  @override
+  String get myHomeTapLine2 => 'This room is getting cozier~';
+
+  @override
+  String get myHomeTapLine3 => 'It\'s okay to take a little break!';
+
+  @override
+  String get myHomeTapLine4 => 'Shall we try one more task?';
+
+  @override
+  String get myHomeTapLine5 => 'Did you call me?';
+
+  @override
+  String get myHomeTapLine6 => 'What a lovely day ✨';
+
+  @override
+  String get myHomeCarryLine => 'Whoa, this is high!';
 }

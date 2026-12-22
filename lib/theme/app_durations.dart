@@ -334,4 +334,10 @@ abstract final class AppDurations {
 
   /// Time constant for the My Home camera to ease toward its follow target.
   static const Duration myHomeCameraFollowTime = Duration(milliseconds: 280);
+
+  /// How long a random line stays visible after tapping the My Home character.
+  static const Duration myHomeTapBubble = Duration(milliseconds: 2500);
+
+  /// Landing drop after the My Home character is released from a carry.
+  static const Duration myHomeCarryLanding = Duration(milliseconds: 180);
 }

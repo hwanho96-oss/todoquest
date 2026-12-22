@@ -594,4 +594,25 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get myHomeAutoBadge => 'AUTO';
+
+  @override
+  String get myHomeTapLine1 => '오늘도 같이 파이팅!';
+
+  @override
+  String get myHomeTapLine2 => '방이 점점 아늑해지네~';
+
+  @override
+  String get myHomeTapLine3 => '잠깐 쉬었다 가도 좋아!';
+
+  @override
+  String get myHomeTapLine4 => '할 일 하나만 더 해볼까?';
+
+  @override
+  String get myHomeTapLine5 => '나 불렀어?';
+
+  @override
+  String get myHomeTapLine6 => '기분 좋은 하루야 ✨';
+
+  @override
+  String get myHomeCarryLine => '어어, 높다!';
 }

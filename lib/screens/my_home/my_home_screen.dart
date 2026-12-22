@@ -31,6 +31,7 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
   MyHomeDrawerTab _tab = MyHomeDrawerTab.furniture;
   late final MyHomeCharacterController _character;
   List<MyHomeFurniture> _placed = const [];
+  final GlobalKey _worldKey = GlobalKey();
 
   @override
   void initState() {
@@ -104,13 +105,27 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
                       ),
                     ),
                   (
-                    footY: characterFoot.dy,
+                    footY: _character.isCarried
+                        ? double.infinity
+                        : characterFoot.dy,
                     child: Positioned(
                       left: characterFoot.dx - actorWidth / 2,
                       top: characterFoot.dy - actorHeight,
                       width: actorWidth,
                       height: actorHeight,
-                      child: MyHomeCharacterActor(controller: _character),
+                      child: MyHomeCharacterActor(
+                        controller: _character,
+                        room: room,
+                        dragCoords: (globalPosition) {
+                          final box =
+                              _worldKey.currentContext?.findRenderObject()
+                                  as RenderBox?;
+                          final local =
+                              box?.globalToLocal(globalPosition) ??
+                              globalPosition;
+                          return room.floorCoords(local);
+                        },
+                      ),
                     ),
                   ),
                 ]..sort((a, b) => a.footY.compareTo(b.footY));
@@ -120,6 +135,7 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
                   characterU: _character.u,
                   characterV: _character.v,
                   child: Stack(
+                    key: _worldKey,
                     fit: StackFit.expand,
                     children: [
                       CustomPaint(

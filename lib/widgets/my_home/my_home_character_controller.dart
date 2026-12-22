@@ -7,8 +7,13 @@ import '../../models/my_home_furniture.dart';
 import '../../theme/app_durations.dart';
 import '../../theme/app_spacing.dart';
 
+part 'my_home_character_carry.dart';
+
 /// Moves the My Home character from floor taps and idle auto actions.
 class MyHomeCharacterController extends ChangeNotifier {
+  /// Notifies listeners from carry and dialogue helpers in this library.
+  void notifyChanged() => notifyListeners();
+
   MyHomeCharacterController({
     List<MyHomeFurniture> Function()? placedFurniture,
     math.Random? random,
@@ -27,7 +32,9 @@ class MyHomeCharacterController extends ChangeNotifier {
   bool isMoving = false;
   bool facingLeft = false;
   bool isAutoMode = false;
+  bool isCarried = false;
   String? interactionBubble;
+  String? _lastTapLine;
 
   bool _disposed = false;
   bool _paused = false;

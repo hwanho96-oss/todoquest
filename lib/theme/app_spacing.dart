@@ -1276,4 +1276,34 @@ abstract final class AppSpacing {
 
   /// Normalized floor coordinate at or above which the camera target is max.
   static const double myHomeCameraCoordEnd = 0.78;
+
+  /// Height the My Home character rises while carried.
+  static const double myHomeCarryLift = 26;
+
+  /// Largest carry sway angle in radians.
+  static const double myHomeCarryMaxAngle = 0.65;
+
+  /// Spring strength that pulls the carried character back upright.
+  static const double myHomeCarryStiffness = 38;
+
+  /// Damping applied to the carried character's angular velocity.
+  static const double myHomeCarryDamping = 3.2;
+
+  /// Angular impulse caused by horizontal carry movement.
+  static const double myHomeCarryInertia = 0.045;
+
+  /// Small idle sway amplitude added while the character is held still.
+  static const double myHomeCarryIdleSway = 0.18;
+
+  /// Angular frequency of the idle carry sway.
+  static const double myHomeCarryIdleFrequency = 3.4;
+
+  /// Width of the shadow under a carried character / actor width.
+  static const double myHomeCarryShadowWidthFactor = 0.55;
+
+  /// Height of the shadow under a carried character.
+  static const double myHomeCarryShadowHeight = 10;
+
+  /// Opacity of the shadow under a carried character.
+  static const double myHomeCarryShadowOpacity = 0.22;
 }

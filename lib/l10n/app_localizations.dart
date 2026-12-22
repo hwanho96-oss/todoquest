@@ -1223,6 +1223,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'AUTO'**
   String get myHomeAutoBadge;
+
+  /// No description provided for @myHomeTapLine1.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s keep going together today!'**
+  String get myHomeTapLine1;
+
+  /// No description provided for @myHomeTapLine2.
+  ///
+  /// In en, this message translates to:
+  /// **'This room is getting cozier~'**
+  String get myHomeTapLine2;
+
+  /// No description provided for @myHomeTapLine3.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s okay to take a little break!'**
+  String get myHomeTapLine3;
+
+  /// No description provided for @myHomeTapLine4.
+  ///
+  /// In en, this message translates to:
+  /// **'Shall we try one more task?'**
+  String get myHomeTapLine4;
+
+  /// No description provided for @myHomeTapLine5.
+  ///
+  /// In en, this message translates to:
+  /// **'Did you call me?'**
+  String get myHomeTapLine5;
+
+  /// No description provided for @myHomeTapLine6.
+  ///
+  /// In en, this message translates to:
+  /// **'What a lovely day ✨'**
+  String get myHomeTapLine6;
+
+  /// No description provided for @myHomeCarryLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Whoa, this is high!'**
+  String get myHomeCarryLine;
 }
 
 class _AppLocalizationsDelegate

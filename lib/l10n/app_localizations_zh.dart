@@ -591,4 +591,25 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get myHomeAutoBadge => 'AUTO';
+
+  @override
+  String get myHomeTapLine1 => '今天也一起加油！';
+
+  @override
+  String get myHomeTapLine2 => '房间越来越温馨了~';
+
+  @override
+  String get myHomeTapLine3 => '休息一下再走也没关系！';
+
+  @override
+  String get myHomeTapLine4 => '要不要再完成一件事？';
+
+  @override
+  String get myHomeTapLine5 => '叫我了吗？';
+
+  @override
+  String get myHomeTapLine6 => '心情愉快的一天 ✨';
+
+  @override
+  String get myHomeCarryLine => '哎呀，好高！';
 }
