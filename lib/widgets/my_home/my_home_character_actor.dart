@@ -102,8 +102,12 @@ class _MyHomeCharacterActorState extends State<MyHomeCharacterActor>
 
   void _endCarry() {
     _grabCoords = null;
-    setState(() => _horizontalDelta = 0);
-    widget.controller.endCarry();
+    if (_horizontalDelta != 0) setState(() => _horizontalDelta = 0);
+    if (widget.controller.isCarried) widget.controller.endCarry();
+  }
+
+  void _onPointerReleased(PointerEvent event) {
+    if (widget.controller.isCarried) _endCarry();
   }
 
   @override
@@ -119,66 +123,71 @@ class _MyHomeCharacterActorState extends State<MyHomeCharacterActor>
     final l10n = AppLocalizations.of(context);
     final bubble = _localizedBubble(l10n, controller.interactionBubble);
 
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: controller.tapCharacter,
-      onLongPressStart: _startCarry,
-      onLongPressMoveUpdate: _moveCarry,
-      onLongPressEnd: (_) => _endCarry(),
-      onLongPressCancel: _endCarry,
-      child: Stack(
-        clipBehavior: Clip.none,
-        alignment: Alignment.bottomCenter,
-        children: [
-          Positioned.fill(
-            child: MyHomeCarrySway(
-              carried: controller.isCarried,
-              horizontalDelta: _horizontalDelta,
-              movementId: _movementId,
-              groundShadowBuilder: (lift) => MyHomeGroundShadow(lift: lift),
-              child: AnimatedBuilder(
-                animation: _bounce,
-                builder: (context, child) {
-                  final hop =
-                      -AppSpacing.myHomeStepBounceHeight *
-                      math.sin(_bounce.value * math.pi).abs();
-                  return Transform.translate(
-                    offset: Offset(0, controller.isCarried ? 0 : hop),
-                    child: Transform.flip(
-                      flipX: controller.facingLeft,
-                      child: child,
-                    ),
-                  );
-                },
-                child: const IgnorePointer(child: _CharacterArt()),
+    return Listener(
+      onPointerUp: _onPointerReleased,
+      onPointerCancel: _onPointerReleased,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: controller.tapCharacter,
+        onLongPressStart: _startCarry,
+        onLongPressMoveUpdate: _moveCarry,
+        onLongPressEnd: (_) => _endCarry(),
+        onLongPressCancel: _endCarry,
+        onLongPressUp: _endCarry,
+        child: Stack(
+          clipBehavior: Clip.none,
+          alignment: Alignment.bottomCenter,
+          children: [
+            Positioned.fill(
+              child: MyHomeCarrySway(
+                carried: controller.isCarried,
+                horizontalDelta: _horizontalDelta,
+                movementId: _movementId,
+                groundShadowBuilder: (lift) => MyHomeGroundShadow(lift: lift),
+                child: AnimatedBuilder(
+                  animation: _bounce,
+                  builder: (context, child) {
+                    final hop =
+                        -AppSpacing.myHomeStepBounceHeight *
+                        math.sin(_bounce.value * math.pi).abs();
+                    return Transform.translate(
+                      offset: Offset(0, controller.isCarried ? 0 : hop),
+                      child: Transform.flip(
+                        flipX: controller.facingLeft,
+                        child: child,
+                      ),
+                    );
+                  },
+                  child: const IgnorePointer(child: _CharacterArt()),
+                ),
               ),
             ),
-          ),
-          Positioned(
-            left: 0,
-            right: 0,
-            top:
-                -AppSpacing.myHomeBubbleLift -
-                (controller.isCarried ? AppSpacing.myHomeCarryLift : 0),
-            height: AppSpacing.myHomeBubbleLift,
-            child: IgnorePointer(
-              child: AnimatedOpacity(
-                opacity: bubble == null ? 0 : 1,
-                duration: AppDurations.myHomeBubbleFade,
-                curve: AppDurations.myHomeDrawerCurve,
-                child: AnimatedScale(
-                  scale: bubble == null ? 0.8 : 1,
+            Positioned(
+              left: 0,
+              right: 0,
+              top:
+                  -AppSpacing.myHomeBubbleLift -
+                  (controller.isCarried ? AppSpacing.myHomeCarryLift : 0),
+              height: AppSpacing.myHomeBubbleLift,
+              child: IgnorePointer(
+                child: AnimatedOpacity(
+                  opacity: bubble == null ? 0 : 1,
                   duration: AppDurations.myHomeBubbleFade,
                   curve: AppDurations.myHomeDrawerCurve,
-                  child: OverflowBox(
-                    maxWidth: double.infinity,
-                    child: _Bubble(text: bubble ?? ''),
+                  child: AnimatedScale(
+                    scale: bubble == null ? 0.8 : 1,
+                    duration: AppDurations.myHomeBubbleFade,
+                    curve: AppDurations.myHomeDrawerCurve,
+                    child: OverflowBox(
+                      maxWidth: double.infinity,
+                      child: _Bubble(text: bubble ?? ''),
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

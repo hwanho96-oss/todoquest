@@ -125,6 +125,7 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
                         ? double.infinity
                         : characterFoot.dy,
                     child: Positioned(
+                      key: const ValueKey('my_home_character'),
                       left: characterFoot.dx - actorWidth / 2,
                       top: characterFoot.dy - actorHeight,
                       width: actorWidth,
