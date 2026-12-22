@@ -112,7 +112,27 @@ class _WeaponShopOverlayState extends State<WeaponShopOverlay> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        WeaponShopCurrencyChip(lightPower: state.gold),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Flexible(
+                              child: WeaponShopCurrencyChip(
+                                lightPower: state.gold,
+                              ),
+                            ),
+                            if (_levelUpItem == null) ...[
+                              const SizedBox(width: AppSpacing.xs),
+                              Flexible(
+                                child: WeaponShopLevelChip(
+                                  level: state.userLevel,
+                                  xpIntoLevel: state.xpIntoCurrentLevel,
+                                  xpForNextLevel: state.xpForNextLevel,
+                                  progress: state.levelProgress,
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
                         const SizedBox(height: AppSpacing.sm),
                         Flexible(
                           child: DecoratedBox(

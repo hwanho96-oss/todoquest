@@ -9,6 +9,7 @@ import '../theme/art_assets.dart';
 import '../theme/background_palette.dart';
 import 'goal_bundle_store.dart';
 import 'goal_record_store.dart';
+import 'level_store.dart';
 import 'my_home_store.dart';
 import 'shop_store.dart';
 import 'battle_store.dart';
@@ -34,7 +35,7 @@ class AppState extends ChangeNotifier
         ShopStore,
         BattleStore,
         MyHomeStore,
-        SettingsStore {
+        SettingsStore, LevelStore {
   AppState({
     this._prefs,
     this.dayClock = const DayClock(),
@@ -161,6 +162,7 @@ class AppState extends ChangeNotifier
     loadBattle(prefs);
     loadMyHome(prefs);
     loadSettings(prefs);
+    loadLevel(prefs);
     _loaded = true;
     if (renamedItemIds.isNotEmpty) {
       renamedItemIds.forEach((next, old) => copyGoalRecords(old, next));

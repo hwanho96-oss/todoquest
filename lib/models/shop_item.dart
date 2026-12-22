@@ -11,7 +11,11 @@ class ShopItem {
     this.wearSheetPath,
     this.fistSheetPath,
     this.bodySheetOverridePath,
+    this.requiredLevel = 1,
   });
+
+  /// User level required to buy this item.
+  final int requiredLevel;
 
   final String id;
   final ShopCategory category;
@@ -38,7 +42,7 @@ class ShopItem {
 }
 
 /// Result of [ShopStore.buyItem].
-enum ShopBuyResult { success, alreadyOwned, notEnoughLight }
+enum ShopBuyResult { success, alreadyOwned, notEnoughLight, levelLocked }
 
 /// Result of [ShopStore.upgradeWeapon].
 enum WeaponUpgradeResult { success, notEnoughLight, maxLevel, notOwned }

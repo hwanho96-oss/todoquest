@@ -22,6 +22,9 @@ mixin BattleStore on ChangeNotifier {
   /// Island currently selected on the home scene.
   String get islandId;
 
+  /// Grants bonus XP when an episode boss is defeated.
+  Future<bool> gainXp(int amount);
+
   /// Bumped only when a completion happens before [TaskItem.goldAwarded] is set.
   int get battleAttackTick;
 
@@ -222,7 +225,10 @@ mixin BattleStore on ChangeNotifier {
   void _startPurify(IslandBattleProgress progress) {
     progress.purifying = true;
     progress.purifySerial++;
-    if (progress.isBoss) progress.bossClears++;
+    if (progress.isBoss) {
+      progress.bossClears++;
+      unawaited(gainXp(AppRules.xpPerBossClear));
+    }
     progress.purifyTimer?.cancel();
     progress.purifyTimer = Timer(
       AppDurations.monsterPurify,

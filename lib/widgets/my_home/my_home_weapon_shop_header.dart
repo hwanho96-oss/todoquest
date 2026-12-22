@@ -54,6 +54,84 @@ class WeaponShopCurrencyChip extends StatelessWidget {
   }
 }
 
+/// Current user level and a mini XP progress bar for the weapon shop header.
+class WeaponShopLevelChip extends StatelessWidget {
+  const WeaponShopLevelChip({
+    super.key,
+    required this.level,
+    required this.xpIntoLevel,
+    required this.xpForNextLevel,
+    required this.progress,
+  });
+
+  final int level;
+  final int xpIntoLevel;
+  final int xpForNextLevel;
+  final double progress;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final barWidth =
+        MediaQuery.sizeOf(context).width *
+        AppSpacing.myHomeWeaponShopXpBarWidthFactor;
+    return DecoratedBox(
+      key: const ValueKey('my_home_weapon_shop_level'),
+      decoration: BoxDecoration(
+        color: AppColors.myHomeWardrobeCard,
+        borderRadius: BorderRadius.circular(AppSpacing.radiusCard),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.sm,
+          vertical: AppSpacing.xs,
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Flexible(
+              child: Text(
+                l10n.myHomeWeaponShopLevel(level),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTextStyles.label.copyWith(
+                  color: AppColors.myHomeWardrobeAccent,
+                ),
+              ),
+            ),
+            const SizedBox(width: AppSpacing.xs),
+            SizedBox(
+              width: barWidth,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+                    child: LinearProgressIndicator(
+                      value: progress.clamp(0.0, 1.0),
+                      minHeight: AppSpacing.myHomeWeaponShopXpBarHeight,
+                      backgroundColor: AppColors.myHomeWardrobePricePill,
+                      color: AppColors.myHomeWeaponShopGreen,
+                    ),
+                  ),
+                  Text(
+                    '$xpIntoLevel/$xpForNextLevel',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.shopItemCardPrice.copyWith(
+                      color: AppColors.myHomeWardrobeMutedText,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 /// Striped awning with the weapon shop sign and close button.
 class WeaponShopAwning extends StatelessWidget {
   const WeaponShopAwning({super.key, required this.onClose});

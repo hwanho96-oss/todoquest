@@ -29,6 +29,9 @@ mixin TaskStore on ChangeNotifier {
   @protected
   Future<void> awardGold(int amount);
 
+  /// Grants XP for a rewarded task completion.
+  Future<bool> gainXp(int amount);
+
   /// Extra light power added to a first-time todo completion reward.
   int get taskCompletionLightBonus => 0;
 
@@ -211,6 +214,7 @@ mixin TaskStore on ChangeNotifier {
       _battleAttackTick++;
       task.goldAwarded = true;
       await awardGold(task.goldReward + taskCompletionLightBonus);
+      await gainXp(AppRules.xpPerTaskCompletion);
     }
     if (!_firstTaskCompleted) {
       _firstTaskCompleted = true;

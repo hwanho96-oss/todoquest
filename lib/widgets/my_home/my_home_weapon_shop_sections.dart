@@ -9,7 +9,6 @@ import '../../state/shop_catalog.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
 import '../../theme/app_text_styles.dart';
-import '../../theme/art_assets.dart';
 import '../shop/shop_item_detail_popup.dart';
 import '../shop/shop_item_name.dart';
 import 'my_home_weapon_shop_card.dart';
@@ -45,46 +44,17 @@ String weaponShopFilterLabel(AppLocalizations l10n, WeaponShopFilter filter) {
   };
 }
 
-/// Locked weapon shown in the level unlock section.
-class LockedWeapon {
-  const LockedWeapon(this.id, this.name, this.level, this.price, this.stars);
+/// Discounted price of the sale weapon, matching the price shown on its card.
+int weaponShopSalePrice(int price) =>
+    (price * (100 - AppSpacing.myHomeWeaponShopSalePercent) / 100).round();
 
-  final String id;
-  final String Function(AppLocalizations l10n) name;
-  final int level;
-  final int price;
-  final int stars;
-
-  String? get assetPath {
-    if (id.contains('sword')) return ArtAssets.heroWeaponSwordPath;
-    if (id.contains('bow')) return ArtAssets.heroWeaponBowPath;
-    return null;
-  }
-}
-
-List<LockedWeapon> lockedWeapons() => [
-  LockedWeapon(
-    'weapon_steel_sword',
-    (l10n) => l10n.myHomeWeaponShopSteelSword,
-    5,
-    300,
-    1,
-  ),
-  LockedWeapon(
-    'weapon_magic_staff',
-    (l10n) => l10n.myHomeWeaponShopMagicStaff,
-    8,
-    450,
-    2,
-  ),
-  LockedWeapon(
-    'weapon_hunter_bow',
-    (l10n) => l10n.myHomeWeaponShopHunterBow,
-    10,
-    600,
-    3,
-  ),
-];
+/// Star count shown on a level-unlock weapon card.
+int weaponShopStars(String id) => switch (id) {
+  'weapon_steel_sword' => 1,
+  'weapon_magic_staff' => 2,
+  'weapon_hunter_bow' => 3,
+  _ => 0,
+};
 
 /// Today's deals and level unlock weapons.
 class WeaponShopBody extends StatelessWidget {
@@ -114,7 +84,7 @@ class WeaponShopBody extends StatelessWidget {
           item,
     ];
     final locked = [
-      for (final weapon in lockedWeapons())
+      for (final weapon in ShopCatalog.levelUnlockWeapons)
         if (mode == WeaponShopMode.shop &&
             filter != WeaponShopFilter.sale &&
             weaponShopMatches(filter, weapon.id))
@@ -146,6 +116,10 @@ class WeaponShopBody extends StatelessWidget {
         const SizedBox(height: AppSpacing.sm),
         _grid([
           for (final item in deals) _dealCard(context, l10n, state, item),
+          if (mode == WeaponShopMode.owned)
+            for (final item in ShopCatalog.levelUnlockWeapons)
+              if (state.isOwned(item.id) && weaponShopMatches(filter, item.id))
+                _dealCard(context, l10n, state, item),
         ]),
         if (locked.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.md),
@@ -167,7 +141,8 @@ class WeaponShopBody extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.sm),
           _grid([
-            for (final weapon in locked) _lockedCard(context, l10n, weapon),
+            for (final weapon in locked)
+              _levelWeaponCard(context, l10n, state, weapon),
           ]),
         ],
       ],
@@ -183,7 +158,7 @@ class WeaponShopBody extends StatelessWidget {
     return WeaponShopCard(
       key: ValueKey('weapon_shop_${item.id}'),
       name: shopItemName(l10n, item.nameKey),
-      assetPath: item.wearSheetPath,
+      assetPath: item.wearSheetPath ?? item.bodySheetOverridePath,
       price: item.price,
       owned: state.isOwned(item.id),
       equipped: state.equippedId(item.category) == item.id,
@@ -191,28 +166,52 @@ class WeaponShopBody extends StatelessWidget {
       sale: !state.isOwned(item.id) && item.id == weaponShopSaleId,
       onTap: () => state.isOwned(item.id)
           ? onLevelUp(item.id)
-          : showShopItemDetail(context, item),
+          : showShopItemDetail(
+              context,
+              item,
+              overridePrice: item.id == weaponShopSaleId
+                  ? weaponShopSalePrice(item.price)
+                  : null,
+            ),
     );
   }
 
-  Widget _lockedCard(
+  Widget _levelWeaponCard(
     BuildContext context,
     AppLocalizations l10n,
-    LockedWeapon weapon,
+    AppState state,
+    ShopItem weapon,
   ) {
+    final locked = state.userLevel < weapon.requiredLevel;
+    final owned = state.isOwned(weapon.id);
     return WeaponShopCard(
       key: ValueKey('weapon_shop_${weapon.id}'),
-      name: weapon.name(l10n),
-      assetPath: weapon.assetPath,
+      name: shopItemName(l10n, weapon.nameKey),
+      assetPath: weapon.wearSheetPath ?? weapon.bodySheetOverridePath,
       price: weapon.price,
-      lockedLevel: weapon.level,
-      stars: weapon.stars,
+      lockedLevel: locked ? weapon.requiredLevel : null,
+      stars: owned ? 0 : weaponShopStars(weapon.id),
+      owned: owned,
+      equipped: state.equippedId(weapon.category) == weapon.id,
+      level: state.weaponLevel(weapon.id),
       onTap: () {
-        ScaffoldMessenger.of(context)
-          ..hideCurrentSnackBar()
-          ..showSnackBar(
-            SnackBar(content: Text(l10n.myHomeWeaponShopLocked(weapon.level))),
-          );
+        if (locked && !owned) {
+          ScaffoldMessenger.of(context)
+            ..hideCurrentSnackBar()
+            ..showSnackBar(
+              SnackBar(
+                content: Text(
+                  l10n.myHomeWeaponShopLocked(weapon.requiredLevel),
+                ),
+              ),
+            );
+          return;
+        }
+        if (owned) {
+          onLevelUp(weapon.id);
+          return;
+        }
+        showShopItemDetail(context, weapon);
       },
     );
   }

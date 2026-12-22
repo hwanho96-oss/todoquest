@@ -18,6 +18,9 @@ mixin ShopStore on ChangeNotifier {
   /// Current light-power balance ([AppState.gold]).
   int get gold;
 
+  /// Current user level, used to gate level-unlock weapons.
+  int get userLevel;
+
   /// Spends light power; implemented by [AppState.spendGold].
   @protected
   Future<void> spendGold(int amount);
@@ -39,7 +42,9 @@ mixin ShopStore on ChangeNotifier {
   /// Base attack of weapon [id] at level 1.
   static int weaponBaseAttack(String id) => switch (id) {
     'weapon_bow' || 'weapon_staff' => 15,
-    'weapon_knight_sword' => 18,
+    'weapon_knight_sword' || 'weapon_steel_sword' => 18,
+    'weapon_magic_staff' => 22,
+    'weapon_hunter_bow' => 26,
     _ => 12,
   };
 
@@ -47,6 +52,9 @@ mixin ShopStore on ChangeNotifier {
   static int weaponBaseUpgradeCost(String id) => switch (id) {
     'weapon_bow' || 'weapon_staff' => 80,
     'weapon_knight_sword' => 120,
+    'weapon_steel_sword' => 90,
+    'weapon_magic_staff' => 110,
+    'weapon_hunter_bow' => 130,
     _ => 40,
   };
 
@@ -118,15 +126,17 @@ mixin ShopStore on ChangeNotifier {
   /// Unmodifiable owned id set (catalog ids only).
   Set<String> get ownedIds => Set.unmodifiable(_ownedIds);
 
-  /// Buys [id] for its catalog price. Does not auto-equip.
-  Future<ShopBuyResult> buyItem(String id) async {
+  /// Buys [id] for [overridePrice], or its catalog price. Does not auto-equip.
+  Future<ShopBuyResult> buyItem(String id, {int? overridePrice}) async {
     final item = ShopCatalog.byId(id);
     if (item == null) return ShopBuyResult.notEnoughLight;
     if (_ownedIds.contains(id)) return ShopBuyResult.alreadyOwned;
-    if (gold < item.price) return ShopBuyResult.notEnoughLight;
+    if (userLevel < item.requiredLevel) return ShopBuyResult.levelLocked;
+    final price = (overridePrice ?? item.price).clamp(0, 1 << 30);
+    if (gold < price) return ShopBuyResult.notEnoughLight;
 
     _ownedIds.add(id);
-    await spendGold(item.price);
+    await spendGold(price);
     notifyListeners();
     await _saveShop();
     return ShopBuyResult.success;

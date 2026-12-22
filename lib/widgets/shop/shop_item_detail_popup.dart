@@ -14,7 +14,11 @@ import '../safe_asset_image.dart';
 import 'shop_item_name.dart';
 
 /// Opens a transparent dialog with [ShopItemDetailPopup].
-Future<void> showShopItemDetail(BuildContext context, ShopItem item) {
+Future<void> showShopItemDetail(
+  BuildContext context,
+  ShopItem item, {
+  int? overridePrice,
+}) {
   return showDialog<void>(
     context: context,
     barrierDismissible: true,
@@ -26,7 +30,7 @@ Future<void> showShopItemDetail(BuildContext context, ShopItem item) {
           horizontal: AppSpacing.md,
           vertical: AppSpacing.detailPopupScreenMarginV,
         ),
-        child: ShopItemDetailPopup(item: item),
+        child: ShopItemDetailPopup(item: item, overridePrice: overridePrice),
       );
     },
   );
@@ -34,9 +38,16 @@ Future<void> showShopItemDetail(BuildContext context, ShopItem item) {
 
 /// Maps a [ShopItem] onto the generic [DetailPopup] with live AppState.
 class ShopItemDetailPopup extends StatefulWidget {
-  const ShopItemDetailPopup({super.key, required this.item});
+  const ShopItemDetailPopup({
+    super.key,
+    required this.item,
+    this.overridePrice,
+  });
 
   final ShopItem item;
+
+  /// Discounted price charged instead of [ShopItem.price], when set.
+  final int? overridePrice;
 
   @override
   State<ShopItemDetailPopup> createState() => _ShopItemDetailPopupState();
@@ -69,10 +80,17 @@ class _ShopItemDetailPopupState extends State<ShopItemDetailPopup> {
 
     try {
       if (!owned) {
-        final result = await appState.buyItem(item.id);
+        final result = await appState.buyItem(
+          item.id,
+          overridePrice: widget.overridePrice,
+        );
         if (!mounted) return;
         if (result == ShopBuyResult.notEnoughLight) {
           setState(() => _message = l10n.shopNotEnoughLight);
+        } else if (result == ShopBuyResult.levelLocked) {
+          setState(
+            () => _message = l10n.myHomeWeaponShopLocked(item.requiredLevel),
+          );
         }
       } else if (equipped) {
         await appState.unequip(item.category);
@@ -143,7 +161,7 @@ class _ShopItemDetailPopupState extends State<ShopItemDetailPopup> {
     if (!owned) {
       actionLabel = l10n.shopBuy;
       actionSecondary = false;
-      actionLeading = _buyLeading(item.price);
+      actionLeading = _buyLeading(widget.overridePrice ?? item.price);
     } else if (equipped) {
       actionLabel = l10n.shopUnequip;
       actionSecondary = true;
@@ -179,7 +197,7 @@ class _ShopItemDetailPopupState extends State<ShopItemDetailPopup> {
         ),
         DetailInfoRow(
           label: l10n.shopInfoPrice,
-          value: '${item.price}',
+          value: '${widget.overridePrice ?? item.price}',
           valueLeading: const SafeAssetImage(
             assetPath: ArtAssets.iconSparkleGold,
             label: 'sparkle',

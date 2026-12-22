@@ -48,4 +48,37 @@ abstract final class AppRules {
 
   /// Months before / after today the stats calendar can browse.
   static const int statsMonthRange = 24;
+
+  // --- User level and XP balance. Change these numbers to tune difficulty. ---
+
+  /// Scales XP needed to level up. 0.5 is twice as easy, 1.5 is 1.5x harder.
+  static const double xpDifficultyMultiplier = 1.0;
+
+  /// XP granted for one task completion that awards its reward.
+  static const int xpPerTaskCompletion = 20;
+
+  /// Bonus XP granted when an episode boss is defeated.
+  static const int xpPerBossClear = 80;
+
+  /// Base XP needed to go from Lv.1 to Lv.2.
+  static const int xpBaseForLevel2 = 100;
+
+  /// Extra XP needed for each level after the first level-up.
+  static const int xpStepPerLevel = 50;
+
+  /// Highest user level.
+  static const int maxUserLevel = 99;
+
+  /// XP needed to advance from [currentLevel] to the next level.
+  static int xpRequiredForLevelUp(int currentLevel) {
+    final base = xpBaseForLevel2 + (currentLevel - 1) * xpStepPerLevel;
+    return (base * xpDifficultyMultiplier).round().clamp(10, 999999);
+  }
+
+  /// User level required before each level-unlock weapon can be bought.
+  static const Map<String, int> weaponUnlockLevels = {
+    'weapon_steel_sword': 5,
+    'weapon_magic_staff': 8,
+    'weapon_hunter_bow': 10,
+  };
 }

@@ -45,6 +45,9 @@ abstract final class StorageKeys {
 
   /// Whether sound effects are enabled.
   static const String sfxEnabled = 'sfx_enabled_v1';
+
+  /// Accumulated user experience points.
+  static const String userXp = 'user_xp_v1';
 }
 
 /// Stored string for [key]; null when missing or stored as another type.

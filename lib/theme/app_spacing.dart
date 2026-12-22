@@ -1427,6 +1427,13 @@ abstract final class AppSpacing {
   /// Opacity of the icon on a locked weapon card.
   static const double myHomeWeaponShopLockedOpacity = 0.35;
 
+  /// Width of the mini XP progress bar beside the weapon shop level badge,
+  /// as a fraction of the screen width.
+  static const double myHomeWeaponShopXpBarWidthFactor = 0.16;
+
+  /// Height of the mini XP progress bar beside the weapon shop level badge.
+  static const double myHomeWeaponShopXpBarHeight = 6;
+
   /// Diameter of the circular spotlight behind the weapon on the level-up view.
   static const double myHomeWeaponLevelUpSpotlightSize = 112;
 

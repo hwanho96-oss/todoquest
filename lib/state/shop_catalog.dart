@@ -1,3 +1,4 @@
+import '../core/app_rules.dart';
 import '../models/shop_category.dart';
 import '../models/shop_item.dart';
 import '../theme/art_assets.dart';
@@ -74,8 +75,40 @@ abstract final class ShopCatalog {
     ),
   ];
 
+  /// Weapons unlocked by user level. Kept out of [items] so the wardrobe and
+  /// character shop lists stay unchanged.
+  static final List<ShopItem> levelUnlockWeapons = [
+    ShopItem(
+      id: 'weapon_steel_sword',
+      category: ShopCategory.weapon,
+      nameKey: 'myHomeWeaponShopSteelSword',
+      price: 300,
+      requiredLevel: AppRules.weaponUnlockLevels['weapon_steel_sword']!,
+      wearSheetPath: ArtAssets.heroWeaponSwordPath,
+      fistSheetPath: ArtAssets.heroFistSwordMalePath,
+    ),
+    ShopItem(
+      id: 'weapon_magic_staff',
+      category: ShopCategory.weapon,
+      nameKey: 'myHomeWeaponShopMagicStaff',
+      price: 450,
+      requiredLevel: AppRules.weaponUnlockLevels['weapon_magic_staff']!,
+      bodySheetOverridePath: ArtAssets.heroMaleIdleStaffPath,
+    ),
+    ShopItem(
+      id: 'weapon_hunter_bow',
+      category: ShopCategory.weapon,
+      nameKey: 'myHomeWeaponShopHunterBow',
+      price: 600,
+      requiredLevel: AppRules.weaponUnlockLevels['weapon_hunter_bow']!,
+      wearSheetPath: ArtAssets.heroWeaponBowPath,
+      fistSheetPath: ArtAssets.heroFistBowMalePath,
+    ),
+  ];
+
   static final Map<String, ShopItem> _byId = {
     for (final item in items) item.id: item,
+    for (final item in levelUnlockWeapons) item.id: item,
   };
 
   /// Catalog entry for [id], or null when unknown.

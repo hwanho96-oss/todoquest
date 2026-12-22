@@ -32,6 +32,7 @@ extension AppStateReset on AppState {
     resetBattleToInitial();
     loadMyHome(prefs);
     loadSettings(prefs);
+    resetLevelToInitial();
     notifyListeners();
   }
 }
