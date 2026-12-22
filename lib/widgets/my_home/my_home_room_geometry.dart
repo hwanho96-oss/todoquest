@@ -4,44 +4,113 @@ import '../../models/my_home_furniture.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
 
-/// Isometric floor diamond and wall layout for the My Home diorama.
+/// Two walls and a full-width floor for the three-sided My Home diorama.
 class MyHomeRoomGeometry {
   const MyHomeRoomGeometry(this.size);
 
   final Size size;
 
-  Offset get floorBack =>
-      Offset(size.width / 2, size.height * AppSpacing.myHomeFloorBackFactor);
+  /// Inner corner x / screen width, where the two walls meet.
+  static const double cornerXFactor = 0.68;
 
-  Offset get floorLeft =>
-      Offset(0, size.height * AppSpacing.myHomeFloorSideFactor);
+  /// Inner corner y / screen height.
+  static const double cornerYFactor = 0.28;
 
-  Offset get floorRight =>
-      Offset(size.width, size.height * AppSpacing.myHomeFloorSideFactor);
+  /// Bottom of the left wall at the left screen edge / screen height.
+  static const double leftWallBottomFactor = 0.44;
 
-  Offset get floorFront =>
-      Offset(size.width / 2, size.height * AppSpacing.myHomeFloorFrontFactor);
+  /// Bottom of the right wall at the right screen edge / screen height.
+  static const double rightWallBottomFactor = 0.36;
+
+  /// Top of the floating bottom bar / screen height (805 / 874).
+  static const double bottomBarTopFactor = 805 / 874;
+
+  /// Horizontal center of the wardrobe inside the right wall / screen width.
+  static const double wardrobeCenterXFactor = 0.84;
+
+  /// Vertical center of the wardrobe on the right wall / screen height.
+  static const double wardrobeCenterYFactor = 0.16;
+
+  double get cornerX => size.width * cornerXFactor;
+
+  double get cornerY => size.height * cornerYFactor;
+
+  double get leftWallBottomY => size.height * leftWallBottomFactor;
+
+  double get rightWallBottomY => size.height * rightWallBottomFactor;
+
+  Offset get corner => Offset(cornerX, cornerY);
+
+  Offset get leftWallBottom => Offset(0, leftWallBottomY);
+
+  Offset get rightWallBottom => Offset(size.width, rightWallBottomY);
+
+  /// Y of the wall-floor boundary at horizontal position [x].
+  double floorBoundaryY(double x) {
+    if (size.width <= 0) return 0;
+    if (x <= cornerX) {
+      final t = cornerX == 0 ? 0.0 : (x / cornerX).clamp(0.0, 1.0);
+      return leftWallBottomY + (cornerY - leftWallBottomY) * t;
+    }
+    final span = size.width - cornerX;
+    final t = span == 0 ? 0.0 : ((x - cornerX) / span).clamp(0.0, 1.0);
+    return cornerY + (rightWallBottomY - cornerY) * t;
+  }
+
+  double get _halfActorWidth =>
+      size.width * AppSpacing.myHomeActorWidthFactor / 2;
+
+  double get _actorHeight => size.height * AppSpacing.myHomeActorHeightFactor;
+
+  double get _minFootX => _halfActorWidth;
+
+  double get _maxFootX => size.width - _halfActorWidth;
+
+  double get _maxFootY => size.height * bottomBarTopFactor;
+
+  /// Lowest foot position that keeps the actor box below the wall boundary.
+  double _minFootY(double x) {
+    final left = (x - _halfActorWidth).clamp(0.0, size.width);
+    final right = (x + _halfActorWidth).clamp(0.0, size.width);
+    var boundary = floorBoundaryY(x);
+    for (final sample in [left, right, cornerX]) {
+      if (sample < left || sample > right) continue;
+      final y = floorBoundaryY(sample);
+      if (y > boundary) boundary = y;
+    }
+    return boundary + _actorHeight;
+  }
+
+  /// Maps [value] from the draggable range onto `0..1`.
+  double _unit(double value) {
+    final clamped = MyHomeFurniture.clampCoord(value);
+    const span = MyHomeFurniture.maxCoord - MyHomeFurniture.minCoord;
+    return (clamped - MyHomeFurniture.minCoord) / span;
+  }
 
   /// Screen position of normalized floor coordinates [u], [v].
+  ///
+  /// [u] runs left to right and [v] runs from the wall toward the bottom.
   Offset floorPoint(double u, double v) {
-    final back = floorBack;
-    final toLeft = floorLeft - back;
-    final toRight = floorRight - back;
-    return back + toLeft * u + toRight * v;
+    final x = _minFootX + (_maxFootX - _minFootX) * _unit(u);
+    final top = _minFootY(x);
+    final bottom = _maxFootY < top ? top : _maxFootY;
+    final y = top + (bottom - top) * _unit(v);
+    return Offset(x, y);
   }
 
   /// Converts a screen [point] into clamped floor coordinates.
   ({double u, double v}) floorCoords(Offset point) {
-    final back = floorBack;
-    final a = floorLeft - back;
-    final b = floorRight - back;
-    final p = point - back;
-    final det = a.dx * b.dy - a.dy * b.dx;
-    if (det == 0) {
-      return (u: MyHomeFurniture.minCoord, v: MyHomeFurniture.minCoord);
-    }
-    final u = (p.dx * b.dy - p.dy * b.dx) / det;
-    final v = (a.dx * p.dy - a.dy * p.dx) / det;
+    final xSpan = _maxFootX - _minFootX;
+    final uUnit = xSpan == 0 ? 0.0 : (point.dx - _minFootX) / xSpan;
+    final x = _minFootX + xSpan * uUnit.clamp(0.0, 1.0);
+    final top = _minFootY(x);
+    final bottom = _maxFootY < top ? top : _maxFootY;
+    final ySpan = bottom - top;
+    final vUnit = ySpan == 0 ? 0.0 : (point.dy - top) / ySpan;
+    const span = MyHomeFurniture.maxCoord - MyHomeFurniture.minCoord;
+    final u = MyHomeFurniture.minCoord + uUnit * span;
+    final v = MyHomeFurniture.minCoord + vUnit * span;
     return (u: MyHomeFurniture.clampCoord(u), v: MyHomeFurniture.clampCoord(v));
   }
 
@@ -50,10 +119,8 @@ class MyHomeRoomGeometry {
     final width = size.width * AppSpacing.myHomeWardrobeWidthFactor;
     final height = size.height * AppSpacing.myHomeWardrobeHeightFactor;
     final center = Offset(
-      size.width * 0.74,
-      (size.height * AppSpacing.myHomeFloorBackFactor +
-              size.height * AppSpacing.myHomeFloorSideFactor) /
-          2,
+      size.width * wardrobeCenterXFactor,
+      size.height * wardrobeCenterYFactor,
     );
     return Rect.fromCenter(center: center, width: width, height: height);
   }

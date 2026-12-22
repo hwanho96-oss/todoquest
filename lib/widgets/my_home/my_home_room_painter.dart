@@ -21,32 +21,41 @@ class MyHomeRoomPainter extends CustomPainter {
       ..strokeWidth = AppSpacing.myHomeOutlineWidth
       ..strokeJoin = StrokeJoin.round;
 
+    final corner = room.corner;
     final leftWall = Path()
       ..moveTo(0, 0)
-      ..lineTo(size.width / 2, 0)
-      ..lineTo(room.floorBack.dx, room.floorBack.dy)
-      ..lineTo(room.floorLeft.dx, room.floorLeft.dy)
+      ..lineTo(corner.dx, 0)
+      ..lineTo(corner.dx, corner.dy)
+      ..lineTo(0, room.leftWallBottomY)
       ..close();
     final rightWall = Path()
-      ..moveTo(size.width / 2, 0)
+      ..moveTo(corner.dx, 0)
       ..lineTo(size.width, 0)
-      ..lineTo(room.floorRight.dx, room.floorRight.dy)
-      ..lineTo(room.floorBack.dx, room.floorBack.dy)
+      ..lineTo(size.width, room.rightWallBottomY)
+      ..lineTo(corner.dx, corner.dy)
       ..close();
     final floor = Path()
-      ..moveTo(room.floorBack.dx, room.floorBack.dy)
-      ..lineTo(room.floorRight.dx, room.floorRight.dy)
-      ..lineTo(room.floorFront.dx, room.floorFront.dy)
-      ..lineTo(room.floorLeft.dx, room.floorLeft.dy)
+      ..moveTo(0, room.leftWallBottomY)
+      ..lineTo(corner.dx, corner.dy)
+      ..lineTo(size.width, room.rightWallBottomY)
+      ..lineTo(size.width, size.height)
+      ..lineTo(0, size.height)
       ..close();
 
-    canvas.drawRect(Offset.zero & size, Paint()..color = colors.floorEdge);
+    // Cover the canvas with the floor so the old floor-edge color stays hidden.
+    canvas.drawRect(Offset.zero & size, Paint()..color = colors.floor);
     canvas.drawPath(leftWall, Paint()..color = colors.leftWall);
     canvas.drawPath(rightWall, Paint()..color = colors.rightWall);
     canvas.drawPath(floor, Paint()..color = colors.floor);
-    canvas.drawPath(leftWall, stroke);
-    canvas.drawPath(rightWall, stroke);
-    canvas.drawPath(floor, stroke);
+
+    // Only the seams between the left wall, right wall, and floor.
+    final seams = Path()
+      ..moveTo(corner.dx, 0)
+      ..lineTo(corner.dx, corner.dy)
+      ..moveTo(0, room.leftWallBottomY)
+      ..lineTo(corner.dx, corner.dy)
+      ..lineTo(size.width, room.rightWallBottomY);
+    canvas.drawPath(seams, stroke);
 
     _paintWindow(canvas, size, room, stroke);
     _paintWardrobe(canvas, room.wardrobeRect, stroke);
@@ -63,8 +72,7 @@ class MyHomeRoomPainter extends CustomPainter {
     final bottomY = size.height * 0.25;
     final leftX = size.width * 0.09;
     final rightX = size.width * 0.36;
-    double slope(double x) =>
-        (room.floorBack.dy - room.floorLeft.dy) * (x / room.floorBack.dx);
+    double slope(double x) => room.floorBoundaryY(x) - room.leftWallBottomY;
     final window = Path()
       ..moveTo(leftX, topY + slope(leftX))
       ..lineTo(rightX, topY + slope(rightX))
