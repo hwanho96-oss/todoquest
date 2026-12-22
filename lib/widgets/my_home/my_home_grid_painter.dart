@@ -22,6 +22,7 @@ class MyHomeGridOverlay extends StatelessWidget {
           painter: MyHomeGridPainter(
             room: room,
             target: state.cell,
+            furnitureId: state.id,
             overlapping: state.overlapping,
           ),
         ),
@@ -35,11 +36,13 @@ class MyHomeGridPainter extends CustomPainter {
   const MyHomeGridPainter({
     required this.room,
     required this.target,
+    required this.furnitureId,
     required this.overlapping,
   });
 
   final MyHomeRoomGeometry room;
   final MyHomeGridCell target;
+  final String furnitureId;
   final bool overlapping;
 
   Path _cell(MyHomeGrid grid, int col, int row) {
@@ -72,27 +75,28 @@ class MyHomeGridPainter extends CustomPainter {
       canvas.drawLine(alongRightStart, alongRightEnd, line);
     }
 
-    final highlight = _cell(grid, target.col, target.row);
     final fill = overlapping
         ? AppColors.myHomeGridBlockedFill
         : AppColors.myHomeGridValidFill;
     final border = overlapping
         ? AppColors.myHomeGridBlockedBorder
         : AppColors.myHomeDragHighlight;
-    canvas.drawPath(highlight, Paint()..color = fill);
-    canvas.drawPath(
-      highlight,
-      Paint()
-        ..color = border
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = AppSpacing.myHomeGridHighlightWidth,
-    );
+    final borderPaint = Paint()
+      ..color = border
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = AppSpacing.myHomeGridHighlightWidth;
+    for (final cell in grid.occupiedCells(target, furnitureId: furnitureId)) {
+      final highlight = _cell(grid, cell.col, cell.row);
+      canvas.drawPath(highlight, Paint()..color = fill);
+      canvas.drawPath(highlight, borderPaint);
+    }
     canvas.restore();
   }
 
   @override
   bool shouldRepaint(MyHomeGridPainter oldDelegate) {
     return oldDelegate.target != target ||
+        oldDelegate.furnitureId != furnitureId ||
         oldDelegate.overlapping != overlapping ||
         oldDelegate.room.size != room.size ||
         oldDelegate.room.viewportSize != room.viewportSize;

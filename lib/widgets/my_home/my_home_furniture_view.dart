@@ -120,7 +120,9 @@ class _MyHomeFurnitureViewState extends State<MyHomeFurnitureView> {
     _validV = _startV;
     setState(() {
       _dragging = true;
-      _placeOn(_grid.snapToCell(_startU, _startV));
+      _placeOn(
+        _grid.snapToCell(_startU, _startV, furnitureId: widget.furniture.id),
+      );
       if (_overlapping) {
         _u = _startU;
         _v = _startV;
@@ -133,7 +135,12 @@ class _MyHomeFurnitureViewState extends State<MyHomeFurnitureView> {
     if (!_dragging) return;
     final pointer = _pointerPoint(details.globalPosition);
     setState(() {
-      _placeOn(_grid.snapPoint(pointer + _grabOffset));
+      _placeOn(
+        _grid.snapPoint(
+          pointer + _grabOffset,
+          furnitureId: widget.furniture.id,
+        ),
+      );
     });
     _report(true);
   }
@@ -155,35 +162,25 @@ class _MyHomeFurnitureViewState extends State<MyHomeFurnitureView> {
   @override
   Widget build(BuildContext context) {
     final sprite = MyHomeFurnitureSprite.supports(widget.furniture.id);
+    final spec = MyHomeFurnitureSpec.of(widget.furniture.id);
     final scale = widget.room.viewportSize.width / AppSpacing.designWidth;
     var width = widget.room.actorWidth;
     var height = widget.room.actorHeight;
-    if (widget.furniture.id == MyHomeFurniture.wardrobeId ||
-        widget.furniture.id == MyHomeFurniture.weaponRackId) {
-      width =
-          AppSpacing.myHomeWardrobeSourceWidth *
-          AppSpacing.myHomeWardrobePixelScale *
-          scale;
-      height =
-          AppSpacing.myHomeWardrobeSourceHeight *
-          AppSpacing.myHomeWardrobePixelScale *
-          scale;
-    } else if (widget.furniture.id == MyHomeFurniture.lampId) {
-      width =
-          AppSpacing.myHomeLampSourceWidth *
-          AppSpacing.myHomeLampPixelScale *
-          scale;
-      height =
-          AppSpacing.myHomeLampSourceHeight *
-          AppSpacing.myHomeLampPixelScale *
-          scale;
+    final sourceWidth = spec.sourceWidth;
+    final sourceHeight = spec.sourceHeight;
+    final pixelScale = spec.pixelScale;
+    if (sourceWidth != null && sourceHeight != null && pixelScale != null) {
+      width = sourceWidth * pixelScale * scale;
+      height = sourceHeight * pixelScale * scale;
     }
     var foot = widget.room.floorPoint(u, v);
     if (sprite) {
-      // Stand on the front corner of the cell so the sprite settles inside
-      // the highlighted tile and its back rests against the baseboard.
-      final cell = _dragging ? _cell : _grid.snapToCell(u, v);
-      foot = _grid.pointAt(cell.col + 1.0, cell.row + 1.0);
+      // Stand on the front corner of the occupied tiles so the sprite settles
+      // inside them and its back rests against the baseboard.
+      final cell = _dragging
+          ? _cell
+          : _grid.snapToCell(u, v, furnitureId: widget.furniture.id);
+      foot = _grid.footprintFrontPoint(cell, furnitureId: widget.furniture.id);
     }
 
     return Positioned(

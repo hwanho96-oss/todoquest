@@ -1,3 +1,63 @@
+import '../theme/app_spacing.dart';
+
+/// Footprint in grid tiles and sprite size of one My Home furniture item.
+class MyHomeFurnitureSpec {
+  const MyHomeFurnitureSpec({
+    required this.gridCols,
+    required this.gridRows,
+    this.sourceWidth,
+    this.sourceHeight,
+    this.pixelScale,
+  });
+
+  /// Occupied tiles along the left wall direction e1.
+  final int gridCols;
+
+  /// Occupied tiles along the right wall direction e2.
+  final int gridRows;
+
+  /// Source sprite width in pixels, for sprite furniture.
+  final double? sourceWidth;
+
+  /// Source sprite height in pixels, for sprite furniture.
+  final double? sourceHeight;
+
+  /// Pixel scale applied to the sprite source size.
+  final double? pixelScale;
+
+  /// Footprint and sprite size registered for furniture [id].
+  static MyHomeFurnitureSpec of(String id) {
+    switch (id) {
+      case MyHomeFurniture.wardrobeId:
+        return const MyHomeFurnitureSpec(
+          gridCols: 1,
+          gridRows: 2,
+          sourceWidth: AppSpacing.myHomeWardrobeSourceWidth,
+          sourceHeight: AppSpacing.myHomeWardrobeSourceHeight,
+          pixelScale: AppSpacing.myHomeWardrobePixelScale * 1.0,
+        );
+      case MyHomeFurniture.weaponRackId:
+        return const MyHomeFurnitureSpec(
+          gridCols: 2,
+          gridRows: 1,
+          sourceWidth: AppSpacing.myHomeWardrobeSourceWidth,
+          sourceHeight: AppSpacing.myHomeWardrobeSourceHeight,
+          pixelScale: AppSpacing.myHomeWardrobePixelScale * 1.0,
+        );
+      case MyHomeFurniture.lampId:
+        return const MyHomeFurnitureSpec(
+          gridCols: 1,
+          gridRows: 1,
+          sourceWidth: AppSpacing.myHomeLampSourceWidth,
+          sourceHeight: AppSpacing.myHomeLampSourceHeight,
+          pixelScale: AppSpacing.myHomeLampPixelScale * 1.0,
+        );
+      default:
+        return const MyHomeFurnitureSpec(gridCols: 1, gridRows: 1);
+    }
+  }
+}
+
 /// Temporary furniture placed on the My Home isometric floor.
 ///
 /// [u] and [v] are normalized coordinates inside the floor diamond, each in

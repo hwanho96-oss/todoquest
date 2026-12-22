@@ -92,11 +92,45 @@ class MyHomeGrid {
   /// Tolerance for vertices that lie exactly on a floor boundary.
   static const double _boundaryTolerance = 0.5;
 
-  /// Whether the cell center lies inside the area where furniture can stand.
+  /// Cells occupied by furniture [furnitureId] anchored at [anchor].
+  List<MyHomeGridCell> occupiedCells(
+    MyHomeGridCell anchor, {
+    String? furnitureId,
+  }) {
+    final spec = MyHomeFurnitureSpec.of(furnitureId ?? '');
+    return [
+      for (var dc = 0; dc < spec.gridCols; dc++)
+        for (var dr = 0; dr < spec.gridRows; dr++)
+          MyHomeGridCell(anchor.col + dc, anchor.row + dr),
+    ];
+  }
+
+  /// Front floor vertex of the area occupied by furniture [furnitureId].
+  Offset footprintFrontPoint(MyHomeGridCell anchor, {String? furnitureId}) {
+    final spec = MyHomeFurnitureSpec.of(furnitureId ?? '');
+    return pointAt(
+      (anchor.col + spec.gridCols).toDouble(),
+      (anchor.row + spec.gridRows).toDouble(),
+    );
+  }
+
+  /// Whether every cell occupied by furniture [furnitureId] anchored at
+  /// ([col], [row]) lies inside the area where furniture can stand.
   ///
   /// Cells behind the room corner ([col] < 0 or [row] < 0) and cells whose
   /// vertices cross a wall or the front wall are not safe.
-  bool isSafe(int col, int row) {
+  bool isSafe(int col, int row, {String? furnitureId}) {
+    for (final cell in occupiedCells(
+      MyHomeGridCell(col, row),
+      furnitureId: furnitureId,
+    )) {
+      if (!_cellOnFloor(cell.col, cell.row)) return false;
+    }
+    return true;
+  }
+
+  /// Whether one cell lies fully on the visible floor.
+  bool _cellOnFloor(int col, int row) {
     if (col < 0 || row < 0) return false;
     for (final vertex in cellVertices(col, row)) {
       if (!_onFloor(vertex)) return false;
@@ -127,17 +161,19 @@ class MyHomeGrid {
   }
 
   /// Nearest cell to screen [point], moved to the closest safe cell if needed.
-  MyHomeGridCell snapPoint(Offset point) {
+  MyHomeGridCell snapPoint(Offset point, {String? furnitureId}) {
     final coords = gridCoords(point);
     final col = coords.ix.floor();
     final row = coords.iy.floor();
-    if (isSafe(col, row)) return MyHomeGridCell(col, row);
+    if (isSafe(col, row, furnitureId: furnitureId)) {
+      return MyHomeGridCell(col, row);
+    }
 
     MyHomeGridCell? best;
     var bestDistance = double.infinity;
     for (var i = -searchRange; i <= searchRange; i++) {
       for (var j = -searchRange; j <= searchRange; j++) {
-        if (!isSafe(i, j)) continue;
+        if (!isSafe(i, j, furnitureId: furnitureId)) continue;
         final distance = (cellCenterPoint(i, j) - point).distanceSquared;
         if (distance < bestDistance) {
           bestDistance = distance;
@@ -149,18 +185,21 @@ class MyHomeGrid {
   }
 
   /// Nearest cell to floor coordinates ([u], [v]).
-  MyHomeGridCell snapToCell(double u, double v) =>
-      snapPoint(room.floorPoint(u, v));
+  MyHomeGridCell snapToCell(double u, double v, {String? furnitureId}) =>
+      snapPoint(room.floorPoint(u, v), furnitureId: furnitureId);
 
-  /// Whether another placed item already occupies [cell].
+  /// Whether another placed item overlaps the footprint of [movingId] at [cell].
   bool isOccupied(
     MyHomeGridCell cell, {
     required String movingId,
     required Iterable<MyHomeFurniture> placed,
   }) {
+    final movingCells = occupiedCells(cell, furnitureId: movingId).toSet();
     for (final item in placed) {
       if (!item.placed || item.id == movingId) continue;
-      if (snapToCell(item.u, item.v) == cell) return true;
+      final anchor = snapToCell(item.u, item.v, furnitureId: item.id);
+      final otherCells = occupiedCells(anchor, furnitureId: item.id);
+      if (otherCells.any(movingCells.contains)) return true;
     }
     return false;
   }

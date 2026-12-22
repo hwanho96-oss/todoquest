@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:todoquest/app.dart';
 import 'package:todoquest/state/app_state.dart';
 import 'package:todoquest/theme/app_colors.dart';
+import 'package:todoquest/models/my_home_furniture.dart';
 import 'package:todoquest/theme/art_assets.dart';
 import 'package:todoquest/widgets/character/layered_character.dart';
 import 'package:todoquest/widgets/my_home/my_home_carry_sway.dart';
@@ -40,6 +41,51 @@ void main() {
           }
         }
       }
+    }
+  });
+
+  test('wardrobe and weapon rack occupy multiple tiles and stay wall-safe', () {
+    final grid = MyHomeGrid(const MyHomeRoomGeometry(Size(402, 874)));
+    const a = MyHomeGridCell(1, 1);
+    final ws = MyHomeFurnitureSpec.of('wardrobe');
+    final rs = MyHomeFurnitureSpec.of('weapon_rack');
+    expect([ws.gridCols, ws.gridRows, rs.gridCols, rs.gridRows], [1, 2, 2, 1]);
+    expect(grid.occupiedCells(a, furnitureId: 'wardrobe'), [
+      a,
+      const MyHomeGridCell(1, 2),
+    ]);
+    expect(grid.occupiedCells(a, furnitureId: 'weapon_rack'), [
+      a,
+      const MyHomeGridCell(2, 1),
+    ]);
+    final front = grid.footprintFrontPoint(a, furnitureId: 'wardrobe');
+    expect(front, grid.pointAt(2, 3));
+    expect(grid.isSafe(-1, 0, furnitureId: 'wardrobe'), isFalse);
+    expect(grid.isSafe(0, -1, furnitureId: 'weapon_rack'), isFalse);
+    expect(grid.isSafe(0, 0, furnitureId: 'wardrobe'), isTrue);
+    expect(grid.isSafe(0, 0, furnitureId: 'weapon_rack'), isTrue);
+    var edgeRejected = 0;
+    const ids = ['wardrobe', 'weapon_rack'];
+    for (var c = 0; c <= MyHomeGrid.searchRange; c++) {
+      for (var r = 0; r <= MyHomeGrid.searchRange; r++) {
+        for (final id in ids) {
+          final anchor = MyHomeGridCell(c, r);
+          final cells = grid.occupiedCells(anchor, furnitureId: id);
+          final fits = cells.every((cell) => grid.isSafe(cell.col, cell.row));
+          expect(grid.isSafe(c, r, furnitureId: id), fits);
+          if (!fits && grid.isSafe(c, r)) edgeRejected++;
+        }
+      }
+    }
+    expect(edgeRejected, greaterThan(0));
+
+    for (final item in MyHomeFurniture.defaultCatalog()) {
+      if (!ids.contains(item.id)) continue;
+      final placed = [item];
+      final at = grid.snapToCell(item.u, item.v, furnitureId: item.id);
+      final extra = grid.occupiedCells(at, furnitureId: item.id)[1];
+      expect(grid.isOccupied(extra, movingId: 'chair', placed: placed), isTrue);
+      expect(grid.isOccupied(at, movingId: item.id, placed: placed), isFalse);
     }
   });
 
