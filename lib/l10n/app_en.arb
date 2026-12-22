@@ -444,6 +444,14 @@
   "@statsNoBundles": {
     "description": "Stats tab: empty state when no goal bundles exist"
   },
+  "statsNoWeeklyGoalItems": "There are no weekly goal items.",
+  "@statsNoWeeklyGoalItems": {
+    "description": "Stats tab: empty state when weekly results has no weekly goal items"
+  },
+  "statsNoMonthlyGoalItems": "There are no monthly goal items.",
+  "@statsNoMonthlyGoalItems": {
+    "description": "Stats tab: empty state when monthly results has no monthly goal items"
+  },
   "statsThisWeek": "This week",
   "@statsThisWeek": {
     "description": "Stats tab: weekly goal period label"

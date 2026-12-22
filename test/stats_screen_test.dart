@@ -91,7 +91,7 @@ Future<void> _reveal(WidgetTester tester, Finder finder) async {
 }
 
 void main() {
-  testWidgets('stats tab shows weekly and monthly gauges for all bundles', (
+  testWidgets('stats tab filters weekly and monthly gauges by item period', (
     tester,
   ) async {
     await _pumpStats(tester);
@@ -105,15 +105,13 @@ void main() {
     await tester.tap(find.text('Weekly results'));
     await pumpFrames(tester);
 
-    await _reveal(tester, find.text('Health'));
+    await _reveal(tester, find.text('Reading'));
     expect(find.text('Study'), findsOneWidget);
-    expect(find.text('Health'), findsOneWidget);
     expect(find.text('Reading'), findsOneWidget);
-    expect(find.text('Water'), findsOneWidget);
     expect(find.text('30 / 30 min'), findsOneWidget);
     expect(find.text('Achieved!'), findsOneWidget);
-    // Week of Dec 7–13 excludes the Dec 1 record.
-    expect(find.text('100 / 700 ml'), findsOneWidget);
+    expect(find.text('Health'), findsNothing);
+    expect(find.text('Water'), findsNothing);
     expect(find.byType(FormRoundIconButton), findsNothing);
     expect(find.byType(GoalTimerButton), findsNothing);
 
@@ -125,12 +123,75 @@ void main() {
     await tester.tap(find.text('Monthly results'));
     await pumpFrames(tester);
 
-    // December 2026 overlaps 5 Monday-based weeks: 30 × 5.
-    await _reveal(tester, find.text('30 / 150 min'));
-    expect(find.text('30 / 150 min'), findsOneWidget);
     await _reveal(tester, find.text('300 / 700 ml'));
+    expect(find.text('Health'), findsOneWidget);
+    expect(find.text('Water'), findsOneWidget);
     expect(find.text('300 / 700 ml'), findsOneWidget);
+    expect(find.text('Study'), findsNothing);
+    expect(find.text('Reading'), findsNothing);
+    expect(find.text('30 / 150 min'), findsNothing);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('stats tab shows period empty messages when items do not match', (
+    tester,
+  ) async {
+    final appState = await _pumpStats(tester, bundles: false);
+    appState.addBundle(
+      GoalBundle(
+        id: 'bundle_1',
+        name: 'Health',
+        kind: GoalKind.amount,
+        items: const [_water],
+        createdAt: DateTime(2026, 12, 6),
+      ),
+    );
+    await pumpFrames(tester);
+
+    await tester.tap(find.text('Weekly results'));
+    await pumpFrames(tester);
+    await _reveal(tester, find.text('There are no weekly goal items.'));
+    expect(find.text('There are no weekly goal items.'), findsOneWidget);
+    expect(find.text('Health'), findsNothing);
+    expect(find.text('Water'), findsNothing);
+
+    appState.addBundle(
+      GoalBundle(
+        id: 'bundle_0',
+        name: 'Study',
+        kind: GoalKind.time,
+        items: const [_reading],
+        createdAt: DateTime(2026, 12, 6),
+      ),
+    );
+    await pumpFrames(tester);
+    await _reveal(tester, find.text('Reading'));
+    expect(find.text('Reading'), findsOneWidget);
+    expect(find.text('There are no weekly goal items.'), findsNothing);
+  });
+
+  testWidgets('monthly results shows an empty message without monthly items', (
+    tester,
+  ) async {
+    final appState = await _pumpStats(tester, bundles: false);
+    appState.addBundle(
+      GoalBundle(
+        id: 'bundle_0',
+        name: 'Study',
+        kind: GoalKind.time,
+        items: const [_reading],
+        createdAt: DateTime(2026, 12, 6),
+      ),
+    );
+    await pumpFrames(tester);
+
+    await tester.tap(find.text('Monthly results'));
+    await pumpFrames(tester);
+    await _reveal(tester, find.text('There are no monthly goal items.'));
+    expect(find.text('There are no monthly goal items.'), findsOneWidget);
+    expect(find.text('Study'), findsNothing);
+    expect(find.text('Reading'), findsNothing);
+    expect(find.byType(GoalPerformanceGauge), findsNothing);
   });
 
   testWidgets('chosen performance period survives switching tabs', (

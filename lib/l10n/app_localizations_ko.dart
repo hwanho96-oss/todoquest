@@ -309,6 +309,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get statsNoBundles => '+ 에서 만든 목표 묶음이 여기에 표시됩니다';
 
   @override
+  String get statsNoWeeklyGoalItems => '주간 목표 항목이 없어요.';
+
+  @override
+  String get statsNoMonthlyGoalItems => '월간 목표 항목이 없어요.';
+
+  @override
   String get statsThisWeek => '이번 주';
 
   @override

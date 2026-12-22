@@ -309,6 +309,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get statsNoBundles => '用 + 创建的目标组会显示在这里';
 
   @override
+  String get statsNoWeeklyGoalItems => '没有每周目标项目。';
+
+  @override
+  String get statsNoMonthlyGoalItems => '没有每月目标项目。';
+
+  @override
   String get statsThisWeek => '本周';
 
   @override

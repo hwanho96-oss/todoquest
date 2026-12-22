@@ -4,39 +4,12 @@ import 'package:provider/provider.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/goal_bundle.dart';
 import '../../state/app_state.dart';
-import '../../state/goal_record_store.dart';
 import '../../theme/app_spacing.dart';
 import '../../theme/app_text_styles.dart';
 import 'goal_performance_view.dart';
 
-/// Number of Monday-based weeks that overlap the month containing [anchorDay].
-int weeksOverlappingMonth(DateTime anchorDay) {
-  final (monthStart, monthEnd) = GoalRecordStore.periodRange(
-    GoalPeriod.month,
-    anchorDay,
-  );
-  final (firstWeek, _) = GoalRecordStore.periodRange(
-    GoalPeriod.week,
-    monthStart,
-  );
-  final (lastWeek, _) = GoalRecordStore.periodRange(GoalPeriod.week, monthEnd);
-  final days = DateTime.utc(
-    lastWeek.year,
-    lastWeek.month,
-    lastWeek.day,
-  ).difference(DateTime.utc(firstWeek.year, firstWeek.month, firstWeek.day));
-  return days.inDays ~/ DateTime.daysPerWeek + 1;
-}
-
-/// Gauge target of [item] when its performance is viewed over [viewed].
-int performanceTarget(GoalItem item, GoalPeriod viewed, DateTime anchorDay) {
-  if (item.period == GoalPeriod.week && viewed == GoalPeriod.month) {
-    return item.target * weeksOverlappingMonth(anchorDay);
-  }
-  return item.target;
-}
-
-/// Every bundle in order: bundle name heading followed by its item gauges.
+/// Bundles in order: bundle name heading followed by item gauges whose
+/// [GoalItem.period] matches the viewed weekly or monthly performance.
 class GoalPerformanceResults extends StatelessWidget {
   const GoalPerformanceResults({
     super.key,
@@ -56,10 +29,36 @@ class GoalPerformanceResults extends StatelessWidget {
     final state = context.watch<AppState>();
     final palette = state.palette;
 
+    final groups = [
+      for (final bundle in state.bundles)
+        if (bundle.items.any((item) => item.period == period))
+          (
+            bundle,
+            [
+              for (final item in bundle.items)
+                if (item.period == period) item,
+            ],
+          ),
+    ];
+
+    if (groups.isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.only(top: AppSpacing.formLabelGap),
+        child: Text(
+          period == GoalPeriod.week
+              ? l10n.statsNoWeeklyGoalItems
+              : l10n.statsNoMonthlyGoalItems,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: AppTextStyles.formInput.copyWith(color: palette.textSecondary),
+        ),
+      );
+    }
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (final bundle in state.bundles) ...[
+        for (final (bundle, items) in groups) ...[
           const SizedBox(height: AppSpacing.statsSectionGap),
           Text(
             bundle.name,
@@ -67,7 +66,7 @@ class GoalPerformanceResults extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: AppTextStyles.formLabel.copyWith(color: palette.textPrimary),
           ),
-          for (final item in bundle.items) ...[
+          for (final item in items) ...[
             const SizedBox(height: AppSpacing.statsCardRowGap),
             GoalPerformanceView(
               key: ValueKey('${bundle.id}_${item.id}'),
@@ -75,7 +74,7 @@ class GoalPerformanceResults extends StatelessWidget {
                 bundle: bundle,
                 item: item,
                 total: state.totalForPeriod(item.id, period, day),
-                target: performanceTarget(item, period, day),
+                target: item.target,
                 unit: bundle.kind == GoalKind.time
                     ? l10n.bundleMinutes
                     : item.unit,

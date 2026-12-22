@@ -660,6 +660,18 @@ abstract class AppLocalizations {
   /// **'Goal bundles you create with + will show up here'**
   String get statsNoBundles;
 
+  /// Stats tab: empty state when weekly results has no weekly goal items
+  ///
+  /// In en, this message translates to:
+  /// **'There are no weekly goal items.'**
+  String get statsNoWeeklyGoalItems;
+
+  /// Stats tab: empty state when monthly results has no monthly goal items
+  ///
+  /// In en, this message translates to:
+  /// **'There are no monthly goal items.'**
+  String get statsNoMonthlyGoalItems;
+
   /// Stats tab: weekly goal period label
   ///
   /// In en, this message translates to:

@@ -309,6 +309,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get statsNoBundles => '+ で作った目標セットがここに表示されます';
 
   @override
+  String get statsNoWeeklyGoalItems => '週間の目標項目がありません。';
+
+  @override
+  String get statsNoMonthlyGoalItems => '月間の目標項目がありません。';
+
+  @override
   String get statsThisWeek => '今週';
 
   @override

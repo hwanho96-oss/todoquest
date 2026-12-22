@@ -93,6 +93,8 @@
   "statsPickBundleBody": "上の「目標セットを選択」から選んでください",
   "statsResultsTitle": "結果",
   "statsNoBundles": "+ で作った目標セットがここに表示されます",
+  "statsNoWeeklyGoalItems": "週間の目標項目がありません。",
+  "statsNoMonthlyGoalItems": "月間の目標項目がありません。",
   "statsThisWeek": "今週",
   "statsThisMonth": "今月",
   "statsAchieved": "達成！",

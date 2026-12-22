@@ -93,6 +93,8 @@
   "statsPickBundleBody": "请在上方的“选择目标组”中选择",
   "statsResultsTitle": "结果",
   "statsNoBundles": "用 + 创建的目标组会显示在这里",
+  "statsNoWeeklyGoalItems": "没有每周目标项目。",
+  "statsNoMonthlyGoalItems": "没有每月目标项目。",
   "statsThisWeek": "本周",
   "statsThisMonth": "本月",
   "statsAchieved": "已达成！",

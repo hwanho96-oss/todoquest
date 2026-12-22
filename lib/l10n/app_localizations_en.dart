@@ -310,6 +310,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Goal bundles you create with + will show up here';
 
   @override
+  String get statsNoWeeklyGoalItems => 'There are no weekly goal items.';
+
+  @override
+  String get statsNoMonthlyGoalItems => 'There are no monthly goal items.';
+
+  @override
   String get statsThisWeek => 'This week';
 
   @override
