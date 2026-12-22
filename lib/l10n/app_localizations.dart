@@ -1283,6 +1283,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Whoa, this is high!'**
   String get myHomeCarryLine;
+
+  /// No description provided for @myHomeWardrobeMyClothes.
+  ///
+  /// In en, this message translates to:
+  /// **'My Clothes'**
+  String get myHomeWardrobeMyClothes;
+
+  /// No description provided for @myHomeWardrobeFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get myHomeWardrobeFilterAll;
+
+  /// No description provided for @myHomeWardrobeFilterOwned.
+  ///
+  /// In en, this message translates to:
+  /// **'Owned'**
+  String get myHomeWardrobeFilterOwned;
+
+  /// No description provided for @myHomeWardrobeFilterUnowned.
+  ///
+  /// In en, this message translates to:
+  /// **'Not Owned'**
+  String get myHomeWardrobeFilterUnowned;
+
+  /// No description provided for @myHomeWardrobeEquipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipped'**
+  String get myHomeWardrobeEquipped;
+
+  /// No description provided for @myHomeWardrobeItemCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{tab} {count}'**
+  String myHomeWardrobeItemCount(String tab, int count);
+
+  /// No description provided for @myHomeWardrobeClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close wardrobe'**
+  String get myHomeWardrobeClose;
 }
 
 class _AppLocalizationsDelegate

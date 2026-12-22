@@ -21,11 +21,11 @@ import '../../widgets/my_home/my_home_names.dart';
 import '../../widgets/my_home/my_home_room_geometry.dart';
 import '../../widgets/my_home/my_home_room_painter.dart';
 import '../../widgets/my_home/my_home_top_bar.dart';
+import '../../widgets/my_home/my_home_wardrobe_overlay.dart';
 
 /// Full-screen My Home diorama with draggable furniture and a shop drawer.
 class MyHomeScreen extends StatefulWidget {
   const MyHomeScreen({super.key});
-
   @override
   State<MyHomeScreen> createState() => _MyHomeScreenState();
 }
@@ -33,6 +33,7 @@ class MyHomeScreen extends StatefulWidget {
 class _MyHomeScreenState extends State<MyHomeScreen> {
   bool _drawerOpen = false;
   bool _wardrobeDoorOpen = false;
+  bool _wardrobeOverlayOpen = false;
   Timer? _wardrobeDrawerTimer;
   MyHomeDrawerTab _tab = MyHomeDrawerTab.furniture;
   late final MyHomeCharacterController _character;
@@ -40,7 +41,6 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
   final GlobalKey _worldKey = GlobalKey();
   final GlobalKey<MyHomeCameraState> _cameraKey = GlobalKey();
   MyHomeFurnitureDragState? _furnitureDrag;
-
   @override
   void initState() {
     super.initState();
@@ -63,31 +63,33 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
     _character.setDrawerOpen(true);
   }
 
-  /// Starts the wardrobe door animation, then opens the wardrobe drawer.
   void _openWardrobe() {
-    if (_drawerOpen || _wardrobeDrawerTimer != null) return;
+    if (_drawerOpen || _wardrobeOverlayOpen) return;
+    if (_wardrobeDrawerTimer != null) return;
     setState(() => _wardrobeDoorOpen = true);
+    _character.setDrawerOpen(true);
     _wardrobeDrawerTimer = Timer(AppDurations.myHomeWardrobeDrawerDelay, () {
       _wardrobeDrawerTimer = null;
       if (!mounted) return;
-      _openDrawer(MyHomeDrawerTab.wardrobe);
+      setState(() => _wardrobeOverlayOpen = true);
     });
   }
 
   void _closeDrawer() {
     _wardrobeDrawerTimer?.cancel();
     _wardrobeDrawerTimer = null;
-    if (!_drawerOpen && !_wardrobeDoorOpen) return;
+    if (!_drawerOpen && !_wardrobeDoorOpen && !_wardrobeOverlayOpen) return;
     setState(() {
       _drawerOpen = false;
       _wardrobeDoorOpen = false;
+      _wardrobeOverlayOpen = false;
     });
     _character.setDrawerOpen(false);
   }
 
   bool _canPanRoom() {
-    final dragging = _furnitureDrag?.dragging == true || _character.isCarried;
-    return !dragging && !_drawerOpen && !_wardrobeDoorOpen;
+    final drag = _furnitureDrag?.dragging == true || _character.isCarried;
+    return !drag && !(_drawerOpen || _wardrobeDoorOpen || _wardrobeOverlayOpen);
   }
 
   void _startRoomPan() {
@@ -108,7 +110,6 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
     final l10n = AppLocalizations.of(context);
     final state = context.watch<AppState>();
     _placed = state.placedFurniture;
-
     return LayoutBuilder(
       builder: (context, constraints) {
         final viewport = Size(constraints.maxWidth, constraints.maxHeight);
@@ -290,6 +291,7 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
               onTabChanged: (tab) => setState(() => _tab = tab),
               onClose: _closeDrawer,
             ),
+            WardrobeOverlay(open: _wardrobeOverlayOpen, onClose: _closeDrawer),
           ],
         );
       },

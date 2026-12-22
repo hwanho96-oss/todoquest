@@ -7,14 +7,45 @@ import 'package:todoquest/theme/app_colors.dart';
 import 'package:todoquest/theme/art_assets.dart';
 import 'package:todoquest/widgets/character/layered_character.dart';
 import 'package:todoquest/widgets/my_home/my_home_carry_sway.dart';
-import 'package:todoquest/widgets/shop/shop_category_tabs.dart';
 import 'package:todoquest/widgets/my_home/my_home_furniture_view.dart';
-import 'package:todoquest/widgets/shop/shop_item_card.dart';
+import 'package:todoquest/widgets/my_home/my_home_grid.dart';
+import 'package:todoquest/widgets/my_home/my_home_room_geometry.dart';
+import 'package:todoquest/widgets/my_home/my_home_wardrobe_card.dart';
+import 'package:todoquest/widgets/my_home/my_home_wardrobe_overlay.dart';
 
 import 'test_helpers.dart';
 
 void main() {
-  testWidgets('my home wardrobe drawer shows shop layout', (tester) async {
+  test('wall-edge cells with col < 0 or row < 0 are not safe', () {
+    for (final size in [const Size(402, 874), const Size(542.7, 1179.9)]) {
+      final room = MyHomeRoomGeometry(size);
+      final grid = MyHomeGrid(room);
+      for (var i = -MyHomeGrid.searchRange; i <= MyHomeGrid.searchRange; i++) {
+        expect(grid.isSafe(-1, i), isFalse, reason: '(-1, $i) at $size');
+        expect(grid.isSafe(i, -1), isFalse, reason: '($i, -1) at $size');
+        expect(grid.isSafe(-3, -2), isFalse);
+      }
+      expect(grid.isSafe(0, 0), isTrue);
+
+      for (var col = 0; col <= MyHomeGrid.searchRange; col++) {
+        for (var row = 0; row <= MyHomeGrid.searchRange; row++) {
+          if (!grid.isSafe(col, row)) continue;
+          for (final vertex in grid.cellVertices(col, row)) {
+            expect(vertex.dx, inInclusiveRange(-0.5, size.width + 0.5));
+            expect(
+              vertex.dy,
+              greaterThanOrEqualTo(room.floorBoundaryY(vertex.dx) - 0.5),
+            );
+            expect(vertex.dy, lessThanOrEqualTo(room.frontWallTopY + 0.5));
+          }
+        }
+      }
+    }
+  });
+
+  testWidgets('my home wardrobe overlay shows folder tabs and filters', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(402, 874);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -26,13 +57,22 @@ void main() {
 
     await _openWardrobe(tester);
 
-    expect(find.text('Wardrobe'), findsWidgets);
+    expect(find.byType(WardrobeOverlay), findsOneWidget);
+    expect(find.text('My Clothes'), findsOneWidget);
     expect(find.text('Tops'), findsOneWidget);
     expect(find.text('Bottoms'), findsOneWidget);
     expect(find.text('Weapons'), findsOneWidget);
+    expect(find.text('All'), findsOneWidget);
+    expect(find.text('Owned'), findsWidgets);
+    expect(find.text('Not Owned'), findsOneWidget);
+    expect(find.text('My Clothes 0'), findsOneWidget);
     expect(find.text('Backgrounds'), findsNothing);
     expect(find.text('Gold'), findsNothing);
-    expect(find.byType(ShopItemCard), findsNWidgets(3));
+    expect(find.textContaining('Light'), findsWidgets);
+    expect(
+      find.byKey(const ValueKey('my_home_wardrobe_close')),
+      findsOneWidget,
+    );
 
     expect(
       find.byWidgetPredicate(
@@ -40,15 +80,33 @@ void main() {
             widget is DecoratedBox &&
             widget.decoration is BoxDecoration &&
             (widget.decoration as BoxDecoration).color ==
-                AppColors.myHomeDrawer,
+                AppColors.myHomeWardrobePanel,
       ),
       findsWidgets,
     );
 
-    expect(find.byType(ShopCategoryTabs), findsOneWidget);
-    await tester.tap(find.text('Weapons'));
+    await tester.tap(find.text('Tops'));
     await pumpFrames(tester);
-    expect(find.text('Weapons'), findsOneWidget);
+    expect(find.text('Tops 3'), findsOneWidget);
+    expect(find.byType(MyHomeWardrobeCard), findsNWidgets(3));
+
+    await tester.tap(find.text('Owned'));
+    await pumpFrames(tester);
+    expect(find.byType(MyHomeWardrobeCard), findsNothing);
+    expect(find.text('Tops 0'), findsOneWidget);
+
+    await tester.tap(find.text('Not Owned'));
+    await pumpFrames(tester);
+    expect(find.byType(MyHomeWardrobeCard), findsNWidgets(3));
+
+    await tester.tap(find.byKey(const ValueKey('my_home_wardrobe_close')));
+    await pumpFrames(tester);
+    expect(find.text('My Clothes'), findsNothing);
+    final wardrobe = find.byWidgetPredicate(
+      (widget) =>
+          widget is MyHomeFurnitureView && widget.furniture.id == 'wardrobe',
+    );
+    expect(tester.widget<MyHomeFurnitureView>(wardrobe).wardrobeOpen, isFalse);
   });
 
   testWidgets('moved wardrobe still opens the wardrobe drawer when tapped', (
@@ -85,10 +143,16 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     await pumpFrames(tester);
 
+    expect(find.text('My Clothes'), findsOneWidget);
     expect(find.text('Tops'), findsOneWidget);
     expect(find.text('Bottoms'), findsOneWidget);
-    expect(find.byType(ShopCategoryTabs), findsOneWidget);
+    expect(find.byType(MyHomeWardrobeTabs), findsOneWidget);
     expect(tester.widget<MyHomeFurnitureView>(wardrobe).wardrobeOpen, isTrue);
+
+    await tester.tapAt(const Offset(20, 140));
+    await pumpFrames(tester);
+    expect(find.text('My Clothes'), findsNothing);
+    expect(tester.widget<MyHomeFurnitureView>(wardrobe).wardrobeOpen, isFalse);
   });
 
   testWidgets('item card opens detail popup with Buy and closes on X', (
@@ -105,7 +169,9 @@ void main() {
 
     await _openWardrobe(tester);
 
-    await tester.tap(find.byType(ShopItemCard).first);
+    await tester.tap(find.text('Tops'));
+    await pumpFrames(tester);
+    await tester.tap(find.byType(MyHomeWardrobeCard).first);
     await pumpFrames(tester);
 
     expect(find.text('Buy'), findsOneWidget);
@@ -140,7 +206,7 @@ void main() {
 
     await tester.tap(find.text('Weapons'));
     await pumpFrames(tester);
-    await tester.tap(find.byType(ShopItemCard).first);
+    await tester.tap(find.byType(MyHomeWardrobeCard).first);
     await pumpFrames(tester);
     expect(find.text('Wooden Sword'), findsWidgets);
 
@@ -162,9 +228,13 @@ void main() {
 Future<void> _openWardrobe(WidgetTester tester) async {
   await tester.tap(find.byTooltip('My Home'));
   await pumpFrames(tester);
-  await tester.tap(find.byTooltip('Decorate'));
-  await pumpFrames(tester);
-  await tester.tap(find.text('Wardrobe').first);
+  await tester.tap(
+    find.byWidgetPredicate(
+      (widget) =>
+          widget is MyHomeFurnitureView && widget.furniture.id == 'wardrobe',
+    ),
+  );
+  await tester.pump(const Duration(milliseconds: 300));
   await pumpFrames(tester);
 }
 

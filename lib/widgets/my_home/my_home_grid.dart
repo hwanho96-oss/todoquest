@@ -89,12 +89,32 @@ class MyHomeGrid {
     pointAt(col.toDouble(), row + 1.0),
   ];
 
+  /// Tolerance for vertices that lie exactly on a floor boundary.
+  static const double _boundaryTolerance = 0.5;
+
   /// Whether the cell center lies inside the area where furniture can stand.
+  ///
+  /// Cells behind the room corner ([col] < 0 or [row] < 0) and cells whose
+  /// vertices cross a wall or the front wall are not safe.
   bool isSafe(int col, int row) {
+    if (col < 0 || row < 0) return false;
+    for (final vertex in cellVertices(col, row)) {
+      if (!_onFloor(vertex)) return false;
+    }
     final center = cellCenterPoint(col, row);
     final coords = room.floorCoords(center);
     final restored = room.floorPoint(coords.u, coords.v);
     return (restored - center).distance < 0.5;
+  }
+
+  /// Whether [point] lies on the visible floor between the walls.
+  bool _onFloor(Offset point) {
+    const tolerance = _boundaryTolerance;
+    if (point.dx < -tolerance || point.dx > room.size.width + tolerance) {
+      return false;
+    }
+    if (point.dy < room.floorBoundaryY(point.dx) - tolerance) return false;
+    return point.dy <= room.frontWallTopY + tolerance;
   }
 
   /// Floor coordinates `(u, v)` of the center of cell ([col], [row]).

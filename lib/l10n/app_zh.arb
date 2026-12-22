@@ -196,5 +196,12 @@
   "myHomeTapLine4": "要不要再完成一件事？",
   "myHomeTapLine5": "叫我了吗？",
   "myHomeTapLine6": "心情愉快的一天 ✨",
-  "myHomeCarryLine": "哎呀，好高！"
+  "myHomeCarryLine": "哎呀，好高！",
+  "myHomeWardrobeMyClothes": "我的衣服",
+  "myHomeWardrobeFilterAll": "全部",
+  "myHomeWardrobeFilterOwned": "已拥有",
+  "myHomeWardrobeFilterUnowned": "未拥有",
+  "myHomeWardrobeEquipped": "穿戴中",
+  "myHomeWardrobeItemCount": "{tab} {count}个",
+  "myHomeWardrobeClose": "关闭衣柜"
 }

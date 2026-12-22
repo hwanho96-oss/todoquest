@@ -196,5 +196,18 @@
   "myHomeTapLine4": "할 일 하나만 더 해볼까?",
   "myHomeTapLine5": "나 불렀어?",
   "myHomeTapLine6": "기분 좋은 하루야 ✨",
-  "myHomeCarryLine": "어어, 높다!"
+  "myHomeCarryLine": "어어, 높다!",
+  "myHomeWardrobeMyClothes": "내 옷",
+  "myHomeWardrobeFilterAll": "전체",
+  "myHomeWardrobeFilterOwned": "보유중",
+  "myHomeWardrobeFilterUnowned": "미보유",
+  "myHomeWardrobeEquipped": "착용중",
+  "myHomeWardrobeItemCount": "{tab} {count}개",
+  "@myHomeWardrobeItemCount": {
+    "placeholders": {
+      "tab": {"type": "String"},
+      "count": {"type": "int"}
+    }
+  },
+  "myHomeWardrobeClose": "옷장 닫기"
 }

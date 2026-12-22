@@ -276,4 +276,28 @@ abstract final class AppColors {
 
   /// Overlay button fill on My Home.
   static const Color myHomeOverlayButton = Color(0xE6FFF9EC);
+
+  /// Wardrobe overlay main panel and selected folder tab (#2A393E).
+  static const Color myHomeWardrobePanel = Color(0xFF2A393E);
+
+  /// Wardrobe overlay unselected folder tab and close button (#53656B).
+  static const Color myHomeWardrobeTabInactive = Color(0xFF53656B);
+
+  /// Wardrobe overlay unselected filter pill (#3D4E54).
+  static const Color myHomeWardrobeFilterInactive = Color(0xFF3D4E54);
+
+  /// Wardrobe overlay item card (#46555A).
+  static const Color myHomeWardrobeCard = Color(0xFF46555A);
+
+  /// Wardrobe overlay price pill on unowned items (#233035).
+  static const Color myHomeWardrobePricePill = Color(0xFF233035);
+
+  /// Wardrobe overlay yellow accent for selection, equipped border, and badge (#FBE588).
+  static const Color myHomeWardrobeAccent = Color(0xFFFBE588);
+
+  /// Wardrobe overlay light gray text on unselected tabs and filters.
+  static const Color myHomeWardrobeMutedText = Color(0xFFD5DEE1);
+
+  /// Translucent backdrop behind the wardrobe overlay.
+  static const Color myHomeWardrobeScrim = Color(0x66000000);
 }

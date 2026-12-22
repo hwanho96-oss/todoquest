@@ -624,4 +624,27 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get myHomeCarryLine => '어어, 높다!';
+
+  @override
+  String get myHomeWardrobeMyClothes => '내 옷';
+
+  @override
+  String get myHomeWardrobeFilterAll => '전체';
+
+  @override
+  String get myHomeWardrobeFilterOwned => '보유중';
+
+  @override
+  String get myHomeWardrobeFilterUnowned => '미보유';
+
+  @override
+  String get myHomeWardrobeEquipped => '착용중';
+
+  @override
+  String myHomeWardrobeItemCount(String tab, int count) {
+    return '$tab $count개';
+  }
+
+  @override
+  String get myHomeWardrobeClose => '옷장 닫기';
 }

@@ -621,4 +621,27 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get myHomeCarryLine => '哎呀，好高！';
+
+  @override
+  String get myHomeWardrobeMyClothes => '我的衣服';
+
+  @override
+  String get myHomeWardrobeFilterAll => '全部';
+
+  @override
+  String get myHomeWardrobeFilterOwned => '已拥有';
+
+  @override
+  String get myHomeWardrobeFilterUnowned => '未拥有';
+
+  @override
+  String get myHomeWardrobeEquipped => '穿戴中';
+
+  @override
+  String myHomeWardrobeItemCount(String tab, int count) {
+    return '$tab $count个';
+  }
+
+  @override
+  String get myHomeWardrobeClose => '关闭衣柜';
 }

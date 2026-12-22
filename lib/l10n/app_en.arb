@@ -676,5 +676,18 @@
   "myHomeTapLine4": "Shall we try one more task?",
   "myHomeTapLine5": "Did you call me?",
   "myHomeTapLine6": "What a lovely day ✨",
-  "myHomeCarryLine": "Whoa, this is high!"
+  "myHomeCarryLine": "Whoa, this is high!",
+  "myHomeWardrobeMyClothes": "My Clothes",
+  "myHomeWardrobeFilterAll": "All",
+  "myHomeWardrobeFilterOwned": "Owned",
+  "myHomeWardrobeFilterUnowned": "Not Owned",
+  "myHomeWardrobeEquipped": "Equipped",
+  "myHomeWardrobeItemCount": "{tab} {count}",
+  "@myHomeWardrobeItemCount": {
+    "placeholders": {
+      "tab": {"type": "String"},
+      "count": {"type": "int"}
+    }
+  },
+  "myHomeWardrobeClose": "Close wardrobe"
 }

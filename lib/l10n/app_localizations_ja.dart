@@ -621,4 +621,27 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get myHomeCarryLine => 'おっと、高い！';
+
+  @override
+  String get myHomeWardrobeMyClothes => 'マイ服';
+
+  @override
+  String get myHomeWardrobeFilterAll => 'すべて';
+
+  @override
+  String get myHomeWardrobeFilterOwned => '所持中';
+
+  @override
+  String get myHomeWardrobeFilterUnowned => '未所持';
+
+  @override
+  String get myHomeWardrobeEquipped => '装備中';
+
+  @override
+  String myHomeWardrobeItemCount(String tab, int count) {
+    return '$tab $count個';
+  }
+
+  @override
+  String get myHomeWardrobeClose => 'クローゼットを閉じる';
 }

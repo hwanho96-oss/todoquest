@@ -1366,4 +1366,34 @@ abstract final class AppSpacing {
 
   /// Opacity of the shadow under a carried character.
   static const double myHomeCarryShadowOpacity = 0.22;
+
+  /// Wardrobe overlay height / screen height.
+  static const double myHomeWardrobeOverlayHeightFactor = 0.72;
+
+  /// Corner radius of the wardrobe overlay panel.
+  static const double myHomeWardrobePanelRadius = 20;
+
+  /// Top corner radius of the wardrobe overlay folder tabs.
+  static const double myHomeWardrobeTabRadius = 12;
+
+  /// Height of the wardrobe overlay folder tabs.
+  static const double myHomeWardrobeTabHeight = 40;
+
+  /// Diameter of the wardrobe overlay close button.
+  static const double myHomeWardrobeCloseSize = 32;
+
+  /// Number of columns in the wardrobe overlay item grid.
+  static const int myHomeWardrobeGridColumns = 4;
+
+  /// Width / height of a wardrobe overlay item card.
+  static const double myHomeWardrobeCardAspect = 0.82;
+
+  /// Corner radius of a wardrobe overlay item card.
+  static const double myHomeWardrobeCardRadius = 12;
+
+  /// Border width of an equipped wardrobe overlay item card.
+  static const double myHomeWardrobeCardBorderWidth = 2;
+
+  /// Size of the star icon inside a wardrobe overlay price pill.
+  static const double myHomeWardrobePriceIconSize = 12;
 }

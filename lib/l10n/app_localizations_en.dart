@@ -629,4 +629,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get myHomeCarryLine => 'Whoa, this is high!';
+
+  @override
+  String get myHomeWardrobeMyClothes => 'My Clothes';
+
+  @override
+  String get myHomeWardrobeFilterAll => 'All';
+
+  @override
+  String get myHomeWardrobeFilterOwned => 'Owned';
+
+  @override
+  String get myHomeWardrobeFilterUnowned => 'Not Owned';
+
+  @override
+  String get myHomeWardrobeEquipped => 'Equipped';
+
+  @override
+  String myHomeWardrobeItemCount(String tab, int count) {
+    return '$tab $count';
+  }
+
+  @override
+  String get myHomeWardrobeClose => 'Close wardrobe';
 }

@@ -196,5 +196,12 @@
   "myHomeTapLine4": "やること、もう一つだけやってみる？",
   "myHomeTapLine5": "呼んだ？",
   "myHomeTapLine6": "気分のいい一日だね ✨",
-  "myHomeCarryLine": "おっと、高い！"
+  "myHomeCarryLine": "おっと、高い！",
+  "myHomeWardrobeMyClothes": "マイ服",
+  "myHomeWardrobeFilterAll": "すべて",
+  "myHomeWardrobeFilterOwned": "所持中",
+  "myHomeWardrobeFilterUnowned": "未所持",
+  "myHomeWardrobeEquipped": "装備中",
+  "myHomeWardrobeItemCount": "{tab} {count}個",
+  "myHomeWardrobeClose": "クローゼットを閉じる"
 }

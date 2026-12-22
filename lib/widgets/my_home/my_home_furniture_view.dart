@@ -178,7 +178,13 @@ class _MyHomeFurnitureViewState extends State<MyHomeFurnitureView> {
           AppSpacing.myHomeLampPixelScale *
           scale;
     }
-    final foot = widget.room.floorPoint(u, v);
+    var foot = widget.room.floorPoint(u, v);
+    if (sprite) {
+      // Stand on the front corner of the cell so the sprite settles inside
+      // the highlighted tile and its back rests against the baseboard.
+      final cell = _dragging ? _cell : _grid.snapToCell(u, v);
+      foot = _grid.pointAt(cell.col + 1.0, cell.row + 1.0);
+    }
 
     return Positioned(
       left: foot.dx - width / 2,
