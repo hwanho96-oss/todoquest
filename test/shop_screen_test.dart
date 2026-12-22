@@ -6,6 +6,7 @@ import 'package:todoquest/state/app_state.dart';
 import 'package:todoquest/theme/app_colors.dart';
 import 'package:todoquest/theme/art_assets.dart';
 import 'package:todoquest/widgets/character/layered_character.dart';
+import 'package:todoquest/widgets/my_home/my_home_carry_sway.dart';
 import 'package:todoquest/widgets/shop/shop_category_tabs.dart';
 import 'package:todoquest/widgets/shop/shop_item_card.dart';
 
@@ -90,11 +91,11 @@ void main() {
     await _openWardrobe(tester);
 
     expect(_layerPaths(tester), [
-      ArtAssets.heroShadowPath,
       ArtAssets.heroMaleIdlePath,
       ArtAssets.heroWeaponSwordPath,
       ArtAssets.heroFistSwordMalePath,
     ]);
+    expect(find.byType(MyHomeGroundShadow), findsOneWidget);
 
     await tester.tap(find.text('Weapons'));
     await pumpFrames(tester);
@@ -108,11 +109,11 @@ void main() {
     await pumpFrames(tester);
 
     expect(_layerPaths(tester), [
-      ArtAssets.heroShadowPath,
       ArtAssets.heroMaleIdlePath,
       ArtAssets.heroWeaponSwordPath,
       ArtAssets.heroFistSwordMalePath,
     ]);
+    expect(find.byType(MyHomeGroundShadow), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

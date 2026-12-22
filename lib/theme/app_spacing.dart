@@ -1293,22 +1293,28 @@ abstract final class AppSpacing {
   static const double myHomeCarryLift = 26;
 
   /// Largest carry sway angle in radians.
-  static const double myHomeCarryMaxAngle = 0.65;
+  static const double myHomeCarryMaxAngle = 0.95;
 
   /// Spring strength that pulls the carried character back upright.
   static const double myHomeCarryStiffness = 38;
 
   /// Damping applied to the carried character's angular velocity.
-  static const double myHomeCarryDamping = 3.2;
+  static const double myHomeCarryDamping = 2.0;
 
   /// Angular impulse caused by horizontal carry movement.
-  static const double myHomeCarryInertia = 0.045;
+  static const double myHomeCarryInertia = 0.15;
 
   /// Small idle sway amplitude added while the character is held still.
-  static const double myHomeCarryIdleSway = 0.18;
+  static const double myHomeCarryIdleSway = 0.85;
 
   /// Angular frequency of the idle carry sway.
-  static const double myHomeCarryIdleFrequency = 3.4;
+  static const double myHomeCarryIdleFrequency = 4.2;
+
+  /// Scale of the grounded pixel shadow while the character is fully lifted.
+  static const double myHomeLiftedShadowScale = 0.82;
+
+  /// Opacity of the grounded pixel shadow while the character is fully lifted.
+  static const double myHomeLiftedShadowOpacity = 0.72;
 
   /// Width of the shadow under a carried character / actor width.
   static const double myHomeCarryShadowWidthFactor = 0.55;

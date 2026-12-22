@@ -13,7 +13,10 @@ import '../character/layered_character.dart';
 ///
 /// The app has no gender setting, so the body and fists use the male sheets.
 class ShopCharacterSlot extends StatelessWidget {
-  const ShopCharacterSlot({super.key});
+  const ShopCharacterSlot({super.key, this.showShadow = true});
+
+  /// When false, the pixel shadow layer is left out.
+  final bool showShadow;
 
   ShopItem? _equipped(AppState appState, ShopCategory category) {
     final id = appState.equippedId(category);
@@ -34,7 +37,7 @@ class ShopCharacterSlot extends StatelessWidget {
   Widget build(BuildContext context) {
     final appState = context.watch<AppState>();
     final layers = resolveCharacterLayers(
-      shadowPath: ArtAssets.heroShadowPath,
+      shadowPath: showShadow ? ArtAssets.heroShadowPath : null,
       bodySheetPath: ArtAssets.heroMaleIdlePath,
       bottom: _equipped(appState, ShopCategory.bottom),
       top: _equipped(appState, ShopCategory.top),

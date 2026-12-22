@@ -135,6 +135,7 @@ class _MyHomeCharacterActorState extends State<MyHomeCharacterActor>
               carried: controller.isCarried,
               horizontalDelta: _horizontalDelta,
               movementId: _movementId,
+              groundShadowBuilder: (lift) => MyHomeGroundShadow(lift: lift),
               child: AnimatedBuilder(
                 animation: _bounce,
                 builder: (context, child) {
@@ -223,7 +224,8 @@ class _CharacterArt extends StatelessWidget {
   const _CharacterArt();
 
   @override
-  Widget build(BuildContext context) => const ShopCharacterSlot();
+  Widget build(BuildContext context) =>
+      const ShopCharacterSlot(showShadow: false);
 }
 
 class _Bubble extends StatelessWidget {

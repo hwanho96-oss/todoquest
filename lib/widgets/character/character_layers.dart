@@ -23,7 +23,7 @@ int characterSheetFrame(int sharedFrame, int frameCount) {
 /// A weapon [ShopItem.bodySheetOverridePath] replaces [bodySheetPath].
 /// Null or empty paths are left out.
 List<CharacterLayer> resolveCharacterLayers({
-  required String shadowPath,
+  required String? shadowPath,
   required String bodySheetPath,
   ShopItem? bottom,
   ShopItem? top,

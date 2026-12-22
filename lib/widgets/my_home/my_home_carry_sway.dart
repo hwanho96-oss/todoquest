@@ -3,9 +3,10 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
-import '../../theme/app_colors.dart';
 import '../../theme/app_durations.dart';
 import '../../theme/app_spacing.dart';
+import '../../theme/art_assets.dart';
+import '../safe_asset_image.dart';
 
 /// Lifts, sways, and lands the My Home character while it is carried.
 class MyHomeCarrySway extends StatefulWidget {
@@ -15,7 +16,11 @@ class MyHomeCarrySway extends StatefulWidget {
     required this.horizontalDelta,
     required this.movementId,
     required this.child,
+    this.groundShadowBuilder,
   });
+
+  /// Builds the shadow that stays on the floor, given the lift from 0 to 1.
+  final Widget Function(double lift)? groundShadowBuilder;
 
   final bool carried;
 
@@ -130,47 +135,67 @@ class _MyHomeCarrySwayState extends State<MyHomeCarrySway>
   @override
   Widget build(BuildContext context) {
     final lift = widget.carried ? 1.0 : _lift;
-    final shadowVisible = lift > 0.01;
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final shadowWidth =
-            constraints.maxWidth * AppSpacing.myHomeCarryShadowWidthFactor;
-        return Stack(
-          clipBehavior: Clip.none,
-          alignment: Alignment.bottomCenter,
+    final groundShadow = widget.groundShadowBuilder;
+    return Stack(
+      clipBehavior: Clip.none,
+      alignment: Alignment.bottomCenter,
+      children: [
+        if (groundShadow != null)
+          Positioned.fill(child: IgnorePointer(child: groundShadow(lift))),
+        Transform.translate(
+          offset: Offset(0, -AppSpacing.myHomeCarryLift * lift),
+          child: Transform.rotate(
+            angle: _angle,
+            alignment: Alignment.topCenter,
+            child: widget.child,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Original pixel shadow, kept on the floor while the character rises.
+class MyHomeGroundShadow extends StatelessWidget {
+  const MyHomeGroundShadow({super.key, required this.lift});
+
+  final double lift;
+
+  @override
+  Widget build(BuildContext context) {
+    final amount = lift.clamp(0.0, 1.0).toDouble();
+    final scale = 1 + (AppSpacing.myHomeLiftedShadowScale - 1) * amount;
+    final opacity = 1 + (AppSpacing.myHomeLiftedShadowOpacity - 1) * amount;
+    const scaleFactor = AppSpacing.heroPreviewScale;
+    final canvas = (AppSpacing.heroFrameSize * scaleFactor).toDouble();
+    return Opacity(
+      opacity: opacity,
+      child: OverflowBox(
+        alignment: Alignment.bottomCenter,
+        minWidth: canvas,
+        maxWidth: canvas,
+        minHeight: canvas,
+        maxHeight: canvas,
+        child: Stack(
           children: [
-            if (shadowVisible)
-              Positioned(
-                bottom: 0,
-                child: IgnorePointer(
-                  child: Opacity(
-                    opacity: AppSpacing.myHomeCarryShadowOpacity * lift,
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: AppColors.myHomeOutline,
-                        borderRadius: BorderRadius.circular(
-                          AppSpacing.myHomeCarryShadowHeight,
-                        ),
-                      ),
-                      child: SizedBox(
-                        width: shadowWidth,
-                        height: AppSpacing.myHomeCarryShadowHeight,
-                      ),
-                    ),
-                  ),
+            Positioned(
+              left: 0,
+              top: (AppSpacing.heroShadowSourceTop * scaleFactor).toDouble(),
+              width: canvas,
+              child: Transform.scale(
+                scale: scale,
+                child: SafeAssetImage(
+                  assetPath: ArtAssets.heroShadowPath,
+                  label: 'shadow',
+                  width: canvas,
+                  fit: BoxFit.fitWidth,
+                  filterQuality: FilterQuality.none,
                 ),
-              ),
-            Transform.translate(
-              offset: Offset(0, -AppSpacing.myHomeCarryLift * lift),
-              child: Transform.rotate(
-                angle: _angle,
-                alignment: Alignment.topCenter,
-                child: widget.child,
               ),
             ),
           ],
-        );
-      },
+        ),
+      ),
     );
   }
 }
