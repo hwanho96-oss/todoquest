@@ -40,8 +40,17 @@ class _MyHomeFurnitureViewState extends State<MyHomeFurnitureView> {
   bool _dragging = false;
   double? _u;
   double? _v;
-  double _offsetU = 0;
-  double _offsetV = 0;
+  Offset _grabOffset = Offset.zero;
+
+  MyHomeGrid get _grid => MyHomeGrid(widget.room);
+
+  Offset _pointOf(double u, double v) => widget.room.floorPoint(u, v);
+
+  Offset _pointerPoint(Offset globalPosition) {
+    final coords = widget.dragCoords(globalPosition);
+    return _pointOf(coords.u, coords.v);
+  }
+
   double _startU = 0;
   double _startV = 0;
   double _validU = 0;
@@ -63,7 +72,7 @@ class _MyHomeFurnitureViewState extends State<MyHomeFurnitureView> {
     }
   }
 
-  bool _occupied(MyHomeGridCell cell) => MyHomeGrid.isOccupied(
+  bool _occupied(MyHomeGridCell cell) => _grid.isOccupied(
     cell,
     movingId: widget.furniture.id,
     placed: widget.placedFurniture,
@@ -81,7 +90,7 @@ class _MyHomeFurnitureViewState extends State<MyHomeFurnitureView> {
   }
 
   void _placeOn(MyHomeGridCell cell) {
-    final center = MyHomeGrid.cellCenter(cell.col, cell.row);
+    final center = _grid.cellCenter(cell.col, cell.row);
     _cell = cell;
     _overlapping = _occupied(cell);
     _u = center.u;
@@ -94,16 +103,15 @@ class _MyHomeFurnitureViewState extends State<MyHomeFurnitureView> {
 
   void _start(LongPressStartDetails details) {
     HapticFeedback.mediumImpact();
-    final pointer = widget.dragCoords(details.globalPosition);
+    final pointer = _pointerPoint(details.globalPosition);
     _startU = widget.furniture.u;
     _startV = widget.furniture.v;
-    _offsetU = _startU - pointer.u;
-    _offsetV = _startV - pointer.v;
+    _grabOffset = _pointOf(_startU, _startV) - pointer;
     _validU = _startU;
     _validV = _startV;
     setState(() {
       _dragging = true;
-      _placeOn(MyHomeGrid.snapToCell(_startU, _startV));
+      _placeOn(_grid.snapToCell(_startU, _startV));
       if (_overlapping) {
         _u = _startU;
         _v = _startV;
@@ -114,11 +122,9 @@ class _MyHomeFurnitureViewState extends State<MyHomeFurnitureView> {
 
   void _move(LongPressMoveUpdateDetails details) {
     if (!_dragging) return;
-    final pointer = widget.dragCoords(details.globalPosition);
+    final pointer = _pointerPoint(details.globalPosition);
     setState(() {
-      _placeOn(
-        MyHomeGrid.snapToCell(pointer.u + _offsetU, pointer.v + _offsetV),
-      );
+      _placeOn(_grid.snapPoint(pointer + _grabOffset));
     });
     _report(true);
   }

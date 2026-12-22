@@ -154,12 +154,24 @@ class MyHomeThemeColors {
     required this.rightWall,
     required this.floor,
     required this.floorEdge,
+    this.seam = AppColors.myHomeOutline,
+    this.baseboardOutline = AppColors.myHomeOutline,
+    this.plankLine,
   });
 
   final Color leftWall;
   final Color rightWall;
   final Color floor;
   final Color floorEdge;
+
+  /// Seam where the walls meet each other and the floor.
+  final Color seam;
+
+  /// Outline of the low front baseboard.
+  final Color baseboardOutline;
+
+  /// Diagonal floor plank lines, or null when the floor has none.
+  final Color? plankLine;
 
   static MyHomeThemeColors of(String id) {
     switch (id) {
@@ -183,6 +195,9 @@ class MyHomeThemeColors {
           rightWall: AppColors.myHomeWarmRightWall,
           floor: AppColors.myHomeWarmFloor,
           floorEdge: AppColors.myHomeWarmFloorEdge,
+          seam: AppColors.myHomeWarmCornerLine,
+          baseboardOutline: AppColors.myHomeWarmBaseboardOutline,
+          plankLine: AppColors.myHomeWarmPlankLine,
         );
     }
   }

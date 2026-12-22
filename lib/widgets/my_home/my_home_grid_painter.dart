@@ -30,7 +30,7 @@ class MyHomeGridOverlay extends StatelessWidget {
   }
 }
 
-/// Paints faint 8×8 isometric diamond cells and highlights [target].
+/// Paints isometric grid lines parallel to the walls and highlights [target].
 class MyHomeGridPainter extends CustomPainter {
   const MyHomeGridPainter({
     required this.room,
@@ -42,33 +42,37 @@ class MyHomeGridPainter extends CustomPainter {
   final MyHomeGridCell target;
   final bool overlapping;
 
-  Path _diamond(int col, int row) {
-    final vertices = MyHomeGrid.cellDiamond(col, row);
-    final path = Path();
-    for (var i = 0; i < vertices.length; i++) {
-      final point = room.floorPoint(vertices[i].u, vertices[i].v);
-      if (i == 0) {
-        path.moveTo(point.dx, point.dy);
-      } else {
-        path.lineTo(point.dx, point.dy);
-      }
+  Path _cell(MyHomeGrid grid, int col, int row) {
+    final vertices = grid.cellVertices(col, row);
+    final path = Path()..moveTo(vertices.first.dx, vertices.first.dy);
+    for (final vertex in vertices.skip(1)) {
+      path.lineTo(vertex.dx, vertex.dy);
     }
     return path..close();
   }
 
   @override
   void paint(Canvas canvas, Size size) {
+    final grid = MyHomeGrid(room);
+    const range = MyHomeGrid.searchRange;
     final line = Paint()
       ..color = AppColors.myHomeGridLine
       ..style = PaintingStyle.stroke
       ..strokeWidth = AppSpacing.myHomeGridLineWidth;
-    for (var col = 0; col < MyHomeGrid.gridSize; col++) {
-      for (var row = 0; row < MyHomeGrid.gridSize; row++) {
-        canvas.drawPath(_diamond(col, row), line);
-      }
+
+    canvas.save();
+    canvas.clipPath(grid.floorPolygon());
+    for (var i = -range; i <= range; i++) {
+      final alongLeftStart = grid.pointAt(-range.toDouble(), i.toDouble());
+      final alongLeftEnd = grid.pointAt(range.toDouble(), i.toDouble());
+      canvas.drawLine(alongLeftStart, alongLeftEnd, line);
+
+      final alongRightStart = grid.pointAt(i.toDouble(), -range.toDouble());
+      final alongRightEnd = grid.pointAt(i.toDouble(), range.toDouble());
+      canvas.drawLine(alongRightStart, alongRightEnd, line);
     }
 
-    final highlight = _diamond(target.col, target.row);
+    final highlight = _cell(grid, target.col, target.row);
     final fill = overlapping
         ? AppColors.myHomeGridBlockedFill
         : AppColors.myHomeGridValidFill;
@@ -83,6 +87,7 @@ class MyHomeGridPainter extends CustomPainter {
         ..style = PaintingStyle.stroke
         ..strokeWidth = AppSpacing.myHomeGridHighlightWidth,
     );
+    canvas.restore();
   }
 
   @override

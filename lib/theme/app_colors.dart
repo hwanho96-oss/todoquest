@@ -172,6 +172,15 @@ abstract final class AppColors {
   /// My Home outline shared by temporary room and furniture shapes.
   static const Color myHomeOutline = Color(0xFF5A4334);
 
+  /// Corner seam of the warm wood My Home room.
+  static const Color myHomeWarmCornerLine = Color(0xFFB99773);
+
+  /// Baseboard outline of the warm wood My Home room.
+  static const Color myHomeWarmBaseboardOutline = Color(0xFF6B4728);
+
+  /// Diagonal wood plank lines on the warm wood My Home floor.
+  static const Color myHomeWarmPlankLine = Color(0xFFD19C63);
+
   /// My Home window sky.
   static const Color myHomeWindowSky = Color(0xFF8ED4F2);
 
@@ -224,16 +233,16 @@ abstract final class AppColors {
   static const Color myHomeGridBlockedBorder = Color(0xCCE53935);
 
   /// Warm wood theme: left wall.
-  static const Color myHomeWarmLeftWall = Color(0xFFE8C9A0);
+  static const Color myHomeWarmLeftWall = Color(0xFFFCE6C9);
 
   /// Warm wood theme: right wall.
-  static const Color myHomeWarmRightWall = Color(0xFFDDB78A);
+  static const Color myHomeWarmRightWall = Color(0xFFEBD0B1);
 
   /// Warm wood theme: floor.
-  static const Color myHomeWarmFloor = Color(0xFFC9955F);
+  static const Color myHomeWarmFloor = Color(0xFFDFAF78);
 
   /// Warm wood theme: floor front edge.
-  static const Color myHomeWarmFloorEdge = Color(0xFFA87445);
+  static const Color myHomeWarmFloorEdge = Color(0xFFA97849);
 
   /// Ocean breeze theme: left wall.
   static const Color myHomeOceanLeftWall = Color(0xFFB9DCEB);

@@ -66,6 +66,17 @@ abstract final class ArtAssets {
   /// Ground shadow (64×7). Its top edge sits at y=52 of the 64 canvas.
   static const String heroShadowPath = 'assets/characters/hero/shadow_64.png';
 
+  /// My Home corner floor lamp (64×96).
+  static const String myHomeLampCorner = 'assets/my_home/lamp_corner_64x96.png';
+
+  /// My Home wooden wardrobe with closed doors (96×96).
+  static const String myHomeWardrobeClosed =
+      'assets/my_home/wardrobe_closed_96x96.png';
+
+  /// My Home wooden wardrobe with open doors (96×96).
+  static const String myHomeWardrobeOpen =
+      'assets/my_home/wardrobe_open_96x96.png';
+
   /// Raised-arm body with the staff already painted. No staff item yet.
   static const String heroMaleIdleStaffPath =
       'assets/characters/hero/hero_m_idle_staff_10f_g45.png';

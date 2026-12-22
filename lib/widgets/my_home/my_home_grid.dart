@@ -1,10 +1,16 @@
-import '../../models/my_home_furniture.dart';
+import 'dart:ui';
 
-/// One cell of the 8×8 My Home placement grid.
+import '../../models/my_home_furniture.dart';
+import 'my_home_room_geometry.dart';
+
+/// One cell of the My Home isometric placement grid.
 class MyHomeGridCell {
   const MyHomeGridCell(this.col, this.row);
 
+  /// Index along the left wall direction.
   final int col;
+
+  /// Index along the right wall direction.
   final int row;
 
   @override
@@ -33,63 +39,101 @@ class MyHomeFurnitureDragState {
   final bool overlapping;
 }
 
-/// Pure helpers for the 8×8 isometric placement grid.
+/// Isometric grid whose axes run parallel to the two My Home walls.
 ///
-/// Cells divide the draggable range [MyHomeFurniture.minCoord] ~
-/// [MyHomeFurniture.maxCoord] along both [col] (u) and [row] (v).
+/// The origin is the room corner. [e1] follows the left wall and [e2] follows
+/// the right wall, so every cell is a parallelogram aligned with the walls.
 class MyHomeGrid {
-  const MyHomeGrid._();
+  MyHomeGrid(this.room)
+    : origin = room.corner,
+      e1 = (room.leftWallBottom - room.corner) / leftWallSteps.toDouble(),
+      e2 = (room.rightWallBottom - room.corner) / rightWallSteps.toDouble();
 
-  static const int gridSize = 8;
+  /// Tiles from the corner to the bottom of the left wall.
+  static const int leftWallSteps = 6;
 
-  static const double _span =
-      MyHomeFurniture.maxCoord - MyHomeFurniture.minCoord;
+  /// Tiles from the corner to the bottom of the right wall.
+  static const int rightWallSteps = 4;
 
-  /// Width of one cell in normalized floor coordinates.
-  static const double cellSize = _span / gridSize;
+  /// Index range scanned when drawing lines and finding safe cells.
+  static const int searchRange = 40;
 
-  static int _clampIndex(int index) => index.clamp(0, gridSize - 1);
+  final MyHomeRoomGeometry room;
+  final Offset origin;
+  final Offset e1;
+  final Offset e2;
 
-  static double _centerOf(int index) =>
-      MyHomeFurniture.minCoord + (_clampIndex(index) + 0.5) * cellSize;
+  double get _det => e1.dx * e2.dy - e1.dy * e2.dx;
 
-  static double _edgeOf(int index) =>
-      MyHomeFurniture.minCoord + index.clamp(0, gridSize) * cellSize;
+  Offset pointAt(double ix, double iy) => origin + e1 * ix + e2 * iy;
 
-  /// Center coordinates `(u, v)` of cell ([col], [row]).
-  static ({double u, double v}) cellCenter(int col, int row) {
-    return (u: _centerOf(col), v: _centerOf(row));
+  /// Grid coordinates of a screen [point], using the inverse basis matrix.
+  ({double ix, double iy}) gridCoords(Offset point) {
+    final d = point - origin;
+    final det = _det;
+    if (det.abs() < 1e-9) return (ix: 0, iy: 0);
+    return (
+      ix: (d.dx * e2.dy - d.dy * e2.dx) / det,
+      iy: (e1.dx * d.dy - e1.dy * d.dx) / det,
+    );
   }
 
-  static int _indexOf(double value) {
-    if (value.isNaN) return 0;
-    final index = ((value - MyHomeFurniture.minCoord) / cellSize).floor();
-    return _clampIndex(index);
+  /// Screen center of cell ([col], [row]).
+  Offset cellCenterPoint(int col, int row) => pointAt(col + 0.5, row + 0.5);
+
+  /// Four screen vertices of cell ([col], [row]).
+  List<Offset> cellVertices(int col, int row) => [
+    pointAt(col.toDouble(), row.toDouble()),
+    pointAt(col + 1.0, row.toDouble()),
+    pointAt(col + 1.0, row + 1.0),
+    pointAt(col.toDouble(), row + 1.0),
+  ];
+
+  /// Whether the cell center lies inside the area where furniture can stand.
+  bool isSafe(int col, int row) {
+    final center = cellCenterPoint(col, row);
+    final coords = room.floorCoords(center);
+    final restored = room.floorPoint(coords.u, coords.v);
+    return (restored - center).distance < 0.5;
   }
 
-  /// Nearest grid cell to the floor coordinates ([u], [v]).
-  static MyHomeGridCell snapToCell(double u, double v) {
-    return MyHomeGridCell(_indexOf(u), _indexOf(v));
+  /// Floor coordinates `(u, v)` of the center of cell ([col], [row]).
+  ({double u, double v}) cellCenter(int col, int row) {
+    final coords = room.floorCoords(cellCenterPoint(col, row));
+    return (
+      u: MyHomeFurniture.clampCoord(coords.u),
+      v: MyHomeFurniture.clampCoord(coords.v),
+    );
   }
 
-  /// Coordinates of [edge] along one axis, for `edge` in `0..gridSize`.
-  static double edgeCoord(int edge) => _edgeOf(edge);
+  /// Nearest cell to screen [point], moved to the closest safe cell if needed.
+  MyHomeGridCell snapPoint(Offset point) {
+    final coords = gridCoords(point);
+    final col = coords.ix.floor();
+    final row = coords.iy.floor();
+    if (isSafe(col, row)) return MyHomeGridCell(col, row);
 
-  /// The four isometric diamond vertices `(u, v)` of cell ([col], [row]),
-  /// ordered top, right, bottom, left.
-  static List<({double u, double v})> cellDiamond(int col, int row) {
-    final center = cellCenter(col, row);
-    const half = cellSize / 2;
-    return [
-      (u: center.u, v: center.v - half),
-      (u: center.u + half, v: center.v),
-      (u: center.u, v: center.v + half),
-      (u: center.u - half, v: center.v),
-    ];
+    MyHomeGridCell? best;
+    var bestDistance = double.infinity;
+    for (var i = -searchRange; i <= searchRange; i++) {
+      for (var j = -searchRange; j <= searchRange; j++) {
+        if (!isSafe(i, j)) continue;
+        final distance = (cellCenterPoint(i, j) - point).distanceSquared;
+        if (distance < bestDistance) {
+          bestDistance = distance;
+          best = MyHomeGridCell(i, j);
+        }
+      }
+    }
+    return best ?? MyHomeGridCell(col, row);
   }
+
+  /// Nearest cell to floor coordinates ([u], [v]).
+  MyHomeGridCell snapToCell(double u, double v) =>
+      snapPoint(room.floorPoint(u, v));
 
   /// Whether another placed item already occupies [cell].
-  static bool isOccupied(
+  bool isOccupied(
     MyHomeGridCell cell, {
     required String movingId,
     required Iterable<MyHomeFurniture> placed,
@@ -99,5 +143,20 @@ class MyHomeGrid {
       if (snapToCell(item.u, item.v) == cell) return true;
     }
     return false;
+  }
+
+  /// Floor polygon used to clip grid lines to the visible floor.
+  Path floorPolygon() {
+    final size = room.size;
+    final front = room.frontWallTopY;
+    return Path()
+      ..moveTo(room.leftWallBottom.dx, room.leftWallBottom.dy)
+      ..lineTo(origin.dx, origin.dy)
+      ..lineTo(room.rightWallBottom.dx, room.rightWallBottom.dy)
+      ..lineTo(size.width, room.rightWallBottom.dy)
+      ..lineTo(size.width, front)
+      ..lineTo(0, front)
+      ..lineTo(0, room.leftWallBottom.dy)
+      ..close();
   }
 }

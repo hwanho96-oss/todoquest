@@ -49,6 +49,7 @@ flutter:
     - assets/monsters/shadows/
     - assets/icons/
     - assets/decorations/
+    - assets/my_home/
 
   fonts:
     - family: Pretendard

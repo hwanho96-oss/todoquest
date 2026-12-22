@@ -1232,6 +1232,30 @@ abstract final class AppSpacing {
   /// My Home furniture drag border width.
   static const double myHomeDragBorderWidth = 3;
 
+  /// Stroke width of diagonal wood plank lines on the My Home floor.
+  static const double myHomePlankLineWidth = 1.5;
+
+  /// Distance between floor plank lines, in isometric grid cells.
+  static const double myHomePlankSpacingCells = 0.5;
+
+  /// Integer pixel scale of the My Home wardrobe image at the design size.
+  static const int myHomeWardrobePixelScale = 2;
+
+  /// Integer pixel scale of the My Home corner lamp at the design size.
+  static const int myHomeLampPixelScale = 2;
+
+  /// Horizontal center of the wardrobe on the floor / world width.
+  static const double myHomeWardrobeFloorXFactor = 0.84;
+
+  /// Distance below the right wall where the wardrobe stands / world height.
+  static const double myHomeWardrobeFloorDropFactor = 0.035;
+
+  /// Horizontal center of the corner lamp on the floor / world width.
+  static const double myHomeLampFloorXFactor = 0.58;
+
+  /// Distance below the left wall where the corner lamp stands / world height.
+  static const double myHomeLampFloorDropFactor = 0.03;
+
   /// Stroke width of the faint My Home placement grid lines.
   static const double myHomeGridLineWidth = 1;
 

@@ -16,6 +16,7 @@ import '../../widgets/my_home/my_home_furniture_view.dart';
 import '../../widgets/my_home/my_home_grid.dart';
 import '../../widgets/my_home/my_home_grid_painter.dart';
 import '../../widgets/my_home/my_home_names.dart';
+import '../../widgets/my_home/my_home_room_decor.dart';
 import '../../widgets/my_home/my_home_room_geometry.dart';
 import '../../widgets/my_home/my_home_room_painter.dart';
 import '../../widgets/my_home/my_home_top_bar.dart';
@@ -83,7 +84,6 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
         final room = MyHomeRoomGeometry(world, viewportSize: viewport);
         final actorWidth = room.actorWidth;
         final actorHeight = room.actorHeight;
-        final wardrobe = room.wardrobeRect;
         ({double u, double v}) dragCoords(Offset globalPosition) {
           final box =
               _worldKey.currentContext?.findRenderObject() as RenderBox?;
@@ -150,7 +150,6 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
                       CustomPaint(
                         painter: MyHomeRoomPainter(
                           colors: MyHomeThemeColors.of(state.myHomeThemeId),
-                          wardrobeOpen: _drawerOpen,
                           viewportSize: viewport,
                         ),
                       ),
@@ -162,16 +161,11 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
                               _onFloorTap(details.localPosition, room),
                         ),
                       ),
-                      Positioned.fromRect(
-                        rect: wardrobe,
-                        child: Semantics(
-                          button: true,
-                          label: l10n.myHomeWardrobe,
-                          child: GestureDetector(
-                            behavior: HitTestBehavior.opaque,
-                            onTap: () => _openDrawer(MyHomeDrawerTab.wardrobe),
-                          ),
-                        ),
+                      MyHomeRoomDecor(
+                        room: room,
+                        wardrobeOpen: _drawerOpen,
+                        onWardrobeTap: () =>
+                            _openDrawer(MyHomeDrawerTab.wardrobe),
                       ),
                       Stack(
                         fit: StackFit.expand,
