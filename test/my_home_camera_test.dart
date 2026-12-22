@@ -88,6 +88,58 @@ void main() {
     expect(next.dy, greaterThan(top.dy));
   });
 
+  testWidgets('auto mode keeps the camera still and allows clamped panning', (
+    tester,
+  ) async {
+    final key = GlobalKey<MyHomeCameraState>();
+    Widget camera({required double u, required bool follow}) {
+      return Directionality(
+        textDirection: TextDirection.ltr,
+        child: MyHomeCamera(
+          key: key,
+          viewportSize: viewport,
+          worldSize: world,
+          characterU: u,
+          characterV: 0.5,
+          followCharacter: follow,
+          child: const SizedBox.expand(),
+        ),
+      );
+    }
+
+    await tester.pumpWidget(camera(u: 0.5, follow: true));
+    await tester.pump(const Duration(seconds: 2));
+    final followed = key.currentState!.offset;
+
+    await tester.pumpWidget(camera(u: 0.5, follow: false));
+    await tester.pumpWidget(camera(u: 0.9, follow: false));
+    await tester.pump(const Duration(seconds: 2));
+    expect(key.currentState!.offset, followed);
+
+    key.currentState!.panBy(const Offset(-20, -10));
+    await tester.pump();
+    expect(
+      key.currentState!.offset,
+      offsetMoreOrLessEquals(followed + const Offset(20, 10), epsilon: 0.01),
+    );
+
+    key.currentState!.panBy(const Offset(-10000, -10000));
+    await tester.pump();
+    expect(key.currentState!.offset.dx, closeTo(maxX, 0.001));
+    expect(key.currentState!.offset.dy, closeTo(maxY, 0.001));
+
+    key.currentState!.panBy(const Offset(10000, 10000));
+    await tester.pump();
+    expect(key.currentState!.offset, Offset.zero);
+
+    await tester.pumpWidget(camera(u: 0.5, follow: true));
+    await tester.pump(const Duration(seconds: 3));
+    expect(
+      key.currentState!.offset,
+      offsetMoreOrLessEquals(followed, epsilon: 0.1),
+    );
+  });
+
   test('camera offset is clamped to the world bounds', () {
     expect(
       MyHomeCameraFollow.clampOffset(const Offset(-50, -20), world, viewport),

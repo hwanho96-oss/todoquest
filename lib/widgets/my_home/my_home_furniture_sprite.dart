@@ -107,7 +107,7 @@ class MyHomeFurnitureSprite extends StatelessWidget {
   }
 }
 
-/// Plays wardrobe sheet frames f0 to f7 while opening, and back while closing.
+/// Plays wardrobe sheet frames f0 to f8 while opening, and back while closing.
 class MyHomeWardrobeAnimation extends StatefulWidget {
   const MyHomeWardrobeAnimation({
     super.key,

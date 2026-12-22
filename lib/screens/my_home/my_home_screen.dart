@@ -34,6 +34,7 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
   late final MyHomeCharacterController _character;
   List<MyHomeFurniture> _placed = const [];
   final GlobalKey _worldKey = GlobalKey();
+  final GlobalKey<MyHomeCameraState> _cameraKey = GlobalKey();
   MyHomeFurnitureDragState? _furnitureDrag;
 
   @override
@@ -142,6 +143,8 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
                   ),
                 ]..sort((a, b) => a.footY.compareTo(b.footY));
                 return MyHomeCamera(
+                  key: _cameraKey,
+                  followCharacter: !_character.isAutoMode,
                   viewportSize: viewport,
                   worldSize: world,
                   characterU: _character.u,
@@ -162,6 +165,17 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
                           behavior: HitTestBehavior.opaque,
                           onTapUp: (details) =>
                               _onFloorTap(details.localPosition, room),
+                          onPanUpdate: (details) {
+                            final dragging =
+                                _furnitureDrag?.dragging == true ||
+                                _character.isCarried;
+                            if (!_character.isAutoMode ||
+                                dragging ||
+                                _drawerOpen) {
+                              return;
+                            }
+                            _cameraKey.currentState?.panBy(details.delta);
+                          },
                         ),
                       ),
                       Stack(

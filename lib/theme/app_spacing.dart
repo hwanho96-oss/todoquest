@@ -1259,8 +1259,8 @@ abstract final class AppSpacing {
   /// Number of horizontal frames in the My Home wardrobe animation sheet.
   static const int myHomeWardrobeSheetFrames = 9;
 
-  /// Last frame index played by the My Home wardrobe door animation (f0 to f7).
-  static const int myHomeWardrobeLastFrame = 7;
+  /// Last frame index played by the My Home wardrobe door animation (f0 to f8).
+  static const int myHomeWardrobeLastFrame = 8;
 
   /// Horizontal center of the wardrobe on the floor / world width.
   static const double myHomeWardrobeFloorXFactor = 0.84;

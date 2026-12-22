@@ -152,6 +152,53 @@ void main() {
     controller.dispose();
   });
 
+  testWidgets('opening the drawer stops movement and blocks auto mode', (
+    tester,
+  ) async {
+    final controller = MyHomeCharacterController();
+    controller.moveToUserTarget(0.8, 0.8);
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(controller.isMoving, isTrue);
+
+    controller.setDrawerOpen(true);
+    final stoppedU = controller.u;
+    final stoppedV = controller.v;
+    expect(controller.isMoving, isFalse);
+    expect(controller.isAutoMode, isFalse);
+
+    await tester.pump(const Duration(seconds: 20));
+    expect(controller.isAutoMode, isFalse);
+    expect(controller.isMoving, isFalse);
+    expect(controller.u, stoppedU);
+    expect(controller.v, stoppedV);
+
+    controller.setDrawerOpen(false);
+    await tester.pump(const Duration(milliseconds: 4900));
+    expect(controller.isAutoMode, isFalse);
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(controller.isAutoMode, isTrue);
+    controller.dispose();
+  });
+
+  testWidgets('opening the drawer leaves auto mode and stays idle', (
+    tester,
+  ) async {
+    final controller = MyHomeCharacterController();
+    await tester.pump(const Duration(seconds: 5));
+    expect(controller.isAutoMode, isTrue);
+
+    controller.setDrawerOpen(true);
+    expect(controller.isAutoMode, isFalse);
+    final stoppedU = controller.u;
+    final stoppedV = controller.v;
+
+    await tester.pump(const Duration(seconds: 20));
+    expect(controller.isAutoMode, isFalse);
+    expect(controller.u, stoppedU);
+    expect(controller.v, stoppedV);
+    controller.dispose();
+  });
+
   testWidgets('dispose cancels timers without later notifications', (
     tester,
   ) async {

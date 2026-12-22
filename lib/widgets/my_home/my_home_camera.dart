@@ -69,6 +69,7 @@ class MyHomeCamera extends StatefulWidget {
     required this.characterU,
     required this.characterV,
     required this.child,
+    this.followCharacter = true,
   });
 
   final Size viewportSize;
@@ -77,11 +78,15 @@ class MyHomeCamera extends StatefulWidget {
   final double characterV;
   final Widget child;
 
+  /// When false, the camera stays where it is until [MyHomeCameraState.panBy].
+  final bool followCharacter;
+
   @override
-  State<MyHomeCamera> createState() => _MyHomeCameraState();
+  State<MyHomeCamera> createState() => MyHomeCameraState();
 }
 
-class _MyHomeCameraState extends State<MyHomeCamera>
+/// State of [MyHomeCamera], including manual panning while follow is off.
+class MyHomeCameraState extends State<MyHomeCamera>
     with SingleTickerProviderStateMixin {
   late final Ticker _ticker;
   late Offset _offset;
@@ -105,9 +110,36 @@ class _MyHomeCameraState extends State<MyHomeCamera>
     );
   }
 
+  /// Current camera offset inside the world.
+  Offset get offset => _offset;
+
+  /// Moves the camera by the finger [delta] while it is not following.
+  ///
+  /// Dragging the finger moves the room with it, and the result stays inside
+  /// the world bounds.
+  void panBy(Offset delta) {
+    if (widget.followCharacter) return;
+    final next = MyHomeCameraFollow.clampOffset(
+      _offset - delta,
+      widget.worldSize,
+      widget.viewportSize,
+    );
+    if (next == _offset) return;
+    setState(() => _offset = next);
+  }
+
   void _onTick(Duration elapsed) {
     final dt = elapsed - _lastTick;
     _lastTick = elapsed;
+    if (!widget.followCharacter) {
+      final clamped = MyHomeCameraFollow.clampOffset(
+        _offset,
+        widget.worldSize,
+        widget.viewportSize,
+      );
+      if (clamped != _offset) setState(() => _offset = clamped);
+      return;
+    }
     final target = MyHomeCameraFollow.targetFor(
       u: widget.characterU,
       v: widget.characterV,

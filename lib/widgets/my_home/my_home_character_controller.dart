@@ -51,8 +51,6 @@ class MyHomeCharacterController extends ChangeNotifier {
   Duration _moveElapsed = Duration.zero;
   Duration _bubbleRemaining = Duration.zero;
   Duration _autoRemaining = Duration.zero;
-  bool _bubblePaused = false;
-  bool _autoPaused = false;
 
   /// Moves toward a floor point chosen by the user.
   void moveToUserTarget(double u, double v) {
@@ -67,15 +65,24 @@ class MyHomeCharacterController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Pauses auto actions while the drawer is open, and resumes the idle timer
-  /// after it closes.
+  /// Stops movement and auto mode while the drawer is open. Closing it starts
+  /// the idle timer again from the beginning.
   void setDrawerOpen(bool open) {
     if (_disposed || _paused == open) return;
     _paused = open;
     if (open) {
       _pauseTimers();
+      _cancelAutoTimer();
+      _cancelBubbleTimer();
+      isAutoMode = false;
+      isMoving = false;
+      targetU = u;
+      targetV = v;
+      _pendingInteraction = null;
+      interactionBubble = null;
+      notifyListeners();
     } else {
-      _resumeTimers();
+      _startIdleTimer();
     }
   }
 
@@ -234,50 +241,22 @@ class MyHomeCharacterController extends ChangeNotifier {
   void _pauseTimers() {
     _idleTimer?.cancel();
     _idleTimer = null;
-    if (_moveTimer != null) {
-      _moveTimer?.cancel();
-      _moveTimer = null;
-    }
-    if (_autoTimer != null) {
-      _autoTimer?.cancel();
-      _autoTimer = null;
-      _autoPaused = true;
-    }
-    if (_bubbleTimer != null) {
-      _bubbleTimer?.cancel();
-      _bubbleTimer = null;
-      _bubblePaused = true;
-    }
-  }
-
-  void _resumeTimers() {
-    if (isMoving) _startMoveTimer();
-    if (_bubblePaused) {
-      _bubblePaused = false;
-      _startBubbleTimer();
-    }
-    if (isAutoMode) {
-      if (_autoPaused) {
-        _autoPaused = false;
-        _startAutoTimer();
-      } else if (!isMoving && interactionBubble == null && _autoTimer == null) {
-        _scheduleAutoAction();
-      }
-    } else {
-      _startIdleTimer();
-    }
+    _moveTimer?.cancel();
+    _moveTimer = null;
+    _autoTimer?.cancel();
+    _autoTimer = null;
+    _bubbleTimer?.cancel();
+    _bubbleTimer = null;
   }
 
   void _cancelAutoTimer() {
     _autoTimer?.cancel();
     _autoTimer = null;
-    _autoPaused = false;
   }
 
   void _cancelBubbleTimer() {
     _bubbleTimer?.cancel();
     _bubbleTimer = null;
-    _bubblePaused = false;
   }
 
   @override
