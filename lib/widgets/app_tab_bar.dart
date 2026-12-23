@@ -23,12 +23,12 @@ class AppTabBar extends StatelessWidget {
   /// Localized tab names for semantics / tooltips (not painted).
   final List<String> labels;
 
-  /// Pixel icons in tab order. Null entries use [fallbackIcons].
+  /// Pixel icons in tab order: home, social, calendar, my home.
   static const List<String?> _assets = [
     ArtAssets.tabHome,
-    null, // Social pixel icon is not in assets yet.
+    ArtAssets.tabSocial,
     ArtAssets.tabAnalysis,
-    null, // My Home pixel icon is not in assets yet.
+    ArtAssets.tabMyHome,
   ];
 
   /// Temporary Material icons for tabs without pixel art.

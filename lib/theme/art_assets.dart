@@ -151,8 +151,10 @@ abstract final class ArtAssets {
   // Icons
   static const String iconPlusWood = 'assets/icons/icon_plus_wood.png';
   static const String tabHome = 'assets/icons/tab_home.png';
+  static const String tabSocial = 'assets/icons/tab_social.png';
   static const String tabCharacter = 'assets/icons/tab_character.png';
   static const String tabAnalysis = 'assets/icons/tab_analysis.png';
+  static const String tabMyHome = 'assets/icons/tab_my_home.png';
   static const String tabSettings = 'assets/icons/tab_settings.png';
   static const String iconCheckOn = 'assets/icons/icon_check_on.png';
 
@@ -292,8 +294,10 @@ abstract final class ArtAssets {
       cloudLayerPath,
       ..._characters.values,
       tabHome,
+      tabSocial,
       tabCharacter,
       tabAnalysis,
+      tabMyHome,
       tabSettings,
       iconPlusWood,
     ];
