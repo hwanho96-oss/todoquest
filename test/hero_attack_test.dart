@@ -88,6 +88,22 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
+  testWidgets('idle layers stay mounted through an attack', (tester) async {
+    final state = await _stateWithTasks(1);
+    await _pumpHero(tester, state);
+    final idle = find.byType(LayeredCharacter, skipOffstage: false);
+    final before = tester.state(idle);
+
+    await _complete(tester, state, 0);
+    expect(find.byType(LayeredCharacter), findsNothing);
+    expect(tester.state(idle), same(before));
+
+    await tester.pump(const Duration(milliseconds: 1000));
+    expect(find.byType(LayeredCharacter), findsOneWidget);
+    expect(tester.state(idle), same(before));
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
   testWidgets('unchecking a completed task does not attack', (tester) async {
     final state = await _stateWithTasks(1);
     await _pumpHero(tester, state);

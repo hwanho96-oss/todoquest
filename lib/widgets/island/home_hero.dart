@@ -134,10 +134,20 @@ class _HomeHeroState extends State<HomeHero>
     return ListenableBuilder(
       listenable: _attack,
       builder: (context, _) {
-        if (_attack.isAttacking) {
-          return HeroAttackHero(controller: _attack, scale: widget.scale);
-        }
-        return LayeredCharacter(layers: layers, scale: widget.scale);
+        // Idle layers stay mounted so their decoded sheets survive the attack;
+        // remounting would show an empty frame while they decode again.
+        return Stack(
+          fit: StackFit.expand,
+          clipBehavior: Clip.none,
+          children: [
+            Offstage(
+              offstage: _attack.isAttacking,
+              child: LayeredCharacter(layers: layers, scale: widget.scale),
+            ),
+            if (_attack.isAttacking)
+              HeroAttackHero(controller: _attack, scale: widget.scale),
+          ],
+        );
       },
     );
   }
