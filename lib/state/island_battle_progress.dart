@@ -93,14 +93,14 @@ void restoreIslandBattles(
   }
 }
 
-/// Old beach waves were skeleton, sidekick, and boss. The boss maps to Ep 5.
+/// Old beach waves were skeleton, sidekick, and boss. The boss maps to Ep 6.
 void _restoreLegacyBeach(Map json, IslandBattleProgress beach) {
   final wave = json['wave'];
   final hp = json['hp'];
   final clears = json['bossClears'];
   if (wave is! int || hp is! int || clears is! int) return;
   if (wave < 0 || wave > 2 || hp < 0 || clears < 0) return;
-  final episode = wave == 2 ? 4 : wave;
+  final episode = wave == 2 ? 5 : wave;
   final maxHp = beach.hpTable[episode];
   beach.episode = episode;
   beach.hp = hp.clamp(0, maxHp);

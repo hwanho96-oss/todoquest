@@ -16,10 +16,10 @@ import 'package:todoquest/widgets/home_scene.dart';
 import 'package:todoquest/widgets/island/island_stage.dart';
 
 const _curves = {
-  'beach': [3, 4, 5, 6, 8],
-  'green': [5, 6, 7, 8, 12],
-  'volcano': [7, 9, 11, 13, 18],
-  'snow': [10, 12, 15, 18, 25],
+  'beach': [3, 4, 5, 6, 7, 8],
+  'green': [5, 6, 7, 8, 10, 12],
+  'volcano': [7, 9, 11, 13, 15, 18],
+  'snow': [10, 12, 15, 18, 21, 25],
 };
 
 Future<AppState> _state({Map<String, Object> prefs = const {}}) async {
@@ -81,14 +81,14 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test(
-    'four islands use the five-episode HP curve and heroAttackPower',
+    'four islands use the six-episode HP curve and heroAttackPower',
     () async {
       expect(AppRules.islandEpisodeHp, _curves);
       final state = await _state();
       expect(state.heroAttackPower, AppRules.battleDamagePerTask);
       for (final island in _curves.keys) {
         await state.setIslandId(island);
-        for (var episode = 0; episode < 5; episode++) {
+        for (var episode = 0; episode < 6; episode++) {
           expect(state.islandEpisode(island), episode);
           expect(state.islandMaxHp(island), _curves[island]![episode]);
           expect(state.islandHp(island), _curves[island]![episode]);
@@ -96,7 +96,7 @@ void main() {
           await _hit(state, '$island-$episode-power');
           expect(state.islandHp(island), before - state.heroAttackPower);
           await _defeatEpisode(state, island, '$island-$episode');
-          if (episode < 4) {
+          if (episode < 5) {
             expect(state.islandEpisode(island), episode + 1);
           }
         }
@@ -134,16 +134,16 @@ void main() {
   );
 
   test(
-    'episode 5 boss clear records the story hook and returns to episode 1',
+    'episode 6 boss clear records the story hook and returns to episode 1',
     () async {
       for (final island in _curves.keys) {
         final state = await _state(
           prefs: _islandSave({
-            island: {'episode': 4, 'hp': 1, 'bossClears': 2},
+            island: {'episode': 5, 'hp': 1, 'bossClears': 2},
           }),
         );
         await state.setIslandId(island);
-        expect(state.islandEpisode(island), 4);
+        expect(state.islandEpisode(island), 5);
         await _hit(state, 'boss-$island');
         expect(state.islandBossClears(island), 3);
         expect(state.pendingStoryFromIslandId, isNull);
@@ -168,7 +168,7 @@ void main() {
           'beach': {'episode': 1, 'hp': 2, 'bossClears': 1},
           'green': {'episode': 2, 'hp': 3, 'bossClears': 0},
           'volcano': {'episode': 3, 'hp': 4, 'bossClears': 2},
-          'snow': {'episode': 4, 'hp': 5, 'bossClears': 3},
+          'snow': {'episode': 5, 'hp': 5, 'bossClears': 3},
         }),
       );
       expect(saved.islandEpisode('beach'), 1);
@@ -179,7 +179,7 @@ void main() {
       expect(saved.islandEpisode('volcano'), 3);
       expect(saved.islandHp('volcano'), 4);
       expect(saved.islandBossClears('volcano'), 2);
-      expect(saved.islandEpisode('snow'), 4);
+      expect(saved.islandEpisode('snow'), 5);
       expect(saved.islandHp('snow'), 5);
       expect(saved.islandBossClears('snow'), 3);
 
@@ -209,7 +209,7 @@ void main() {
           }),
         },
       );
-      expect(legacy.islandEpisode('beach'), 4);
+      expect(legacy.islandEpisode('beach'), 5);
       expect(legacy.islandHp('beach'), 3);
       expect(legacy.islandBossClears('beach'), 4);
       expect(legacy.islandEpisode('green'), 0);
@@ -234,22 +234,22 @@ void main() {
     final state = await _state(
       prefs: _islandSave({
         'beach': {'episode': 2, 'hp': 5, 'bossClears': 0},
-        'snow': {'episode': 4, 'hp': 25, 'bossClears': 0},
+        'snow': {'episode': 5, 'hp': 25, 'bossClears': 0},
       }),
     );
     await tester.pumpWidget(
       _app(state, HomeScene(palette: BackgroundPalettes.resolve('default'))),
     );
     await tester.pump();
-    expect(find.textContaining('3/5'), findsOneWidget);
+    expect(find.textContaining('3/6'), findsOneWidget);
 
     await state.setIslandId('snow');
     await tester.pump();
-    expect(find.textContaining('5/5'), findsOneWidget);
+    expect(find.textContaining('6/6'), findsOneWidget);
 
     state.setIslandEpisode('snow', 0);
     await tester.pump();
-    expect(find.textContaining('1/5'), findsOneWidget);
+    expect(find.textContaining('1/6'), findsOneWidget);
     await tester.pumpWidget(const SizedBox.shrink());
     state.dispose();
   });
@@ -258,7 +258,7 @@ void main() {
     for (final island in _curves.keys) {
       final state = await _state(
         prefs: _islandSave({
-          island: {'episode': 4, 'hp': 1, 'bossClears': 0},
+          island: {'episode': 5, 'hp': 1, 'bossClears': 0},
         }),
       );
       await state.setIslandId(island);
@@ -268,7 +268,7 @@ void main() {
       await tester.pump();
       expect(find.byKey(const ValueKey('monster-hp-bar')), findsOneWidget);
       expect(find.text('BOSS'), findsOneWidget);
-      expect(find.byKey(ValueKey('monster:$island:4:0')), findsOneWidget);
+      expect(find.byKey(ValueKey('monster:$island:5:0')), findsOneWidget);
 
       await _hit(state, 'ui-boss-$island');
       await tester.pump();

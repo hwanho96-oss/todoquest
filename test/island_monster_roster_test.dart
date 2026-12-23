@@ -16,56 +16,40 @@ const _ids = {
     ['island1_goblin', 'i1_goblin'],
     ['island1_skeleton', 'i1_skeleton'],
     ['island1_spider', 'i1_spider'],
-    ['monkey', 'monkey_sidekick'],
+    ['monkey_sidekick'],
+    ['monkey'],
   ],
   'green': [
     ['island2_spirit', 'i2_spirit'],
     ['island2_sprout', 'i2_sprout'],
     ['island2_golem', 'i2_golem'],
     ['island2_flower', 'i2_flower'],
-    ['croc', 'toad'],
+    ['toad'],
+    ['croc'],
   ],
   'volcano': [
     ['island3_tribal', 'i3_ogre'],
     ['island3_ghost', 'i3_firecat'],
     ['island3_pumpkin', 'i3_pumpkin'],
     ['island3_purple', 'i3_crystal'],
-    ['snake', 'eyeball'],
+    ['eyeball'],
+    ['snake'],
   ],
   'snow': [
     ['island4_iceimp', 'i4_iceimp'],
     ['island4_crystal', 'i4_wisp'],
     ['island4_iceimp_big', 'i4_icebear'],
     ['island4_snowbeast', 'i4_snowbeast'],
-    ['iceking', 'ice_knight'],
+    ['ice_knight'],
+    ['iceking'],
   ],
 };
 
-const _bossFeet = {
-  'beach': [
-    Offset(158, 130),
-    Offset(112, 150),
-    Offset(136, 155),
-    Offset(158, 150),
-  ],
-  'green': [
-    Offset(158, 126),
-    Offset(112, 150),
-    Offset(136, 155),
-    Offset(158, 150),
-  ],
-  'volcano': [
-    Offset(160, 124),
-    Offset(128, 148),
-    Offset(150, 153),
-    Offset(170, 146),
-  ],
-  'snow': [
-    Offset(160, 124),
-    Offset(124, 148),
-    Offset(146, 153),
-    Offset(166, 147),
-  ],
+const _sidekickFeet = {
+  'beach': [Offset(112, 150), Offset(136, 155), Offset(158, 150)],
+  'green': [Offset(112, 150), Offset(136, 155), Offset(158, 150)],
+  'volcano': [Offset(128, 148), Offset(150, 153), Offset(170, 146)],
+  'snow': [Offset(124, 148), Offset(146, 153), Offset(166, 147)],
 };
 
 Widget _stage(AppState state, String islandId) {
@@ -106,14 +90,14 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test('island episode groups have the expected count, ids, and feet', () {
-    const minions = [
-      Offset(134, 135),
-      Offset(144, 151),
-      Offset(160, 152),
-      Offset(182, 136),
+    const baseMinions = [
+      Offset(110, 140),
+      Offset(115, 154),
+      Offset(138, 153),
+      Offset(156, 142),
     ];
     for (final island in _ids.keys) {
-      for (var episode = 0; episode < 5; episode++) {
+      for (var episode = 0; episode < 6; episode++) {
         final group = IslandEpisodeRoster.group(island, episode);
         final ids = _ids[island]![episode];
         if (episode < 4) {
@@ -122,24 +106,32 @@ void main() {
             [for (final m in group) m.def.id],
             [ids[0], ids[0], ids[0], ids[0], ids[1]],
           );
-          expect(
-            [for (final m in group) m.foot],
-            [...minions, const Offset(165, 132)],
-          );
+          expect(group.last.foot, const Offset(129, 137));
           expect(group.last.representative, isTrue);
+          for (var i = 0; i < 4; i++) {
+            expect(group[i].foot.dy, baseMinions[i].dy);
+            expect(
+              (group[i].foot.dx - baseMinions[i].dx).abs(),
+              lessThanOrEqualTo(5),
+            );
+          }
+        } else if (episode == 4) {
+          expect(group, hasLength(3));
+          expect([for (final m in group) m.def.id], [ids[0], ids[0], ids[0]]);
+          expect([for (final m in group) m.foot], _sidekickFeet[island]);
+          expect(group[1].representative, isTrue);
+          expect(group[0].representative, isFalse);
+          expect(group[2].representative, isFalse);
         } else {
-          expect(group, hasLength(4));
-          expect(
-            [for (final m in group) m.def.id],
-            [ids[0], ids[1], ids[1], ids[1]],
-          );
-          expect([for (final m in group) m.foot], _bossFeet[island]);
-          expect(group.first.representative, isTrue);
+          expect(group, hasLength(1));
+          expect(group.single.def.id, ids[0]);
+          expect(group.single.foot, const Offset(134, 140));
+          expect(group.single.representative, isTrue);
         }
       }
     }
-    expect(IslandEpisodeRoster.group('snow', 4).first.def.feetRow, 82.5);
-    expect(IslandEpisodeRoster.group('snow', 4).first.def.centerX, 47.8);
+    expect(IslandEpisodeRoster.group('snow', 5).single.def.feetRow, 82.5);
+    expect(IslandEpisodeRoster.group('snow', 5).single.def.centerX, 47.8);
     expect(IslandEpisodeRoster.group('beach', 4)[1].def.shadowDx, -2);
   });
 
@@ -168,9 +160,15 @@ void main() {
         state.setIslandEpisode(island, 4);
         await tester.pump();
         expect(find.byKey(ValueKey('monster:$island:4:0')), findsOneWidget);
-        expect(find.byKey(ValueKey('monster:$island:4:3')), findsOneWidget);
-        expect(find.byKey(ValueKey('monster:$island:4:4')), findsNothing);
+        expect(find.byKey(ValueKey('monster:$island:4:2')), findsOneWidget);
+        expect(find.byKey(ValueKey('monster:$island:4:3')), findsNothing);
         expect(find.byKey(ValueKey('monster:$island:0:0')), findsNothing);
+
+        state.setIslandEpisode(island, 5);
+        await tester.pump();
+        expect(find.byKey(ValueKey('monster:$island:5:0')), findsOneWidget);
+        expect(find.byKey(ValueKey('monster:$island:5:1')), findsNothing);
+        expect(find.byKey(ValueKey('monster:$island:4:0')), findsNothing);
       }
       await tester.pumpWidget(const SizedBox.shrink());
       state.dispose();
@@ -206,6 +204,7 @@ void main() {
       final group = IslandEpisodeRoster.group(
         island,
         state.islandEpisode(island),
+        bossClears: state.islandBossClears(island),
       );
       final expected =
           <(double, int, String)>[

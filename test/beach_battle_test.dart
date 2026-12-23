@@ -167,6 +167,7 @@ void main() {
       boss.addTask(
         TaskDraft(title: 'b', checklist: const [], date: DateTime.now()),
       );
+      expect(boss.beachWave, 5);
       await boss.toggleTaskCompleted(boss.tasks.first.id);
       boss.applyBattleImpact();
       expect(boss.bossClearCount, 5);

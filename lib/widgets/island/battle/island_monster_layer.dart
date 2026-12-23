@@ -43,7 +43,11 @@ class _IslandMonsterLayerState extends State<IslandMonsterLayer> {
     final state = context.watch<AppState>();
     final island = ArtAssets.normalizeIslandId(widget.islandId);
     final episode = state.islandEpisode(island);
-    final group = IslandEpisodeRoster.group(island, episode);
+    final group = IslandEpisodeRoster.group(
+      island,
+      episode,
+      bossClears: state.islandBossClears(island),
+    );
     final purifying = state.isIslandPurifying(island);
     final hitSerial = state.islandHitSerial(island);
     final purifySerial = state.islandPurifySerial(island);

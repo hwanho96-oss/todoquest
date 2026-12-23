@@ -212,7 +212,7 @@ abstract final class ArtAssets {
   }
 
   /// Episodes shown per chapter (progress UI only for now).
-  static const int episodesPerChapter = 5;
+  static const int episodesPerChapter = 6;
 
   /// When true, [isChapterUnlocked] will enforce progression. Off for now.
   static const bool chapterLockingEnabled = false;

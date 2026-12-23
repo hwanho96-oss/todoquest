@@ -65,7 +65,7 @@ mixin BattleStore on ChangeNotifier {
     return (attack * (100 + equippedWeaponBossBonusPercent) / 100).round();
   }
 
-  /// Current episode index of [islandId], from 0 to 4. Defaults to 0.
+  /// Current episode index of [islandId], from 0 to 5. Defaults to 0.
   int islandEpisode(String islandId) => _island(islandId).episode;
 
   /// Selects the episode group shown on [islandId] and fills that episode's HP.

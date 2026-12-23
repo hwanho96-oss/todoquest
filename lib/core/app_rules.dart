@@ -26,12 +26,12 @@ abstract final class AppRules {
     return taskRewardOptions[index];
   }
 
-  /// Full HP of episodes 1–5 on each island. Episode 5 is the island boss.
+  /// Full HP of episodes 1–6 on each island. Episode 6 is the island boss.
   static const Map<String, List<int>> islandEpisodeHp = {
-    'beach': [3, 4, 5, 6, 8],
-    'green': [5, 6, 7, 8, 12],
-    'volcano': [7, 9, 11, 13, 18],
-    'snow': [10, 12, 15, 18, 25],
+    'beach': [3, 4, 5, 6, 7, 8],
+    'green': [5, 6, 7, 8, 10, 12],
+    'volcano': [7, 9, 11, 13, 15, 18],
+    'snow': [10, 12, 15, 18, 21, 25],
   };
 
   /// HP removed from the current monster for each completed task.
