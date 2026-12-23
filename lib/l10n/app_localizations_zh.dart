@@ -608,6 +608,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get myHomeAutoBadge => 'AUTO';
 
   @override
+  String get myHomeZoomIn => '放大';
+
+  @override
+  String get myHomeZoomOut => '缩小';
+
+  @override
+  String get myHomeZoomWhole => '查看整个房间';
+
+  @override
   String get myHomeTapLine1 => '今天也一起加油！';
 
   @override

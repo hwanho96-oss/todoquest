@@ -608,6 +608,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get myHomeAutoBadge => 'AUTO';
 
   @override
+  String get myHomeZoomIn => '拡大';
+
+  @override
+  String get myHomeZoomOut => '縮小';
+
+  @override
+  String get myHomeZoomWhole => '部屋全体を表示';
+
+  @override
   String get myHomeTapLine1 => '今日も一緒にがんばろう！';
 
   @override

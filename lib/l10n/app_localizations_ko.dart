@@ -611,6 +611,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get myHomeAutoBadge => 'AUTO';
 
   @override
+  String get myHomeZoomIn => '확대';
+
+  @override
+  String get myHomeZoomOut => '축소';
+
+  @override
+  String get myHomeZoomWhole => '방 전체 보기';
+
+  @override
   String get myHomeTapLine1 => '오늘도 같이 파이팅!';
 
   @override

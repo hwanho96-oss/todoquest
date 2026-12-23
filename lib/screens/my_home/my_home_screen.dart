@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -8,10 +9,13 @@ import '../../models/my_home_furniture.dart';
 import '../../state/app_state.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_durations.dart';
+import '../../theme/app_spacing.dart';
 import '../../widgets/my_home/my_home_auto_badge.dart';
 import '../../widgets/my_home/my_home_camera.dart';
+import '../../widgets/my_home/my_home_camera_gestures.dart';
 import '../../widgets/my_home/my_home_character_actor.dart';
 import '../../widgets/my_home/my_home_character_controller.dart';
+import '../../widgets/my_home/my_home_diorama_frame.dart';
 import '../../widgets/my_home/my_home_drawer.dart';
 import '../../widgets/my_home/my_home_furniture_view.dart';
 import '../../widgets/my_home/my_home_grid.dart';
@@ -22,6 +26,7 @@ import '../../widgets/my_home/my_home_room_painter.dart';
 import '../../widgets/my_home/my_home_top_bar.dart';
 import '../../widgets/my_home/my_home_wardrobe_overlay.dart';
 import '../../widgets/my_home/my_home_weapon_shop_overlay.dart';
+import '../../widgets/my_home/my_home_zoom_controls.dart';
 
 /// Full-screen My Home diorama with draggable furniture and a shop drawer.
 class MyHomeScreen extends StatefulWidget {
@@ -42,6 +47,8 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
   final GlobalKey _worldKey = GlobalKey();
   final GlobalKey<MyHomeCameraState> _cameraKey = GlobalKey();
   MyHomeFurnitureDragState? _furnitureDrag;
+  // Mouse press on an actor; panning with it would cancel the long press.
+  int? _actorMousePointer;
   @override
   void initState() {
     super.initState();
@@ -108,11 +115,6 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
         _wardrobeOverlayOpen ||
         _weaponShopOpen;
     return !drag && !overlayOpen;
-  }
-
-  void _startRoomPan() {
-    if (!_canPanRoom()) return;
-    _character.enterAutoMode();
   }
 
   void _onFloorTap(Offset position, MyHomeRoomGeometry room) {
@@ -195,7 +197,7 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
                     ),
                   ),
                 ]..sort((a, b) => a.footY.compareTo(b.footY));
-                return MyHomeCamera(
+                final camera = MyHomeCamera(
                   key: _cameraKey,
                   followCharacter: !_character.isAutoMode,
                   viewportSize: viewport,
@@ -205,7 +207,9 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
                   child: Stack(
                     key: _worldKey,
                     fit: StackFit.expand,
+                    clipBehavior: Clip.none,
                     children: [
+                      MyHomeDioramaFrame(themeId: state.myHomeThemeId),
                       MyHomeRoomBackground(
                         themeId: state.myHomeThemeId,
                         viewportSize: viewport,
@@ -216,20 +220,32 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
                           behavior: HitTestBehavior.opaque,
                           onTapUp: (details) =>
                               _onFloorTap(details.localPosition, room),
-                          onPanStart: (_) => _startRoomPan(),
-                          onPanUpdate: (details) {
-                            if (!_canPanRoom()) return;
-                            _character.enterAutoMode();
-                            _cameraKey.currentState?.panBy(details.delta);
-                          },
                         ),
                       ),
-                      Stack(
-                        fit: StackFit.expand,
-                        clipBehavior: Clip.none,
-                        children: [for (final actor in actors) actor.child],
+                      Listener(
+                        onPointerDown: (event) {
+                          if (event.kind == PointerDeviceKind.mouse) {
+                            _actorMousePointer = event.pointer;
+                          }
+                        },
+                        child: Stack(
+                          fit: StackFit.expand,
+                          clipBehavior: Clip.none,
+                          children: [for (final actor in actors) actor.child],
+                        ),
                       ),
                     ],
+                  ),
+                );
+                return ColoredBox(
+                  color: MyHomeThemeColors.of(state.myHomeThemeId).backdrop,
+                  child: MyHomeCameraGestures(
+                    cameraKey: _cameraKey,
+                    canMove: _canPanRoom,
+                    allowPointer: (event) =>
+                        event.pointer != _actorMousePointer,
+                    onMove: _character.enterAutoMode,
+                    child: camera,
                   ),
                 );
               },
@@ -243,6 +259,17 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
               ),
             ),
             MyHomeAutoBadge(character: _character),
+            Positioned(
+              right: AppSpacing.md,
+              bottom:
+                  viewport.height *
+                      (1 - MyHomeRoomGeometry.bottomBarTopFactor) +
+                  AppSpacing.md,
+              child: MyHomeZoomControls(
+                cameraKey: _cameraKey,
+                canZoom: _canPanRoom,
+              ),
+            ),
             Positioned.fill(
               child: IgnorePointer(
                 ignoring: !_drawerOpen,

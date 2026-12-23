@@ -616,6 +616,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myHomeAutoBadge => 'AUTO';
 
   @override
+  String get myHomeZoomIn => 'Zoom in';
+
+  @override
+  String get myHomeZoomOut => 'Zoom out';
+
+  @override
+  String get myHomeZoomWhole => 'Show whole room';
+
+  @override
   String get myHomeTapLine1 => 'Let\'s keep going together today!';
 
   @override

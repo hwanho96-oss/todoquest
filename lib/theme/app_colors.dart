@@ -324,4 +324,28 @@ abstract final class AppColors {
 
   /// Subtle shade over the warm wood right wall tile (black, alpha 0.09).
   static const Color myHomeWarmRightWallShade = Color(0x17000000);
+
+  /// Warm wood theme: dark wood backdrop around the zoomed-out room.
+  static const Color myHomeWarmBackdrop = Color(0xFF6E5442);
+
+  /// Ocean breeze theme: muted navy backdrop around the zoomed-out room.
+  static const Color myHomeOceanBackdrop = Color(0xFF3F5F70);
+
+  /// Forest cabin theme: muted moss backdrop around the zoomed-out room.
+  static const Color myHomeForestBackdrop = Color(0xFF4A5440);
+
+  /// Warm wood theme: diorama outline.
+  static const Color myHomeWarmDioramaOutline = Color(0xFF3A271A);
+
+  /// Ocean breeze theme: diorama outline.
+  static const Color myHomeOceanDioramaOutline = Color(0xFF20343F);
+
+  /// Forest cabin theme: diorama outline.
+  static const Color myHomeForestDioramaOutline = Color(0xFF262C1F);
+
+  /// Shade over the cut wall faces and base slab of the diorama.
+  static const Color myHomeDioramaShade = Color(0x33000000);
+
+  /// Drop shadow below the diorama.
+  static const Color myHomeDioramaShadow = Color(0x80000000);
 }

@@ -5,19 +5,61 @@ import 'package:flutter/scheduler.dart';
 
 import '../../theme/app_durations.dart';
 import '../../theme/app_spacing.dart';
+import 'my_home_room_geometry.dart';
 
-/// Camera offset math for the oversized My Home room world.
+/// Camera math for the My Home room world.
+///
+/// Offsets are in viewport pixels: `screen = world * zoom - offset`.
 class MyHomeCameraFollow {
   const MyHomeCameraFollow._();
 
-  /// Keeps [offset] inside the world so empty space outside it never shows.
-  static Offset clampOffset(Offset offset, Size world, Size viewport) {
-    final maxX = math.max(0.0, world.width - viewport.width);
-    final maxY = math.max(0.0, world.height - viewport.height);
-    return Offset(
-      offset.dx.clamp(0.0, maxX).toDouble(),
-      offset.dy.clamp(0.0, maxY).toDouble(),
+  /// Zoom at which the whole [world] floats inside [viewport] with a margin.
+  static double minZoomFor(Size world, Size viewport) {
+    if (world.isEmpty || viewport.isEmpty) return AppSpacing.myHomeDefaultZoom;
+    final fit = math.min(
+      viewport.width / world.width,
+      viewport.height / world.height,
     );
+    return math.min(
+      AppSpacing.myHomeDefaultZoom,
+      fit * AppSpacing.myHomeDioramaFitFactor,
+    );
+  }
+
+  /// Keeps [zoom] between the diorama zoom and the maximum zoom.
+  static double clampZoom(double zoom, Size world, Size viewport) {
+    return zoom
+        .clamp(minZoomFor(world, viewport), AppSpacing.myHomeMaxZoom)
+        .toDouble();
+  }
+
+  /// Keeps [offset] inside the zoomed world, and centers any axis on which the
+  /// zoomed world is smaller than the viewport.
+  static Offset clampOffset(
+    Offset offset,
+    Size world,
+    Size viewport, {
+    double zoom = AppSpacing.myHomeDefaultZoom,
+  }) {
+    double axis(double value, double worldLength, double viewportLength) {
+      final extra = worldLength * zoom - viewportLength;
+      return extra < 0 ? extra / 2 : value.clamp(0.0, extra).toDouble();
+    }
+
+    return Offset(
+      axis(offset.dx, world.width, viewport.width),
+      axis(offset.dy, world.height, viewport.height),
+    );
+  }
+
+  /// Offset after zooming so the world point under [focalPoint] stays there.
+  static Offset zoomedOffset(
+    Offset offset,
+    Offset focalPoint, {
+    required double from,
+    required double to,
+  }) {
+    return (offset + focalPoint) * (to / from) - focalPoint;
   }
 
   /// Maps a normalized floor coordinate onto `0..maxOffset`.
@@ -34,29 +76,48 @@ class MyHomeCameraFollow {
   }
 
   /// Target offset from the character's normalized floor coordinates [u], [v].
+  ///
+  /// Other zooms scale the default framing around the character's feet, so the
+  /// character never slides under the bottom bar when zoomed in.
   static Offset targetFor({
     required double u,
     required double v,
     required Size world,
     required Size viewport,
+    double zoom = AppSpacing.myHomeDefaultZoom,
   }) {
     final maxX = math.max(0.0, world.width - viewport.width);
     final maxY = math.max(0.0, world.height - viewport.height);
-    return clampOffset(
-      Offset(offsetForCoord(u, maxX), offsetForCoord(v, maxY)),
+    final base = Offset(offsetForCoord(u, maxX), offsetForCoord(v, maxY));
+    final foot = MyHomeRoomGeometry(
       world,
-      viewport,
+      viewportSize: viewport,
+    ).floorPoint(u, v);
+    final target = zoomedOffset(
+      base,
+      foot - base,
+      from: AppSpacing.myHomeDefaultZoom,
+      to: zoom,
     );
+    return clampOffset(target, world, viewport, zoom: zoom);
+  }
+
+  static double _easeAlpha(Duration elapsed) {
+    final tau = AppDurations.myHomeCameraFollowTime.inMicroseconds;
+    if (tau <= 0 || elapsed <= Duration.zero) return 0;
+    return 1 - math.exp(-elapsed.inMicroseconds / tau);
   }
 
   /// Eases [current] toward [target] over [elapsed].
   static Offset smooth(Offset current, Offset target, Duration elapsed) {
-    final tau = AppDurations.myHomeCameraFollowTime.inMicroseconds;
-    if (tau <= 0 || elapsed <= Duration.zero) return current;
-    final alpha = 1 - math.exp(-elapsed.inMicroseconds / tau);
-    final next = Offset.lerp(current, target, alpha)!;
-    if ((next - target).distance < 0.05) return target;
-    return next;
+    final next = Offset.lerp(current, target, _easeAlpha(elapsed))!;
+    return (next - target).distance < 0.05 ? target : next;
+  }
+
+  /// Eases the [current] zoom toward [target] over [elapsed].
+  static double smoothZoom(double current, double target, Duration elapsed) {
+    final next = current + (target - current) * _easeAlpha(elapsed);
+    return (next - target).abs() < 0.001 ? target : next;
   }
 }
 
@@ -85,77 +146,111 @@ class MyHomeCamera extends StatefulWidget {
   State<MyHomeCamera> createState() => MyHomeCameraState();
 }
 
-/// State of [MyHomeCamera], including manual panning while follow is off.
+/// State of [MyHomeCamera], including zoom and manual panning.
 class MyHomeCameraState extends State<MyHomeCamera>
     with SingleTickerProviderStateMixin {
   late final Ticker _ticker;
   late Offset _offset;
+  double _zoom = AppSpacing.myHomeDefaultZoom;
+  double? _zoomTarget;
   Duration _lastTick = Duration.zero;
-  bool _initialized = false;
   bool _manualPan = false;
 
   @override
   void initState() {
     super.initState();
-    _offset = _initialOffset();
-    _initialized = true;
+    _offset = _followOffset(_zoom);
     _ticker = createTicker(_onTick)..start();
   }
 
-  Offset _initialOffset() {
-    return MyHomeCameraFollow.targetFor(
-      u: widget.characterU,
-      v: widget.characterV,
-      world: widget.worldSize,
-      viewport: widget.viewportSize,
-    );
-  }
+  Offset _followOffset(double zoom) => MyHomeCameraFollow.targetFor(
+    u: widget.characterU,
+    v: widget.characterV,
+    world: widget.worldSize,
+    viewport: widget.viewportSize,
+    zoom: zoom,
+  );
 
-  /// Current camera offset inside the world.
+  Offset _clamp(Offset offset, double zoom) => MyHomeCameraFollow.clampOffset(
+    offset,
+    widget.worldSize,
+    widget.viewportSize,
+    zoom: zoom,
+  );
+
+  /// Current camera offset in viewport pixels.
   Offset get offset => _offset;
 
-  /// Moves the camera by the finger [delta], including the first slide that
-  /// switches the character into auto mode.
-  ///
-  /// Dragging the finger moves the room with it, and the result stays inside
-  /// the world bounds.
+  /// Current zoom, where 1 is the default view.
+  double get zoom => _zoom;
+
+  /// Zoom the camera is easing toward, or [zoom] when it is settled.
+  double get targetZoom => _zoomTarget ?? _zoom;
+
+  /// Smallest zoom, where the whole room is visible as a diorama.
+  double get minZoom =>
+      MyHomeCameraFollow.minZoomFor(widget.worldSize, widget.viewportSize);
+
+  /// Moves the room with the finger by [delta] viewport pixels and stops
+  /// following the character until follow is switched on again.
   void panBy(Offset delta) {
     _manualPan = true;
-    final next = MyHomeCameraFollow.clampOffset(
-      _offset - delta,
-      widget.worldSize,
-      widget.viewportSize,
-    );
+    _zoomTarget = null;
+    final next = _clamp(_offset - delta, _zoom);
     if (next == _offset) return;
     setState(() => _offset = next);
+  }
+
+  /// Multiplies the zoom by [scaleFactor], keeping the room point under
+  /// [focalPoint] (viewport coordinates) in place.
+  void zoomBy(double scaleFactor, Offset focalPoint) {
+    _zoomTarget = null;
+    _applyZoom(_zoom * scaleFactor, focalPoint);
+  }
+
+  /// Zooms to [targetZoom] around the viewport center, easing if [animate].
+  void setZoom(double targetZoom, {bool animate = false}) {
+    if (animate) {
+      _zoomTarget = _clampZoom(targetZoom);
+      return;
+    }
+    _zoomTarget = null;
+    _applyZoom(targetZoom, widget.viewportSize.center(Offset.zero));
+  }
+
+  double _clampZoom(double zoom) =>
+      MyHomeCameraFollow.clampZoom(zoom, widget.worldSize, widget.viewportSize);
+
+  void _applyZoom(double zoom, Offset focalPoint) {
+    final next = _clampZoom(zoom);
+    if (next == _zoom) return;
+    final offset = MyHomeCameraFollow.zoomedOffset(
+      _offset,
+      focalPoint,
+      from: _zoom,
+      to: next,
+    );
+    setState(() {
+      _zoom = next;
+      _offset = _clamp(offset, next);
+    });
   }
 
   void _onTick(Duration elapsed) {
     final dt = elapsed - _lastTick;
     _lastTick = elapsed;
-    if (!widget.followCharacter || _manualPan) {
-      final clamped = MyHomeCameraFollow.clampOffset(
-        _offset,
-        widget.worldSize,
-        widget.viewportSize,
-      );
-      if (clamped != _offset) setState(() => _offset = clamped);
-      return;
+    final goal = _zoomTarget;
+    if (goal != null) {
+      final next = MyHomeCameraFollow.smoothZoom(_zoom, goal, dt);
+      if (next == goal) _zoomTarget = null;
+      _applyZoom(next, widget.viewportSize.center(Offset.zero));
     }
-    final target = MyHomeCameraFollow.targetFor(
-      u: widget.characterU,
-      v: widget.characterV,
-      world: widget.worldSize,
-      viewport: widget.viewportSize,
-    );
-    final next = MyHomeCameraFollow.clampOffset(
-      MyHomeCameraFollow.smooth(_offset, target, dt),
-      widget.worldSize,
-      widget.viewportSize,
-    );
-    if ((next - _offset).distance > 0.01) {
-      setState(() => _offset = next);
+    var offset = _offset;
+    if (widget.followCharacter && !_manualPan) {
+      offset = MyHomeCameraFollow.smooth(offset, _followOffset(_zoom), dt);
     }
+    offset = _clamp(offset, _zoom);
+    if ((offset - _offset).distance > 0.01) setState(() => _offset = offset);
   }
 
   @override
@@ -164,14 +259,16 @@ class MyHomeCameraState extends State<MyHomeCamera>
     if (!oldWidget.followCharacter && widget.followCharacter) {
       _manualPan = false;
     }
-    if (!_initialized ||
-        oldWidget.viewportSize != widget.viewportSize ||
+    if (oldWidget.viewportSize != widget.viewportSize ||
         oldWidget.worldSize != widget.worldSize) {
-      _offset = MyHomeCameraFollow.clampOffset(
-        _offset,
-        widget.worldSize,
-        widget.viewportSize,
+      final oldMin = MyHomeCameraFollow.minZoomFor(
+        oldWidget.worldSize,
+        oldWidget.viewportSize,
       );
+      // A room shown as a whole stays whole after the screen is resized.
+      _zoom = _zoom <= oldMin ? minZoom : _clampZoom(_zoom);
+      _zoomTarget = null;
+      _offset = _clamp(_offset, _zoom);
     }
   }
 
@@ -183,25 +280,18 @@ class MyHomeCameraState extends State<MyHomeCamera>
 
   @override
   Widget build(BuildContext context) {
-    final offset = MyHomeCameraFollow.clampOffset(
-      _offset,
-      widget.worldSize,
-      widget.viewportSize,
-    );
+    final world = widget.worldSize;
     return ClipRect(
       child: OverflowBox(
         alignment: Alignment.topLeft,
-        minWidth: widget.worldSize.width,
-        maxWidth: widget.worldSize.width,
-        minHeight: widget.worldSize.height,
-        maxHeight: widget.worldSize.height,
-        child: Transform.translate(
-          offset: Offset(-offset.dx, -offset.dy),
-          child: SizedBox(
-            width: widget.worldSize.width,
-            height: widget.worldSize.height,
-            child: widget.child,
-          ),
+        minWidth: world.width,
+        maxWidth: world.width,
+        minHeight: world.height,
+        maxHeight: world.height,
+        child: Transform(
+          transform: Matrix4.diagonal3Values(_zoom, _zoom, 1)
+            ..setTranslationRaw(-_offset.dx, -_offset.dy, 0),
+          child: SizedBox.fromSize(size: world, child: widget.child),
         ),
       ),
     );

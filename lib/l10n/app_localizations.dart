@@ -1254,6 +1254,24 @@ abstract class AppLocalizations {
   /// **'AUTO'**
   String get myHomeAutoBadge;
 
+  /// No description provided for @myHomeZoomIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in'**
+  String get myHomeZoomIn;
+
+  /// No description provided for @myHomeZoomOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out'**
+  String get myHomeZoomOut;
+
+  /// No description provided for @myHomeZoomWhole.
+  ///
+  /// In en, this message translates to:
+  /// **'Show whole room'**
+  String get myHomeZoomWhole;
+
   /// No description provided for @myHomeTapLine1.
   ///
   /// In en, this message translates to:

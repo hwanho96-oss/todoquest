@@ -149,6 +149,8 @@ class MyHomeThemeColors {
     required this.rightWall,
     required this.floor,
     required this.floorEdge,
+    required this.backdrop,
+    required this.dioramaOutline,
     this.seam = AppColors.myHomeOutline,
     this.baseboardOutline = AppColors.myHomeOutline,
     this.plankLine,
@@ -158,6 +160,12 @@ class MyHomeThemeColors {
   final Color rightWall;
   final Color floor;
   final Color floorEdge;
+
+  /// Area around the room while the camera is zoomed out.
+  final Color backdrop;
+
+  /// Outer outline of the zoomed-out room.
+  final Color dioramaOutline;
 
   /// Seam where the walls meet each other and the floor.
   final Color seam;
@@ -176,6 +184,8 @@ class MyHomeThemeColors {
           rightWall: AppColors.myHomeOceanRightWall,
           floor: AppColors.myHomeOceanFloor,
           floorEdge: AppColors.myHomeOceanFloorEdge,
+          backdrop: AppColors.myHomeOceanBackdrop,
+          dioramaOutline: AppColors.myHomeOceanDioramaOutline,
         );
       case MyHomeFurniture.forestCabin:
         return const MyHomeThemeColors(
@@ -183,6 +193,8 @@ class MyHomeThemeColors {
           rightWall: AppColors.myHomeForestRightWall,
           floor: AppColors.myHomeForestFloor,
           floorEdge: AppColors.myHomeForestFloorEdge,
+          backdrop: AppColors.myHomeForestBackdrop,
+          dioramaOutline: AppColors.myHomeForestDioramaOutline,
         );
       default:
         return const MyHomeThemeColors(
@@ -190,6 +202,8 @@ class MyHomeThemeColors {
           rightWall: AppColors.myHomeWarmRightWall,
           floor: AppColors.myHomeWarmFloor,
           floorEdge: AppColors.myHomeWarmFloorEdge,
+          backdrop: AppColors.myHomeWarmBackdrop,
+          dioramaOutline: AppColors.myHomeWarmDioramaOutline,
           seam: AppColors.myHomeWarmCornerLine,
           baseboardOutline: AppColors.myHomeWarmBaseboardOutline,
           plankLine: AppColors.myHomeWarmPlankLine,

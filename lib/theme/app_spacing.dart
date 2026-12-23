@@ -1331,6 +1331,39 @@ abstract final class AppSpacing {
   /// Normalized floor coordinate at or above which the camera target is max.
   static const double myHomeCameraCoordEnd = 0.78;
 
+  /// Default My Home camera zoom.
+  static const double myHomeDefaultZoom = 1;
+
+  /// Largest My Home camera zoom.
+  static const double myHomeMaxZoom = 1.5;
+
+  /// Diorama zoom / zoom that exactly fits the room, leaving a margin.
+  static const double myHomeDioramaFitFactor = 0.86;
+
+  /// Zoom multiplier for one press of a My Home zoom button.
+  static const double myHomeZoomButtonStep = 1.25;
+
+  /// Distance from the default zoom within which the zoom buttons snap to it.
+  static const double myHomeZoomSnapRange = 0.05;
+
+  /// Exponential My Home zoom rate per scrolled mouse wheel pixel.
+  static const double myHomeZoomWheelRate = 0.0015;
+
+  /// Wall thickness around the zoomed-out My Home diorama.
+  static const double myHomeDioramaWallThickness = 10;
+
+  /// Height of the base slab below the My Home diorama.
+  static const double myHomeDioramaBaseHeight = 16;
+
+  /// Pixel outline width of the My Home diorama.
+  static const double myHomeDioramaOutlineWidth = 3;
+
+  /// Downward distance of the My Home diorama drop shadow.
+  static const double myHomeDioramaShadowDrop = 16;
+
+  /// Blur sigma of the My Home diorama drop shadow.
+  static const double myHomeDioramaShadowBlur = 12;
+
   /// Height the My Home character rises while carried.
   static const double myHomeCarryLift = 26;
 
