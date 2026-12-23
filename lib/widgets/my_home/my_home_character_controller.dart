@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:clock/clock.dart';
 import 'package:flutter/foundation.dart';
 
 import '../../models/my_home_furniture.dart';
@@ -48,7 +49,8 @@ class MyHomeCharacterController extends ChangeNotifier {
   double _fromU = 0;
   double _fromV = 0;
   Duration _moveDuration = Duration.zero;
-  Duration _moveElapsed = Duration.zero;
+  Duration _moveHeld = Duration.zero;
+  DateTime? _moveClockStart;
   Duration _bubbleRemaining = Duration.zero;
   Duration _autoRemaining = Duration.zero;
 
@@ -176,7 +178,8 @@ class MyHomeCharacterController extends ChangeNotifier {
     _moveDuration = Duration(
       milliseconds: (minMs + (maxMs - minMs) * ratio).round(),
     );
-    _moveElapsed = Duration.zero;
+    _moveHeld = Duration.zero;
+    _moveClockStart = null;
     _moveTimer?.cancel();
     if (distance == 0) {
       isMoving = false;
@@ -187,15 +190,28 @@ class MyHomeCharacterController extends ChangeNotifier {
     if (!_paused) _startMoveTimer();
   }
 
+  Duration get _moveElapsedNow {
+    final start = _moveClockStart;
+    return start == null
+        ? _moveHeld
+        : _moveHeld + clock.now().difference(start);
+  }
+
+  void _holdMoveClock() {
+    if (_moveClockStart == null) return;
+    _moveHeld += clock.now().difference(_moveClockStart!);
+    _moveClockStart = null;
+  }
+
   void _startMoveTimer() {
     _moveTimer?.cancel();
+    _moveClockStart ??= clock.now();
     _moveTimer = Timer.periodic(AppDurations.myHomeMoveTick, (_) {
       if (_disposed || _paused) return;
-      _moveElapsed += AppDurations.myHomeMoveTick;
       final total = _moveDuration.inMilliseconds;
       final t = total == 0
           ? 1.0
-          : (_moveElapsed.inMilliseconds / total).clamp(0.0, 1.0);
+          : (_moveElapsedNow.inMilliseconds / total).clamp(0.0, 1.0);
       u = _fromU + (targetU - _fromU) * t;
       v = _fromV + (targetV - _fromV) * t;
       if (t >= 1) {
@@ -250,6 +266,7 @@ class MyHomeCharacterController extends ChangeNotifier {
   }
 
   void _pauseTimers() {
+    _holdMoveClock();
     _idleTimer?.cancel();
     _idleTimer = null;
     _moveTimer?.cancel();
@@ -277,10 +294,6 @@ class MyHomeCharacterController extends ChangeNotifier {
     _autoTimer?.cancel();
     _bubbleTimer?.cancel();
     _moveTimer?.cancel();
-    _idleTimer = null;
-    _autoTimer = null;
-    _bubbleTimer = null;
-    _moveTimer = null;
     super.dispose();
   }
 }

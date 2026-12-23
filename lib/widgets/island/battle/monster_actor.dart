@@ -103,7 +103,13 @@ class _MonsterActorState extends State<MonsterActor>
     }
     if (_purify.isAnimating) return;
     if (widget.part == MonsterActorPart.shadow) return;
-    setState(() => _idleElapsed += delta);
+    final def = widget.placement.def;
+    final before =
+        (_idleElapsed.inMilliseconds ~/ def.frameMs) % def.frameCount;
+    _idleElapsed += delta;
+    final frame = (_idleElapsed.inMilliseconds ~/ def.frameMs) % def.frameCount;
+    if (frame == before) return;
+    setState(() {});
   }
 
   @override

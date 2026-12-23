@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:ui' as ui;
 
+import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -44,6 +45,7 @@ class _DecodedLayer {
 class _LayeredCharacterState extends State<LayeredCharacter> {
   List<_DecodedLayer> _decoded = const [];
   Timer? _clock;
+  DateTime? _clockStartedAt;
   int _frame = 0;
   int _loadGen = 0;
 
@@ -149,10 +151,12 @@ class _LayeredCharacterState extends State<LayeredCharacter> {
     if (!animate) {
       _clock?.cancel();
       _clock = null;
+      _clockStartedAt = null;
       return;
     }
     // The shop branch sits under a TickerMode that is off outside Home, so an
     // AnimationController would not blink while this preview is on screen.
+    _clockStartedAt ??= clock.now();
     _clock ??= Timer.periodic(AppDurations.heroIdleFrame, _onClock);
   }
 
@@ -161,9 +165,14 @@ class _LayeredCharacterState extends State<LayeredCharacter> {
       timer.cancel();
       return;
     }
-    setState(() {
-      _frame = (_frame + 1) % AppSpacing.heroIdleFrameCount;
-    });
+    final started = _clockStartedAt;
+    if (started == null) return;
+    final elapsedMs = clock.now().difference(started).inMilliseconds;
+    final next =
+        (elapsedMs ~/ AppDurations.heroIdleFrame.inMilliseconds) %
+        AppSpacing.heroIdleFrameCount;
+    if (next == _frame) return;
+    setState(() => _frame = next);
   }
 
   void _release(List<_DecodedLayer> layers) {
