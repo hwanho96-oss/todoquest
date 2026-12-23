@@ -13,20 +13,17 @@ import 'my_home_room_geometry.dart';
 class MyHomeCameraFollow {
   const MyHomeCameraFollow._();
 
-  /// Zoom at which the whole [world] floats inside [viewport] with a margin.
+  /// Zoom at which the whole [world] fills [viewport].
   static double minZoomFor(Size world, Size viewport) {
     if (world.isEmpty || viewport.isEmpty) return AppSpacing.myHomeDefaultZoom;
     final fit = math.min(
       viewport.width / world.width,
       viewport.height / world.height,
     );
-    return math.min(
-      AppSpacing.myHomeDefaultZoom,
-      fit * AppSpacing.myHomeDioramaFitFactor,
-    );
+    return math.min(AppSpacing.myHomeDefaultZoom, fit);
   }
 
-  /// Keeps [zoom] between the diorama zoom and the maximum zoom.
+  /// Keeps [zoom] between the fill zoom and the maximum zoom.
   static double clampZoom(double zoom, Size world, Size viewport) {
     return zoom
         .clamp(minZoomFor(world, viewport), AppSpacing.myHomeMaxZoom)
@@ -187,7 +184,7 @@ class MyHomeCameraState extends State<MyHomeCamera>
   /// Zoom the camera is easing toward, or [zoom] when it is settled.
   double get targetZoom => _zoomTarget ?? _zoom;
 
-  /// Smallest zoom, where the whole room is visible as a diorama.
+  /// Smallest zoom, where the whole room fills the viewport.
   double get minZoom =>
       MyHomeCameraFollow.minZoomFor(widget.worldSize, widget.viewportSize);
 

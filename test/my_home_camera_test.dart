@@ -35,13 +35,17 @@ void main() {
     );
   });
 
-  test('floor coordinates reach down to the front wall', () {
+  test('floor coordinates reach down to the walkable floor end', () {
     final room = MyHomeRoomGeometry(world, viewportSize: viewport);
     final front = room.floorPoint(0.5, 1);
     final back = room.floorPoint(0.5, 0);
     expect(front.dy, closeTo(room.frontWallTopY, 0.001));
     expect(front.dy, greaterThan(back.dy));
     expect(front.dy, lessThan(world.height));
+    expect(
+      room.frontWallTopY,
+      closeTo(world.height * MyHomeRoomGeometry.bottomBarTopFactor, 0.001),
+    );
 
     final below = room.floorCoords(Offset(front.dx, world.height + 100));
     expect(below.v, closeTo(MyHomeFurniture.maxCoord, 0.0001));

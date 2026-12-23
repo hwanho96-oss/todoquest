@@ -91,7 +91,7 @@ class _MyHomeRoomBackgroundState extends State<MyHomeRoomBackground> {
   }
 }
 
-/// Draws the My Home room: two plain walls, the floor, and the front baseboard.
+/// Draws the My Home room: two plain walls and a full-height wood floor.
 class MyHomeRoomPainter extends CustomPainter {
   const MyHomeRoomPainter({
     required this.colors,
@@ -164,8 +164,6 @@ class MyHomeRoomPainter extends CustomPainter {
       ..lineTo(corner.dx, corner.dy)
       ..lineTo(size.width, room.rightWallBottomY);
     canvas.drawPath(seams, stroke);
-
-    _paintFrontWall(canvas, size, room);
   }
 
   /// Column-major matrix that maps image pixels onto canvas axes.
@@ -251,8 +249,15 @@ class MyHomeRoomPainter extends CustomPainter {
       ..color = color
       ..style = PaintingStyle.stroke
       ..strokeWidth = AppSpacing.myHomePlankLineWidth;
+    final floor = Path()
+      ..moveTo(0, room.leftWallBottomY)
+      ..lineTo(room.cornerX, room.cornerY)
+      ..lineTo(room.size.width, room.rightWallBottomY)
+      ..lineTo(room.size.width, room.size.height)
+      ..lineTo(0, room.size.height)
+      ..close();
     canvas.save();
-    canvas.clipPath(grid.floorPolygon());
+    canvas.clipPath(floor);
     for (var i = -range; i <= range; i++) {
       final row = i * AppSpacing.myHomePlankSpacingCells;
       canvas.drawLine(
@@ -262,23 +267,6 @@ class MyHomeRoomPainter extends CustomPainter {
       );
     }
     canvas.restore();
-  }
-
-  /// Low front baseboard along the bottom of the floor.
-  void _paintFrontWall(Canvas canvas, Size size, MyHomeRoomGeometry room) {
-    final stroke = Paint()
-      ..color = colors.baseboardOutline
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = AppSpacing.myHomeOutlineWidth;
-    final top = room.frontWallTopY;
-    final band = Rect.fromLTRB(0, top, size.width, size.height);
-    canvas.drawRect(band, Paint()..color = colors.floorEdge);
-    canvas.drawLine(Offset(0, top), Offset(size.width, top), stroke);
-    canvas.drawLine(
-      Offset(0, size.height - AppSpacing.myHomeOutlineWidth / 2),
-      Offset(size.width, size.height - AppSpacing.myHomeOutlineWidth / 2),
-      stroke,
-    );
   }
 
   @override

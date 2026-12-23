@@ -78,15 +78,14 @@ class MyHomeRoomGeometry {
 
   double get _halfActorWidth => actorWidth / 2;
 
-  /// Top of the low front wall along the bottom edge of the world.
-  double get frontWallTopY =>
-      size.height * (1 - AppSpacing.myHomeFrontWallHeightFactor);
+  /// Lowest walkable Y on the wood floor, above the floating tab bar.
+  double get frontWallTopY => size.height * bottomBarTopFactor;
 
   double get _minFootX => _halfActorWidth;
 
   double get _maxFootX => size.width - _halfActorWidth;
 
-  /// Lowest foot position, just above the front wall.
+  /// Lowest foot position, on the wood floor above the tab bar.
   double get _maxFootY => frontWallTopY;
 
   /// Highest foot position, a small floor margin in front of the wall boundary.

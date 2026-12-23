@@ -18,13 +18,13 @@ void main() {
   final minZoom = MyHomeCameraFollow.minZoomFor(world, viewport);
 
   group('camera math', () {
-    test('minimum zoom fits the whole room with a margin', () {
-      expect(minZoom, closeTo(0.86 / 1.35, 0.0001));
-      expect(world.width * minZoom, lessThan(viewport.width));
-      expect(world.height * minZoom, lessThan(viewport.height));
+    test('minimum zoom fits the whole room in the viewport', () {
+      expect(minZoom, closeTo(1 / 1.35, 0.0001));
+      expect(world.width * minZoom, closeTo(viewport.width, 0.001));
+      expect(world.height * minZoom, closeTo(viewport.height, 0.001));
     });
 
-    test('zoom is clamped between the diorama zoom and 1.5', () {
+    test('zoom is clamped between the fill zoom and 1.5', () {
       expect(MyHomeCameraFollow.clampZoom(0.1, world, viewport), minZoom);
       expect(MyHomeCameraFollow.clampZoom(9, world, viewport), 1.5);
     });
@@ -123,8 +123,10 @@ void main() {
       final bottomRight = box.localToGlobal(box.size.bottomRight(Offset.zero));
       final room = Rect.fromPoints(topLeft, bottomRight);
       expect(room.center, offsetMoreOrLessEquals(screen.center, epsilon: 0.01));
-      expect(room.left, greaterThan(screen.left));
-      expect(room.top, greaterThan(screen.top));
+      expect(room.left, closeTo(screen.left, 0.5));
+      expect(room.top, closeTo(screen.top, 0.5));
+      expect(room.right, closeTo(screen.right, 0.5));
+      expect(room.bottom, closeTo(screen.bottom, 0.5));
 
       await tester.tap(find.byIcon(Icons.add));
       await pumpFrames(tester, duration: const Duration(seconds: 3));

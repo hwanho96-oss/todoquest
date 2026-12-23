@@ -15,7 +15,6 @@ import '../../widgets/my_home/my_home_camera.dart';
 import '../../widgets/my_home/my_home_camera_gestures.dart';
 import '../../widgets/my_home/my_home_character_actor.dart';
 import '../../widgets/my_home/my_home_character_controller.dart';
-import '../../widgets/my_home/my_home_diorama_frame.dart';
 import '../../widgets/my_home/my_home_drawer.dart';
 import '../../widgets/my_home/my_home_furniture_view.dart';
 import '../../widgets/my_home/my_home_grid.dart';
@@ -209,7 +208,6 @@ class _MyHomeScreenState extends State<MyHomeScreen> {
                     fit: StackFit.expand,
                     clipBehavior: Clip.none,
                     children: [
-                      MyHomeDioramaFrame(themeId: state.myHomeThemeId),
                       MyHomeRoomBackground(
                         themeId: state.myHomeThemeId,
                         viewportSize: viewport,
