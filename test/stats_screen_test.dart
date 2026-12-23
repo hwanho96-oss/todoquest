@@ -220,10 +220,6 @@ void main() {
     await tester.tap(find.text('Weekly results'));
     await pumpFrames(tester);
 
-    await _reveal(
-      tester,
-      find.text('Goal bundles you create with + will show up here'),
-    );
     expect(
       find.text('Goal bundles you create with + will show up here'),
       findsOneWidget,

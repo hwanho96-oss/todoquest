@@ -12,7 +12,6 @@ import '../../widgets/calendar/app_calendar.dart';
 import '../../widgets/safe_asset_image.dart';
 import '../../widgets/stats/goal_performance_results.dart';
 import '../../widgets/stats/performance_period_buttons.dart';
-import '../../widgets/wood_plus_layout.dart';
 
 /// Stats tab: calendar to pick a day, weekly or monthly performance of all
 /// goal bundles.
@@ -53,6 +52,8 @@ class _StatsScreenState extends State<StatsScreen>
     final bundles = appState.bundles;
     final period = _period;
     const range = AppRules.statsMonthRange;
+    final side =
+        MediaQuery.sizeOf(context).width * AppSpacing.calendarSideFactor;
 
     final String? message;
     if (bundles.isEmpty) {
@@ -82,56 +83,88 @@ class _StatsScreenState extends State<StatsScreen>
         ),
         SafeArea(
           bottom: false,
-          child: ListView(
-            padding: EdgeInsets.fromLTRB(
-              MediaQuery.sizeOf(context).width * AppSpacing.calendarSideFactor,
-              AppSpacing.statsTopGap,
-              MediaQuery.sizeOf(context).width * AppSpacing.calendarSideFactor,
-              AppSpacing.md +
-                  woodPlusClearance(
-                    screen: MediaQuery.sizeOf(context),
-                    topInset: MediaQuery.paddingOf(context).top,
-                    tabOccupied: MediaQuery.paddingOf(context).bottom,
-                  ),
-            ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              AppCalendar(
-                focusedMonth: _focusedMonth,
-                onFocusedMonthChanged: (month) =>
-                    setState(() => _focusedMonth = month),
-                selectedDate: _selectedDay,
-                onDateSelected: (day) => setState(() => _selectedDay = day),
-                firstDate: DateTime(today.year, today.month - range),
-                lastDate: DateTime(today.year, today.month + range + 1, 0),
-                hint: l10n.statsPickPerformanceHint,
-              ),
-              const SizedBox(height: AppSpacing.statsSectionGap),
-              PerformancePeriodButtons(
-                selected: period,
-                onSelected: (value) => setState(() => _period = value),
-              ),
-              const SizedBox(height: AppSpacing.statsSectionGap),
-              Text(
-                l10n.statsResultsTitle,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppTextStyles.formLabel.copyWith(
-                  color: palette.textPrimary,
+              Padding(
+                padding: EdgeInsets.fromLTRB(
+                  side,
+                  AppSpacing.statsTopGap,
+                  side,
+                  0,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    AppCalendar(
+                      focusedMonth: _focusedMonth,
+                      onFocusedMonthChanged: (month) =>
+                          setState(() => _focusedMonth = month),
+                      selectedDate: _selectedDay,
+                      onDateSelected: (day) =>
+                          setState(() => _selectedDay = day),
+                      firstDate: DateTime(today.year, today.month - range),
+                      lastDate: DateTime(
+                        today.year,
+                        today.month + range + 1,
+                        0,
+                      ),
+                      hint: l10n.statsPickPerformanceHint,
+                    ),
+                    const SizedBox(height: AppSpacing.statsSectionGap),
+                    PerformancePeriodButtons(
+                      selected: period,
+                      onSelected: (value) => setState(() => _period = value),
+                    ),
+                    const SizedBox(height: AppSpacing.statsSectionGap),
+                    Text(
+                      l10n.statsResultsTitle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyles.formLabel.copyWith(
+                        color: palette.textPrimary,
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              if (message != null) ...[
-                const SizedBox(height: AppSpacing.formLabelGap),
-                Text(
-                  message,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.formInput.copyWith(
-                    color: palette.textSecondary,
-                  ),
-                ),
-              ],
-              if (bundles.isNotEmpty && period != null)
-                GoalPerformanceResults(period: period, day: _selectedDay),
+              Expanded(
+                child: message != null
+                    ? Padding(
+                        padding: EdgeInsets.fromLTRB(
+                          side,
+                          AppSpacing.formLabelGap,
+                          side,
+                          0,
+                        ),
+                        child: Align(
+                          alignment: Alignment.topLeft,
+                          child: Text(
+                            message,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTextStyles.formInput.copyWith(
+                              color: palette.textSecondary,
+                            ),
+                          ),
+                        ),
+                      )
+                    : SingleChildScrollView(
+                        physics: const ClampingScrollPhysics(),
+                        padding: EdgeInsets.fromLTRB(
+                          side,
+                          0,
+                          side,
+                          // MainShell already insets this tab by tabOccupied
+                          // (tab height + gap + safe bottom).
+                          AppSpacing.md,
+                        ),
+                        child: GoalPerformanceResults(
+                          period: period!,
+                          day: _selectedDay,
+                        ),
+                      ),
+              ),
             ],
           ),
         ),
