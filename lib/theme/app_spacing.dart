@@ -912,7 +912,7 @@ abstract final class AppSpacing {
   ];
 
   /// Foot row inside each monster frame, waves 0, 1, 2.
-  static const List<int> beachMonsterFootRows = [14, 24, 80];
+  static const List<int> beachMonsterFootRows = [14, 24, 73];
 
   /// Horizontal center of each monster frame, waves 0, 1, 2.
   static const List<int> beachMonsterCenters = [8, 14, 44];

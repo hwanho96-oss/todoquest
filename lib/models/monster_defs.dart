@@ -243,7 +243,7 @@ abstract final class MonsterDefs {
     ArtAssets.beachMonkeyBossIdle,
     5,
     AppDurations.monkeyBossIdleFrame.inMilliseconds,
-    80,
+    73,
     44,
   );
   static final croc = _boss(
